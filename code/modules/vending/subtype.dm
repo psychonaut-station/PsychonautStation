@@ -8,7 +8,7 @@
 	verb_exclaim = "compiles"
 	armor_type = /datum/armor/machinery_vending
 	circuit = null
-	product_slogans = "Spawn \" too annoying? Too lazy to open game panel? This one's for you!;Subtype vendor, for all your debugging woes!"
+	product_slogans = "Spawn \" çok mu sinir bozucu? Oyun panelini açmaya mı üşeniyorsun? Bu tam sana göre!;Subtype otomatı, tüm hata ayıklama dertlerin için!"
 	default_price = 0
 	all_products_free = TRUE
 	/// Spawns coders by default
@@ -38,13 +38,13 @@
 		return
 
 	if(!user.client?.holder?.check_for_rights(R_SERVER|R_DEBUG))
-		speak("Hey! You can't use this! Get outta here!")
+		speak("Hey! Bunu kullanamazsın! Defol buradan!")
 		return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 
 	var/type_to_vend_now = tgui_input_text(user, "What type to set it to?", "Set type to vend", "/obj/item/toy/plush")
 	type_to_vend_now = text2path(type_to_vend_now)
 	if(!ispath(type_to_vend_now))
-		speak("That's not a real path, dumbass! Try again!")
+		speak("Bu gerçek bir path değil, salak! Tekrar dene!")
 		return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 
 	type_to_vend = type_to_vend_now

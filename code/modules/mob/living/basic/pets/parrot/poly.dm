@@ -78,21 +78,21 @@
 	phrases_to_return += read_memory() // must come first!!!
 	// now add some valuable lines every poly should have
 	phrases_to_return += list(
-		":e Check the crystal, you chucklefucks!",
-		":e OH GOD ITS ABOUT TO DELAMINATE CALL THE SHUTTLE",
-		":e WHO TOOK THE DAMN MODSUITS?",
-		":e Wire the solars, you lazy bums!",
-		"Poly wanna cracker!",
+		":e Kristali kontrol edin, sizi salak herifler!",
+		":e AMAN TANRIM KRİSTAL PATLAMAK ÜZERE MEKİĞİ ÇAĞIRIN",
+		":e O LANET MOD GİYSİLERİNİ KİM ALDI?",
+		":e Güneş panellerini bağlayın, sizi tembel herifler!",
+		"Poly kraker istiyor!",
 	)
 	switch(determine_special_poly())
 		if(POLY_DEFAULT)
-			phrases_to_return += pick("...alive?", "This isn't parrot heaven!", "I live, I die, I live again!", "The void fades!")
+			phrases_to_return += pick("...yaşıyor muyum?", "Burası papağan cenneti değil!", "Yaşarım, ölürüm, yine yaşarım!", "Boşluk siliniyor!")
 		if(POLY_LONGEST_SURVIVAL)
-			phrases_to_return += pick("...[longest_survival].", "The things I've seen!", "I have lived many lives!", "What are you before me?")
+			phrases_to_return += pick("...[longest_survival].", "Neler gördüm neler!", "Nice hayatlar yaşadım!", "Benim karşımda sen de neymişsin?")
 		if(POLY_BEATING_DEATHSTREAK)
-			phrases_to_return += pick("What are you waiting for!", "Violence breeds violence!", "Blood! Blood!", "Strike me down if you dare!")
+			phrases_to_return += pick("Ne bekliyorsun!", "Şiddet şiddeti doğurur!", "Kan! Kan!", "Cesaretin varsa vur beni!")
 		if(POLY_CONSECUTIVE_ROUND)
-			phrases_to_return += pick("...again?", "No, It was over!", "Let me out!", "It never ends!")
+			phrases_to_return += pick("...yine mi?", "Hayır, bitmişti!", "Çıkarın beni!", "Hiç bitmiyor!")
 
 	return phrases_to_return
 

@@ -3,9 +3,9 @@
 	desc = "An ages 8 and up approved vendor that dispenses toys. If you were to find the right wires, you can unlock the adult mode setting!"
 	icon_state = "syndi"
 	panel_type = "panel18"
-	product_slogans = "Get your cool toys today!;Trigger a valid hunter today!;Quality toy weapons for cheap prices!;Give them to HoPs for all access!;Give them to HoS to get permabrigged!"
+	product_slogans = "Havalı oyuncaklarını bugün kap!;Bugün bir valid avcısını kışkırt!;Ucuz fiyata kaliteli oyuncak silahlar!;Personel Şefi'ne ver, tam erişimi kap!;Güvenlik Şefi'ne ver, ömürlük hapsi boyla!"
 	product_ads = "Feel robust with your toys!;Express your inner child today!;Toy weapons don't kill people, but valid hunters do!;Who needs responsibilities when you have toy weapons?;Make your next murder FUN!"
-	vend_reply = "Come back for more!"
+	vend_reply = "Daha fazlası için yine gel!"
 	products = list(
 		/obj/item/card/emagfake = 4,
 		/obj/item/hot_potato/harmless/toy = 4,

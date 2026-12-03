@@ -228,8 +228,8 @@ GLOBAL_VAR_INIT(all_autodrobe_items, (autodrobe_costumes_items +\
 	icon_state = "theater"
 	icon_deny = "theater-deny"
 	panel_type = "panel16"
-	product_slogans = "Dress for success!;Suited and booted!;It's show time!;Why leave style up to fate? Use AutoDrobe!"
-	vend_reply = "Thank you for using AutoDrobe!"
+	product_slogans = "Başarı için giyin!;Tepeden tırnağa şık!;Gösteri zamanı!;Tarzını neden şansa bırakasın? AutoDrobe kullan!"
+	vend_reply = "AutoDrobe'u kullandığınız için teşekkürler!"
 
 	/**
 	 * Categories are filled in Initialize!

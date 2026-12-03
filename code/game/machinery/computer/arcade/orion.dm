@@ -107,7 +107,7 @@
 		return // enough harassing them
 
 	if(gamers[gamer] == ORION_GAMER_PAMPHLET)
-		say("WARNING: Continued antisocial behavior detected: Dispensing self-help literature.")
+		say("UYARI: Süregelen antisosyal davranış tespit edildi. Kişisel gelişim broşürü veriliyor.")
 		new /obj/item/paper/pamphlet/violent_video_games(drop_location())
 		gamers[gamer]--
 		return
@@ -418,7 +418,7 @@
 		killed_crew += 1 //if there was no suspected lings, this is just plain murder
 	playsound(loc,'sound/items/weapons/gun/pistol/shot.ogg', 100, TRUE)
 	if(!settlers.len || !alive)
-		say("The last crewmember [sheriff], shot themselves, GAME OVER!")
+		say("Son mürettebat üyesi [sheriff] kendini vurdu, OYUN BİTTİ!")
 		if(obj_flags & EMAGGED)
 			gamer.investigate_log("has been killed by an emagged Orion Trail game.", INVESTIGATE_DEATHS)
 			gamer.death()
@@ -428,7 +428,7 @@
 			report_player(gamer)
 	else if(obj_flags & EMAGGED)
 		if(findtext(gamer.name, sheriff))
-			say("The crew of the ship chose to kill [gamer]!")
+			say("Gemi mürettebatı [gamer] adlı kişiyi öldürmeye karar verdi!")
 			gamer.investigate_log("has been killed by an emagged Orion Trail game.", INVESTIGATE_DEATHS)
 			gamer.death()
 
@@ -464,7 +464,7 @@
 /obj/machinery/computer/arcade/orion_trail/proc/win(mob/living/user)
 	user.won_game()
 	gameStatus = ORION_STATUS_START
-	say("Congratulations, you made it to Orion!")
+	say("Tebrikler, Orion'a ulaştınız!")
 	if(obj_flags & EMAGGED)
 		new /obj/item/orion_ship(loc)
 		message_admins("[ADMIN_LOOKUPFLW(user)] made it to Orion on an emagged machine and got an explosive toy ship.")

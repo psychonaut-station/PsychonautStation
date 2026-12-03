@@ -450,7 +450,7 @@ SUBSYSTEM_DEF(tts)
 	if(!fexists("tmp/tts/init.txt"))
 		rustg_file_write("rustg HTTP requests can't write to folders that don't exist, so we need to make it exist.", "tmp/tts/init.txt")
 
-	var/static/regex/contains_alphanumeric = regex("\[a-zA-Z0-9]")
+	var/static/regex/contains_alphanumeric = regex("\[a-zA-Z0-9çğıöşüâîûÇĞİÖŞÜÂÎÛ]")
 	// If there is no alphanumeric char, the output will usually be static, so
 	// don't bother sending
 	if(contains_alphanumeric.Find(message) == 0)
@@ -508,9 +508,9 @@ SUBSYSTEM_DEF(tts)
 		var/voice = pick(available_speakers)
 		if(gender != MALE && gender != FEMALE)
 			return voice
-		if(gender == MALE && findtext(voice, "Man"))
+		if(gender == MALE && findtext(voice, "Erkek"))
 			return voice
-		if(gender == FEMALE && findtext(voice, "Woman"))
+		if(gender == FEMALE && findtext(voice, "Kadın"))
 			return voice
 		sanity += 1
 

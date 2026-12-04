@@ -53,6 +53,8 @@ SUBSYSTEM_DEF(tts)
 	var/tram_voice = null
 	/// Used as the Computer voice, to keep narration the same across computers.
 	var/computer_voice = null
+	/// Reads priority announcements, such as Central Command reports and shuttle calls.
+	var/announcer_voice = null
 
 /datum/controller/subsystem/tts/vv_edit_var(var_name, var_value)
 	// tts being enabled depends on whether it actually exists
@@ -97,6 +99,10 @@ SUBSYSTEM_DEF(tts)
 		computer_voice = CONFIG_GET(string/tts_computer_voice_override)
 	else
 		computer_voice = pick(available_speakers)
+	if(CONFIG_GET(string/tts_announcer_voice_override))
+		announcer_voice = CONFIG_GET(string/tts_announcer_voice_override)
+	else
+		announcer_voice = pick(available_speakers)
 	var/datum/http_request/request_pitch = new()
 	var/list/headers_pitch = list()
 	headers_pitch["Authorization"] = CONFIG_GET(string/tts_http_token)

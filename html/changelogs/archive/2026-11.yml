@@ -412,10 +412,22 @@
   - bugfix: Cream Pies and Spraycans now properly mess up your face again
   UwUMacaroniTime:
   - rscadd: Added two pre-con decks for TGC, available now at vendors!
+<<<<<<< HEAD
 2026-11-30:
   Melbert:
   - bugfix: Fixes a niche bug where department orders (and perhaps more things) accidentally
       allowed any head of staff, rather than only a specific head of staff
+=======
+2026-11-28:
+  FalloutFalcon:
+  - bugfix: AI wont be held up from low priority behavior because of cooldowns on
+      higher ones
+  Melbert:
+  - bugfix: Fixes a niche bug where department orders (and perhaps more things) accidentally
+      allowed any head of staff, rather than only a specific head of staff
+  dwinters99:
+  - rscadd: Updated bruh_moment list
+>>>>>>> 15bf831d4b4d0644cb232f26b854478602a785b1
   lelandkemble:
   - bugfix: fixed a method to create cardless TCG decks
   pebis36012:
@@ -426,3 +438,15 @@
       off
   - bugfix: Chameleon Module will no longer drop disguise when clicked while disguised,
       but open up the menu to pick one
+<<<<<<< HEAD
+=======
+2026-11-30:
+  Melbert:
+  - qol: Moon heretics can alt-click their hood to show their luscious locks
+  Melbert, Aliceee2ch:
+  - rscadd: Crew monitoring console now has a station map integrated, visually showing
+      crew locations
+  lelandkemble:
+  - rscadd: Added Child-Safe Technology to medicine lids. You might need to help some
+      of your less bright coworkers open them.
+>>>>>>> 15bf831d4b4d0644cb232f26b854478602a785b1

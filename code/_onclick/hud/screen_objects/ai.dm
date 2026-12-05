@@ -1,5 +1,5 @@
 /atom/movable/screen/ai
-	icon = 'icons/hud/screen_ai.dmi'
+	icon = 'icons/psychonaut/hud/screen_ai.dmi'
 	mouse_over_pointer = MOUSE_HAND_POINTER
 
 /atom/movable/screen/ai/Click()
@@ -17,6 +17,17 @@
 
 	var/mob/living/silicon/ai/AI = usr
 	AI.view_core()
+
+/atom/movable/screen/ai/dashboard
+	name = "Processing Dashboard"
+	icon_state = "dashboard"
+	screen_loc = ui_ai_dashboard
+
+/atom/movable/screen/ai/dashboard/Click()
+	if(..())
+		return
+	var/mob/living/silicon/ai/AI = usr
+	AI.access_ai_dashboard()
 
 /atom/movable/screen/ai/camera_list
 	name = "Show Camera List"
@@ -52,9 +63,9 @@
 	AI.toggle_camera_light()
 
 /atom/movable/screen/ai/modpc
-	name = "Messenger"
+	name = "Modular Interface"
 	icon_state = "pda_send"
-	screen_loc = ui_ai_mod_int
+	screen_loc = ui_ai_pda_send
 
 /atom/movable/screen/ai/modpc/Click()
 	if(..())
@@ -118,7 +129,7 @@
 	AI.ai_call_shuttle()
 
 /atom/movable/screen/ai/state_laws
-	name = "State Laws"
+	name = "Law Manager"
 	icon_state = "state_laws"
 	screen_loc = ui_ai_state_laws
 
@@ -216,7 +227,11 @@
 	var/mob/living/silicon/ai/ai = get_mob() //if you use this for anyone else i will find you
 	if(isnull(ai))
 		return
-	var/turf/locturf = isturf(ai.loc) ? get_turf(ai.eyeobj) : get_turf(ai) //must be a var cuz error
+	var/turf/locturf = get_turf(ai.eyeobj)
+	if(!locturf)
+		locturf = get_turf(ai)
+	if(!locturf)
+		return
 	var/ai_z = locturf.z
 	var/text = "Level<br/>[ai_z]"
 	if(SSmapping.level_trait(ai_z, ZTRAIT_STATION))
@@ -224,40 +239,3 @@
 	else if (SSmapping.level_trait(ai_z, ZTRAIT_NOPHASE))
 		text = "ERROR"
 	maptext = MAPTEXT_TINY_UNICODE("<div align='center' valign='middle' style='position:relative; top:0px; left:0px'>[text]</div>")
-
-/atom/movable/screen/ai/go_up
-	name = "go up"
-	icon_state = "up"
-	screen_loc = ui_ai_godownup
-
-/atom/movable/screen/ai/go_up/Initialize(mapload)
-	. = ..()
-	register_context()
-
-/atom/movable/screen/ai/go_up/add_context(atom/source, list/context, obj/item/held_item, mob/user)
-	. = ..()
-	context[SCREENTIP_CONTEXT_LMB] = "Go up a floor"
-	return CONTEXTUAL_SCREENTIP_SET
-
-/atom/movable/screen/ai/go_up/Click(location,control,params)
-	var/mob/ai = get_mob() //the core
-	flick("uppressed",src)
-	if(!isturf(ai.loc) || usr != ai) //aicard and stuff
-		return
-	ai.up()
-
-/atom/movable/screen/ai/go_up/down
-	name = "go down"
-	icon_state = "down"
-
-/atom/movable/screen/ai/go_up/down/add_context(atom/source, list/context, obj/item/held_item, mob/user)
-	. = ..()
-	context[SCREENTIP_CONTEXT_LMB] = "Go down a floor"
-	return CONTEXTUAL_SCREENTIP_SET
-
-/atom/movable/screen/ai/go_up/down/Click(location,control,params)
-	var/mob/ai = get_mob() //the core
-	flick("downpressed",src)
-	if(!isturf(ai.loc) || usr != ai) //aicard and stuff
-		return
-	ai.down()

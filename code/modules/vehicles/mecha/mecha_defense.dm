@@ -581,7 +581,7 @@
 			continue
 
 		var/mob/living/silicon/ai/ai = occupant
-		if(ai.linked_core || ai.can_shunt) // we probably shouldnt gib AIs with a core or shunting abilities
+		if(ai.find_preferred_data_core(FALSE, FALSE, FALSE) || ai.linked_core || ai.can_shunt) // we probably shouldnt gib AIs with a core or shunting abilities
 			mob_exit(ai, silent = TRUE, forced = TRUE) // so we dont ghost the AI
 			continue
 

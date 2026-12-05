@@ -1,5 +1,6 @@
 /// Decentralized AI modular room overlays for all station maps.
 /// Loaded via SSmapping ModularRooms so base station .dmm files stay conflict-free.
+
 /datum/map_template/modular_room/ai_meta_ai_sat
 	name = "MetaStation ai_satellite"
 	room_id = "meta_ai_sat"
@@ -9,11 +10,11 @@
 	room_type = "ai_satellite"
 	station_name = "MetaStation"
 	mappath = "_maps/ModularRooms/MetaStation/ai_satellite.dmm"
-	template_width = 11
-	template_height = 6
+	template_width = 15
+	template_height = 13
 	coordinates = list(
-		"x" = 209,
-		"y" = 142,
+		"x" = 207,
+		"y" = 139,
 		"z" = 2,
 	)
 
@@ -26,10 +27,10 @@
 	room_type = "ai_rd_office"
 	station_name = "MetaStation"
 	mappath = "_maps/ModularRooms/MetaStation/ai_rd_office.dmm"
-	template_width = 3
-	template_height = 3
+	template_width = 4
+	template_height = 6
 	coordinates = list(
-		"x" = 133,
+		"x" = 132,
 		"y" = 95,
 		"z" = 2,
 	)
@@ -44,10 +45,10 @@
 	station_name = "Delta Station"
 	mappath = "_maps/ModularRooms/Deltastation/ai_satellite.dmm"
 	template_width = 11
-	template_height = 7
+	template_height = 14
 	coordinates = list(
 		"x" = 28,
-		"y" = 135,
+		"y" = 133,
 		"z" = 2,
 	)
 
@@ -77,11 +78,11 @@
 	room_type = "ai_satellite"
 	station_name = "Ice Box Station"
 	mappath = "_maps/ModularRooms/IceBoxStation/ai_satellite.dmm"
-	template_width = 5
-	template_height = 18
+	template_width = 9
+	template_height = 24
 	coordinates = list(
-		"x" = 148,
-		"y" = 21,
+		"x" = 146,
+		"y" = 20,
 		"z" = 4,
 	)
 
@@ -94,7 +95,7 @@
 	room_type = "ai_rd_office"
 	station_name = "Ice Box Station"
 	mappath = "_maps/ModularRooms/IceBoxStation/ai_rd_office.dmm"
-	template_width = 4
+	template_width = 7
 	template_height = 4
 	coordinates = list(
 		"x" = 171,
@@ -111,11 +112,11 @@
 	room_type = "ai_satellite"
 	station_name = "Tramstation"
 	mappath = "_maps/ModularRooms/TramStation/ai_satellite.dmm"
-	template_width = 5
-	template_height = 4
+	template_width = 9
+	template_height = 10
 	coordinates = list(
-		"x" = 188,
-		"y" = 35,
+		"x" = 186,
+		"y" = 31,
 		"z" = 3,
 	)
 
@@ -129,10 +130,10 @@
 	station_name = "Tramstation"
 	mappath = "_maps/ModularRooms/TramStation/ai_satellite_maint.dmm"
 	template_width = 5
-	template_height = 5
+	template_height = 6
 	coordinates = list(
 		"x" = 188,
-		"y" = 33,
+		"y" = 32,
 		"z" = 2,
 	)
 
@@ -145,7 +146,7 @@
 	room_type = "ai_rd_office"
 	station_name = "Tramstation"
 	mappath = "_maps/ModularRooms/TramStation/ai_rd_office.dmm"
-	template_width = 3
+	template_width = 7
 	template_height = 4
 	coordinates = list(
 		"x" = 175,
@@ -162,11 +163,11 @@
 	room_type = "ai_satellite"
 	station_name = "NebulaStation"
 	mappath = "_maps/ModularRooms/NebulaStation/ai_satellite.dmm"
-	template_width = 7
-	template_height = 9
+	template_width = 9
+	template_height = 11
 	coordinates = list(
-		"x" = 191,
-		"y" = 78,
+		"x" = 190,
+		"y" = 77,
 		"z" = 2,
 	)
 
@@ -180,10 +181,10 @@
 	station_name = "NebulaStation"
 	mappath = "_maps/ModularRooms/NebulaStation/ai_rd_office.dmm"
 	template_width = 3
-	template_height = 4
+	template_height = 5
 	coordinates = list(
 		"x" = 144,
-		"y" = 170,
+		"y" = 169,
 		"z" = 2,
 	)
 

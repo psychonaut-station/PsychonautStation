@@ -1,6 +1,6 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
-/obj/machinery/modular_computer/console/preset/ai_network_interface,
+/obj/machinery/computer/ai_server_console/network_interface,
 /obj/structure/ethernet_cable{
 	d1 = 0;
 	d2 = 4

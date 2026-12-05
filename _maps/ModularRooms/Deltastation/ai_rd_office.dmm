@@ -1,36 +1,35 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
-/obj/structure/ethernet_cable,
 /obj/structure/cable,
 /obj/effect/turf_decal/tile/purple{
 	dir = 1
 	},
+/obj/structure/ethernet_cable,
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
 "ab" = (
-/obj/structure/ethernet_cable,
 /obj/structure/cable,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
 /obj/effect/turf_decal/tile/purple/half/contrasted{
 	dir = 1
 	},
+/obj/structure/ethernet_cable,
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
 "ac" = (
-/obj/structure/ethernet_cable,
 /obj/effect/turf_decal/tile/purple{
 	dir = 4
 	},
+/obj/structure/ethernet_cable,
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
 "ad" = (
-/obj/structure/ethernet_cable,
 /obj/effect/spawner/structure/window/reinforced/tinted,
 /obj/structure/cable,
+/obj/structure/ethernet_cable,
 /turf/open/floor/plating,
 /area/station/command/heads_quarters/rd)
 "ae" = (
-/obj/structure/ethernet_cable,
 /obj/structure/disposalpipe/segment{
 	dir = 5
 	},
@@ -40,10 +39,10 @@
 /obj/effect/turf_decal/tile/purple{
 	dir = 1
 	},
+/obj/structure/ethernet_cable,
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
 "af" = (
-/obj/structure/ethernet_cable,
 /obj/structure/chair/office/light,
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -54,6 +53,7 @@
 /obj/effect/turf_decal/tile/purple{
 	dir = 1
 	},
+/obj/structure/ethernet_cable,
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
 "ag" = (
@@ -97,18 +97,17 @@
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
 "aj" = (
-/obj/machinery/ai/networking{
-	label = "AI-SAT-A";
-	roundstart_connection = "REMOTE-A"
-	},
-/obj/structure/ethernet_cable,
-/obj/structure/dresser,
 /obj/machinery/computer/security/telescreen/entertainment/directional/west,
 /obj/structure/mirror/directional/north,
 /obj/effect/turf_decal/siding/purple{
 	dir = 10
 	},
 /obj/effect/turf_decal/tile/neutral/half/contrasted,
+/obj/machinery/ai/networking{
+	label = "AI-SAT-A";
+	roundstart_connection = "REMOTE-A"
+	},
+/obj/structure/ethernet_cable,
 /turf/open/floor/iron,
 /area/station/command/heads_quarters/rd)
 "ak" = (
@@ -142,46 +141,35 @@
 /turf/open/floor/iron,
 /area/station/command/heads_quarters/rd)
 "ao" = (
-/obj/structure/ethernet_cable,
 /obj/effect/turf_decal/stripes/line{
 	dir = 10
 	},
-/obj/effect/turf_decal/siding{
+/obj/effect/turf_decal/siding/dark{
 	dir = 10
 	},
-/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/structure/ethernet_cable,
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
 "ap" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/structure/cable,
-/obj/effect/turf_decal/siding,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
-/obj/effect/turf_decal/tile/neutral/fourcorners,
-/turf/open/floor/iron/dark,
+/obj/effect/turf_decal/siding/dark,
+/turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
 "aq" = (
-/obj/structure/ethernet_cable,
 /obj/effect/turf_decal/stripes/line{
 	dir = 6
 	},
-/obj/effect/turf_decal/siding{
+/obj/effect/turf_decal/siding/dark{
 	dir = 6
 	},
-/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/structure/ethernet_cable,
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
 "ar" = (
-/obj/structure/ethernet_cable,
-/obj/machinery/computer/ai_overclocking{
-	dir = 8
-	},
-/obj/structure/filingcabinet/chestdrawer,
 /obj/effect/turf_decal/bot,
 /obj/machinery/status_display/evac/directional/east,
-/obj/item/taperecorder{
-	pixel_y = 7
-	},
 /obj/machinery/light_switch/directional/north{
 	pixel_x = 9;
 	pixel_y = 32
@@ -193,36 +181,39 @@
 /obj/machinery/firealarm/directional/north{
 	pixel_x = -4
 	},
+/obj/structure/ethernet_cable,
+/obj/machinery/computer/ai_overclocking{
+	dir = 8
+	},
 /turf/open/floor/iron,
 /area/station/command/heads_quarters/rd)
 "as" = (
-/obj/structure/ethernet_cable,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/effect/turf_decal/siding{
-	dir = 8
+/obj/machinery/computer/ai_server_console/network_interface,
+/obj/effect/turf_decal/siding/dark{
+	dir = 9
 	},
-/obj/effect/turf_decal/tile/neutral/fourcorners,
-/turf/open/floor/iron/dark,
+/obj/structure/ethernet_cable,
+/turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
 "at" = (
-/obj/structure/displaycase/labcage,
 /obj/effect/turf_decal/delivery,
 /obj/structure/cable,
-/obj/effect/turf_decal/tile/neutral/fourcorners,
-/turf/open/floor/iron/dark,
+/obj/structure/displaycase/labcage,
+/turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
 "au" = (
-/obj/structure/ethernet_cable,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/effect/turf_decal/siding{
-	dir = 4
+/obj/machinery/computer/ai_server_console,
+/obj/effect/turf_decal/siding/dark{
+	dir = 5
 	},
-/obj/effect/turf_decal/tile/neutral/fourcorners,
-/turf/open/floor/iron/dark,
+/obj/structure/ethernet_cable,
+/turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
 
 (1,1,1) = {"

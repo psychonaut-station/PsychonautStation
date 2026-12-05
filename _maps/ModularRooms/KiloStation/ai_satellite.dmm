@@ -35,7 +35,7 @@
 /turf/open/floor/engine,
 /area/station/ai/satellite/chamber)
 "ad" = (
-/obj/machinery/computer/ai_server_overview,
+/obj/machinery/computer/ai_server_console,
 /obj/structure/ethernet_cable{
 	d1 = 0;
 	d2 = 8

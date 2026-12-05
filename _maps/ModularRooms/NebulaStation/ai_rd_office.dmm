@@ -1,15 +1,18 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
-/obj/structure/ethernet_cable,
 /obj/effect/turf_decal/siding/wood{
-	dir = 8
+	dir = 10
 	},
-/obj/structure/displaycase/labcage,
-/obj/machinery/light/directional/west,
-/obj/machinery/newscaster/directional/west,
+/obj/machinery/firealarm/directional/west,
+/obj/machinery/airalarm/directional/south,
+/obj/effect/mapping_helpers/airalarm/tlv_no_checks,
+/obj/structure/hedge,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
 "ab" = (
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
 	},
@@ -20,28 +23,48 @@
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
 "ac" = (
-/obj/structure/table/reinforced/rglass,
-/obj/item/storage/fancy/donut_box{
-	pixel_y = 7
+/obj/structure/chair/sofa/corp/left{
+	dir = 1
 	},
 /turf/open/floor/carpet/purple,
 /area/station/command/heads_quarters/rd)
 "ad" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/machinery/light/directional/west,
+/obj/machinery/newscaster/directional/west,
+/obj/machinery/computer/ai_server_console/network_interface{
+	dir = 4
+	},
+/obj/structure/ethernet_cable,
+/turf/open/floor/wood/large,
+/area/station/command/heads_quarters/rd)
+"ae" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/disposalpipe/segment,
+/turf/open/floor/wood/large,
+/area/station/command/heads_quarters/rd)
+"af" = (
+/obj/structure/displaycase/labcage,
+/turf/open/floor/carpet/purple,
+/area/station/command/heads_quarters/rd)
+"ag" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
 /obj/machinery/computer/ai_overclocking{
 	dir = 4
 	},
 /obj/structure/ethernet_cable,
-/obj/effect/turf_decal/siding/wood{
-	dir = 8
-	},
-/obj/structure/filingcabinet/chestdrawer,
-/obj/item/pen/fountain{
-	pixel_x = -1;
-	pixel_y = 7
-	},
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
-"ae" = (
+"ah" = (
 /obj/effect/turf_decal/siding/wood/corner,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
 /obj/structure/cable,
@@ -49,76 +72,77 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
-"af" = (
+"ai" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
-"ag" = (
-/obj/structure/ethernet_cable,
+"aj" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
-/obj/structure/table/reinforced/rglass,
-/obj/effect/spawner/random/food_or_drink/donkpockets{
-	pixel_y = 6
+/obj/machinery/computer/ai_server_console{
+	dir = 4
 	},
+/obj/structure/ethernet_cable,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
-"ah" = (
+"ak" = (
 /obj/structure/cable,
 /obj/structure/disposalpipe/segment,
+/obj/structure/chair/office/light,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
-"ai" = (
+"al" = (
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
-"aj" = (
-/obj/structure/ethernet_cable,
+"am" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 9
 	},
 /obj/structure/table/reinforced/rglass,
-/obj/machinery/microwave,
+/obj/structure/ethernet_cable,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
-"ak" = (
-/obj/structure/ethernet_cable,
+"an" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
 /obj/machinery/disposal/bin,
 /obj/structure/cable,
 /obj/structure/disposalpipe/trunk,
+/obj/structure/ethernet_cable,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
-"al" = (
+"ao" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
 /obj/structure/ethernet_cable,
 /obj/machinery/ai/networking{
 	label = "AI-SAT-A";
 	roundstart_connection = "REMOTE-A"
 	},
-/obj/effect/turf_decal/siding/wood{
-	dir = 1
-	},
-/obj/item/kirbyplants/random,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
 
 (1,1,1) = {"
+am
 aj
 ag
 ad
 aa
 "}
 (2,1,1) = {"
+an
 ak
 ah
 ae
 ab
 "}
 (3,1,1) = {"
+ao
 al
 ai
 af

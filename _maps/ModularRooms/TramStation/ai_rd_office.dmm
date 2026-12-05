@@ -1,11 +1,11 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
-/obj/machinery/rack_creator,
 /obj/structure/cable,
 /obj/machinery/firealarm/directional/west{
 	pixel_y = -5
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/rack_creator,
 /turf/open/floor/iron/cafeteria,
 /area/station/command/heads_quarters/rd)
 "ab" = (
@@ -19,18 +19,40 @@
 /turf/open/floor/glass/reinforced,
 /area/station/command/heads_quarters/rd)
 "ad" = (
+/obj/structure/chair/office/light{
+	dir = 1
+	},
+/obj/effect/landmark/start/research_director,
+/turf/open/floor/glass/reinforced,
+/area/station/command/heads_quarters/rd)
+"ae" = (
+/obj/machinery/computer/mecha{
+	dir = 8
+	},
+/turf/open/floor/glass/reinforced,
+/area/station/command/heads_quarters/rd)
+"af" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"ag" = (
+/obj/machinery/newscaster/directional/east,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"ah" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/cable,
 /obj/structure/ethernet_cable,
 /obj/machinery/ai/networking{
 	label = "CONTROL-ROOM"
 	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/structure/cable,
 /turf/open/floor/iron/cafeteria,
 /area/station/command/heads_quarters/rd)
-"ae" = (
+"ai" = (
 /turf/open/floor/glass/reinforced,
 /area/station/command/heads_quarters/rd)
-"af" = (
+"aj" = (
 /obj/structure/table,
 /obj/machinery/keycard_auth{
 	pixel_x = 7;
@@ -50,59 +72,125 @@
 	},
 /turf/open/floor/glass/reinforced,
 /area/station/command/heads_quarters/rd)
-"ag" = (
-/obj/structure/ethernet_cable,
-/obj/structure/filingcabinet/chestdrawer,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+"ak" = (
+/obj/machinery/modular_computer/preset/research,
+/obj/effect/landmark/event_spawn,
+/turf/open/floor/glass/reinforced,
+/area/station/command/heads_quarters/rd)
+"al" = (
+/obj/structure/table,
+/obj/machinery/button/door{
+	name = "Privacy Shutter Control";
+	pixel_x = -7;
+	pixel_y = -2;
+	id = "rdoffice";
+	req_access = list("research")
+"am" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/displaycase/labcage,
 /turf/open/floor/iron/cafeteria,
 /area/station/command/heads_quarters/rd)
-"ah" = (
+"an" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/ethernet_cable,
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"ao" = (
+/obj/structure/cable,
 /obj/machinery/computer/ai_overclocking,
 /obj/structure/ethernet_cable,
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"ap" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/computer/ai_server_console,
+/obj/structure/ethernet_cable,
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"aq" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/computer/ai_server_console/network_interface,
+/obj/structure/ethernet_cable,
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"ar" = (
+/obj/machinery/holopad,
+/obj/effect/turf_decal/bot/right,
+/obj/effect/turf_decal/bot/left,
+/obj/structure/disposalpipe/segment{
+	dir = 5
+	},
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"as" = (
+/obj/item/kirbyplants/random/dead/research_director,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"at" = (
 /obj/structure/table,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/item/aicard,
+/obj/item/circuitboard/aicore,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/item/circuitboard/machine/ai_law_rack/small{
+	pixel_y = -2
+	},
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"au" = (
+/obj/machinery/disposal/bin,
 /obj/structure/cable,
-/turf/open/floor/iron/cafeteria,
-/area/station/command/heads_quarters/rd)
-"ai" = (
-/obj/structure/ethernet_cable,
-/obj/structure/table,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/item/tape{
-	pixel_x = 5;
-	pixel_y = 2
+/obj/structure/disposalpipe/trunk{
+	dir = 8
 	},
-/obj/item/tape{
-	pixel_x = 4;
-	pixel_y = 8
-	},
-/obj/item/taperecorder{
-	pixel_x = -3;
-	pixel_y = 2
-	},
-/turf/open/floor/iron/cafeteria,
-/area/station/command/heads_quarters/rd)
-"aj" = (
-/obj/structure/ethernet_cable,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/structure/displaycase/labcage,
 /turf/open/floor/iron/cafeteria,
 /area/station/command/heads_quarters/rd)
 
 (1,1,1) = {"
+ao
+an
 ah
-ag
-ad
 aa
 "}
 (2,1,1) = {"
-ai
+ap
 ab
-ae
+ai
 ab
 "}
 (3,1,1) = {"
+aq
+ai
 aj
-ae
-af
 ac
+"}
+(4,1,1) = {"
+ar
+ai
+ak
+ad
+"}
+(5,1,1) = {"
+as
+ai
+al
+ae
+"}
+(6,1,1) = {"
+at
+af
+ai
+af
+"}
+(7,1,1) = {"
+au
+af
+am
+ag
 "}

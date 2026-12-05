@@ -1,58 +1,239 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
+/obj/structure/table,
+/obj/effect/turf_decal/siding{
+	dir = 4
+	},
+/obj/item/paper_bin,
+/obj/item/pen,
+/obj/item/taperecorder{
+	pixel_x = 6;
+	pixel_y = 10
+	},
+/obj/effect/turf_decal/tile/neutral/opposingcorners{
+	dir = 1
+	},
+/obj/structure/window/reinforced/spawner/directional/east,
+/turf/open/floor/iron/dark,
+/area/station/command/heads_quarters/rd)
+"ab" = (
 /obj/machinery/camera/directional/south{
 	c_tag = "Research Director's Office - Observation Cage";
 	network = list("ss13","rd")
-"ab" = (
+"ac" = (
+/obj/machinery/light/small/directional/south,
 /obj/machinery/computer/ai_overclocking{
 	dir = 1
 	},
 /obj/structure/ethernet_cable,
-/obj/machinery/light/small/directional/south,
-/turf/open/floor/engine,
-/area/station/command/heads_quarters/rd)
-"ac" = (
-/obj/structure/ethernet_cable,
-/turf/open/floor/engine,
+/turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
 "ad" = (
-/turf/open/floor/engine,
+/obj/structure/ethernet_cable,
+/obj/machinery/computer/ai_server_console/network_interface{
+	dir = 1
+	},
+/turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
 "ae" = (
-/obj/structure/displaycase/labcage,
-/turf/open/floor/engine,
+/obj/structure/table,
+/obj/effect/turf_decal/siding{
+	dir = 4
+	},
+/obj/item/disk/computer/ordnance,
+/obj/item/disk/computer/ordnance,
+/obj/item/disk/computer/ordnance,
+/obj/effect/turf_decal/tile/neutral/opposingcorners{
+	dir = 1
+	},
+/obj/structure/window/reinforced/spawner/directional/east,
+/turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
 "af" = (
-/obj/machinery/rack_creator,
-/obj/structure/window/reinforced/spawner/directional/north,
-/turf/open/floor/engine,
+/turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
 "ag" = (
+/obj/structure/chair/office/light,
+/turf/open/floor/iron/dark,
+/area/station/command/heads_quarters/rd)
+"ah" = (
+/obj/structure/ethernet_cable,
+/turf/open/floor/iron/dark,
+/area/station/command/heads_quarters/rd)
+"ai" = (
+/obj/machinery/disposal/bin,
+/obj/effect/turf_decal/siding{
+	dir = 4
+	},
+/obj/structure/disposalpipe/trunk{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/neutral/opposingcorners{
+	dir = 1
+	},
+/obj/structure/window/reinforced/spawner/directional/east,
+/turf/open/floor/iron/dark,
+/area/station/command/heads_quarters/rd)
+"aj" = (
+/obj/structure/window/reinforced/spawner/directional/north,
+/obj/machinery/rack_creator,
+/turf/open/floor/circuit/off,
+/area/station/command/heads_quarters/rd)
+"ak" = (
 /obj/machinery/door/window/brigdoor/left/directional/north{
 	name = "Research Director Observation";
 	req_access = list("rd")
-"ah" = (
+"al" = (
+/obj/structure/window/reinforced/spawner/directional/north,
 /obj/structure/ethernet_cable,
 /obj/machinery/ai/networking{
 	label = "AI-SAT-A";
 	roundstart_connection = "REMOTE-A"
 	},
-/obj/structure/window/reinforced/spawner/directional/north,
-/turf/open/floor/engine,
+/turf/open/floor/circuit/off,
+/area/station/command/heads_quarters/rd)
+"am" = (
+/obj/effect/turf_decal/siding{
+	dir = 4
+	},
+/obj/effect/landmark/start/research_director,
+/obj/effect/turf_decal/tile/neutral/opposingcorners{
+	dir = 1
+	},
+/turf/open/floor/iron/dark,
+/area/station/command/heads_quarters/rd)
+"an" = (
+/obj/effect/turf_decal/trimline/purple/filled/line,
+/turf/open/floor/iron/white,
+/area/station/command/heads_quarters/rd)
+"ao" = (
+/obj/machinery/computer/rdconsole/unlocked{
+	dir = 8
+	},
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	dir = 6
+	},
+/turf/open/floor/iron/white,
+/area/station/command/heads_quarters/rd)
+"ap" = (
+/obj/effect/turf_decal/siding{
+	dir = 4
+	},
+/obj/structure/chair/office{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/neutral/opposingcorners{
+	dir = 1
+	},
+/turf/open/floor/iron/dark,
+/area/station/command/heads_quarters/rd)
+"aq" = (
+/obj/structure/table,
+/obj/item/folder/white,
+/obj/item/stamp/head/rd,
+/obj/item/toy/figure/rd{
+	pixel_y = 10
+	},
+/turf/open/floor/iron/white,
+/area/station/command/heads_quarters/rd)
+"ar" = (
+/obj/structure/chair/office/light{
+	dir = 8
+	},
+/obj/machinery/holopad,
+/turf/open/floor/iron/white,
+/area/station/command/heads_quarters/rd)
+"as" = (
+/obj/machinery/modular_computer/preset/research{
+	dir = 8
+	},
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	dir = 4
+	},
+/turf/open/floor/iron/white,
+/area/station/command/heads_quarters/rd)
+"at" = (
+/obj/effect/turf_decal/siding{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/neutral/opposingcorners{
+	dir = 1
+	},
+/obj/structure/displaycase/labcage,
+/turf/open/floor/iron/dark,
+/area/station/command/heads_quarters/rd)
+"au" = (
+/obj/structure/table,
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	dir = 1
+	},
+/obj/item/aicard,
+/obj/item/pai_card,
+/obj/item/circuitboard/aicore,
+/obj/machinery/keycard_auth/wall_mounted/directional/north{
+	pixel_x = -5
+	},
+/obj/machinery/button/door/directional/north{
+	id = "xeno_blastdoor";
+	name = "Xenobiology Containment Control";
+	pixel_x = 8;
+	req_access = list("rd")
+"av" = (
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	dir = 1
+	},
+/obj/machinery/button/door/directional/north{
+	id = "rdrnd";
+	name = "Research and Development Containment Control";
+	pixel_x = -6;
+	req_access = list("rd")
+"aw" = (
+/obj/machinery/computer/mecha{
+	dir = 8
+	},
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	dir = 5
+	},
+/obj/machinery/requests_console/directional/east{
+	department = "Research Director's Desk";
+	name = "Research Director's Requests Console"
+	},
+/obj/effect/mapping_helpers/requests_console/announcement,
+/obj/effect/mapping_helpers/requests_console/information,
+/obj/effect/mapping_helpers/requests_console/assistance,
+/obj/machinery/computer/security/telescreen/rd/directional/north,
+/turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
 
 (1,1,1) = {"
-af
-ad
+at
+ap
+am
+ai
+ae
 aa
 "}
 (2,1,1) = {"
-ag
-ae
+au
+aq
+an
+aj
+af
 ab
 "}
 (3,1,1) = {"
+av
+ar
+an
+ak
+ag
+ac
+"}
+(4,1,1) = {"
+aw
+as
+ao
+al
 ah
-ac
-ac
+ad
 "}

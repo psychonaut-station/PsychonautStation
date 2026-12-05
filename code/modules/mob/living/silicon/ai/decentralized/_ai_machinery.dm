@@ -12,6 +12,8 @@
 	/// Fraction of conducted heatsink energy dumped into the room air (keeps cooling loops meaningful without turning rooms into ovens).
 	var/room_heat_share_fraction = 0.2
 
+GLOBAL_LIST_EMPTY(ai_hardware_machines)
+
 /proc/find_area_ai_network(atom/source)
 	if(!source)
 		return null
@@ -23,8 +25,10 @@
 	var/area/source_area = get_area(source)
 	if(!source_area)
 		return null
-	for(var/obj/machinery/ai/machine in source_area)
+	for(var/obj/machinery/ai/machine as anything in GLOB.ai_hardware_machines)
 		if(machine == source || QDELETED(machine))
+			continue
+		if(get_area(machine) != source_area)
 			continue
 		if(machine.network && !QDELETED(machine.network))
 			return machine.network
@@ -32,6 +36,7 @@
 
 /obj/machinery/ai/Initialize(mapload)
 	. = ..()
+	GLOB.ai_hardware_machines += src
 	connect_to_ai_network()
 	START_PROCESSING(SSmachines, src)
 	SSair.start_processing_machine(src)
@@ -67,6 +72,7 @@
 			core_temp = max(env_temp, core_temp - passive_cooling)
 
 /obj/machinery/ai/Destroy()
+	GLOB.ai_hardware_machines -= src
 	SSair.stop_processing_machine(src)
 	STOP_PROCESSING(SSmachines, src)
 	linked_network = null

@@ -22,10 +22,59 @@ const skillyellow = {
 export const SkillPanel = (props) => {
   const { act, data } = useBackend();
   const skills = data.skills || [];
+  const competencies = data.competencies || [];
   return (
-    <Window title="Manage Skills" width={600} height={500}>
+    <Window title="Manage Skills" width={600} height={600}>
       <Window.Content scrollable>
-        <Section title={skills.playername}>
+        <Section
+          title="Competencies"
+          buttons={
+            <>
+              <Button
+                icon="check-double"
+                color="good"
+                content="Grant All"
+                onClick={() => act('grant_all_competencies')}
+              />
+              <Button
+                icon="trash"
+                color="bad"
+                content="Clear All"
+                onClick={() => act('clear_competencies')}
+              />
+            </>
+          }
+        >
+          <LabeledList>
+            {competencies.map((comp) => (
+              <LabeledList.Item
+                key={comp.id}
+                label={
+                  <Box inline bold textColor={comp.color}>
+                    {comp.name}
+                  </Box>
+                }
+                buttons={
+                  <Button
+                    selected={comp.owned}
+                    icon={comp.owned ? 'check' : 'plus'}
+                    content={comp.owned ? 'Learned' : 'Grant'}
+                    onClick={() =>
+                      act('toggle_competency', {
+                        competency: comp.path,
+                      })
+                    }
+                  />
+                }
+              >
+                <Box color="label">
+                  [{comp.tier_name}] {comp.desc}
+                </Box>
+              </LabeledList.Item>
+            ))}
+          </LabeledList>
+        </Section>
+        <Section title={data.playername || skills.playername}>
           <LabeledList>
             {skills.map((skill) => (
               <LabeledList.Item key={skill.name} label={skill.name}>

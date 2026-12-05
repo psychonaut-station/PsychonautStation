@@ -1,3 +1,6 @@
+/proc/cmp_competency_tier_name_asc(datum/competency/first, datum/competency/second)
+	return cmp_numeric_asc(first.tier, second.tier) || cmp_text_asc(first.name, second.name)
+
 /datum/skill_panel
 	var/datum/mind/targetmind
 	var/client/holder //client of whoever is using this datum
@@ -22,6 +25,9 @@
 
 /datum/skill_panel/ui_data(mob/user) //Sends info about the skills to UI
 	. = list()
+	if(!targetmind)
+		return
+	.["playername"] = targetmind.name || "[targetmind.current]"
 	if(user?.mind)
 		for (var/type in GLOB.skill_types)
 			var/datum/skill/S = GetSkillRef(type)
@@ -34,6 +40,24 @@
 				xp_req_to_level = SKILL_EXP_LIST[lvl_num+1] - SKILL_EXP_LIST[lvl_num]
 			var/exp_percent = exp / SKILL_EXP_LIST[SKILL_LEVEL_LEGENDARY]
 			.["skills"] += list(list("playername" = targetmind.current, "path" = type, "name" = S.name, "desc" = S.desc, "lvlnum" = lvl_num, "lvl" = lvl_name, "exp" = exp, "exp_prog" = xp_req_to_level - xp_prog_to_level, "exp_req" = xp_req_to_level, "exp_percent" = exp_percent, "max_exp" = SKILL_EXP_LIST[length(SKILL_EXP_LIST)]))
+
+	var/list/competency_datums = list()
+	for(var/comp_type in SSskills.all_competencies)
+		competency_datums += SSskills.all_competencies[comp_type]
+	sortTim(competency_datums, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
+	var/list/competencies_data = list()
+	for(var/datum/competency/comp as anything in competency_datums)
+		competencies_data += list(list(
+			"path" = comp.type,
+			"id" = comp.id,
+			"name" = comp.name,
+			"desc" = comp.desc,
+			"tier" = comp.tier,
+			"tier_name" = comp.get_tier_name(),
+			"color" = comp.department_color,
+			"owned" = targetmind.has_competency(comp.type),
+		))
+	.["competencies"] = competencies_data
 
 /datum/skill_panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
@@ -56,3 +80,20 @@
 			var/number = input("Please insert a whole number between 1 (NONE) and [max_skill] (LEGENDARY) corresponding to the level you'd like to set the player to.") as num|null
 			if (number > 0 && number <= max_skill )
 				targetmind.set_level(skill, number)
+		if ("toggle_competency")
+			var/comp_type = text2path(params["competency"])
+			if(!targetmind || !GetCompetencyRef(comp_type))
+				return TRUE
+			if(targetmind.has_competency(comp_type))
+				targetmind.remove_competency(comp_type)
+			else
+				targetmind.add_competency(comp_type, bypass_prereqs = TRUE)
+			return TRUE
+		if ("grant_all_competencies")
+			targetmind?.grant_all_competencies()
+			return TRUE
+		if ("clear_competencies")
+			if(targetmind)
+				for(var/comp_type in targetmind.competencies.Copy())
+					targetmind.remove_competency(comp_type, silent = TRUE)
+			return TRUE

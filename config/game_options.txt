@@ -606,3 +606,6 @@ DEFAULT_STORYTELLER Random
 
 ## Minimum time before a heretic can ascend, in minutes
 # MINIMUM_ASCENSION_TIME 3
+
+## Uncomment to disable skill competency requirements so all mobs act as competent.
+#DISABLE_SKILL_COMPETENCIES

@@ -552,3 +552,6 @@
 /datum/config_entry/number/minimum_ascension_time
 	default = 0 // 1 minute
 	min_val = 0
+
+/// Disables skill competency requirements so all mobs act as competent.
+/datum/config_entry/flag/disable_skill_competencies

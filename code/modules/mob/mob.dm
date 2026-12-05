@@ -1713,3 +1713,17 @@ GAME_VERB_NATIVE(/mob, DisDblClick, ".dblclick", null, argu = null as anything, 
  */
 /mob/proc/get_access() as /list
 	return list()
+
+/// Returns TRUE if this mob possesses `competency_type` or bypasses competency checks.
+/mob/proc/has_competency(competency_type)
+	if(!competency_type)
+		return TRUE
+	if(CONFIG_GET(flag/disable_skill_competencies))
+		return TRUE
+	if(issilicon(src) || HAS_TRAIT(src, TRAIT_OMNICOMPETENT) || HAS_MIND_TRAIT(src, TRAIT_OMNICOMPETENT))
+		return TRUE
+	return mind?.has_competency(competency_type) || FALSE
+
+/// Returns 1 if this mob has `competency_type`, otherwise `unskilled_multiplier`.
+/mob/proc/get_competency_time_multiplier(competency_type, unskilled_multiplier = UNSKILLED_TIME_MULTIPLIER)
+	return has_competency(competency_type) ? 1 : unskilled_multiplier

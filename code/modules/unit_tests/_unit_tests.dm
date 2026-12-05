@@ -157,6 +157,7 @@
 #include "combat_pistol_whip.dm"
 #include "combat_stamina.dm"
 #include "combat_welder.dm"
+#include "competencies.dm"
 #include "component_tests.dm"
 #include "confusion.dm"
 #include "connect_loc.dm"

@@ -83,6 +83,7 @@
 
 	for(var/skill_type in old_mind.known_skills)
 		avatar.mind.set_experience(skill_type, old_mind.get_skill_exp(skill_type), silent = TRUE)
+	old_mind.copy_competencies_to(avatar.mind)
 
 	avatar.playsound_local(avatar, 'sound/effects/magic/blink.ogg', 25, TRUE)
 	avatar.set_static_vision(2 SECONDS)
@@ -322,6 +323,8 @@
 	for(var/skill_type in avatar.mind.known_skills)
 		old_mind.set_experience(skill_type, avatar.mind.get_skill_exp(skill_type), silent = TRUE)
 		avatar.mind.set_experience(skill_type, 0, silent = TRUE)
+	avatar.mind.copy_competencies_to(old_mind)
+	avatar.mind.competencies.Cut()
 
 	ghost.mind = old_mind
 	if(old_body.stat != DEAD)

@@ -150,3 +150,21 @@
 	lifespan = 1.25 SECONDS
 	position = list(0, 0, 0)
 	velocity = list(0, 0.15, 0)
+
+/// Pre-charged closed-loop nitrogen cooling freezer for decentralized AI server rooms.
+/// Connects to a sealed heat-exchange pipe loop filled with pure N2 so room air cools purely via conduction.
+/obj/machinery/atmospherics/components/unary/thermomachine/freezer/on/ai_cooling
+	name = "AI server cooling unit"
+	piping_layer = 2
+	target_temperature = 268.15
+	/// Initial nitrogen pressure (kPa) loaded into the freezer port before pipeline reconciliation.
+	var/starting_n2_pressure = 2500
+
+/obj/machinery/atmospherics/components/unary/thermomachine/freezer/on/ai_cooling/Initialize(mapload)
+	. = ..()
+	var/datum/gas_mixture/port = airs[1]
+	if(port)
+		port.temperature = target_temperature
+		var/moles = (starting_n2_pressure * port.volume) / (R_IDEAL_GAS_EQUATION * port.temperature)
+		port.adjust_gas(/datum/gas/nitrogen, moles)
+		port.archive()

@@ -1,0 +1,58 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/machinery/camera/directional/south{
+	c_tag = "Research Director's Office - Observation Cage";
+	network = list("ss13","rd")
+"ab" = (
+/obj/machinery/computer/ai_overclocking{
+	dir = 1
+	},
+/obj/structure/ethernet_cable,
+/obj/machinery/light/small/directional/south,
+/turf/open/floor/engine,
+/area/station/command/heads_quarters/rd)
+"ac" = (
+/obj/structure/ethernet_cable,
+/turf/open/floor/engine,
+/area/station/command/heads_quarters/rd)
+"ad" = (
+/turf/open/floor/engine,
+/area/station/command/heads_quarters/rd)
+"ae" = (
+/obj/structure/displaycase/labcage,
+/turf/open/floor/engine,
+/area/station/command/heads_quarters/rd)
+"af" = (
+/obj/machinery/rack_creator,
+/obj/structure/window/reinforced/spawner/directional/north,
+/turf/open/floor/engine,
+/area/station/command/heads_quarters/rd)
+"ag" = (
+/obj/machinery/door/window/brigdoor/left/directional/north{
+	name = "Research Director Observation";
+	req_access = list("rd")
+"ah" = (
+/obj/structure/ethernet_cable,
+/obj/machinery/ai/networking{
+	label = "AI-SAT-A";
+	roundstart_connection = "REMOTE-A"
+	},
+/obj/structure/window/reinforced/spawner/directional/north,
+/turf/open/floor/engine,
+/area/station/command/heads_quarters/rd)
+
+(1,1,1) = {"
+af
+ad
+aa
+"}
+(2,1,1) = {"
+ag
+ae
+ab
+"}
+(3,1,1) = {"
+ah
+ac
+ac
+"}

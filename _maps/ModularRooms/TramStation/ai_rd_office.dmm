@@ -1,0 +1,108 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/machinery/rack_creator,
+/obj/structure/cable,
+/obj/machinery/firealarm/directional/west{
+	pixel_y = -5
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"ab" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"ac" = (
+/obj/machinery/computer/rdconsole/unlocked{
+	dir = 4
+	},
+/turf/open/floor/glass/reinforced,
+/area/station/command/heads_quarters/rd)
+"ad" = (
+/obj/structure/ethernet_cable,
+/obj/machinery/ai/networking{
+	label = "CONTROL-ROOM"
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/cable,
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"ae" = (
+/turf/open/floor/glass/reinforced,
+/area/station/command/heads_quarters/rd)
+"af" = (
+/obj/structure/table,
+/obj/machinery/keycard_auth{
+	pixel_x = 7;
+	pixel_y = -2
+	},
+/obj/item/disk/computer/ordnance{
+	pixel_x = -4;
+	pixel_y = 10
+	},
+/obj/item/disk/computer/ordnance{
+	pixel_x = 5;
+	pixel_y = 10
+	},
+/obj/item/disk/computer/ordnance{
+	pixel_x = 1;
+	pixel_y = 10
+	},
+/turf/open/floor/glass/reinforced,
+/area/station/command/heads_quarters/rd)
+"ag" = (
+/obj/structure/ethernet_cable,
+/obj/structure/filingcabinet/chestdrawer,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"ah" = (
+/obj/machinery/computer/ai_overclocking,
+/obj/structure/ethernet_cable,
+/obj/structure/table,
+/obj/structure/cable,
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"ai" = (
+/obj/structure/ethernet_cable,
+/obj/structure/table,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/item/tape{
+	pixel_x = 5;
+	pixel_y = 2
+	},
+/obj/item/tape{
+	pixel_x = 4;
+	pixel_y = 8
+	},
+/obj/item/taperecorder{
+	pixel_x = -3;
+	pixel_y = 2
+	},
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+"aj" = (
+/obj/structure/ethernet_cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/displaycase/labcage,
+/turf/open/floor/iron/cafeteria,
+/area/station/command/heads_quarters/rd)
+
+(1,1,1) = {"
+ah
+ag
+ad
+aa
+"}
+(2,1,1) = {"
+ai
+ab
+ae
+ab
+"}
+(3,1,1) = {"
+aj
+ae
+af
+ac
+"}

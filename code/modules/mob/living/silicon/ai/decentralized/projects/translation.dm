@@ -24,7 +24,7 @@
 	if(ai.has_language(heard_language, SPOKEN_LANGUAGE))
 		return
 
-	var/list/blacklisted_languages = list(
+	var/static/list/blacklisted_languages = list(
 		/datum/language/narsie,
 		/datum/language/codespeak,
 		/datum/language/xenocommon,
@@ -42,9 +42,11 @@
 		ai.grant_language(heard_language, UNDERSTOOD_LANGUAGE | SPOKEN_LANGUAGE)
 
 /datum/ai_project/translation/stop()
+	. = ..()
+	if(!.)
+		return .
 	UnregisterSignal(ai, COMSIG_MOVABLE_HEAR)
 	dashboard.cpu_usage[name] = 0
-	return ..()
 
 /datum/ai_project/translation/canRun()
 	. = ..()

@@ -13,5 +13,7 @@
 	ai.downloadSpeedModifier *= 0.5
 
 /datum/ai_project/firewall/stop()
+	. = ..()
+	if(!.)
+		return .
 	ai.downloadSpeedModifier *= 2
-	return ..()

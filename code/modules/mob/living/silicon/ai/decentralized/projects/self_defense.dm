@@ -21,14 +21,24 @@
 	delete_on_empty = FALSE
 
 /datum/action/innate/ai/shock_defense/Activate()
+	if(uses <= 0)
+		return
 	if(!istype(owner.loc, /obj/machinery/ai/data_core))
 		to_chat(owner, span_warning("You must be routed through an active data core to do this."))
 		return
 
 	var/mob/living/silicon/ai/ai_owner = owner
 	var/list/network_nodes = ai_owner.ai_network?.get_all_nodes()
+	var/discharged = FALSE
 	for(var/obj/machinery/ai/data_core/core in network_nodes)
+		if(!core.has_power())
+			continue
 		tesla_zap(core, 2, 15000, ZAP_MOB_DAMAGE | ZAP_MOB_STUN)
 		core.use_energy(5000)
+		discharged = TRUE
+
+	if(!discharged)
+		to_chat(owner, span_warning("No powered data cores are available to discharge."))
+		return
 
 	adjust_uses(-1)

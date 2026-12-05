@@ -32,8 +32,10 @@
 	refresh_ai_sensor_huds(ai, dashboard)
 
 /datum/ai_project/security_hud/stop()
+	. = ..()
+	if(!.)
+		return .
 	refresh_ai_sensor_huds(ai, dashboard)
-	return ..()
 
 /datum/ai_project/diag_med_hud
 	name = "Advanced Medical & Diagnostic HUD"
@@ -50,5 +52,7 @@
 	refresh_ai_sensor_huds(ai, dashboard)
 
 /datum/ai_project/diag_med_hud/stop()
+	. = ..()
+	if(!.)
+		return .
 	refresh_ai_sensor_huds(ai, dashboard)
-	return ..()

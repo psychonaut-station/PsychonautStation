@@ -14,6 +14,8 @@
 	ai.sprint *= 2
 
 /datum/ai_project/camera_speed/stop()
+	. = ..()
+	if(!.)
+		return .
 	ai.max_camera_sprint *= 0.5
 	ai.sprint *= 0.5
-	return ..()

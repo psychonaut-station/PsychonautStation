@@ -91,7 +91,7 @@
 			to_chat(owner, span_warning("[cyborg]'s cell is already full."))
 			return FALSE
 		cyborg.charge(null, cyborg.cell.maxcharge * 0.33)
-		log_game("[key_name(owner)] charged cyborg [key_name(cyborg)] through Yog AI induction.")
+		log_game("[key_name(owner)] charged cyborg [key_name(cyborg)] through decentralized AI induction.")
 		return TRUE
 
 	var/obj/machinery/power/apc/apc = target
@@ -102,5 +102,5 @@
 		to_chat(owner, span_warning("[apc] is already fully charged."))
 		return FALSE
 	apc.cell.give(apc.cell.maxcharge * 0.33)
-	log_game("[key_name(owner)] charged APC [apc] through Yog AI induction.")
+	log_game("[key_name(owner)] charged APC [apc] through decentralized AI induction.")
 	return TRUE

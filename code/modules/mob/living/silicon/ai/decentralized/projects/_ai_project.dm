@@ -32,6 +32,8 @@
 	..()
 
 /datum/ai_project/Destroy(force)
+	if(running)
+		stop()
 	if(dashboard && !QDELETED(dashboard))
 		dashboard.available_projects -= src
 		dashboard.completed_projects -= src
@@ -65,8 +67,10 @@
 
 /datum/ai_project/proc/stop()
 	SHOULD_CALL_PARENT(TRUE)
+	if(!running)
+		return FALSE
 	running = FALSE
-	dashboard.running_projects -= src
+	dashboard?.running_projects -= src
 	return TRUE
 
 /datum/ai_project/proc/canRun()

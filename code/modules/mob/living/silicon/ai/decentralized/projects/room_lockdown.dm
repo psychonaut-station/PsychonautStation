@@ -26,7 +26,7 @@
 	if(!is_station_level(target_area.z))
 		return FALSE
 
-	log_game("[key_name(owner)] initiated a Yog AI room lockdown in [target_area].")
+	log_game("[key_name(owner)] initiated a decentralized AI room lockdown in [target_area].")
 	minor_announce("Lockdown commencing in [target_area] within 2.5 seconds.", "Network Alert:", TRUE)
 	addtimer(CALLBACK(src, PROC_REF(_lock_room), target_area), 2.5 SECONDS)
 	return TRUE

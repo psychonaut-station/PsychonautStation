@@ -12,9 +12,11 @@
 	dashboard.cpu_usage[name] = 0.15
 
 /datum/ai_project/memory_compressor/stop()
+	. = ..()
+	if(!.)
+		return .
 	dashboard.free_ram -= 3
 	dashboard.cpu_usage[name] = 0
-	return ..()
 
 /datum/ai_project/memory_compressor/canRun()
 	. = ..()

@@ -79,17 +79,17 @@
 				return TRUE
 			for(var/datum/station_request/i in GLOB.request_list)
 				if("[i.req_number]" == "[current_user.account_id]")
-					computer.say("Account already has active bounty.")
+					computer.say("Bu hesabın zaten etkin bir ödül görevi var.")
 					return TRUE
 			var/datum/station_request/curr_request = new /datum/station_request(current_user.account_holder, bounty_value,bounty_text,current_user.account_id, current_user)
 			GLOB.request_list += list(curr_request)
 			for(var/obj/i in GLOB.allbountyboards)
-				i.say("New bounty has been added!")
+				i.say("Yeni bir ödül görevi eklendi!")
 				playsound(i.loc, 'sound/effects/cashregister.ogg', 30, TRUE)
 			return TRUE
 		if("apply")
 			if(!current_user)
-				computer.say("Please swipe a valid ID first.")
+				computer.say("Lütfen önce geçerli bir kimlik kartı okutun.")
 				return TRUE
 			if(current_user.account_holder == active_request.owner)
 				playsound(computer, 'sound/machines/buzz/buzz-sigh.ogg', 20, TRUE)
@@ -102,13 +102,13 @@
 				playsound(computer, 'sound/machines/buzz/buzz-sigh.ogg', 30, TRUE)
 				return
 			request_target.transfer_money(current_user, active_request.value, "Bounties: Request Completed")
-			computer.say("Paid out [active_request.value] [MONEY_NAME].")
+			computer.say("[active_request.value] kredi ödendi.")
 			GLOB.request_list.Remove(active_request)
 			return TRUE
 		if("clear")
 			if(current_user)
 				current_user = null
-				computer.say("Account Reset.")
+				computer.say("Hesap sıfırlandı.")
 				return TRUE
 		if("deleteRequest")
 			if(!current_user)
@@ -117,7 +117,7 @@
 			if(active_request.owner != current_user.account_holder)
 				playsound(computer, 'sound/machines/buzz/buzz-sigh.ogg', 20, TRUE)
 				return TRUE
-			computer.say("Deleted current request.")
+			computer.say("Mevcut talep silindi.")
 			GLOB.request_list.Remove(active_request)
 			return TRUE
 		if("bountyVal")

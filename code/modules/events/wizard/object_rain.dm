@@ -1,11 +1,11 @@
 #define RAIN_TARGET_DEPARTMENTS list(\
-	"Cargo Bay" = /area/station/cargo, \
-	"Engineering Division" = /area/station/engineering, \
-	"Medbay" = /area/station/medical, \
-	"Recreation and Relaxation Division" = /area/station/commons, \
-	"Science Division" = /area/station/science, \
-	"Security Department" = /area/station/security, \
-	"Station Corridors" = /area/station/hallway, \
+	"Kargo Bölümü" = /area/station/cargo, \
+	"Mühendislik Bölümü" = /area/station/engineering, \
+	"Revir" = /area/station/medical, \
+	"Dinlenme ve Eğlence Bölümü" = /area/station/commons, \
+	"Bilim Bölümü" = /area/station/science, \
+	"Güvenlik Departmanı" = /area/station/security, \
+	"İstasyon Koridorları" = /area/station/hallway, \
 )
 
 /datum/round_event_control/wizard/object_rain
@@ -81,7 +81,7 @@
 		"effectQuiet" = TRUE,))
 
 /datum/round_event/wizard/object_rain/announce(fake)
-	priority_announce("Anomalous weather patterns forecast in the [target_region].", "Janitorial alert")
+	priority_announce("[target_region] bölgesinde olağandışı hava durumu öngörülüyor.", "Temizlik Görevlisi Uyarısı")
 
 /// Return whatever it is you want to rain from the sky here.
 /datum/round_event/wizard/object_rain/proc/get_item()

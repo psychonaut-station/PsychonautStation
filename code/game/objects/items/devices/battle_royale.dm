@@ -178,40 +178,40 @@ GLOBAL_DATUM_INIT(battle_royale_master, /datum/battle_royale_master, new)
 	var/list/contestant_implants = list()
 	/// Ways to describe that someone has died
 	var/static/list/euphemisms = list(
-		"cashed their last paycheque.",
-		"didn't make it...",
-		"didn't make the cut.",
-		"had their head blown clean off!",
-		"has been killed!",
-		"has failed the challenge!",
-		"has passed away.",
-		"has died.",
-		"is in a better place now.",
-		"isn't going to be clocking in tomorrow!",
-		"just flatlined.",
-		"isn't today's winner.",
-		"seems to have exploded!",
-		"was just murdered on live tv!",
-		"won't be making it to retirement.",
-		"won't be getting back up after that one.",
+		"son maaşını aldı.",
+		"başaramadı...",
+		"elemeyi geçemedi.",
+		"kafası tamamen uçtu!",
+		"öldürüldü!",
+		"meydan okumayı kaybetti!",
+		"hayatını kaybetti.",
+		"öldü.",
+		"artık daha iyi bir yerde.",
+		"yarın mesaiye gelmeyecek!",
+		"kalbi az önce durdu.",
+		"bugünün kazananı değil.",
+		"patlamış gibi görünüyor!",
+		"az önce canlı yayında öldürüldü!",
+		"emekliliğe ulaşamayacak.",
+		"bu darbeden sonra bir daha ayağa kalkamayacak.",
 	)
 	/// Ways to tell people not to salt in deadchat, surely effective
 	var/static/list/condolences = list(
-		"Better luck next time!",
-		"But stay tuned, there's still everything to play for!",
-		"Did you catch who did it?",
-		"It looked like that one really hurt...",
-		"Let's get that one on action replay!",
-		"Let's have a moment of silence, please.",
-		"Let's hope the next one does better.",
-		"Someone please notify their next of kin.",
-		"They had a good run.",
-		"Too bad!",
-		"What a shame!",
-		"What an upset!",
-		"What's going to happen next?",
-		"Who could have seen that coming?",
-		"Who will be next?",
+		"Bir dahaki sefere bol şans!",
+		"Ama bizi izlemeye devam edin, daha oynanacak çok şey var!",
+		"Kimin yaptığını gördünüz mü?",
+		"O gerçekten acıtmış gibi görünüyordu...",
+		"Bunu aksiyon tekrarında izleyelim!",
+		"Lütfen bir dakikalık saygı duruşu yapalım.",
+		"Umalım ki bir sonraki daha iyisini yapsın.",
+		"Biri lütfen yakınlarına haber versin.",
+		"İyi bir yarış çıkardı.",
+		"Çok yazık!",
+		"Ne büyük kayıp!",
+		"Ne büyük sürpriz!",
+		"Sırada ne var?",
+		"Kim bunu tahmin edebilirdi?",
+		"Sıradaki kim olacak?",
 	)
 
 /datum/battle_royale_controller/Destroy(force)
@@ -232,15 +232,15 @@ GLOBAL_DATUM_INIT(battle_royale_master, /datum/battle_royale_master, new)
 		return FALSE // Well there's not much point is there
 
 	priority_announce(
-		text = "Congratulations [station_name()], you have been chosen as the next site of the Rumble Royale! \n\
-			Viewers across the sector will watch our [convert_integer_to_words(length(contestant_implants))] lucky contestants battle their way into your [chosen_area] and fight until only one is left standing! \n\
-			If they don't make it in five minutes, they'll be disqualified. If you see one of our players struggling to get in, do lend them a hand... or don't, if you can live with the consequences!  \n\
-			As a gesture of gratitude, we will be providing our premium broadcast to your entertainment monitors at no cost so that you can watch the excitement. \n\
-			Bystanders are advised not to intervene... but if you do, make it look good for the camera!",
-		title = "Rumble Royale Beginning",
+		text = "Tebrikler [station_name()], Rumble Royale'in bir sonraki mekanı olarak seçildiniz! \n\
+			Sektördeki izleyiciler, [length(contestant_implants)] şanslı yarışmacımızın [chosen_area] bölgenize girmek için savaşmasını ve geriye yalnızca biri kalana kadar dövüşmesini izleyecek! \n\
+			Beş dakika içinde giremezlerse diskalifiye edilecekler. Oyuncularımızdan birinin içeri girmekte zorlandığını görürseniz, ona bir el uzatın... ya da sonuçlarıyla yaşayabiliyorsanız uzatmayın! \n\
+			Teşekkür niteliğinde, heyecanı izleyebilmeniz için premium yayınımızı eğlence monitörlerinize ücretsiz olarak sunacağız. \n\
+			Seyircilerin müdahale etmemesi tavsiye edilir... ama yine de müdahale edecekseniz, kamera için iyi görünmesini sağlayın!",
+		title = "Rumble Royale Başlıyor",
 		sound = 'sound/announcer/alarm/nuke_alarm.ogg',
 		has_important_message = TRUE,
-		sender_override = "Rumble Royale Pirate Broadcast Station",
+		sender_override = "Rumble Royale Korsan Yayın İstasyonu",
 		color_override = "red",
 	)
 
@@ -262,15 +262,15 @@ GLOBAL_DATUM_INIT(battle_royale_master, /datum/battle_royale_master, new)
 	else if (announce_deaths)
 		var/message = ""
 		if (isnull(implant.imp_in))
-			message = "Looks like someone removed and destroyed their implant, that's cheating!"
+			message = "Görünüşe göre biri implantını çıkarıp yok etmiş, bu hile!"
 		else
 			message = "[implant.imp_in.real_name] [pick(euphemisms)] [pick(condolences)]"
 		priority_announce(
 			text = message,
-			title = "Rumble Royale Casualty Report",
+			title = "Rumble Royale Kayıp Raporu",
 			sound = 'sound/announcer/notice/notice1.ogg',
 			has_important_message = TRUE,
-			sender_override = "Rumble Royale Pirate Broadcast Station",
+			sender_override = "Rumble Royale Korsan Yayın İstasyonu",
 			color_override = "red",
 		)
 
@@ -286,10 +286,10 @@ GLOBAL_DATUM_INIT(battle_royale_master, /datum/battle_royale_master, new)
 	var/mob/living/winner = winning_implant?.imp_in
 
 	if (isnull(winner) && isnull(loser))
-		message = "Somehow, it seems like there's no winner tonight. What a disappointment!"
+		message = "Her nasılsa, bu gece bir kazanan yok gibi görünüyor. Ne büyük hayal kırıklığı!"
 	else
-		var/loser_text = isnull(loser) ? "With the disqualification of the other remaining contestant" : "With the death of [loser.real_name]"
-		var/winner_text = isnull(winner) ? "we must sadly announce that the would-be winner has also been disqualified. Such bad showmanship!" : "only [winner.real_name] remains. Congratulations, we have a winner!"
+		var/loser_text = isnull(loser) ? "Geriye kalan diğer yarışmacının diskalifiye edilmesiyle" : "[loser.real_name] adlı yarışmacının ölümüyle"
+		var/winner_text = isnull(winner) ? "ne yazık ki kazanması beklenen yarışmacının da diskalifiye edildiğini duyurmalıyız. Ne kötü şovmenlik!" : "geriye yalnızca [winner.real_name] kaldı. Tebrikler, bir kazananımız var!"
 		message = "[loser_text], [winner_text]"
 
 	if (!isnull(winner))
@@ -301,10 +301,10 @@ GLOBAL_DATUM_INIT(battle_royale_master, /datum/battle_royale_master, new)
 
 	priority_announce(
 		text = message,
-		title = "Rumble Royale Winner",
+		title = "Rumble Royale Kazananı",
 		sound = 'sound/announcer/notice/notice1.ogg',
 		has_important_message = TRUE,
-		sender_override = "Rumble Royale Pirate Broadcast Station",
+		sender_override = "Rumble Royale Korsan Yayın İstasyonu",
 		color_override = "red",
 	)
 
@@ -315,11 +315,11 @@ GLOBAL_DATUM_INIT(battle_royale_master, /datum/battle_royale_master, new)
 /// Called halfway through the battle, if you've not made it to the designated battle zone we kill you
 /datum/battle_royale_controller/proc/limit_area()
 	priority_announce(
-		text = "We're halfway done folks! And bad news to anyone who hasn't made it to the [chosen_area]... you're out!",
-		title = "Rumble Royale Update",
+		text = "Yarısına geldik arkadaşlar! [chosen_area] bölgesine ulaşamayan herkes için kötü haber... elendiniz!",
+		title = "Rumble Royale Güncellemesi",
 		sound = 'sound/announcer/notice/notice1.ogg',
 		has_important_message = TRUE,
-		sender_override = "Rumble Royale Pirate Broadcast Station",
+		sender_override = "Rumble Royale Korsan Yayın İstasyonu",
 		color_override = "red",
 	)
 
@@ -331,13 +331,13 @@ GLOBAL_DATUM_INIT(battle_royale_master, /datum/battle_royale_master, new)
 	battle_running = FALSE
 
 	priority_announce(
-		text = "Sorry remaining contestants, your time is up. \
-			We're sorry to announce that this edition of Royal Rumble has no winner. \n\
-			Better luck next time!",
-		title = "Rumble Royale Concluded",
+		text = "Üzgünüz kalan yarışmacılar, süreniz doldu. \
+			Royal Rumble'ın bu bölümünün kazananı olmadığını duyurmaktan üzüntü duyuyoruz. \n\
+			Bir dahaki sefere bol şans!",
+		title = "Rumble Royale Sona Erdi",
 		sound = 'sound/announcer/notice/notice1.ogg',
 		has_important_message = TRUE,
-		sender_override = "Rumble Royale Pirate Broadcast Station",
+		sender_override = "Rumble Royale Korsan Yayın İstasyonu",
 		color_override = "red",
 	)
 

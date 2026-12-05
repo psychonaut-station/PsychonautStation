@@ -9,7 +9,7 @@
 	/// Supply points earned for taking the deal.
 	var/bonus_points = CARGO_CRATE_VALUE * 50
 	/// Response for taking the deal.
-	var/thanks_msg = "The cargo shuttle should return in five minutes. Have some supply points for your trouble."
+	var/thanks_msg = "Kargo mekiği beş dakika içinde dönecektir. Zahmetiniz için biraz tedarik puanı alın."
 	/// Small description of the loan for easier log reading.
 	var/logging_desc
 

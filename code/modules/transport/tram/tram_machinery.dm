@@ -52,24 +52,24 @@
 		voice = SStts.tram_voice
 	switch(response_code)
 		if(REQUEST_SUCCESS)
-			say("The tram has been called to the platform.")
+			say("Tramvay perona çağrıldı.")
 
 		if(REQUEST_FAIL)
 			switch(response_info)
 				if(BROKEN_BEYOND_REPAIR)
-					say("The tram has suffered a catastrophic failure. Please seek alternate modes of travel.")
+					say("Tramvayda ciddi bir arıza meydana geldi. Lütfen başka bir ulaşım yolu kullanın.")
 				if(NOT_IN_SERVICE) //tram has no power or other fault, but it's not broken forever
-					say("The tram is not in service due to loss of power or system problems. Please contact the nearest engineer to check power and controller.")
+					say("Tramvay, güç kaybı veya sistem sorunları nedeniyle hizmet dışıdır. Gücü ve kontrol ünitesini kontrol etmesi için lütfen en yakın mühendise başvurun.")
 				if(INVALID_PLATFORM) //engineer needs to fix button
-					say("Button configuration error. Please contact the nearest engineer.")
+					say("Buton yapılandırma hatası. Lütfen en yakın mühendise başvurun.")
 				if(TRANSPORT_IN_USE)
-					say("The tram is tramversing the station, please wait.")
+					say("Tramvay istasyonu boydan boya tramvaylıyor, lütfen bekleyin.")
 				if(INTERNAL_ERROR)
-					say("Tram controller error. Please contact the nearest engineer or crew member with telecommunications access to reset the controller.")
+					say("Tramvay kontrol ünitesi hatası. Kontrol ünitesini sıfırlamak için lütfen en yakın mühendise veya telekomünikasyon erişimi olan bir mürettebat üyesine başvurun.")
 				if(NO_CALL_REQUIRED) //already here
-					say("The tram is already here. Please board the tram and select a destination.")
+					say("Tramvay zaten burada. Lütfen tramvaya binip bir varış noktası seçin.")
 				else
-					say("Tram controller error. Please contact the nearest engineer or crew member with telecommunications access to reset the controller.")
+					say("Tramvay kontrol ünitesi hatası. Kontrol ünitesini sıfırlamak için lütfen en yakın mühendise veya telekomünikasyon erişimi olan bir mürettebat üyesine başvurun.")
 
 /obj/item/assembly/control/transport/call_button/activate()
 	if(cooldown)

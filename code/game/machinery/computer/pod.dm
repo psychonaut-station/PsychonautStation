@@ -37,7 +37,7 @@
 		return
 
 	if(!connected)
-		say("Cannot locate mass driver connector. Cancelling firing sequence!")
+		say("Kütle sürücüsü bağlantısı bulunamadı. Ateşleme dizisi iptal ediliyor!")
 		return
 
 	for(var/obj/machinery/door/poddoor/M in range(range, src))

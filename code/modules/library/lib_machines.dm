@@ -406,6 +406,29 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			for(var/poster_name in SSlibrary.printable_posters)
 				data["posters"] += poster_name
 
+			var/skill_books_disabled = CONFIG_GET(flag/disable_skill_competencies)
+			data["skill_books_disabled"] = skill_books_disabled
+			data["can_print_skill_books"] = can_print_skill_books(user)
+			var/list/skill_books_data = list()
+			if(!skill_books_disabled)
+				var/list/datum/competency/sorted_comps = list()
+				for(var/comp_id in SSlibrary.printable_skill_books)
+					var/datum/competency/comp = SSskills.competencies_by_id[comp_id]
+					if(comp)
+						sorted_comps += comp
+				sort_list(sorted_comps, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
+				for(var/datum/competency/comp as anything in sorted_comps)
+					var/obj/item/book/competency/book_type = SSlibrary.printable_skill_books[comp.id]
+					skill_books_data += list(list(
+						"id" = comp.id,
+						"name" = comp.name,
+						"tier" = comp.tier,
+						"tier_name" = comp.get_tier_name(),
+						"color" = comp.department_color,
+						"book_title" = initial(book_type.name),
+					))
+			data["skill_books"] = skill_books_data
+
 	return data
 
 /obj/machinery/computer/libraryconsole/bookmanagement/ui_assets(mob/user)
@@ -536,6 +559,15 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			var/poster_name = params["poster_name"]
 			attempt_print(CALLBACK(src, PROC_REF(print_poster), poster_name))
 			return TRUE
+		if("print_skill_book")
+			if(!can_print_skill_books(ui.user))
+				say("Library authorization required to print skill manuals.")
+				return TRUE
+			var/comp_id = params["competency_id"]
+			if(!(comp_id in SSlibrary.printable_skill_books))
+				return TRUE
+			attempt_print(CALLBACK(src, PROC_REF(print_skill_book), comp_id))
+			return TRUE
 		if("lore_spawn")
 			if(obj_flags & EMAGGED && can_spawn_lore)
 				print_forbidden_lore(usr)
@@ -653,6 +685,19 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 	if(!poster_type)
 		return
 	new /obj/item/poster(loc, new poster_type)
+
+/obj/machinery/computer/libraryconsole/bookmanagement/proc/can_print_skill_books(mob/user)
+	if(CONFIG_GET(flag/disable_skill_competencies) || !user)
+		return FALSE
+	if((obj_flags & EMAGGED) || HAS_MIND_TRAIT(user, TRAIT_UNIVERSAL_TEACHER) || issilicon(user))
+		return TRUE
+	return (ACCESS_LIBRARY in user.get_access())
+
+/obj/machinery/computer/libraryconsole/bookmanagement/proc/print_skill_book(competency_id)
+	var/book_type = SSlibrary.printable_skill_books[competency_id]
+	if(!book_type)
+		return
+	return new book_type(loc)
 
 /obj/machinery/computer/libraryconsole/bookmanagement/proc/print_book(id)
 	if (!SSdbcore.Connect())

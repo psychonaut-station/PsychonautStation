@@ -345,3 +345,10 @@
 		/obj/item/music_tape = 1,
 	)
 	crate_name = "boombox crate"
+
+/datum/supply_pack/service/skill_training
+	name = "Crew Training Injectors Crate"
+	desc = "Accelerate crew cross-training with two randomized Nanotrasen neural skill injectors."
+	cost = CARGO_CRATE_VALUE * 3
+	contains = list(/obj/item/skill_injector/random = 2)
+	crate_name = "crew training crate"

@@ -158,6 +158,7 @@
 #include "combat_stamina.dm"
 #include "combat_welder.dm"
 #include "competencies.dm"
+#include "competency_books.dm"
 #include "competency_jobs.dm"
 #include "component_tests.dm"
 #include "confusion.dm"

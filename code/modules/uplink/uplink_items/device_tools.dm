@@ -281,3 +281,11 @@
 	desc = "High-tech rope, a refined hook structure, the peak of climbing technology. Only useful for climbing up holes, provided the operation site has any."
 	item = /obj/item/climbing_hook/syndicate
 	cost = 1
+
+/datum/uplink_item/device_tools/skill_injector
+	name = "Syndicate Neural Skill Injector"
+	desc = "A single-use neural injector that lets you imprint any skill competency immediately, bypassing all prerequisites."
+	item = /obj/item/skill_injector/syndicate
+	cost = 2
+	surplus = 25
+	uplink_item_flags = SYNDIE_TRIPS_CONTRABAND

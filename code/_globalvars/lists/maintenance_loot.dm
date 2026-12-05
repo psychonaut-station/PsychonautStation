@@ -364,6 +364,7 @@ GLOBAL_LIST_INIT(rarity_loot, list(//rare: really good items
 			/obj/item/reagent_containers/hypospray/medipen/oxandrolone = 1,
 			/obj/item/reagent_containers/hypospray/medipen/salacid = 1,
 			/obj/item/reagent_containers/syringe/contraband/methamphetamine = 1,
+			/obj/item/skill_injector/random = 1,
 			) = 2,
 		list(
 			/obj/item/paper/secretrecipe/gorgium = 1,

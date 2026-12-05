@@ -354,7 +354,7 @@ const PreviewPanel = ({
     <Box bold mb={0.5} fontSize="0.9em">
       {title}
     </Box>
-    {!!state ? (
+    {state ? (
       <DmIcon icon={icon} icon_state={state} width="72px" height="72px" />
     ) : (
       <Box color="label" fontSize="0.85em">

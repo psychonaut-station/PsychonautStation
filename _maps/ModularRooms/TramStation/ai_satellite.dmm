@@ -116,7 +116,7 @@
 	freerange = 1
 	},
 /obj/machinery/atmospherics/components/unary/thermomachine/freezer/layer2{
-	target_temperature = 90;
+	target_temperature = 273.15;
 	on = 1
 	},
 /turf/open/floor/circuit/telecomms/server,
@@ -172,7 +172,7 @@
 	freerange = 1
 	},
 /obj/machinery/atmospherics/components/unary/thermomachine/freezer/layer2{
-	target_temperature = 90;
+	target_temperature = 273.15;
 	on = 1
 	},
 /turf/open/floor/circuit/red/telecomms,

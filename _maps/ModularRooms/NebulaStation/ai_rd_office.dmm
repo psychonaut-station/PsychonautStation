@@ -37,7 +37,6 @@
 /obj/machinery/computer/ai_server_console/network_interface{
 	dir = 4
 	},
-/obj/structure/ethernet_cable,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
 "ae" = (
@@ -61,7 +60,6 @@
 /obj/machinery/computer/ai_overclocking{
 	dir = 4
 	},
-/obj/structure/ethernet_cable,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
 "ah" = (
@@ -85,7 +83,6 @@
 /obj/machinery/computer/ai_server_console{
 	dir = 4
 	},
-/obj/structure/ethernet_cable,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
 "ak" = (
@@ -102,7 +99,6 @@
 	dir = 9
 	},
 /obj/structure/table/reinforced/rglass,
-/obj/structure/ethernet_cable,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
 "an" = (
@@ -112,14 +108,12 @@
 /obj/machinery/disposal/bin,
 /obj/structure/cable,
 /obj/structure/disposalpipe/trunk,
-/obj/structure/ethernet_cable,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
 "ao" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/structure/ethernet_cable,
 /obj/machinery/ai/networking{
 	label = "AI-SAT-A";
 	roundstart_connection = "REMOTE-A"

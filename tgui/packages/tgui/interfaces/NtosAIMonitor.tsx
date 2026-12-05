@@ -85,8 +85,9 @@ export const NtosAIMonitor = () => {
         <NtosWindow.Content scrollable>
           <Section>
             <NoticeBox>
-              No network connection. Please connect to ethernet cable to
-              proceed!
+              No AI network connection. Use a multitool to link this terminal
+              wirelessly to an AI Data Core or Server Cabinet, or move it into
+              an area with AI hardware.
             </NoticeBox>
           </Section>
         </NtosWindow.Content>

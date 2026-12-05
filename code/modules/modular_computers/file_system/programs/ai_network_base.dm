@@ -8,6 +8,8 @@
 
 	/// IntelliCard currently inserted into this program.
 	var/obj/item/aicard/stored_card
+	/// Optional manually multitool-linked AI network.
+	var/datum/ai_network/linked_network
 
 /datum/computer_file/program/ai_network_base/on_examine(obj/item/modular_computer/source, mob/user)
 	var/list/examine_text = list()
@@ -23,6 +25,7 @@
 	return examine_text
 
 /datum/computer_file/program/ai_network_base/Destroy()
+	linked_network = null
 	if(stored_card)
 		if(computer)
 			stored_card.forceMove(computer.drop_location())
@@ -36,6 +39,16 @@
 /datum/computer_file/program/ai_network_base/application_item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	if(istype(tool, /obj/item/aicard))
 		return aicard_act(user, tool)
+	if(istype(tool, /obj/item/multitool))
+		var/obj/item/multitool/multitool = tool
+		if(istype(multitool.buffer, /obj/machinery/ai))
+			var/obj/machinery/ai/source_machine = multitool.buffer
+			if(!source_machine.network || QDELETED(source_machine.network))
+				source_machine.connect_to_ai_network()
+			if(source_machine.network && !QDELETED(source_machine.network))
+				linked_network = source_machine.network
+				to_chat(user, span_notice("You wirelessly link [computer] to [linked_network.custom_name || "AI Network"]."))
+				return ITEM_INTERACT_SUCCESS
 	return NONE
 
 /datum/computer_file/program/ai_network_base/proc/aicard_act(mob/living/user, obj/item/aicard/used_aicard)
@@ -67,11 +80,9 @@
 	return TRUE
 
 /datum/computer_file/program/ai_network_base/proc/get_local_ainet()
-	var/turf/computer_turf = get_turf(computer?.physical || computer)
-	if(!computer_turf)
-		return null
-	var/obj/structure/ethernet_cable/ethernet_cable = locate(/obj/structure/ethernet_cable) in computer_turf
-	return ethernet_cable?.network
+	if(linked_network && !QDELETED(linked_network))
+		return linked_network
+	return find_area_ai_network(computer?.physical || computer)
 
 /datum/computer_file/program/ai_network_base/proc/get_ainet(mob/user)
 	var/datum/ai_network/network = get_local_ainet()

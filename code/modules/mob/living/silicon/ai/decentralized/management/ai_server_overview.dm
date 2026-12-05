@@ -5,6 +5,37 @@
 	icon_screen = "ai-fixer"
 	light_color = LIGHT_COLOR_PINK
 	circuit = /obj/item/circuitboard/computer/ai_server_overview
+	/// Optional manually multitool-linked AI network.
+	var/datum/ai_network/linked_network
+
+/obj/machinery/computer/ai_server_console/Destroy()
+	linked_network = null
+	return ..()
+
+/obj/machinery/computer/ai_server_console/multitool_act(mob/living/user, obj/item/multitool/tool)
+	if(istype(tool.buffer, /obj/machinery/ai))
+		var/obj/machinery/ai/source_machine = tool.buffer
+		if(!source_machine.network || QDELETED(source_machine.network))
+			source_machine.connect_to_ai_network()
+		if(source_machine.network && !QDELETED(source_machine.network))
+			linked_network = source_machine.network
+			var/net_label = linked_network.custom_name || "AI Network"
+			balloon_alert(user, "linked to [net_label]")
+			to_chat(user, span_notice("You wirelessly link [src] to [net_label]."))
+			return ITEM_INTERACT_SUCCESS
+	return ..()
+
+/obj/machinery/computer/ai_server_console/multitool_act_secondary(mob/living/user, obj/item/multitool/tool)
+	linked_network = null
+	balloon_alert(user, "reset to local area network")
+	return ITEM_INTERACT_SUCCESS
+
+/obj/machinery/computer/ai_server_console/examine(mob/user)
+	. = ..()
+	var/datum/ai_network/net = get_local_ainet()
+	if(net)
+		. += span_notice("Connected to: <b>[net.custom_name || "Unnamed AI Network"]</b>.")
+	. += span_notice("Use a <b>multitool</b> with a buffered AI machine to link this console wirelessly.")
 
 /obj/machinery/computer/ai_server_console/network_interface
 	name = "\improper AI network interface console"
@@ -118,11 +149,9 @@
 	return FALSE
 
 /obj/machinery/computer/ai_server_console/proc/get_local_ainet()
-	var/turf/console_turf = get_turf(src)
-	if(!console_turf)
-		return null
-	var/obj/structure/ethernet_cable/ethernet_cable = locate(/obj/structure/ethernet_cable) in console_turf
-	return ethernet_cable?.network
+	if(linked_network && !QDELETED(linked_network))
+		return linked_network
+	return find_area_ai_network(src)
 
 /obj/machinery/computer/ai_server_console/proc/get_connected_ainets(datum/ai_network/network)
 	. = list()

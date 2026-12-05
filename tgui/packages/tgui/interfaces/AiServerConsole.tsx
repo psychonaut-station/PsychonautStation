@@ -72,8 +72,9 @@ export const AiServerConsole = () => {
         >
           {!data.has_ai_net && (
             <NoticeBox>
-              No AI network connection. Place this console on an ethernet cable
-              connected to the AI hardware network.
+              No AI network connection. Use a multitool to link this console
+              wirelessly to an AI Data Core or Server Cabinet, or place it in an
+              area with AI hardware.
             </NoticeBox>
           )}
           {!!data.has_ai_net && (

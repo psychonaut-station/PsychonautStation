@@ -129,7 +129,6 @@
 	label = "AI-SAT-SEsRVER";
 	roundstart_connection = "SERVER-ROOM"
 	},
-/obj/structure/ethernet_cable,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
 "av" = (
@@ -140,7 +139,6 @@
 	label = "AI-SAT-SEsRVER";
 	roundstart_connection = "SERVER-ROOM"
 	},
-/obj/structure/ethernet_cable,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
 "aw" = (
@@ -176,16 +174,7 @@
 /turf/open/floor/circuit,
 /area/station/ai/satellite/chamber)
 "az" = (
-/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
-/obj/structure/ethernet_cable,
-/turf/open/floor/iron/dark,
-/area/station/ai/satellite/chamber)
-"aA" = (
 /obj/machinery/ai/data_core/primary,
-/obj/structure/ethernet_cable{
-	d1 = 0;
-	d2 = 1
-	},
 /obj/item/radio/intercom/directional/west{
 	name = "Common Channel";
 	pixel_y = -8;
@@ -209,13 +198,7 @@
 	pixel_x = 24;
 	id = "AI Core shutters";
 	req_access = list("ai_upload")
-"aB" = (
-/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
-/obj/structure/cable,
-/obj/structure/ethernet_cable,
-/turf/open/floor/iron/dark,
-/area/station/ai/satellite/chamber)
-"aC" = (
+"aA" = (
 /obj/machinery/flasher/directional/east{
 	id = "AI";
 	pixel_x = 22;
@@ -223,14 +206,14 @@
 	},
 /turf/open/floor/circuit,
 /area/station/ai/satellite/chamber)
-"aD" = (
+"aB" = (
 /obj/machinery/porta_turret/ai{
 	dir = 4
 	},
 /obj/structure/cable,
 /turf/open/floor/circuit,
 /area/station/ai/satellite/chamber)
-"aE" = (
+"aC" = (
 /obj/machinery/turretid{
 	name = "AI Chamber turret control";
 	pixel_x = 3;
@@ -240,15 +223,7 @@
 /obj/structure/window/reinforced/spawner/directional/west,
 /turf/open/floor/circuit/green/mainframe,
 /area/station/ai/satellite/chamber)
-"aF" = (
-/obj/structure/ethernet_cable{
-	d1 = 0;
-	d2 = 2
-	},
-/obj/structure/ethernet_cable,
-/turf/open/floor/circuit,
-/area/station/ai/satellite/chamber)
-"aG" = (
+"aD" = (
 /obj/machinery/power/apc/auto_name/directional/south,
 /obj/structure/window/reinforced/spawner/directional/north,
 /obj/structure/window/reinforced/spawner/directional/east,
@@ -259,41 +234,38 @@
 	},
 /turf/open/floor/circuit/green/mainframe,
 /area/station/ai/satellite/chamber)
-"aH" = (
+"aE" = (
 /obj/machinery/porta_turret/ai{
 	dir = 4
 	},
 /turf/open/floor/circuit,
 /area/station/ai/satellite/chamber)
-"aI" = (
+"aF" = (
 /obj/machinery/status_display/ai/directional/west,
 /obj/structure/cable,
 /turf/open/floor/circuit,
 /area/station/ai/satellite/chamber)
-"aJ" = (
+"aG" = (
 /obj/machinery/ai/master_subcontroller,
 /obj/structure/cable,
-/obj/structure/ethernet_cable,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aK" = (
+"aH" = (
 /obj/machinery/ai_slipper{
 	uses = 10
 	},
 /obj/structure/cable,
-/obj/structure/ethernet_cable,
 /turf/open/floor/circuit,
 /area/station/ai/satellite/chamber)
-"aL" = (
+"aI" = (
 /obj/machinery/computer/ai_server_console,
-/obj/structure/ethernet_cable,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aM" = (
+"aJ" = (
 /obj/machinery/status_display/ai/directional/east,
 /turf/open/floor/circuit,
 /area/station/ai/satellite/chamber)
-"aN" = (
+"aK" = (
 /obj/machinery/power/solar_control{
 	name = "AI Core Solar Control";
 	id = "aicore"
@@ -301,7 +273,7 @@
 /obj/structure/cable,
 /turf/open/floor/circuit,
 /area/station/ai/satellite/chamber)
-"aO" = (
+"aL" = (
 /obj/machinery/requests_console/directional/north{
 	name = "AI Requests Console";
 	department = "AI"
@@ -311,13 +283,13 @@
 /obj/effect/mapping_helpers/requests_console/assistance,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aP" = (
+"aM" = (
 /obj/structure/showcase/cyborg/old{
 	pixel_y = 20
 	},
 /turf/open/floor/circuit/green/mainframe,
 /area/station/ai/satellite/chamber)
-"aQ" = (
+"aN" = (
 /obj/structure/showcase/cyborg/old{
 	pixel_y = 20
 	},
@@ -327,15 +299,15 @@
 	},
 /turf/open/floor/circuit/green/mainframe,
 /area/station/ai/satellite/chamber)
-"aR" = (
+"aO" = (
 /obj/machinery/newscaster/directional/north,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aS" = (
+"aP" = (
 /obj/machinery/firealarm/directional/north,
 /turf/open/floor/circuit,
 /area/station/ai/satellite/chamber)
-"aT" = (
+"aQ" = (
 /obj/effect/turf_decal/siding/thinplating{
 	dir = 1
 	},
@@ -370,9 +342,9 @@ aa
 "}
 (2,1,1) = {"
 aa
-aN
-aI
-aD
+aK
+aF
+aB
 ay
 at
 ao
@@ -382,10 +354,10 @@ ab
 "}
 (3,1,1) = {"
 aa
-aO
-aB
-az
-az
+aL
+ap
+ad
+ad
 au
 ap
 ah
@@ -394,9 +366,9 @@ aa
 "}
 (4,1,1) = {"
 aa
-aP
-aJ
-aE
+aM
+aG
+aC
 aa
 aa
 aa
@@ -405,11 +377,11 @@ ae
 ab
 "}
 (5,1,1) = {"
-aT
+aQ
 ay
-aK
-aF
-aA
+aH
+af
+az
 ar
 aq
 aj
@@ -418,9 +390,9 @@ aa
 "}
 (6,1,1) = {"
 aa
-aQ
-aL
-aG
+aN
+aI
+aD
 aa
 aa
 ar
@@ -430,10 +402,10 @@ ab
 "}
 (7,1,1) = {"
 aa
-aR
-az
-aB
-aB
+aO
+ad
+ap
+ap
 av
 ap
 al
@@ -442,10 +414,10 @@ aa
 "}
 (8,1,1) = {"
 aa
-aS
-aM
-aH
-aC
+aP
+aJ
+aE
+aA
 aw
 ac
 am

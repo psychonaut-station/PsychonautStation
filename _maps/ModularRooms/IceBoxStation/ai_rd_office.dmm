@@ -10,7 +10,6 @@
 /obj/machinery/computer/ai_server_console{
 	dir = 1
 	},
-/obj/structure/ethernet_cable,
 /turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
 "ac" = (
@@ -20,7 +19,6 @@
 /obj/machinery/computer/ai_overclocking{
 	dir = 1
 	},
-/obj/structure/ethernet_cable,
 /turf/open/floor/iron/smooth_edge,
 /area/station/command/heads_quarters/rd)
 "ad" = (
@@ -31,7 +29,6 @@
 /obj/machinery/computer/ai_server_console/network_interface{
 	dir = 1
 	},
-/obj/structure/ethernet_cable,
 /turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
 "ae" = (
@@ -65,7 +62,6 @@
 /obj/machinery/light/directional/west,
 /obj/item/kirbyplants/random/dead/research_director,
 /obj/machinery/computer/security/telescreen/rd/directional/west,
-/obj/structure/ethernet_cable,
 /turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
 "ai" = (
@@ -107,7 +103,6 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
 	},
-/obj/structure/ethernet_cable,
 /turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
 "ao" = (
@@ -150,7 +145,6 @@
 	req_access = list("rd")
 "at" = (
 /obj/structure/window/reinforced/spawner/directional/west,
-/obj/structure/ethernet_cable,
 /obj/machinery/ai/networking{
 	label = "AI-SAT-A";
 	roundstart_connection = "REMOTE-A"
@@ -161,7 +155,6 @@
 /area/station/command/heads_quarters/rd)
 "au" = (
 /obj/effect/spawner/xmastree/rdrod,
-/obj/structure/ethernet_cable,
 /turf/open/floor/iron/white/corner{
 	dir = 8
 	},

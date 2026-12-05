@@ -72,6 +72,8 @@
 
 	for(var/obj/machinery/ai/machine as anything in nodes)
 		machine.network = null
+		if(machine.linked_network == src)
+			machine.linked_network = null
 	nodes.Cut()
 
 	for(var/mob/living/silicon/ai/ai_mob as anything in ai_list)
@@ -301,6 +303,9 @@
 
 /datum/ai_network/proc/update_resources()
 	resources?.update_resources()
+	for(var/obj/machinery/ai/data_core/core in nodes)
+		if(!QDELETED(core))
+			core.update_appearance(UPDATE_ICON)
 
 /datum/ai_network/proc/total_cpu_assigned()
 	return resources?.total_cpu_assigned() || 0

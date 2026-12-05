@@ -25,11 +25,9 @@
 /obj/machinery/computer/ai_overclocking{
 	dir = 1
 	},
-/obj/structure/ethernet_cable,
 /turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
 "ad" = (
-/obj/structure/ethernet_cable,
 /obj/machinery/computer/ai_server_console/network_interface{
 	dir = 1
 	},
@@ -57,10 +55,6 @@
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
 "ah" = (
-/obj/structure/ethernet_cable,
-/turf/open/floor/iron/dark,
-/area/station/command/heads_quarters/rd)
-"ai" = (
 /obj/machinery/disposal/bin,
 /obj/effect/turf_decal/siding{
 	dir = 4
@@ -74,25 +68,24 @@
 /obj/structure/window/reinforced/spawner/directional/east,
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
-"aj" = (
+"ai" = (
 /obj/structure/window/reinforced/spawner/directional/north,
 /obj/machinery/rack_creator,
 /turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
-"ak" = (
+"aj" = (
 /obj/machinery/door/window/brigdoor/left/directional/north{
 	name = "Research Director Observation";
 	req_access = list("rd")
-"al" = (
+"ak" = (
 /obj/structure/window/reinforced/spawner/directional/north,
-/obj/structure/ethernet_cable,
 /obj/machinery/ai/networking{
 	label = "AI-SAT-A";
 	roundstart_connection = "REMOTE-A"
 	},
 /turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
-"am" = (
+"al" = (
 /obj/effect/turf_decal/siding{
 	dir = 4
 	},
@@ -102,11 +95,11 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
-"an" = (
+"am" = (
 /obj/effect/turf_decal/trimline/purple/filled/line,
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
-"ao" = (
+"an" = (
 /obj/machinery/computer/rdconsole/unlocked{
 	dir = 8
 	},
@@ -115,7 +108,7 @@
 	},
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
-"ap" = (
+"ao" = (
 /obj/effect/turf_decal/siding{
 	dir = 4
 	},
@@ -127,7 +120,7 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
-"aq" = (
+"ap" = (
 /obj/structure/table,
 /obj/item/folder/white,
 /obj/item/stamp/head/rd,
@@ -136,14 +129,14 @@
 	},
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
-"ar" = (
+"aq" = (
 /obj/structure/chair/office/light{
 	dir = 8
 	},
 /obj/machinery/holopad,
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
-"as" = (
+"ar" = (
 /obj/machinery/modular_computer/preset/research{
 	dir = 8
 	},
@@ -152,7 +145,7 @@
 	},
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
-"at" = (
+"as" = (
 /obj/effect/turf_decal/siding{
 	dir = 4
 	},
@@ -162,7 +155,7 @@
 /obj/structure/displaycase/labcage,
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
-"au" = (
+"at" = (
 /obj/structure/table,
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 1
@@ -178,7 +171,7 @@
 	name = "Xenobiology Containment Control";
 	pixel_x = 8;
 	req_access = list("rd")
-"av" = (
+"au" = (
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 1
 	},
@@ -187,7 +180,7 @@
 	name = "Research and Development Containment Control";
 	pixel_x = -6;
 	req_access = list("rd")
-"aw" = (
+"av" = (
 /obj/machinery/computer/mecha{
 	dir = 8
 	},
@@ -206,34 +199,34 @@
 /area/station/command/heads_quarters/rd)
 
 (1,1,1) = {"
-at
-ap
-am
-ai
-ae
-aa
-"}
-(2,1,1) = {"
-au
-aq
-an
-aj
-af
-ab
-"}
-(3,1,1) = {"
-av
-ar
-an
-ak
-ag
-ac
-"}
-(4,1,1) = {"
-aw
 as
 ao
 al
 ah
+ae
+aa
+"}
+(2,1,1) = {"
+at
+ap
+am
+ai
+af
+ab
+"}
+(3,1,1) = {"
+au
+aq
+am
+aj
+ag
+ac
+"}
+(4,1,1) = {"
+av
+ar
+an
+ak
+af
 ad
 "}

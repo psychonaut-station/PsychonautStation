@@ -7,8 +7,28 @@
 	/// Temperature of the hardware core itself (starts at room temperature).
 	var/core_temp = T20C
 	var/datum/ai_network/network
+	/// Manually multitool-linked AI network (overrides automatic same-area wireless linking).
+	var/datum/ai_network/linked_network
 	/// Fraction of conducted heatsink energy dumped into the room air (keeps cooling loops meaningful without turning rooms into ovens).
 	var/room_heat_share_fraction = 0.2
+
+/proc/find_area_ai_network(atom/source)
+	if(!source)
+		return null
+	var/turf/source_turf = get_turf(source)
+	if(source_turf)
+		var/obj/structure/ethernet_cable/cable = source_turf.get_ai_cable_node()
+		if(cable?.network && !QDELETED(cable.network))
+			return cable.network
+	var/area/source_area = get_area(source)
+	if(!source_area)
+		return null
+	for(var/obj/machinery/ai/machine in source_area)
+		if(machine == source || QDELETED(machine))
+			continue
+		if(machine.network && !QDELETED(machine.network))
+			return machine.network
+	return null
 
 /obj/machinery/ai/Initialize(mapload)
 	. = ..()
@@ -49,6 +69,7 @@
 /obj/machinery/ai/Destroy()
 	SSair.stop_processing_machine(src)
 	STOP_PROCESSING(SSmachines, src)
+	linked_network = null
 	disconnect_from_ai_network()
 	return ..()
 
@@ -78,27 +99,48 @@
 	return network?.get_temp_limit() || AI_TEMP_LIMIT
 
 /obj/machinery/ai/proc/connect_to_ai_network()
-	var/turf/source_turf = loc
+	var/turf/source_turf = get_turf(src)
 	if(!isturf(source_turf))
 		return FALSE
 
-	var/obj/structure/ethernet_cable/cable = source_turf.get_ai_cable_node()
-	if(!cable)
-		for(var/obj/structure/ethernet_cable/any_cable in source_turf)
-			cable = any_cable
-			break
-	if(cable && !cable.network)
-		var/datum/ai_network/new_ai_network = new()
-		new_ai_network.add_cable(cable)
-		if(cable.d1)
-			cable.mergeConnectedNetworks(cable.d1)
-		if(cable.d2)
-			cable.mergeConnectedNetworks(cable.d2)
-		cable.mergeConnectedNetworksOnTurf()
-	if(!cable || !cable.network)
-		return FALSE
+	// 1. Respect an explicit wireless multitool link if still valid.
+	if(linked_network && !QDELETED(linked_network))
+		if(network != linked_network)
+			disconnect_from_ai_network()
+			linked_network.add_machine(src)
+		return TRUE
 
-	cable.network.add_machine(src)
+	// 2. If already connected to a valid network, stay connected.
+	if(network && !QDELETED(network))
+		return TRUE
+
+	// 3. Otherwise join an existing AI network in the same area (or on a cable if present).
+	var/datum/ai_network/target_net = find_area_ai_network(src)
+	if(!target_net)
+		target_net = new()
+		var/area/local_area = get_area(src)
+		if(local_area)
+			target_net.custom_name = "[get_area_name(local_area, TRUE)] Network"
+
+	target_net.add_machine(src)
+	return TRUE
+
+/obj/machinery/ai/proc/link_to_ai_network(datum/ai_network/target_network)
+	if(!target_network || QDELETED(target_network))
+		return FALSE
+	var/datum/ai_network/old_net = network
+	linked_network = target_network
+	if(old_net == target_network)
+		return TRUE
+	if(old_net && !QDELETED(old_net))
+		old_net.remove_machine(src)
+	target_network.add_machine(src)
+	if(old_net && !QDELETED(old_net))
+		old_net.rebuild_remote()
+		old_net.update_resources()
+	target_network.rebuild_remote()
+	target_network.update_resources()
+	update_appearance(UPDATE_ICON)
 	return TRUE
 
 /obj/machinery/ai/proc/disconnect_from_ai_network()
@@ -106,6 +148,51 @@
 		return FALSE
 	network.remove_machine(src)
 	return TRUE
+
+/obj/machinery/ai/multitool_act(mob/living/user, obj/item/multitool/tool)
+	if(istype(tool.buffer, /obj/machinery/ai) && tool.buffer != src)
+		var/obj/machinery/ai/source_machine = tool.buffer
+		if(!source_machine.network || QDELETED(source_machine.network))
+			source_machine.connect_to_ai_network()
+		if(source_machine.network && !QDELETED(source_machine.network))
+			link_to_ai_network(source_machine.network)
+			var/net_label = source_machine.network.custom_name || "AI Network"
+			balloon_alert(user, "linked to [net_label]")
+			to_chat(user, span_notice("You wirelessly link [src] to [source_machine]'s network ([net_label])."))
+			return ITEM_INTERACT_SUCCESS
+
+	if(!network || QDELETED(network))
+		connect_to_ai_network()
+	tool.set_buffer(src)
+	var/my_label = network?.custom_name || "AI Network"
+	balloon_alert(user, "network saved to buffer")
+	to_chat(user, span_notice("You copy [src]'s network uplink ([my_label]) into [tool]'s buffer. Use it on another AI machine or console to link them wirelessly."))
+	return ITEM_INTERACT_SUCCESS
+
+/obj/machinery/ai/multitool_act_secondary(mob/living/user, obj/item/multitool/tool)
+	linked_network = null
+	var/datum/ai_network/old_net = network
+	disconnect_from_ai_network()
+	var/datum/ai_network/isolated = new()
+	isolated.custom_name = "[name] Isolated Network"
+	linked_network = isolated
+	isolated.add_machine(src)
+	if(old_net && !QDELETED(old_net))
+		old_net.rebuild_remote()
+		old_net.update_resources()
+	isolated.update_resources()
+	update_appearance(UPDATE_ICON)
+	balloon_alert(user, "unlinked from network")
+	to_chat(user, span_notice("You unlink [src] from its previous AI network."))
+	return ITEM_INTERACT_SUCCESS
+
+/obj/machinery/ai/examine(mob/user)
+	. = ..()
+	if(network && !QDELETED(network))
+		. += span_notice("Connected wirelessly to: <b>[network.custom_name || "Unnamed AI Network"]</b>.")
+	else
+		. += span_warning("Not connected to any AI network.")
+	. += span_notice("Use a <b>multitool</b> to copy or wirelessly link this hardware to an AI network. [EXAMINE_HINT("Right-click")] with a multitool to unlink.")
 
 /obj/machinery/ai/attackby(obj/item/tool, mob/user, params)
 	if(istype(tool, /obj/item/stack/ethernet_coil))

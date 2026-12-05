@@ -62,19 +62,16 @@
 	dir = 10
 	},
 /obj/machinery/ai/server_cabinet,
-/obj/structure/ethernet_cable,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
 "ah" = (
 /obj/structure/cable/multilayer/connected,
-/obj/structure/ethernet_cable,
 /turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "ai" = (
 /obj/machinery/ai_slipper{
 	uses = 10
 	},
-/obj/structure/ethernet_cable,
 /obj/machinery/ai/networking{
 	label = "REMOTE-A"
 	},
@@ -82,7 +79,6 @@
 /area/station/ai/satellite/chamber)
 "aj" = (
 /obj/structure/cable,
-/obj/structure/ethernet_cable,
 /turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "ak" = (
@@ -93,7 +89,6 @@
 	dir = 6
 	},
 /obj/machinery/ai/server_cabinet,
-/obj/structure/ethernet_cable,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
 "al" = (
@@ -152,7 +147,6 @@
 /obj/effect/turf_decal/siding/thinplating_new/dark/end,
 /obj/machinery/holopad/secure,
 /obj/structure/cable,
-/obj/structure/ethernet_cable,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
 "ar" = (
@@ -204,10 +198,6 @@
 /turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "aw" = (
-/obj/structure/ethernet_cable{
-	d1 = 0;
-	d2 = 1
-	},
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "AI Core shutters";
 	name = "AI Core Shutters"
@@ -216,7 +206,6 @@
 /obj/effect/mapping_helpers/apc/cell_5k,
 /obj/machinery/light_switch/directional/east,
 /obj/structure/cable,
-/obj/structure/ethernet_cable,
 /turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "ax" = (
@@ -297,10 +286,6 @@
 /area/station/ai/satellite/chamber)
 "aD" = (
 /obj/machinery/ai/data_core/primary,
-/obj/structure/ethernet_cable{
-	d1 = 0;
-	d2 = 2
-	},
 /obj/item/radio/intercom/directional/north{
 	frequency = 1447;
 	freerange = 1;
@@ -394,10 +379,6 @@
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
 "aI" = (
-/obj/structure/ethernet_cable,
-/turf/closed/wall/r_wall,
-/area/station/ai/satellite/chamber)
-"aJ" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark/end{
 	dir = 1
 	},
@@ -416,18 +397,18 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aK" = (
+"aJ" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
 /obj/effect/turf_decal/siding/thinplating_new/dark/corner,
 /obj/structure/cable/layer3,
 /turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
-"aL" = (
+"aK" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark,
 /obj/structure/cable/layer3,
 /turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
-"aM" = (
+"aL" = (
 /obj/machinery/porta_turret/ai,
 /obj/machinery/flasher/directional/south{
 	id = "AI"
@@ -439,14 +420,13 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/structure/cable/layer3,
 /obj/structure/cable,
-/obj/structure/ethernet_cable,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aN" = (
+"aM" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark,
 /obj/machinery/camera/autoname/directional/south{
 	network = list("minisat")
-"aO" = (
+"aN" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
 /obj/effect/turf_decal/siding/thinplating_new/dark/corner{
 	dir = 8
@@ -454,7 +434,7 @@
 /obj/structure/cable,
 /turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
-"aP" = (
+"aO" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark/end{
 	dir = 8
 	},
@@ -466,7 +446,7 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aQ" = (
+"aP" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark/end{
 	dir = 4
 	},
@@ -475,17 +455,16 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aR" = (
+"aQ" = (
 /obj/machinery/computer/ai_server_console,
 /obj/machinery/ai_slipper{
 	uses = 10
 	},
 /obj/structure/cable/layer3,
 /obj/structure/cable,
-/obj/structure/ethernet_cable,
 /turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
-"aS" = (
+"aR" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark/end{
 	dir = 8
 	},
@@ -494,7 +473,7 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aT" = (
+"aS" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark/end{
 	dir = 4
 	},
@@ -506,16 +485,16 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aU" = (
+"aT" = (
 /obj/structure/window/reinforced/spawner/directional/south,
 /obj/machinery/firealarm/directional/west,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aV" = (
+"aU" = (
 /obj/structure/window/reinforced/spawner/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aW" = (
+"aV" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 10
 	},
@@ -530,7 +509,7 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aX" = (
+"aW" = (
 /obj/machinery/ai/master_subcontroller,
 /obj/effect/turf_decal/siding/thinplating_new/dark,
 /obj/machinery/holopad/secure,
@@ -543,10 +522,9 @@
 	},
 /obj/structure/cable/layer3,
 /obj/structure/cable,
-/obj/structure/ethernet_cable,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aY" = (
+"aX" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 6
 	},
@@ -561,7 +539,7 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"aZ" = (
+"aY" = (
 /obj/structure/window/reinforced/spawner/directional/south,
 /obj/item/radio/intercom/directional/east{
 	broadcasting = 1;
@@ -571,22 +549,20 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"ba" = (
+"aZ" = (
 /obj/machinery/requests_console/directional/west{
 	department = "AI Chamber";
 	name = "AI Chamber Requests Console"
 	},
 /obj/machinery/light/small/directional/west,
 /obj/machinery/ai/server_cabinet/prefilled,
-/obj/structure/ethernet_cable,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"ba" = (
+/obj/machinery/ai/server_cabinet,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
 "bb" = (
-/obj/machinery/ai/server_cabinet,
-/obj/structure/ethernet_cable,
-/turf/open/floor/iron/dark,
-/area/station/ai/satellite/chamber)
-"bc" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark/end{
 	dir = 1
 	},
@@ -600,16 +576,14 @@
 /obj/effect/turf_decal/trimline/white/warning{
 	dir = 4
 	},
-/obj/structure/ethernet_cable,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"bc" = (
+/obj/structure/cable/layer3,
+/obj/structure/cable,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
 "bd" = (
-/obj/structure/cable/layer3,
-/obj/structure/cable,
-/obj/structure/ethernet_cable,
-/turf/open/floor/iron/dark,
-/area/station/ai/satellite/chamber)
-"be" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark/end{
 	dir = 1
 	},
@@ -629,28 +603,26 @@
 	listening = 0;
 	name = "Private Channel"
 	},
-/obj/structure/ethernet_cable,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"bf" = (
+"be" = (
 /obj/machinery/newscaster/directional/east,
 /obj/machinery/light/small/directional/east,
 /obj/machinery/ai/server_cabinet/prefilled,
-/obj/structure/ethernet_cable,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
-"bg" = (
+"bf" = (
 /obj/machinery/status_display/ai,
 /turf/closed/wall/r_wall,
 /area/station/ai/satellite/interior)
-"bh" = (
+"bg" = (
 /obj/effect/spawner/structure/window/reinforced/tinted,
 /turf/open/floor/plating,
 /area/station/ai/satellite/interior)
-"bi" = (
+"bh" = (
 /turf/closed/wall/r_wall,
 /area/station/ai/satellite/interior)
-"bj" = (
+"bi" = (
 /obj/effect/mapping_helpers/airlock/cyclelink_helper{
 	dir = 1
 	},
@@ -684,10 +656,10 @@ ab
 aa
 "}
 (2,1,1) = {"
-bg
-ba
-aU
-aP
+bf
+aZ
+aT
+aO
 an
 aH
 aA
@@ -697,11 +669,11 @@ af
 ab
 "}
 (3,1,1) = {"
-bh
-bb
-aV
-aQ
-aK
+bg
+ba
+aU
+aP
+aJ
 av
 aB
 av
@@ -710,11 +682,11 @@ ag
 ab
 "}
 (4,1,1) = {"
-bi
-bc
-aW
+bh
+bb
+aV
 an
-aL
+aK
 aa
 aC
 aa
@@ -723,12 +695,12 @@ ah
 ac
 "}
 (5,1,1) = {"
-bj
-bd
-aX
-aR
-aM
-aI
+bi
+bc
+aW
+aQ
+aL
+aa
 aD
 aw
 aq
@@ -736,11 +708,11 @@ ai
 ad
 "}
 (6,1,1) = {"
-bi
-be
-aY
+bh
+bd
+aX
 an
-aN
+aM
 aa
 aa
 aa
@@ -749,11 +721,11 @@ aj
 ae
 "}
 (7,1,1) = {"
-bh
-bb
-aV
-aS
-aO
+bg
+ba
+aU
+aR
+aN
 ax
 aE
 ax
@@ -762,12 +734,12 @@ ak
 ab
 "}
 (8,1,1) = {"
-bg
 bf
-aZ
-aT
+be
+aY
+aS
 an
-aJ
+aI
 aF
 ay
 an

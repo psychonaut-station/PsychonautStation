@@ -1,10 +1,6 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
 /obj/machinery/computer/ai_server_console/network_interface,
-/obj/structure/ethernet_cable{
-	d1 = 0;
-	d2 = 4
-	},
 /obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/tile/neutral/anticorner/contrasted{
 	dir = 4
@@ -12,10 +8,6 @@
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
 "ab" = (
-/obj/structure/ethernet_cable{
-	d1 = 4;
-	d2 = 8
-	},
 /obj/machinery/computer/robotics{
 	dir = 1
 	},
@@ -26,10 +18,6 @@
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
 "ac" = (
-/obj/structure/ethernet_cable{
-	d1 = 4;
-	d2 = 8
-	},
 /obj/machinery/computer/mecha{
 	dir = 1
 	},
@@ -42,10 +30,6 @@
 "ad" = (
 /obj/machinery/ai/networking{
 	label = "RD Office"
-	},
-/obj/structure/ethernet_cable{
-	d1 = 1;
-	d2 = 8
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -74,20 +58,12 @@
 /area/station/command/heads_quarters/rd)
 "ag" = (
 /obj/machinery/rack_creator,
-/obj/structure/ethernet_cable{
-	d1 = 0;
-	d2 = 4
-	},
 /obj/effect/turf_decal/tile/purple,
 /obj/effect/turf_decal/tile/purple/half/contrasted,
 /turf/open/floor/iron/showroomfloor,
 /area/station/command/heads_quarters/rd)
 "ah" = (
 /obj/machinery/computer/ai_overclocking,
-/obj/structure/ethernet_cable{
-	d1 = 2;
-	d2 = 8
-	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/structure/disposalpipe/segment,

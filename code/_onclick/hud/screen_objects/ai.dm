@@ -1,5 +1,5 @@
 /atom/movable/screen/ai
-	icon = 'icons/psychonaut/hud/screen_ai.dmi'
+	icon = 'icons/hud/screen_ai.dmi'
 	mouse_over_pointer = MOUSE_HAND_POINTER
 
 /atom/movable/screen/ai/Click()
@@ -20,6 +20,7 @@
 
 /atom/movable/screen/ai/dashboard
 	name = "Processing Dashboard"
+	icon = 'icons/psychonaut/hud/ai_dashboard.dmi'
 	icon_state = "dashboard"
 	screen_loc = ui_ai_dashboard
 

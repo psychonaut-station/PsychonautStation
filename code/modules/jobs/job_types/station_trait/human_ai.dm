@@ -21,6 +21,11 @@
 	paycheck_department = null
 
 	mind_traits = list(TRAIT_DISPLAY_JOB_IN_BINARY)
+	starting_competencies = list(
+		/datum/competency/engineering/basic,
+		/datum/competency/engineering/machinery,
+		/datum/competency/engineering/advanced,
+	)
 	liver_traits = list(TRAIT_HUMAN_AI_METABOLISM)
 
 	departments_list = list(

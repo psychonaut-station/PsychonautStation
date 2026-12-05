@@ -18,6 +18,9 @@
 	paycheck = PAYCHECK_CREW
 	paycheck_department = ACCOUNT_CIV
 
+	starting_competencies = list(
+		/datum/competency/combat/laser,
+	)
 	liver_traits = list(TRAIT_PRETENDER_ROYAL_METABOLISM)
 
 	display_order = JOB_DISPLAY_ORDER_BRIDGE_ASSISTANT

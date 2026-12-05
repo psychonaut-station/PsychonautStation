@@ -93,6 +93,11 @@
 	return ..()
 
 /mob/living/carbon/human/Topic(href, href_list)
+	if(href_list["my_skills"])
+		if(usr != src || CONFIG_GET(flag/disable_skill_competencies))
+			return
+		open_competency_sheet()
+		return
 
 	if(href_list["see_id"])
 		var/mob/viewer = usr

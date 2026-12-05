@@ -1262,6 +1262,7 @@
 #include "code\datums\competencies\combat.dm"
 #include "code\datums\competencies\engineering.dm"
 #include "code\datums\competencies\medical.dm"
+#include "code\datums\competencies\skill_sheet.dm"
 #include "code\datums\components\_component.dm"
 #include "code\datums\components\acid.dm"
 #include "code\datums\components\action_item_overlay.dm"

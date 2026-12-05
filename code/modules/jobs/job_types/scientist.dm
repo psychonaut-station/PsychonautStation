@@ -16,6 +16,12 @@
 	paycheck = PAYCHECK_CREW
 	paycheck_department = ACCOUNT_SCI
 
+	starting_competencies = list(
+		/datum/competency/engineering/basic,
+		/datum/competency/engineering/machinery,
+		/datum/competency/chemistry/pharmacology,
+		/datum/competency/chemistry/pharmaceuticals,
+	)
 	liver_traits = list(TRAIT_SCIENTIST_LIVER)
 
 	display_order = JOB_DISPLAY_ORDER_SCIENTIST

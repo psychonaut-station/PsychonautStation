@@ -27,6 +27,12 @@
 	paycheck_department = ACCOUNT_MED
 
 	mind_traits = list(HEAD_OF_STAFF_MIND_TRAITS)
+	starting_competencies = list(
+		/datum/competency/medical/basic,
+		/datum/competency/medical/surgery,
+		/datum/competency/chemistry/pharmacology,
+		/datum/competency/chemistry/pharmaceuticals,
+	)
 	desensitized_base = DESENSITIZED_THRESHOLD
 	liver_traits = list(TRAIT_MEDICAL_METABOLISM, TRAIT_ROYAL_METABOLISM)
 

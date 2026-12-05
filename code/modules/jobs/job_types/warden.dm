@@ -21,6 +21,12 @@
 	paycheck_department = ACCOUNT_SEC
 
 	desensitized_base = DESENSITIZED_THRESHOLD
+	starting_competencies = list(
+		/datum/competency/combat/laser,
+		/datum/competency/combat/firearms,
+		/datum/competency/combat/heavy,
+		/datum/competency/medical/basic,
+	)
 	liver_traits = list(TRAIT_LAW_ENFORCEMENT_METABOLISM, TRAIT_PRETENDER_ROYAL_METABOLISM)
 
 	display_order = JOB_DISPLAY_ORDER_WARDEN

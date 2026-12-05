@@ -290,6 +290,9 @@
 	if(length(hud_info))
 		. += hud_info
 
+	if(user == src && !CONFIG_GET(flag/disable_skill_competencies))
+		. += "<a href='byond://?src=[REF(src)];my_skills=1'>\[My Skills\]</a>"
+
 	if(isobserver(user))
 		ADD_NEWLINE_IF_NECESSARY(.)
 		. += "<b>Quirks:</b> [get_quirk_string(FALSE, CAT_QUIRK_ALL)]"

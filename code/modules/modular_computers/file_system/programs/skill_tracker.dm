@@ -40,6 +40,12 @@
 				skilldata["reward"] = TRUE
 			skills[++skills.len] = skilldata
 
+	var/list/comp_data = build_competency_ui_data(user)
+	data["competencies"] = comp_data["competencies"]
+	data["competencies_disabled"] = comp_data["disabled"]
+	data["is_teacher"] = comp_data["is_teacher"]
+	data["is_omnicompetent"] = comp_data["is_omnicompetent"]
+
 	return data
 
 /datum/computer_file/program/skill_tracker/proc/find_skilltype(name)

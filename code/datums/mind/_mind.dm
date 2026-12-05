@@ -497,6 +497,8 @@
 		CRASH("set_assigned_role called with invalid role: [isnull(new_role) ? "null" : new_role]")
 	. = assigned_role
 	assigned_role = new_role
+	if(!isnewplayer(current))
+		new_role.grant_starting_competencies(src)
 	if(!isnull(current))
 		SEND_SIGNAL(current, COMSIG_MOB_MIND_SET_ROLE, new_role)
 		current.client?.tgui_panel?.send_player_info()

@@ -1,6 +1,3 @@
-/proc/cmp_competency_tier_name_asc(datum/competency/first, datum/competency/second)
-	return cmp_numeric_asc(first.tier, second.tier) || cmp_text_asc(first.name, second.name)
-
 /datum/skill_panel
 	var/datum/mind/targetmind
 	var/client/holder //client of whoever is using this datum

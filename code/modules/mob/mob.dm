@@ -46,6 +46,7 @@
 			observe.reset_perspective(null)
 
 	qdel(hud_used)
+	QDEL_NULL(competency_sheet)
 	QDEL_LIST(client_colours)
 	ghostize(can_reenter_corpse = FALSE) //False, since we're deleting it currently
 	if(mind?.current == src) //Let's just be safe yeah? This will occasionally be cleared, but not always. Can't do it with ghostize without changing behavior
@@ -1727,3 +1728,9 @@ GAME_VERB_NATIVE(/mob, DisDblClick, ".dblclick", null, argu = null as anything, 
 /// Returns 1 if this mob has `competency_type`, otherwise `unskilled_multiplier`.
 /mob/proc/get_competency_time_multiplier(competency_type, unskilled_multiplier = UNSKILLED_TIME_MULTIPLIER)
 	return has_competency(competency_type) ? 1 : unskilled_multiplier
+
+/// Opens this mob's private skill competency sheet UI.
+/mob/proc/open_competency_sheet()
+	if(!competency_sheet)
+		competency_sheet = new(src)
+	competency_sheet.ui_interact(src)

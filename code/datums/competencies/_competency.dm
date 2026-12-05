@@ -19,3 +19,7 @@
 /// Returns the human-readable tier label for this competency.
 /datum/competency/proc/get_tier_name()
 	return SSskills.competency_tier_names[tier]
+
+/// Comparator sorting competencies by ascending tier, then alphabetically by name.
+/proc/cmp_competency_tier_name_asc(datum/competency/first, datum/competency/second)
+	return cmp_numeric_asc(first.tier, second.tier) || cmp_text_asc(first.name, second.name)

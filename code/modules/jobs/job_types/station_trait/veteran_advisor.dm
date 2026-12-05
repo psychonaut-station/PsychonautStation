@@ -20,6 +20,12 @@
 	paycheck = PAYCHECK_CREW
 	paycheck_department = ACCOUNT_SEC
 
+	starting_competencies = list(
+		/datum/competency/combat/laser,
+		/datum/competency/combat/firearms,
+		/datum/competency/medical/basic,
+		/datum/competency/engineering/basic,
+	)
 	liver_traits = list(TRAIT_LAW_ENFORCEMENT_METABOLISM)
 
 	display_order = JOB_DISPLAY_ORDER_VETERAN_ADVISOR

@@ -16,6 +16,11 @@
 	paycheck_department = ACCOUNT_MED
 
 	desensitized_base = DESENSITIZED_THRESHOLD
+	starting_competencies = list(
+		/datum/competency/medical/basic,
+		/datum/competency/medical/surgery,
+		/datum/competency/chemistry/pharmacology,
+	)
 	liver_traits = list(TRAIT_MEDICAL_METABOLISM)
 
 	display_order = JOB_DISPLAY_ORDER_MEDICAL_DOCTOR

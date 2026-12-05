@@ -16,6 +16,11 @@
 	paycheck_department = ACCOUNT_CAR
 
 	mind_traits = list(TRAIT_DETECT_STORM)
+	starting_competencies = list(
+		/datum/competency/engineering/basic,
+		/datum/competency/medical/basic,
+		/datum/competency/combat/laser,
+	)
 
 	display_order = JOB_DISPLAY_ORDER_SHAFT_MINER
 	bounty_types = CIV_JOB_MINE

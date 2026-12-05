@@ -4,30 +4,59 @@
 
 /datum/job/ert/deatsquad
 	title = JOB_ERT_DEATHSQUAD
+	grant_all_competencies = TRUE
 
 /datum/job/ert/commander
 	title = JOB_ERT_COMMANDER
 	tgui_icon = FA_ICON_CROWN
+	grant_all_competencies = TRUE
 
 /datum/job/ert/officer
 	title = JOB_ERT_OFFICER
 	tgui_icon = /datum/job/security_officer::tgui_icon
+	starting_competencies = list(
+		/datum/competency/combat/laser,
+		/datum/competency/combat/firearms,
+		/datum/competency/combat/heavy,
+		/datum/competency/medical/basic,
+	)
 
 /datum/job/ert/engineer
 	title = JOB_ERT_ENGINEER
 	tgui_icon = /datum/job/station_engineer::tgui_icon
+	starting_competencies = list(
+		/datum/competency/engineering/basic,
+		/datum/competency/engineering/machinery,
+		/datum/competency/engineering/advanced,
+		/datum/competency/combat/laser,
+	)
 
 /datum/job/ert/medical_doctor
 	title = JOB_ERT_MEDICAL_DOCTOR
 	tgui_icon = /datum/job/doctor::tgui_icon
+	starting_competencies = list(
+		/datum/competency/medical/basic,
+		/datum/competency/medical/surgery,
+		/datum/competency/chemistry/pharmacology,
+		/datum/competency/chemistry/pharmaceuticals,
+		/datum/competency/combat/laser,
+	)
 
 /datum/job/ert/chaplain
 	title = JOB_ERT_CHAPLAIN
 	tgui_icon = /datum/job/chaplain::tgui_icon
+	starting_competencies = list(
+		/datum/competency/engineering/basic,
+		/datum/competency/combat/laser,
+	)
 
 /datum/job/ert/janitor
 	title = JOB_ERT_JANITOR
 	tgui_icon = /datum/job/janitor::tgui_icon
+	starting_competencies = list(
+		/datum/competency/engineering/basic,
+		/datum/competency/combat/laser,
+	)
 
 /datum/job/ert/clown
 	title = JOB_ERT_CLOWN

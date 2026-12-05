@@ -15,6 +15,9 @@
 
 	paycheck = PAYCHECK_CREW
 	paycheck_department = ACCOUNT_CAR
+	starting_competencies = list(
+		/datum/competency/engineering/basic,
+	)
 	display_order = JOB_DISPLAY_ORDER_CARGO_TECHNICIAN
 	bounty_types = CIV_JOB_RANDOM
 	departments_list = list(

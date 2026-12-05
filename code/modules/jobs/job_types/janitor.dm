@@ -14,6 +14,10 @@
 	paycheck = PAYCHECK_CREW
 	paycheck_department = ACCOUNT_SRV
 
+	starting_competencies = list(
+		/datum/competency/engineering/basic,
+	)
+
 	display_order = JOB_DISPLAY_ORDER_JANITOR
 	departments_list = list(
 		/datum/job_department/service,

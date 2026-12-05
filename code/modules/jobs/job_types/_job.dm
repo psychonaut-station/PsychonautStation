@@ -64,6 +64,12 @@
 	/// Traits added to the mind of the mob assigned this job
 	var/list/mind_traits
 
+	/// List of [/datum/competency] typepaths granted to this job on spawn or assignment.
+	var/list/starting_competencies
+
+	/// If TRUE, this job grants all registered skill competencies.
+	var/grant_all_competencies = FALSE
+
 	///Lazylist of traits added to the liver of the mob assigned this job (used for the classic "cops heal from donuts" reaction, among others)
 	var/list/liver_traits = null
 
@@ -157,11 +163,24 @@
 		if(!SSjob.all_alt_titles[alt_title])
 			SSjob.all_alt_titles[alt_title] = title
 
+/// Grants this job's starting skill competencies to `target_mind`.
+/datum/job/proc/grant_starting_competencies(datum/mind/target_mind)
+	if(!target_mind || !SSskills?.initialized)
+		return
+	if(grant_all_competencies)
+		target_mind.grant_all_competencies(silent = TRUE)
+		return
+	for(var/comp_type in starting_competencies)
+		target_mind.add_competency(comp_type, bypass_prereqs = TRUE, silent = TRUE)
+
 /// Executes after the mob has been spawned in the map. Client might not be yet in the mob, and is thus a separate variable.
 /datum/job/proc/after_spawn(mob/living/spawned, client/player_client)
 	SHOULD_CALL_PARENT(TRUE)
 	if(length(mind_traits))
 		spawned.mind.add_traits(mind_traits, JOB_TRAIT)
+
+	if(spawned.mind)
+		grant_starting_competencies(spawned.mind)
 
 	spawned.mind.desensitized_level = clamp(desensitized_base, DESENSITIZED_MINIMUM, spawned.mind.desensitized_level)
 

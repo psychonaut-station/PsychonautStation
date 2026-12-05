@@ -28,6 +28,15 @@
 	paycheck_department = ACCOUNT_SCI
 
 	mind_traits = list(HEAD_OF_STAFF_MIND_TRAITS)
+	starting_competencies = list(
+		/datum/competency/engineering/basic,
+		/datum/competency/engineering/machinery,
+		/datum/competency/engineering/advanced,
+		/datum/competency/medical/basic,
+		/datum/competency/medical/surgery,
+		/datum/competency/chemistry/pharmacology,
+		/datum/competency/chemistry/pharmaceuticals,
+	)
 	liver_traits = list(TRAIT_ROYAL_METABOLISM, TRAIT_SCIENTIST_LIVER)
 
 	display_order = JOB_DISPLAY_ORDER_RESEARCH_DIRECTOR

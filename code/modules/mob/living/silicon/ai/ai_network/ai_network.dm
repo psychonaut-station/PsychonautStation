@@ -192,6 +192,7 @@
 					restored_ai.revive(ADMIN_HEAL_ALL, 0, TRUE)
 					restored_ai.finish_reconstruction_reactivation()
 					data_core.transfer_ai_mob(restored_ai)
+					restored_ai.notify_revival("Your neural core has been reconstructed!", source = data_core)
 					data_core.network?.rebuild_remote()
 					data_core.network?.update_resources()
 					restored_ai.claim_default_network_resources()
@@ -207,11 +208,14 @@
 
 	if(locally_used < 1)
 		var/spare_points = max(round(AI_RESEARCH_PER_CPU * ((1 - locally_used) * total_cpu * resources_assigned) * seconds_per_tick, 0.1), 0)
+		spare_points = clamp(spare_points * AI_REGULAR_RESEARCH_POINT_MULTIPLIER, 0, MAX_AI_REGULAR_RESEARCH_PER_TICK * seconds_per_tick)
 		ai_add_station_research_points(spare_points)
 
-/datum/ai_network/proc/find_data_core()
+/datum/ai_network/proc/find_data_core(obj/machinery/ai/data_core/excluded_core)
 	for(var/obj/machinery/ai/data_core/core in get_all_nodes())
-		if(!QDELETED(core) && core.can_transfer_ai())
+		if(core == excluded_core || QDELETED(core))
+			continue
+		if(core.can_transfer_ai())
 			return core
 
 /datum/ai_network/proc/find_subcontroller()

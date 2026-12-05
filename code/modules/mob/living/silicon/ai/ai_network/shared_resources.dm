@@ -34,6 +34,11 @@
 
 /datum/ai_shared_resources/Destroy()
 	STOP_PROCESSING(SSobj, src)
+	networks?.Cut()
+	cpu_sources?.Cut()
+	ram_sources?.Cut()
+	cpu_assigned?.Cut()
+	ram_assigned?.Cut()
 	return ..()
 
 /datum/ai_shared_resources/process(seconds_per_tick)
@@ -45,6 +50,7 @@
 		return
 
 	var/research_points = max(round(AI_RESEARCH_PER_CPU * (unused_cpu * total_cpu()) * seconds_per_tick, 0.1), 0)
+	research_points = clamp(research_points * AI_REGULAR_RESEARCH_POINT_MULTIPLIER, 0, MAX_AI_REGULAR_RESEARCH_PER_TICK * seconds_per_tick)
 	ai_add_station_research_points(research_points)
 
 /datum/ai_shared_resources/proc/total_cpu_assigned()

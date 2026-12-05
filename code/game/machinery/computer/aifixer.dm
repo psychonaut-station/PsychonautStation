@@ -57,14 +57,20 @@
 
 	switch(action)
 		if("PRG_beginReconstruction")
-			if(occupier?.health < 100)
-				to_chat(usr, span_notice("Reconstruction in progress. This will take several minutes."))
+			if(!occupier)
+				return FALSE
+			if(occupier.stat == DEAD)
+				to_chat(usr, span_warning("Offline AI cores cannot be revived via this terminal. Use a volatile neural core in an active AI Data Core with revival compute allocated."))
+				return FALSE
+			if(occupier.health < 100)
+				to_chat(usr, span_notice("Integrity repair in progress. This will take several minutes."))
 				playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 25, FALSE)
 				restoring = TRUE
-				occupier.notify_revival("Your core files are being restored!", source = src)
 				. = TRUE
 
 /obj/machinery/computer/aifixer/proc/Fix()
+	if(!occupier || occupier.stat == DEAD)
+		return FALSE
 	if(!use_energy(active_power_usage, force = TRUE))
 		say("Not enough energy. Restoration cancelled.")
 		return FALSE
@@ -74,11 +80,6 @@
 	need_mob_update += occupier.adjust_brute_loss(-5, updating_health = FALSE)
 	if(need_mob_update)
 		occupier.updatehealth()
-	if(occupier.health >= 0 && occupier.stat == DEAD)
-		occupier.revive()
-		if(!occupier.radio_enabled)
-			occupier.radio_enabled = TRUE
-			to_chat(occupier, span_warning("Your Subspace Transceiver has been enabled!"))
 	return occupier.health < 100
 
 /obj/machinery/computer/aifixer/process()

@@ -382,15 +382,7 @@ GLOBAL_LIST_INIT(skin_tone_names, list(
 //Returns a list of AI's
 /proc/active_ais(check_mind = FALSE, z = null, skip_syndicate = FALSE, only_syndicate = FALSE)
 	. = list()
-	var/list/candidate_ais = GLOB.ai_list.Copy()
-	for(var/obj/machinery/ai/data_core/core as anything in GLOB.data_cores)
-		for(var/mob/living/silicon/ai/hosted_ai in core.contents)
-			candidate_ais |= hosted_ai
-
-	for(var/atom/movable/ai_candidate as anything in candidate_ais)
-		if(!isAI(ai_candidate))
-			continue
-		var/mob/living/silicon/ai/ai = ai_candidate
+	for(var/mob/living/silicon/ai/ai as anything in GLOB.ai_list)
 		if(ai.stat == DEAD)
 			continue
 		if(ai.control_disabled)

@@ -108,9 +108,8 @@
 
 /obj/machinery/ai/data_core/process(seconds_per_tick)
 	var/tick_scale = max((seconds_per_tick || 2) / 2, 0.1)
-	valid_ticks = clamp(valid_ticks, 0, MAX_AI_DATA_CORE_TICKS)
 	if(valid_holder())
-		valid_ticks++
+		valid_ticks = min(valid_ticks + 1, MAX_AI_DATA_CORE_TICKS)
 		if(icon_state == "core-offline")
 			update_appearance(UPDATE_ICON)
 		if(smoke)
@@ -121,7 +120,7 @@
 			integrated_battery.use(active_power_usage * CELL_POWERUSE_MULTIPLIER * tick_scale)
 		warning_sent = FALSE
 	else
-		valid_ticks--
+		valid_ticks = max(valid_ticks - 1, 0)
 		use_power = IDLE_POWER_USE
 		if(core_temp > get_temp_limit())
 			if(!smoke)
@@ -165,20 +164,26 @@
 
 /obj/machinery/ai/data_core/Destroy()
 	network?.reviving_ais -= src
-	var/list/mob/living/silicon/ai/connected_ais = network?.resources?.get_all_ais() || list()
-	var/list/mob/living/silicon/ai/affected_ais = connected_ais.Copy()
+	var/list/mob/living/silicon/ai/connected_ais = network?.resources ? network.resources.get_all_ais().Copy() : list()
+	var/list/mob/living/silicon/ai/hosted_ais = list()
 	var/atom/backup_drop_location = drop_location()
 	GLOB.data_cores -= src
 	if(GLOB.primary_data_core == src)
 		GLOB.primary_data_core = null
 	for(var/mob/living/silicon/ai/ai_mob in contents)
-		affected_ais |= ai_mob
-
-	for(var/mob/living/silicon/ai/ai_mob as anything in affected_ais)
+		hosted_ais |= ai_mob
 		connected_ais -= ai_mob
+
+	// Only relocate/kill AIs actually hosted inside this data core; other AIs on the network just get a warning.
+	for(var/mob/living/silicon/ai/ai_mob as anything in hosted_ais)
 		if(ai_mob.stat == DEAD)
 			continue
-		ai_mob.create_dead_ai_backup(backup_drop_location, FALSE)
+		var/obj/machinery/ai/data_core/backup_core = ai_mob.available_ai_cores(FALSE, null, src)
+		if(backup_core)
+			to_chat(ai_mob, span_danger("Host data core destroyed! Rerouting to [get_area(backup_core)]..."))
+			backup_core.transfer_ai_mob(ai_mob)
+		else
+			ai_mob.create_dead_ai_backup(backup_drop_location, FALSE)
 	for(var/mob/living/silicon/ai/ai_mob in connected_ais)
 		if(ai_mob.is_dying)
 			continue
@@ -252,14 +257,15 @@
 		ai_mob.disconnect_shell()
 
 /obj/machinery/ai/data_core/on_deconstruction(disassembled)
-	var/list/mob/living/silicon/ai/affected_ais = network?.resources?.get_all_ais() || list()
 	for(var/mob/living/silicon/ai/ai_mob in contents)
-		affected_ais |= ai_mob
-
-	for(var/mob/living/silicon/ai/ai_mob as anything in affected_ais)
 		if(ai_mob.stat == DEAD || ai_mob.dead_ai_backup_created)
 			continue
-		ai_mob.create_dead_ai_backup(drop_location(), FALSE)
+		var/obj/machinery/ai/data_core/backup_core = ai_mob.available_ai_cores(FALSE, null, src)
+		if(backup_core)
+			to_chat(ai_mob, span_danger("Host data core deconstructed! Rerouting to [get_area(backup_core)]..."))
+			backup_core.transfer_ai_mob(ai_mob)
+		else
+			ai_mob.create_dead_ai_backup(drop_location(), FALSE)
 
 /obj/machinery/ai/data_core/attackby(obj/item/item, mob/living/user, params)
 	if(istype(item, /obj/item/dead_ai))
@@ -361,11 +367,13 @@
 
 /obj/machinery/ai/data_core/connect_to_ai_network()
 	. = ..()
-	if(network && dead_ai_blackbox)
+	if(!network)
+		return
+	if(dead_ai_blackbox)
 		network.reviving_ais |= src
 	for(var/mob/living/silicon/ai/ai_mob in contents)
 		if(ai_mob.ai_network == network)
-			network?.ai_list |= ai_mob
+			network.ai_list |= ai_mob
 			continue
 		var/datum/ai_network/old_net = ai_mob.ai_network
 		old_net?.remove_ai(ai_mob)
@@ -373,8 +381,8 @@
 		network.ai_list += ai_mob
 		ai_mob.switch_ainet(old_net, network)
 		ai_mob.claim_default_network_resources()
-	network?.rebuild_remote()
-	network?.update_resources()
+	network.rebuild_remote()
+	network.update_resources()
 
 /obj/machinery/ai/data_core/disconnect_from_ai_network()
 	network?.reviving_ais -= src

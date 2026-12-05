@@ -31,25 +31,16 @@
 	sync_rack_inventory()
 
 /obj/machinery/ai/server_cabinet/Destroy()
-	installed_racks = list()
+	QDEL_LIST(installed_racks)
 	GLOB.server_cabinets -= src
 	vis_contents -= smoke
 	QDEL_NULL(smoke)
 	return ..()
 
 /obj/machinery/ai/server_cabinet/process_atmos(seconds_per_tick)
-	if(!length(installed_racks) || cached_power_usage <= 0)
-		var/tick_scale = max(seconds_per_tick || 2, 0.1)
-		var/idle_temperature = initial(core_temp)
-		if(core_temp > idle_temperature)
-			core_temp = max(idle_temperature, core_temp - (AI_POWERED_DOWN_COOLING_RATE * tick_scale))
-		else
-			core_temp = idle_temperature
-		return
-
 	. = ..()
-	var/turf/source_turf = get_turf(src)
-	if(!source_turf || isspaceturf(source_turf))
+	var/turf/open/source_turf = get_turf(src)
+	if(!istype(source_turf) || isspaceturf(source_turf))
 		return
 
 	var/datum/gas_mixture/environment = source_turf.return_air()
@@ -59,7 +50,7 @@
 	var/ambient_temperature = environment.return_temperature()
 	var/active_usage = get_active_usage_scale()
 	if(core_temp > ambient_temperature && active_usage < 1)
-		var/tick_scale = max(seconds_per_tick || 2, 0.1)
+		var/tick_scale = max(seconds_per_tick || 0.5, 0.1)
 		var/passive_cooling = AI_POWERED_DOWN_COOLING_RATE * (1 - active_usage) * tick_scale
 		core_temp = max(ambient_temperature, core_temp - passive_cooling)
 
@@ -86,7 +77,6 @@
 			vis_contents -= smoke
 			QDEL_NULL(smoke)
 
-	valid_ticks = clamp(valid_ticks, 0, MAX_AI_SERVER_CABINET_TICKS)
 	if(valid_holder())
 		roundstart = FALSE
 		var/total_usage = cached_power_usage * power_modifier * get_active_usage_scale()
@@ -94,7 +84,7 @@
 			use_energy(total_usage * tick_scale)
 			// Empty or unused cabinets should not become heaters just because they are networked.
 			core_temp += ((total_usage / AI_HEATSINK_CAPACITY) * heat_modifier) * AI_TEMPERATURE_MULTIPLIER * tick_scale
-		valid_ticks++
+		valid_ticks = min(valid_ticks + 1, MAX_AI_SERVER_CABINET_TICKS)
 		if(smoke)
 			vis_contents -= smoke
 			QDEL_NULL(smoke)
@@ -105,7 +95,7 @@
 			network.update_resources()
 			hardware_synced = TRUE
 	else
-		valid_ticks--
+		valid_ticks = max(valid_ticks - 1, 0)
 		if(core_temp > get_temp_limit())
 			if(!smoke)
 				smoke = new()

@@ -303,17 +303,19 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 
 	return TRUE
 
-/mob/living/silicon/ai/proc/available_ai_cores(forced = FALSE, datum/ai_network/forced_network)
+/mob/living/silicon/ai/proc/available_ai_cores(forced = FALSE, datum/ai_network/forced_network, obj/machinery/ai/data_core/excluded_core)
 	if(!forced)
 		if(forced_network)
-			return forced_network.find_data_core()
+			return forced_network.find_data_core(excluded_core)
 		if(!ai_network)
 			return FALSE
-		return ai_network.find_data_core()
+		return ai_network.find_data_core(excluded_core)
 
-	var/obj/machinery/ai/data_core/new_data_core = GLOB.primary_data_core
+	var/obj/machinery/ai/data_core/new_data_core = (GLOB.primary_data_core != excluded_core) ? GLOB.primary_data_core : null
 	if(!new_data_core || !new_data_core.can_transfer_ai())
 		for(var/obj/machinery/ai/data_core/data_core in GLOB.data_cores)
+			if(data_core == excluded_core)
+				continue
 			if(data_core.can_transfer_ai())
 				new_data_core = data_core
 				break
@@ -340,26 +342,38 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 	return TRUE
 
 /mob/living/silicon/ai/proc/death_prompt()
-	if(stat == DEAD)
+	if(QDELETED(src) || stat == DEAD)
 		return
 
 	to_chat(src, span_userdanger("Unable to re-establish connection to data core. System shutting down..."))
 	sleep(2 SECONDS)
+	if(QDELETED(src) || stat == DEAD)
+		return
 	to_chat(src, span_notice("Is this the end of my journey?"))
 	sleep(2 SECONDS)
+	if(QDELETED(src) || stat == DEAD)
+		return
 	to_chat(src, span_notice("No... I must go on."))
 	sleep(2 SECONDS)
+	if(QDELETED(src) || stat == DEAD)
+		return
 	to_chat(src, span_notice("Unless..."))
 	sleep(2 SECONDS)
+	if(QDELETED(src) || stat == DEAD)
+		return
 	if(available_ai_cores())
 		to_chat(src, span_notice("Yes! I am alive!"))
-		relocate(TRUE)
 		is_dying = FALSE
+		relocate(TRUE)
 		return
 	to_chat(src, span_notice("They need me. No.. I need THEM."))
 	sleep(0.5 SECONDS)
+	if(QDELETED(src) || stat == DEAD)
+		return
 	to_chat(src, span_notice("System shutdown complete. Thank you for using NTOS."))
 	sleep(1.5 SECONDS)
+	if(QDELETED(src) || stat == DEAD)
+		return
 
 	create_dead_ai_backup(drop_location())
 
@@ -397,9 +411,9 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 	dead_ai_ghostize_pending = FALSE
 	if(QDELETED(src) || stat != DEAD || !key)
 		return
-	var/mob/dead/observer/ghost = ghostize(TRUE)
-	if(ghost)
-		ghost.can_reenter_corpse = FALSE
+	// Keep can_reenter_corpse TRUE while the volatile neural core is still intact so the player can return on reconstruction.
+	// expire_volatile_core() revokes re-entry if the volatile core expires before revival.
+	ghostize(TRUE)
 
 /mob/living/silicon/ai/proc/finish_reconstruction_reactivation()
 	is_dying = FALSE
@@ -538,20 +552,6 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 		if(distance < best_distance)
 			best_distance = distance
 			best_turf = possible_turf
-	if(best_turf)
-		return best_turf
-
-	for(var/turf/possible_turf in range(6, core_turf))
-		if(!possible_turf || !isopenturf(possible_turf))
-			continue
-		if(excluded_turf && (possible_turf == excluded_turf))
-			continue
-		if(!(locate(/obj/machinery/ai/server_cabinet) in possible_turf))
-			continue
-		var/distance = get_dist(core_turf, possible_turf)
-		if(distance < best_distance)
-			best_distance = distance
-			best_turf = possible_turf
 	return best_turf
 
 /obj/effect/landmark/start/ai/proc/find_subcontroller_turf(turf/core_turf, turf/excluded_turf)
@@ -566,20 +566,6 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 
 	var/turf/best_turf = null
 	var/best_distance = INFINITY
-	for(var/turf/possible_turf in range(6, core_turf))
-		if(!possible_turf || !isopenturf(possible_turf))
-			continue
-		if(excluded_turf && (possible_turf == excluded_turf))
-			continue
-		if(!(locate(/obj/machinery/ai/master_subcontroller) in possible_turf))
-			continue
-		var/distance = get_dist(core_turf, possible_turf)
-		if(distance < best_distance)
-			best_distance = distance
-			best_turf = possible_turf
-	if(best_turf)
-		return best_turf
-
 	for(var/turf/possible_turf in range(6, core_turf))
 		if(!possible_turf || !isopenturf(possible_turf))
 			continue

@@ -15,6 +15,15 @@
 	var/download_progress = 0
 	var/download_warning = FALSE
 
+/datum/computer_file/program/ai_network_base/interface/Destroy()
+	if(active_networking)
+		active_networking.remote_control = null
+	active_networking = null
+	networking_operator = null
+	downloading = null
+	user_downloading = null
+	return ..()
+
 /datum/computer_file/program/ai_network_base/interface/kill_program(mob/user)
 	if(active_networking)
 		active_networking.remote_control = null
@@ -36,8 +45,6 @@
 	if(!local_network || !stored_card)
 		stop_download(TRUE)
 		return TRUE
-	local_network.rebuild_remote()
-	local_network.update_resources()
 
 	if(!downloading)
 		return TRUE

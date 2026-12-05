@@ -4,12 +4,11 @@
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "RD-server-on"
 	density = TRUE
-	/// Temperature of the hardware core itself.
-	/// Match Yog startup behavior so cooling loops have headroom before the safety limit.
-	var/core_temp = 193.15
+	/// Temperature of the hardware core itself (starts at room temperature).
+	var/core_temp = T20C
 	var/datum/ai_network/network
-	/// AI hardware should get hot without dumping most of that heat into the room.
-	var/room_heat_share_fraction = 0.1
+	/// Fraction of conducted heatsink energy dumped into the room air (keeps cooling loops meaningful without turning rooms into ovens).
+	var/room_heat_share_fraction = 0.2
 
 /obj/machinery/ai/Initialize(mapload)
 	. = ..()
@@ -18,25 +17,34 @@
 	SSair.start_processing_machine(src)
 
 /obj/machinery/ai/process_atmos(seconds_per_tick)
-	var/turf/source_turf = get_turf(src)
-	if(!source_turf || isspaceturf(source_turf))
+	var/turf/open/source_turf = get_turf(src)
+	if(!istype(source_turf) || isspaceturf(source_turf))
 		return
 
 	var/datum/gas_mixture/environment = source_turf.return_air()
 	if(!environment)
 		return
 
-	var/ambient_temperature = environment.return_temperature()
-	// temperature_share expects (sharer, conduction, sharer_temp, sharer_heat_capacity).
-	// We exchange heat against a virtual sink (no sharer datum), represented by core_temp.
-	core_temp = environment.temperature_share(null, AI_HEATSINK_COEFF, core_temp, AI_HEATSINK_CAPACITY)
-	var/ambient_after = environment.return_temperature()
-	if(ambient_after > ambient_temperature && room_heat_share_fraction < 1)
-		environment.temperature = ambient_temperature + ((ambient_after - ambient_temperature) * clamp(room_heat_share_fraction, 0, 1))
+	var/env_temp = environment.return_temperature()
+	var/env_heat_capacity = environment.heat_capacity()
+	var/tick_seconds = max(seconds_per_tick || 0.5, 0.1)
+
+	// Direct conduction with live turf air (does not rely on stale temperature_archived).
+	if(env_heat_capacity > MINIMUM_HEAT_CAPACITY)
+		var/temp_delta = core_temp - env_temp
+		if(abs(temp_delta) > MINIMUM_TEMPERATURE_DELTA_TO_CONSIDER)
+			var/effective_capacity = (AI_HEATSINK_CAPACITY * env_heat_capacity) / (AI_HEATSINK_CAPACITY + env_heat_capacity)
+			var/conduction_rate = min(AI_HEATSINK_CONDUCTION * tick_seconds, 0.9)
+			var/heat_energy = temp_delta * effective_capacity * conduction_rate
+			core_temp = max(TCMB, core_temp - (heat_energy / AI_HEATSINK_CAPACITY))
+			if(heat_energy > 0 && room_heat_share_fraction > 0)
+				environment.temperature = max(TCMB, env_temp + ((heat_energy * clamp(room_heat_share_fraction, 0, 1)) / env_heat_capacity))
+				SSair.add_to_active(source_turf)
+
 	if(machine_stat & NOPOWER)
-		if(core_temp > ambient_temperature)
-			var/passive_cooling = AI_POWERED_DOWN_COOLING_RATE * max(seconds_per_tick || 2, 0.1)
-			core_temp = max(ambient_temperature, core_temp - passive_cooling)
+		if(core_temp > env_temp)
+			var/passive_cooling = AI_POWERED_DOWN_COOLING_RATE * tick_seconds
+			core_temp = max(env_temp, core_temp - passive_cooling)
 
 /obj/machinery/ai/Destroy()
 	SSair.stop_processing_machine(src)

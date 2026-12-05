@@ -1,11 +1,12 @@
-/// Thermals for Yog-style AI server hardware.
-#define AI_TEMPERATURE_MULTIPLIER 5
+/// Thermals for decentralized AI server hardware.
+#define AI_TEMPERATURE_MULTIPLIER 3.5
 #define AI_TEMP_LIMIT 333.15
 
 #define AI_HEATSINK_CAPACITY 5000
-#define AI_HEATSINK_COEFF 1
-#define AI_POWERED_DOWN_COOLING_RATE 8
-#define AI_SERVER_CABINET_HEAT_SCALE 0.5
+/// Thermal conduction factor per second between hardware heatsink and local turf air.
+#define AI_HEATSINK_CONDUCTION 0.35
+#define AI_POWERED_DOWN_COOLING_RATE 6
+#define AI_SERVER_CABINET_HEAT_SCALE 0.25
 #define AI_REVIVAL_HEAT_MULTIPLIER 0.35
 #define AI_DATA_CORE_ACTIVE_HEAT_SCALE 0.35
 #define AI_DATA_CORE_REVIVAL_HEAT_SCALE 0.15

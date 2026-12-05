@@ -157,10 +157,10 @@ GLOBAL_DATUM_INIT(communications_controller, /datum/communciations_controller, n
 	print_command_report(., "[command_name()] Status Summary", announce = FALSE, contains_advanced_html = TRUE)
 	if(greenshift)
 		priority_announce(
-			"Thanks to the tireless efforts of our security and intelligence divisions, \
-				there are currently no credible threats to [station_name()]. \
-				All station construction projects have been authorized. Have a secure shift!",
-			"Security Report",
+			"Güvenlik ve istihbarat birimlerimizin yorulmak bilmez çabaları sayesinde, \
+				şu anda [station_name()] istasyonuna yönelik güvenilir bir tehdit bulunmamaktadır. \
+				Tüm istasyon inşaat projelerine izin verilmiştir. Güvenli bir vardiya geçirin!",
+			"Güvenlik Raporu",
 			SSstation.announcer.get_rand_report_sound(),
 			color_override = "green",
 		)
@@ -169,15 +169,15 @@ GLOBAL_DATUM_INIT(communications_controller, /datum/communciations_controller, n
 			SSsecurity_level.set_level(SEC_LEVEL_BLUE, announce = FALSE)
 		priority_announce(
 			"[SSsecurity_level.current_security_level.elevating_to_announcement]\n\n\
-				A summary has been copied and printed to all communications consoles.",
-			"Security level elevated.",
+				Bir özet kopyalanmış ve tüm iletişim konsollarından yazdırılmıştır.",
+			"Güvenlik seviyesi yükseltildi.",
 			ANNOUNCER_INTERCEPT,
 			color_override = SSsecurity_level.current_security_level.announcement_color,
 		)
 	else
 		priority_announce(
-			"A summary of the station's situation has been copied and printed to all communications consoles.",
-			"Security Report",
+			"İstasyonun durumuna dair bir özet kopyalanmış ve tüm iletişim konsollarından yazdırılmıştır.",
+			"Güvenlik Raporu",
 			SSstation.announcer.get_rand_report_sound(),
 		)
 

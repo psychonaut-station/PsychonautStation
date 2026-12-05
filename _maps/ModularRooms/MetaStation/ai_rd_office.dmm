@@ -20,6 +20,9 @@
 /obj/machinery/camera/directional/south{
 	c_tag = "Research Director's Office - Observation Cage";
 	network = list("ss13","rd")
+	},
+/turf/open/floor/engine,
+/area/station/command/heads_quarters/rd)
 "ac" = (
 /obj/machinery/light/small/directional/south,
 /obj/machinery/computer/ai_overclocking{
@@ -77,6 +80,9 @@
 /obj/machinery/door/window/brigdoor/left/directional/north{
 	name = "Research Director Observation";
 	req_access = list("rd")
+	},
+/turf/open/floor/engine,
+/area/station/command/heads_quarters/rd)
 "ak" = (
 /obj/structure/window/reinforced/spawner/directional/north,
 /obj/machinery/ai/networking{
@@ -171,6 +177,12 @@
 	name = "Xenobiology Containment Control";
 	pixel_x = 8;
 	req_access = list("rd")
+	},
+/obj/item/circuitboard/machine/ai_law_rack/small{
+	pixel_y = -2
+	},
+/turf/open/floor/iron/white,
+/area/station/command/heads_quarters/rd)
 "au" = (
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 1
@@ -180,6 +192,22 @@
 	name = "Research and Development Containment Control";
 	pixel_x = -6;
 	req_access = list("rd")
+	},
+/obj/machinery/button/door/directional/north{
+	id = "rdordnance";
+	name = "Ordnance Containment Control";
+	pixel_x = 6;
+	req_access = list("rd")
+	},
+/obj/machinery/button/door/directional/north{
+	id = "rdoffice";
+	name = "Privacy Control";
+	pixel_y = 34;
+	req_access = list("rd")
+	},
+/obj/machinery/light/small/directional/north,
+/turf/open/floor/iron/white,
+/area/station/command/heads_quarters/rd)
 "av" = (
 /obj/machinery/computer/mecha{
 	dir = 8

@@ -198,6 +198,10 @@
 	pixel_x = 24;
 	id = "AI Core shutters";
 	req_access = list("ai_upload")
+	},
+/obj/structure/cable,
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
 "aA" = (
 /obj/machinery/flasher/directional/east{
 	id = "AI";

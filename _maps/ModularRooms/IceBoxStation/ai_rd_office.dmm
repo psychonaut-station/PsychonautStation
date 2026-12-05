@@ -38,6 +38,12 @@
 /obj/machinery/camera/autoname/directional/south{
 	c_tag = "Research Director's Office";
 	network = list("ss13","rd")
+	},
+/obj/machinery/light/directional/south,
+/obj/machinery/keycard_auth/wall_mounted/directional/south,
+/obj/structure/window/reinforced/spawner/directional/west,
+/turf/open/floor/iron,
+/area/station/command/heads_quarters/rd)
 "af" = (
 /obj/item/radio/intercom/directional/south,
 /obj/machinery/computer/robotics{
@@ -143,6 +149,32 @@
 	pixel_x = -6;
 	pixel_y = -1;
 	req_access = list("rd")
+	},
+/obj/machinery/button/door{
+	id = "xenobiomain";
+	name = "Xenobiology Control";
+	pixel_x = -6;
+	pixel_y = 9;
+	req_access = list("rd")
+	},
+/obj/machinery/button/door{
+	id = "rd_office_shutters";
+	name = "Privacy Control";
+	pixel_x = 6;
+	pixel_y = -1;
+	req_access = list("rd")
+	},
+/obj/machinery/button/door{
+	id = "rnd2";
+	name = "Ordnance Control";
+	pixel_x = 6;
+	pixel_y = 9;
+	req_access = list("rd")
+	},
+/turf/open/floor/iron/white/corner{
+	dir = 1
+	},
+/area/station/command/heads_quarters/rd)
 "at" = (
 /obj/structure/window/reinforced/spawner/directional/west,
 /obj/machinery/ai/networking{

@@ -41,6 +41,9 @@
 /obj/structure/cable,
 /obj/machinery/camera/autoname/directional/south{
 	network = list("minisat")
+	},
+/turf/open/floor/iron/dark/small,
+/area/station/ai/satellite/chamber)
 "af" = (
 /obj/machinery/porta_turret/ai{
 	dir = 4
@@ -277,6 +280,11 @@
 	},
 /obj/machinery/camera/autoname/directional/east{
 	network = list("minisat")
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/cable/layer3,
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
 "aC" = (
 /obj/machinery/turretid{
 	pixel_y = -5;
@@ -314,6 +322,16 @@
 	id = "AI Chamber entrance shutters";
 	name = "AI Chamber Entrance Shutters Control";
 	req_access = list("ai_upload")
+	},
+/obj/machinery/camera/autoname/directional/north{
+	network = list("minisat")
+	},
+/obj/machinery/flasher/directional/east{
+	pixel_y = -5;
+	id = "AI"
+	},
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
 "aE" = (
 /obj/machinery/ai_slipper{
 	uses = 10
@@ -323,6 +341,11 @@
 	},
 /obj/machinery/camera/autoname/directional/west{
 	network = list("minisat")
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
 "aF" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 4
@@ -426,6 +449,12 @@
 /obj/effect/turf_decal/siding/thinplating_new/dark,
 /obj/machinery/camera/autoname/directional/south{
 	network = list("minisat")
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
 "aN" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
 /obj/effect/turf_decal/siding/thinplating_new/dark/corner{

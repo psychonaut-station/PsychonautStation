@@ -99,7 +99,10 @@
 	c_tag = "AI Chamber SMES";
 	name = "core camera";
 	network = list("aicore")
-
+	},
+/obj/structure/cable,
+/turf/open/floor/engine,
+/area/station/ai/satellite/chamber)
 (1,1,1) = {"
 af
 aa

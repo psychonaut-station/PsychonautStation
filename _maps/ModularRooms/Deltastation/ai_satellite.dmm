@@ -50,6 +50,10 @@
 	c_tag = "AI Chamber - Aft";
 	name = "motion-sensitive ai camera";
 	network = list("aichamber")
+	},
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
 "ai" = (
 /obj/machinery/holopad/secure,
 /obj/structure/cable/layer3,
@@ -177,6 +181,15 @@
 	name = "AI Chamber Access Control";
 	pixel_x = -24;
 	req_access = list("ai_upload")
+	},
+/obj/machinery/button/door/directional/south{
+	id = "aicorewindow";
+	name = "AI Core Shutters";
+	pixel_x = 24;
+	req_access = list("ai_upload")
+	},
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
 "aC" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
 	dir = 5
@@ -486,6 +499,12 @@
 	c_tag = "AI Chamber - Fore";
 	name = "motion-sensitive ai camera";
 	network = list("aichamber")
+	},
+/obj/structure/cable,
+/obj/effect/turf_decal/stripes/line,
+/obj/machinery/light/small/directional/north,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
 "bs" = (
 /obj/structure/sign/warning/no_smoking/directional/north,
 /obj/effect/turf_decal/stripes/line,

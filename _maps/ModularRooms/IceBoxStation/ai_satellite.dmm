@@ -46,6 +46,9 @@
 /obj/machinery/camera/directional/north{
 	c_tag = "MiniSat AI Chamber South";
 	network = list("aicore")
+	},
+/turf/open/floor/circuit,
+/area/station/ai/satellite/chamber)
 "aj" = (
 /obj/machinery/power/terminal{
 	dir = 1
@@ -282,6 +285,14 @@
 /obj/machinery/camera/motion/directional/south{
 	c_tag = "MiniSat AI Chamber North";
 	network = list("aicore")
+	},
+/obj/structure/cable,
+/obj/machinery/flasher/directional/south{
+	id = "AI";
+	pixel_x = -10
+	},
+/turf/open/floor/circuit,
+/area/station/ai/satellite/chamber)
 "aH" = (
 /obj/machinery/status_display/ai,
 /turf/closed/wall/r_wall,
@@ -587,6 +598,10 @@
 /obj/machinery/camera/motion/directional/west{
 	c_tag = "MiniSat Core Hallway";
 	network = list("aicore")
+	},
+/obj/machinery/firealarm/directional/west,
+/turf/open/floor/circuit,
+/area/station/ai/satellite/hallway)
 "bC" = (
 /obj/structure/cable,
 /obj/structure/cable/layer3,
@@ -687,6 +702,9 @@
 	name = "Chamber Hallway Turret Control";
 	pixel_y = -24;
 	req_access = list("minisat")
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/interior)
 "bQ" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 1

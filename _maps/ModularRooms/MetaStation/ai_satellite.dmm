@@ -545,6 +545,7 @@
 /turf/open/floor/circuit,
 /area/station/ai/satellite/chamber)
 "bm" = (
+/obj/structure/cable/multilayer/connected,
 /obj/machinery/atmospherics/pipe/heat_exchanging/junction/layer2,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)

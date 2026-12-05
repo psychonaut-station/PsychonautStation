@@ -997,7 +997,10 @@ ADMIN_VERB(load_away_mission, R_FUN, "Load Away Mission", "Load a specific away 
 	for(var/atom/prior_item in typecache_filter_list(machines_delete_after, prioritys))
 		if(istype(prior_item, /obj/machinery/power/apc))
 			var/obj/machinery/power/apc/apc = prior_item
-			QDEL_NULL(apc.terminal)
+			if(apc.terminal && apc.terminal.master == apc)
+				QDEL_NULL(apc.terminal)
+			else
+				apc.terminal = null
 		qdel(prior_item)
 		machines_delete_after -= prior_item
 	QDEL_LIST(machines_delete_after)

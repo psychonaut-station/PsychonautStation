@@ -38,7 +38,7 @@
 	network = list("aicore");
 	c_tag = "Secure - AI Core South"
 	},
-/obj/effect/mapping_helpers/airalarm/tlv_no_checks,
+/obj/effect/mapping_helpers/airalarm/tlv_ai_server,
 /turf/open/floor/circuit,
 /area/station/ai/satellite/chamber)
 "aj" = (

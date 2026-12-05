@@ -21,7 +21,7 @@
 "af" = (
 /obj/machinery/airalarm/directional/south,
 /obj/machinery/holopad/secure,
-/obj/effect/mapping_helpers/airalarm/tlv_no_checks,
+/obj/effect/mapping_helpers/airalarm/tlv_ai_server,
 /obj/machinery/ai/networking{
 	label = "REMOTE-A"
 	},
@@ -426,7 +426,7 @@
 /obj/structure/table/reinforced,
 /obj/item/folder/white,
 /obj/machinery/airalarm/directional/west,
-/obj/effect/mapping_helpers/airalarm/tlv_no_checks,
+/obj/effect/mapping_helpers/airalarm/tlv_ai_server,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
 "aZ" = (
@@ -551,7 +551,7 @@
 /obj/machinery/airalarm/directional/west,
 /obj/machinery/ai/server_cabinet,
 /obj/structure/ethernet_cable,
-/obj/effect/mapping_helpers/airalarm/tlv_no_checks,
+/obj/effect/mapping_helpers/airalarm/tlv_ai_server,
 /turf/open/floor/circuit/green,
 /area/station/ai/satellite/hallway)
 "bs" = (

@@ -392,7 +392,9 @@
 		target.set_tlv_kitchen()
 	if(target.tlv_no_checks)
 		target.set_tlv_no_checks()
-	if(target.tlv_no_checks + target.tlv_cold_room + target.tlv_kitchen > 1)
+	if(target.tlv_ai_server)
+		target.set_tlv_ai_server()
+	if(target.tlv_no_checks + target.tlv_cold_room + target.tlv_kitchen + target.tlv_ai_server > 1)
 		CRASH("Tried to apply incompatible air alarm threshold helpers!")
 
 	if(target.syndicate_access)
@@ -408,6 +410,7 @@
 	if(target.syndicate_access + target.away_general_access + target.engine_access + target.mixingchamber_access + target.all_access > 1)
 		CRASH("Tried to combine incompatible air alarm access helpers!")
 
+	target.check_enviroment()
 	target.update_appearance()
 	qdel(src)
 
@@ -503,6 +506,16 @@
 		var/area/area = get_area(target)
 		log_mapping("[src] at [AREACOORD(src)] [(area.type)] tried to adjust [target]'s tlv to no_checks but it's already changed!")
 	target.tlv_no_checks = TRUE
+
+/obj/effect/mapping_helpers/airalarm/tlv_ai_server
+	name = "airalarm AI server tlv helper"
+	icon_state = "airalarm_tlv_cold_room_helper"
+
+/obj/effect/mapping_helpers/airalarm/tlv_ai_server/payload(obj/machinery/airalarm/target)
+	if(target.tlv_ai_server)
+		var/area/area = get_area(target)
+		log_mapping("[src] at [AREACOORD(src)] [(area.type)] tried to adjust [target]'s tlv to ai_server but it's already changed!")
+	target.tlv_ai_server = TRUE
 
 /obj/effect/mapping_helpers/airalarm/link
 	name = "airalarm link helper"

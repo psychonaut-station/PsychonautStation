@@ -64,6 +64,8 @@
 	var/tlv_kitchen = FALSE
 	/// Used for air alarm helper called tlv_no_ckecks to remove alarm thresholds.
 	var/tlv_no_checks = FALSE
+	/// Used for air alarm helper called tlv_ai_server to monitor only high temperature and pressure (ignoring cold).
+	var/tlv_ai_server = FALSE
 
 
 	///Warning message spoken by air alarms
@@ -710,6 +712,14 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/airalarm, 27)
 /obj/machinery/airalarm/proc/set_tlv_no_checks()
 	tlv_collection["temperature"] = new /datum/tlv/no_checks
 	tlv_collection["pressure"] = new /datum/tlv/no_checks
+
+	for(var/gas_path in GLOB.meta_gas_info[META_GAS_ID])
+		tlv_collection[gas_path] = new /datum/tlv/no_checks
+
+/// Used for AI server rooms: monitors pressure and high temperature only, never alarms on cold temperatures.
+/obj/machinery/airalarm/proc/set_tlv_ai_server()
+	tlv_collection["temperature"] = new /datum/tlv/ai_server_temperature
+	tlv_collection["pressure"] = new /datum/tlv/pressure
 
 	for(var/gas_path in GLOB.meta_gas_info[META_GAS_ID])
 		tlv_collection[gas_path] = new /datum/tlv/no_checks

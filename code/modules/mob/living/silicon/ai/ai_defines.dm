@@ -96,7 +96,7 @@
 	var/max_camera_sprint = 50
 	/// Whether consoles are allowed to download this AI.
 	var/can_download = TRUE
-	/// Modifier applied to Yog-style AI download rate.
+	/// Modifier applied to decentralized AI download rate.
 	var/downloadSpeedModifier = 1
 	/// If TRUE, the AI can examine humans through camera interaction.
 	var/canExamineHumans = FALSE

@@ -47,7 +47,7 @@
 		refresh_network_connection(FALSE)
 		playsound(src, 'sound/items/deconstruct.ogg', 50, TRUE)
 		to_chat(ai_mob, span_boldnotice("Your data core floor bolts loosen. The chassis can now be moved."))
-		to_chat(ai_mob, span_notice("The data core keeps running, but its server cabinet uplink drops until it is secured on a wired tile."))
+		to_chat(ai_mob, span_notice("The data core keeps running, but its server cabinet uplink drops until it is re-anchored and linked to an AI network."))
 		return TRUE
 
 	set_anchored(TRUE)

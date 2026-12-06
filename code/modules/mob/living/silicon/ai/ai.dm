@@ -401,10 +401,7 @@ GAME_VERB_DESC(/mob/living/silicon/ai, pick_status_display, "Set AI Status Displ
 		status_display_picker = new(src)
 	status_display_picker.ui_interact(src)
 
-/mob/living/silicon/ai/proc/access_ai_dashboard()
-	set category = "AI Commands"
-	set name = "Access AI Dashboard"
-	set desc = "Open the decentralized AI dashboard."
+GAME_VERB_DESC(/mob/living/silicon/ai, access_ai_dashboard, "Access AI Dashboard", "Open the decentralized AI dashboard.", "AI Commands")
 
 	if(incapacitated)
 		to_chat(src, span_warning("You cannot access the AI dashboard in your current state."))
@@ -507,10 +504,7 @@ GAME_VERB_DESC(/mob/living/silicon/ai, pick_status_display, "Set AI Status Displ
 				set_goon_core_light_mode("auto", FALSE)
 				set_goon_core_visuals("default", "ai_happy-dol", TRUE, "ai_blue")
 
-/mob/living/silicon/ai/verb/open_goon_core_customizer()
-	set category = "AI Commands"
-	set name = "Configure Goon Core"
-	set desc = "Configure the nanoweave Goon-style data core casing, screen background, and face."
+GAME_VERB_PROC_DESC(/mob/living/silicon/ai, open_goon_core_customizer, "Configure Goon Core", "Configure the nanoweave Goon-style data core casing, screen background, and face.", "AI Commands")
 
 	if(incapacitated)
 		to_chat(src, span_warning("You cannot access the Goon core controls in your current state."))

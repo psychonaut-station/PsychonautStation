@@ -9,8 +9,7 @@
 	can_be_run = TRUE
 
 /datum/ai_project/goon_core_refit/finish()
-	if(!(/mob/living/silicon/ai/verb/open_goon_core_customizer in ai.verbs))
-		add_verb(ai, /mob/living/silicon/ai/verb/open_goon_core_customizer)
+	ASSIGN_GAME_VERB(ai, /mob/living/silicon/ai, open_goon_core_customizer)
 	ai.goon_core_skin = "default"
 	ai.goon_core_background = "ai_blue"
 	ai.goon_core_light_mode = "auto"

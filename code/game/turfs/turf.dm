@@ -429,15 +429,6 @@ GLOBAL_LIST_EMPTY(station_turfs)
 		coil.place_turf(src, user)
 		return ITEM_INTERACT_SUCCESS
 
-	if(can_lay_cable() && istype(tool, /obj/item/stack/ethernet_coil))
-		var/obj/item/stack/ethernet_coil/ethernet_coil = tool
-		for(var/obj/structure/ethernet_cable/ethernet in src)
-			if(!ethernet.d1 || !ethernet.d2)
-				ethernet.attackby(ethernet_coil, user)
-				return ITEM_INTERACT_SUCCESS
-		ethernet_coil.place_turf(src, user)
-		return ITEM_INTERACT_SUCCESS
-
 	if(can_have_cabling() && istype(tool, /obj/item/stack/pipe_cleaner_coil))
 		lay_pipe_cleaner(tool, user)
 		return ITEM_INTERACT_SUCCESS

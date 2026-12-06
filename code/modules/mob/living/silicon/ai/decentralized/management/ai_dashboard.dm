@@ -1,5 +1,5 @@
 /mob/living/silicon/ai
-	/// Yog-style project dashboard for decentralized AI progression.
+	/// Project dashboard for decentralized AI progression.
 	var/datum/ai_dashboard/dashboard
 
 /datum/ai_dashboard

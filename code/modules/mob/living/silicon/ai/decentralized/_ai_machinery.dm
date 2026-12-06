@@ -17,11 +17,6 @@ GLOBAL_LIST_EMPTY(ai_hardware_machines)
 /proc/find_area_ai_network(atom/source)
 	if(!source)
 		return null
-	var/turf/source_turf = get_turf(source)
-	if(source_turf)
-		var/obj/structure/ethernet_cable/cable = source_turf.get_ai_cable_node()
-		if(cable?.network && !QDELETED(cable.network))
-			return cable.network
 	var/area/source_area = get_area(source)
 	if(!source_area)
 		return null
@@ -120,7 +115,7 @@ GLOBAL_LIST_EMPTY(ai_hardware_machines)
 	if(network && !QDELETED(network))
 		return TRUE
 
-	// 3. Otherwise join an existing AI network in the same area (or on a cable if present).
+	// 3. Otherwise join an existing AI network in the same area.
 	var/datum/ai_network/target_net = find_area_ai_network(src)
 	if(!target_net)
 		target_net = new()
@@ -199,31 +194,6 @@ GLOBAL_LIST_EMPTY(ai_hardware_machines)
 	else
 		. += span_warning("Not connected to any AI network.")
 	. += span_notice("Use a <b>multitool</b> to copy or wirelessly link this hardware to an AI network. [EXAMINE_HINT("Right-click")] with a multitool to unlink.")
-
-/obj/machinery/ai/attackby(obj/item/tool, mob/user, params)
-	if(istype(tool, /obj/item/stack/ethernet_coil))
-		var/obj/item/stack/ethernet_coil/coil = tool
-		var/turf/machine_turf = get_turf(src)
-		if(!isturf(machine_turf) || !machine_turf.can_have_cabling())
-			return
-		if(get_dist(src, user) > 1)
-			return
-
-		var/obj/structure/ethernet_cable/first_cable_on_turf
-		for(var/obj/structure/ethernet_cable/existing_cable in machine_turf)
-			if(!first_cable_on_turf)
-				first_cable_on_turf = existing_cable
-			if(!existing_cable.d1 || !existing_cable.d2)
-				coil.cable_join(existing_cable, user)
-				return
-
-		if(first_cable_on_turf)
-			coil.place_turf(machine_turf, user)
-		else
-			coil.place_turf(machine_turf, user)
-		return
-
-	return ..()
 
 /obj/ai_smoke
 	name = "smoke"

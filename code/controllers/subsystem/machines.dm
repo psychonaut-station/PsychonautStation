@@ -28,12 +28,11 @@ SUBSYSTEM_DEF(machines)
 		)
 	///List of all powernets on the server.
 	var/list/datum/powernet/powernets = list()
-	/// List of all AI ethernet networks on the server.
+	/// List of all decentralized AI networks on the server.
 	var/list/datum/ai_network/ainets = list()
 
 /datum/controller/subsystem/machines/Initialize()
 	makepowernets()
-	makeainets()
 	fire()
 	return SS_INIT_SUCCESS
 
@@ -90,17 +89,6 @@ SUBSYSTEM_DEF(machines)
 			var/datum/powernet/new_powernet = new()
 			new_powernet.add_cable(power_cable)
 			propagate_network(power_cable, power_cable.powernet)
-
-/datum/controller/subsystem/machines/proc/makeainets()
-	for(var/datum/ai_network/ai_network as anything in ainets)
-		qdel(ai_network)
-	ainets.Cut()
-
-	for(var/obj/structure/ethernet_cable/ethernet_cable as anything in GLOB.ethernet_cable_list)
-		if(!ethernet_cable.network)
-			var/datum/ai_network/new_ai_network = new()
-			new_ai_network.add_cable(ethernet_cable)
-			propagate_ai_network(ethernet_cable, ethernet_cable.network)
 
 /datum/controller/subsystem/machines/stat_entry(msg)
 	msg = "\n  M:[length(all_machines)]|MT:[length(machines_by_type)]|PM:[length(processing)]|PN:[length(powernets)]|AN:[length(ainets)]"
@@ -202,15 +190,6 @@ SUBSYSTEM_DEF(machines)
 			var/datum/powernet/NewPN = new()
 			NewPN.add_cable(PC)
 			propagate_network(PC,PC.powernet)
-
-/datum/controller/subsystem/machines/proc/setup_template_ainets(list/cables)
-	var/obj/structure/ethernet_cable/ethernet_cable
-	for(var/A in 1 to cables.len)
-		ethernet_cable = cables[A]
-		if(!ethernet_cable.network)
-			var/datum/ai_network/new_ai_network = new()
-			new_ai_network.add_cable(ethernet_cable)
-			propagate_ai_network(ethernet_cable, ethernet_cable.network)
 
 /datum/controller/subsystem/machines/Recover()
 	if(islist(SSmachines.processing))

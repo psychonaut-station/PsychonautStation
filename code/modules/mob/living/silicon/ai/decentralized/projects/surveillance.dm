@@ -12,19 +12,15 @@
 	if(!.)
 		return .
 	ai.canCameraMemoryTrack = TRUE
-	if(!(/mob/living/silicon/ai/proc/choose_camera_target in ai.verbs))
-		add_verb(ai, /mob/living/silicon/ai/proc/choose_camera_target)
+	ASSIGN_GAME_VERB(ai, /mob/living/silicon/ai, choose_camera_target)
 
 /datum/ai_project/camera_tracker/stop()
 	ai.canCameraMemoryTrack = FALSE
 	ai.cameraMemoryTarget = null
-	remove_verb(ai, /mob/living/silicon/ai/proc/choose_camera_target)
+	UNASSIGN_GAME_VERB(ai, /mob/living/silicon/ai, choose_camera_target)
 	return ..()
 
-/mob/living/silicon/ai/proc/choose_camera_target()
-	set name = "Choose Camera Memory Target"
-	set category = "AI Commands"
-	set desc = "Select a target name to be notified about when they become camera-visible."
+GAME_VERB_PROC_DESC(/mob/living/silicon/ai, choose_camera_target, "Choose Camera Memory Target", "Select a target name to be notified about when they become camera-visible.", "AI Commands")
 
 	var/target_name = stripped_input(src, "Enter the target name. Leave blank to cancel tracking.", "Camera Memory Tracker", "", MAX_NAME_LEN)
 	if(isnull(target_name))

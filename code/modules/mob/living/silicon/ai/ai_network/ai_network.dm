@@ -1,9 +1,7 @@
 /datum/ai_network
-	/// All ethernet cables in this contiguous network.
-	var/list/cables = list()
 	/// All AI machines directly attached to this network.
 	var/list/nodes = list()
-	/// Placeholder for hosted AIs once the higher-level Yog mechanics are ported.
+	/// Hosted AIs currently assigned to this network.
 	var/list/ai_list = list()
 	/// Data cores currently reviving volatile neural backups.
 	var/list/reviving_ais = list()
@@ -66,10 +64,6 @@
 			networking_machine.partner = null
 			networking_machine.rotation_to_partner = 0
 
-	for(var/obj/structure/ethernet_cable/cable as anything in cables)
-		cable.network = null
-	cables.Cut()
-
 	for(var/obj/machinery/ai/machine as anything in nodes)
 		machine.network = null
 		if(machine.linked_network == src)
@@ -98,22 +92,7 @@
 	return ..()
 
 /datum/ai_network/proc/is_empty()
-	return !length(cables) && !length(nodes)
-
-/datum/ai_network/proc/remove_cable(obj/structure/ethernet_cable/cable)
-	cables -= cable
-	cable.network = null
-	if(is_empty())
-		qdel(src)
-
-/datum/ai_network/proc/add_cable(obj/structure/ethernet_cable/cable)
-	if(cable.network)
-		if(cable.network == src)
-			return
-		cable.network.remove_cable(cable)
-
-	cable.network = src
-	cables |= cable
+	return !length(nodes)
 
 /datum/ai_network/proc/remove_machine(obj/machinery/ai/machine)
 	nodes -= machine
@@ -154,7 +133,7 @@
 /datum/ai_network/proc/process_local_activities(seconds_per_tick)
 	if(!resources)
 		return
-	if(!length(cables) && !length(nodes) && !length(ai_list))
+	if(!length(nodes) && !length(ai_list))
 		qdel(src)
 		return
 
@@ -340,90 +319,11 @@
 /datum/ai_network/proc/total_cpu()
 	. = 0
 	for(var/obj/machinery/ai/server_cabinet/cabinet in nodes)
-		// Yog parity: network capacity is based on installed hardware totals on linked cabinets.
-		// Runtime availability (power/heat/offline) is handled by machine logic, not by hiding
-		// capacity from dashboard accounting here.
+		// Network capacity is based on installed hardware totals on linked cabinets;
+		// runtime availability (power/heat/offline) is handled by machine logic.
 		. += cabinet.total_cpu
 
 /datum/ai_network/proc/total_ram()
 	. = 0
 	for(var/obj/machinery/ai/server_cabinet/cabinet in nodes)
 		. += cabinet.total_ram
-
-/proc/merge_ainets(datum/ai_network/net1, datum/ai_network/net2)
-	if(!net1 || !net2 || net1 == net2)
-		return net1 || net2
-
-	if(length(net1.cables) < length(net2.cables))
-		var/datum/ai_network/temp = net1
-		net1 = net2
-		net2 = temp
-
-	for(var/obj/structure/ethernet_cable/cable as anything in net2.cables)
-		net1.add_cable(cable)
-
-	for(var/obj/machinery/ai/node as anything in net2.nodes)
-		if(!node.connect_to_ai_network())
-			node.disconnect_from_ai_network()
-
-	net1.ai_list += net2.ai_list
-	if(net2.custom_name && !net1.custom_name)
-		net1.custom_name = net2.custom_name
-	net1.temp_limit = max(net1.temp_limit, net2.temp_limit)
-	if(!net1.cached_subcontroller || QDELETED(net1.cached_subcontroller) || !net1.cached_subcontroller.on)
-		net1.cached_subcontroller = net2.cached_subcontroller
-	if(net1.resources && net2.resources && net1.resources != net2.resources)
-		net1.resources.add_resource(net2.resources)
-	else
-		net1.update_resources()
-
-	return net1
-
-/// Replaces an old AI network by traversing outward from a starting cable or AI machine.
-/proc/propagate_ai_network(obj/source, datum/ai_network/network)
-	var/list/worklist = list(source)
-	var/list/found_machines = list()
-	var/index = 1
-
-	while(index <= length(worklist))
-		var/obj/current = worklist[index]
-		index++
-
-		if(istype(current, /obj/structure/ethernet_cable))
-			var/obj/structure/ethernet_cable/cable = current
-			if(cable.network != network)
-				network.add_cable(cable)
-			worklist |= cable.get_connections()
-			continue
-
-		if(current.anchored && istype(current, /obj/machinery/ai))
-			found_machines |= current
-
-	for(var/obj/machinery/ai/machine as anything in found_machines)
-		if(!machine.connect_to_ai_network())
-			machine.disconnect_from_ai_network()
-
-/// Returns adjacent ethernet cables and attached AI machines matching the requested direction.
-/proc/ai_list(turf/source_turf, atom/source, direction, unmarked = FALSE, cable_only = FALSE)
-	. = list()
-
-	for(var/atom/movable/thing as anything in source_turf)
-		if(thing == source)
-			continue
-
-		if(!cable_only && istype(thing, /obj/machinery/ai))
-			var/obj/machinery/ai/machine = thing
-			if((!unmarked || !machine.network) && direction == 0)
-				. += machine
-			continue
-
-		if(!istype(thing, /obj/structure/ethernet_cable))
-			continue
-
-		var/obj/structure/ethernet_cable/cable = thing
-		if(direction == 0)
-			if(!unmarked || !cable.network)
-				. += cable
-			continue
-		if((!unmarked || !cable.network) && (cable.d1 == direction || cable.d2 == direction))
-			. += cable

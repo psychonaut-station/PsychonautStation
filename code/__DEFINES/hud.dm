@@ -326,7 +326,7 @@
 #define ui_alienplasmadisplay_human "EAST,CENTER-5:8"
 
 //AI
-// Yog parity AI HUD layout
+// Decentralized AI HUD layout
 #define ui_ai_core "CENTER-6:-32,SOUTH:6"
 #define ui_ai_dashboard "CENTER-7,SOUTH+1:6"
 #define ui_ai_camera_list "CENTER-5:-32,SOUTH:6"

@@ -4,7 +4,7 @@
 GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 
 /mob/living/silicon/ai
-	/// Current Yog-style hardware network hosting this AI.
+	/// Current decentralized hardware network hosting this AI.
 	var/datum/ai_network/ai_network
 	/// Used by the decentralized relocation flow.
 	var/is_dying = FALSE
@@ -442,10 +442,7 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 	for(var/datum/ai_project/project as anything in completed_projects)
 		project.switch_network(old_net, new_net)
 
-/mob/living/silicon/ai/verb/toggle_download()
-	set category = "AI Commands"
-	set name = "Toggle Download"
-	set desc = "Allow or disallow carbon lifeforms downloading you from an AI control console."
+GAME_VERB_DESC(/mob/living/silicon/ai, toggle_download, "Toggle Download", "Allow or disallow carbon lifeforms downloading you from an AI control console.", "AI Commands")
 
 	if(incapacitated)
 		return
@@ -641,66 +638,10 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 	if(subcontroller_turf && !subcontroller)
 		return FALSE
 
-	var/dir_to_cabinet = get_dir(core_turf, cabinet_turf)
-	var/dir_to_core = turn(dir_to_cabinet, 180)
-	var/dir_to_subcontroller = subcontroller ? get_dir(core_turf, subcontroller_turf) : null
-	var/dir_to_core_from_subcontroller = dir_to_subcontroller ? turn(dir_to_subcontroller, 180) : null
-
-	var/obj/structure/ethernet_cable/core_cable = core_turf.get_ai_cable_node()
-	if(!core_cable)
-		return FALSE
-	core_cable.d1 = 0
-	core_cable.d2 = dir_to_cabinet
-	core_cable.update_icon()
-
-	var/obj/structure/ethernet_cable/core_subcontroller_cable
-	if(dir_to_subcontroller)
-		for(var/obj/structure/ethernet_cable/existing_cable in core_turf)
-			if(existing_cable == core_cable)
-				continue
-			if(existing_cable.d1 == 0 && existing_cable.d2 == dir_to_subcontroller)
-				core_subcontroller_cable = existing_cable
-				break
-		if(!core_subcontroller_cable)
-			return FALSE
-		core_subcontroller_cable.d1 = 0
-		core_subcontroller_cable.d2 = dir_to_subcontroller
-		core_subcontroller_cable.update_icon()
-
-	var/obj/structure/ethernet_cable/cabinet_cable = cabinet_turf.get_ai_cable_node()
-	if(!cabinet_cable)
-		return FALSE
-	cabinet_cable.d1 = 0
-	cabinet_cable.d2 = dir_to_core
-	cabinet_cable.update_icon()
-
-	var/obj/structure/ethernet_cable/subcontroller_cable
-	if(subcontroller)
-		subcontroller_cable = subcontroller_turf.get_ai_cable_node()
-		if(!subcontroller_cable)
-			return FALSE
-		subcontroller_cable.d1 = 0
-		subcontroller_cable.d2 = dir_to_core_from_subcontroller
-		subcontroller_cable.update_icon()
-
-	var/datum/ai_network/network = core_cable.network || core_subcontroller_cable?.network || cabinet_cable.network || subcontroller_cable?.network || new()
-	network.add_cable(core_cable)
-	if(core_subcontroller_cable)
-		network.add_cable(core_subcontroller_cable)
-	network.add_cable(cabinet_cable)
-	if(subcontroller_cable)
-		network.add_cable(subcontroller_cable)
-	core_cable.mergeConnectedNetworks(core_cable.d2)
-	core_cable.mergeConnectedNetworksOnTurf()
-	core_subcontroller_cable?.mergeConnectedNetworks(core_subcontroller_cable.d2)
-	core_subcontroller_cable?.mergeConnectedNetworksOnTurf()
-	cabinet_cable.mergeConnectedNetworks(cabinet_cable.d2)
-	subcontroller_cable?.mergeConnectedNetworks(subcontroller_cable.d2)
-	cabinet_cable.mergeConnectedNetworksOnTurf()
-	subcontroller_cable?.mergeConnectedNetworksOnTurf()
-	core.connect_to_ai_network()
-	cabinet.connect_to_ai_network()
-	subcontroller?.connect_to_ai_network()
+	var/datum/ai_network/network = core.network || cabinet.network || subcontroller?.network || new()
+	core.link_to_ai_network(network)
+	cabinet.link_to_ai_network(network)
+	subcontroller?.link_to_ai_network(network)
 	network.update_resources()
 
 	return core.valid_data_core()

@@ -6028,7 +6028,6 @@
 #include "code\modules\mob\living\silicon\ai\vox_sounds.dm"
 #include "code\modules\mob\living\silicon\ai\ai_actions\remote_power.dm"
 #include "code\modules\mob\living\silicon\ai\ai_network\ai_network.dm"
-#include "code\modules\mob\living\silicon\ai\ai_network\ethernet_cable.dm"
 #include "code\modules\mob\living\silicon\ai\ai_network\master_subcontroller.dm"
 #include "code\modules\mob\living\silicon\ai\ai_network\networking_machines.dm"
 #include "code\modules\mob\living\silicon\ai\ai_network\shared_resources.dm"

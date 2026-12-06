@@ -168,7 +168,7 @@
 	},
 /obj/item/aicard,
 /obj/item/pai_card,
-/obj/item/circuitboard/aicore,
+/obj/item/circuitboard/machine/ai_data_core,
 /obj/machinery/keycard_auth/wall_mounted/directional/north{
 	pixel_x = -5
 	},

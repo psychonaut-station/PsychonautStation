@@ -26,7 +26,6 @@
 	description = "Exploration of AI systems, more intelligent than the entire crew put together."
 	prerequisite_nodes = list(/datum/techweb_node/robotics)
 	unlocked_designs = list(
-		/datum/design/board/aicore,
 		/datum/design/board/aifixer,
 		/datum/design/board/ai_core_display,
 		/datum/design/board/ai_data_core,
@@ -64,7 +63,7 @@
 	. = ..()
 	if(HAS_TRAIT(SSstation, STATION_TRAIT_HUMAN_AI))
 		unlocked_designs -= list(
-			/datum/design/board/aicore,
+			/datum/design/board/ai_data_core,
 			/datum/design/board/aifixer,
 			/datum/design/boris_ai_controller,
 			/datum/design/intellicard,

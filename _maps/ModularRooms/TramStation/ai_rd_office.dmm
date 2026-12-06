@@ -139,7 +139,7 @@
 /obj/structure/table,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/item/aicard,
-/obj/item/circuitboard/aicore,
+/obj/item/circuitboard/machine/ai_data_core,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},

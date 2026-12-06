@@ -169,15 +169,8 @@
 	return NONE
 
 /obj/structure/ai_core/proc/install_board(mob/living/user, obj/item/circuitboard/aicore/circuit)
-	if(state != CORE_STATE_EMPTY)
-		return FALSE
-	if(!user.transferItemToLoc(circuit, src))
-		return FALSE
-
-	playsound(src, 'sound/items/deconstruct.ogg', 50, TRUE)
-	src.circuit = circuit
-	UPDATE_STATE(CORE_STATE_CIRCUIT)
-	return TRUE
+	to_chat(user, span_warning("Legacy AI core frames are obsolete. Construct an AI Data Core machine instead and upload a brain through an AI Network Interface console."))
+	return FALSE
 
 /obj/structure/ai_core/proc/add_cabling(mob/living/user, obj/item/stack/cable_coil/cable)
 	if(state != CORE_STATE_SCREWED)
@@ -195,33 +188,8 @@
 	return TRUE
 
 /obj/structure/ai_core/proc/install_mmi(mob/living/user, obj/item/brain_processor/mmi)
-	if(state != CORE_STATE_CABLED)
-		return FALSE
-
-	if(!mmi.brain_check(user))
-		var/wants_install = (tgui_alert(user, "This [AI_CORE_BRAIN(mmi)] is inactive, would you like to make an inactive AI?", "Installing AI [AI_CORE_BRAIN(mmi)]", list("Yes", "No")) == "Yes")
-		if(!wants_install)
-			return FALSE
-		if(QDELETED(src) || QDELETED(user) || QDELETED(mmi) || !user.is_holding(mmi) || !Adjacent(user))
-			return FALSE
-		if(mmi.brainmob && HAS_TRAIT(mmi.brainmob, TRAIT_SUICIDED))
-			balloon_alert(user, "[AI_CORE_BRAIN(mmi)] is useless!")
-			return FALSE
-	else
-		var/mob/living/brain/mmi_brainmob = mmi.brainmob
-		if(!CONFIG_GET(flag/allow_ai) || (mmi_brainmob && is_banned_from(mmi_brainmob.ckey, JOB_AI)))
-			if(!QDELETED(src) && !QDELETED(user) && !QDELETED(mmi) && user.is_holding(mmi) && Adjacent(user))
-				balloon_alert(user, "[mmi] won't fit!")
-			return FALSE
-
-	if(state != CORE_STATE_CABLED)
-		return FALSE
-	if(!user.transferItemToLoc(mmi, src))
-		return FALSE
-
-	core_mmi = mmi
-	UPDATE_STATE(CORE_STATE_CABLED)
-	return TRUE
+	to_chat(user, span_warning("Legacy AI core frames cannot host decentralized AIs. Build an AI Data Core machine and upload [mmi] via an AI Network Interface console."))
+	return FALSE
 
 /obj/structure/ai_core/proc/install_glass(mob/living/user, obj/item/stack/sheet/rglass/glass)
 	if(state != CORE_STATE_CABLED)

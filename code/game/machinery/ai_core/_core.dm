@@ -238,7 +238,12 @@ That prevents a few funky behaviors.
 
 /obj/item/circuitboard/aicore/Initialize(mapload)
 	. = ..()
-	if(mapload && HAS_TRAIT(SSstation, STATION_TRAIT_HUMAN_AI))
-		return INITIALIZE_HINT_QDEL
+	if(!mapload)
+		return
+	if(!HAS_TRAIT(SSstation, STATION_TRAIT_HUMAN_AI) && !istype(loc, /obj/structure/ai_core))
+		var/obj/item/circuitboard/machine/ai_data_core/replacement = new(loc)
+		replacement.pixel_x = pixel_x
+		replacement.pixel_y = pixel_y
+	return INITIALIZE_HINT_QDEL
 
 #undef AI_CORE_BRAIN

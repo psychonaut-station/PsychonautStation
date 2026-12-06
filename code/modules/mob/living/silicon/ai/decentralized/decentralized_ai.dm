@@ -222,7 +222,7 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 
 /mob/living/silicon/ai/forceMove(atom/destination)
 	if(!QDELETED(src) && stat != DEAD && !is_dying && !dead_ai_backup_created)
-		if(istype(destination, /obj/machinery/ai/data_core) || istype(destination, /obj/item/aicard) || istype(destination, /obj/item/dead_ai) || istype(destination, /obj/machinery/power/apc) || istype(destination, /obj/vehicle/sealed/mecha))
+		if(istype(destination, /obj/machinery/ai/data_core) || istype(destination, /obj/item/aicard) || istype(destination, /obj/item/brain_processor/positronic/ai_backup) || istype(destination, /obj/machinery/power/apc) || istype(destination, /obj/vehicle/sealed/mecha))
 			return ..()
 
 		var/turf/target_turf = get_turf(destination)
@@ -395,7 +395,7 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 		adjust_oxy_loss(200)
 		death()
 
-	new /obj/item/dead_ai(safe_drop, src)
+	new /obj/item/brain_processor/positronic/ai_backup(safe_drop, src)
 	queue_dead_ai_ghostize()
 	if(deconstruct_host && failed_core && !QDELING(failed_core))
 		failed_core.deconstruct(FALSE)
@@ -411,8 +411,8 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 	dead_ai_ghostize_pending = FALSE
 	if(QDELETED(src) || stat != DEAD || !key)
 		return
-	// Keep can_reenter_corpse TRUE while the volatile neural core is still intact so the player can return on reconstruction.
-	// expire_volatile_core() revokes re-entry if the volatile core expires before revival.
+	// Keep can_reenter_corpse TRUE while the positronic brain backup is still intact so the player can return on reconstruction.
+	// expire_volatile_core() revokes re-entry if the backup expires before revival.
 	ghostize(TRUE)
 
 /mob/living/silicon/ai/proc/finish_reconstruction_reactivation()
@@ -646,14 +646,8 @@ GAME_VERB_DESC(/mob/living/silicon/ai, toggle_download, "Toggle Download", "Allo
 
 	return core.valid_data_core()
 
-/obj/item/dead_ai
-	name = "volatile neural core"
-	desc = "As an emergency precaution any advanced neural networks will save onto this device upon destruction of the host server. The storage medium is volatile and for that reason expires rapidly."
-	icon = 'icons/psychonaut/obj/dead_ai.dmi'
-	icon_state = "blackcube"
-	lefthand_file = 'icons/mob/inhands/items_lefthand.dmi'
-	righthand_file = 'icons/mob/inhands/items_righthand.dmi'
-	w_class = WEIGHT_CLASS_NORMAL
+/obj/item/brain_processor/positronic/ai_backup
+	name = "positronic brain"
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	var/mob/living/silicon/ai/stored_ai
 	var/living_ticks = AI_BLACKBOX_LIFETIME
@@ -661,16 +655,34 @@ GAME_VERB_DESC(/mob/living/silicon/ai, toggle_download, "Toggle Download", "Allo
 	var/warned_half_charge = FALSE
 	var/blocks_ai_hardware_bootstrap = FALSE
 
-/obj/item/dead_ai/Initialize(mapload, mob/living/silicon/ai/ai_mob)
-	. = ..()
+/obj/item/brain_processor/positronic/ai_backup/Initialize(mapload, mob/living/silicon/ai/ai_mob)
+	. = ..(mapload, autoping = FALSE)
 	if(ai_mob)
 		START_PROCESSING(SSobj, src)
-		name = "[initial(name)] - [ai_mob]"
+		name = "positronic brain ([ai_mob])"
 		stored_ai = ai_mob
 		blocks_ai_hardware_bootstrap = TRUE
 		stored_ai.forceMove(src)
+		update_appearance(UPDATE_ICON)
 
-/obj/item/dead_ai/process(seconds_per_tick)
+/obj/item/brain_processor/positronic/ai_backup/is_occupied()
+	if(stored_ai)
+		return TRUE
+	return ..()
+
+/obj/item/brain_processor/positronic/ai_backup/update_icon_state()
+	. = ..()
+	if(stored_ai)
+		icon_state = "[base_icon_state]-occupied"
+
+/obj/item/brain_processor/positronic/ai_backup/attack_self(mob/user)
+	if(stored_ai)
+		balloon_alert(user, "holds ai backup")
+		to_chat(user, span_warning("[src] holds an AI neural backup. Insert it into an active AI data core and allocate Revival compute to restore it."))
+		return TRUE
+	return ..()
+
+/obj/item/brain_processor/positronic/ai_backup/process(seconds_per_tick)
 	if(!stored_ai)
 		STOP_PROCESSING(SSobj, src)
 		return PROCESS_KILL
@@ -680,22 +692,35 @@ GAME_VERB_DESC(/mob/living/silicon/ai, toggle_download, "Toggle Download", "Allo
 		warned_half_charge = TRUE
 		visible_message(span_danger("[src] emits a warning tone as its internal buffer drops below 50% integrity."))
 	if(living_ticks <= 0)
-		visible_message(span_danger("[src] expires, erasing the unstable neural image stored inside."))
+		visible_message(span_danger("[src] expires, erasing the unstable AI neural image stored inside."))
 		stored_ai?.expire_volatile_core()
-		qdel(src)
+		QDEL_NULL(stored_ai)
+		if(blocks_ai_hardware_bootstrap)
+			GLOB.ai_hardware_bootstrap_blockers = max(0, GLOB.ai_hardware_bootstrap_blockers - 1)
+			blocks_ai_hardware_bootstrap = FALSE
+		name = initial(name)
+		update_appearance(UPDATE_ICON)
+		STOP_PROCESSING(SSobj, src)
 		return PROCESS_KILL
 
-/obj/item/dead_ai/examine(mob/user)
+/obj/item/brain_processor/positronic/ai_backup/examine(mob/user)
 	. = ..()
+	if(!stored_ai)
+		return
 	var/remaining_time = (living_ticks / AI_BLACKBOX_LIFETIME) * 100
-	. += span_notice("Insert this into a functioning AI data core, then allocate CPU to network revival.")
-	. += span_notice("Integrity remaining: <b>[round(remaining_time, 0.1)]%</b>.")
+	. += span_notice("Insert this positronic brain into a functioning AI data core, then allocate CPU to network revival.")
+	. += span_notice("Backup integrity remaining: <b>[round(remaining_time, 0.1)]%</b>.")
 	. += span_notice("Restoration progress: <b>[round(processing_progress, 0.1)]</b> / <b>[AI_BLACKBOX_PROCESSING_REQUIREMENT]</b>.")
 
-/obj/item/dead_ai/attack_ghost(mob/dead/observer/user)
+/obj/item/brain_processor/positronic/ai_backup/attack_ghost(mob/dead/observer/user)
+	if(stored_ai)
+		if(user?.mind && stored_ai.mind && user.mind == stored_ai.mind)
+			var/remaining_time = round((living_ticks / AI_BLACKBOX_LIFETIME) * 100, 0.1)
+			to_chat(user, span_notice("Your positronic brain backup is at <b>[remaining_time]%</b> integrity. Insert it into an active AI data core and allocate Revival compute to restore you."))
+		return
 	return ..()
 
-/obj/item/dead_ai/Destroy()
+/obj/item/brain_processor/positronic/ai_backup/Destroy()
 	STOP_PROCESSING(SSobj, src)
 	if(blocks_ai_hardware_bootstrap)
 		GLOB.ai_hardware_bootstrap_blockers = max(0, GLOB.ai_hardware_bootstrap_blockers - 1)

@@ -39,7 +39,7 @@
 
 /obj/machinery/computer/ai_server_console/network_interface
 	name = "\improper AI network interface console"
-	desc = "Used for allocating local AI network compute and restoring volatile neural cores."
+	desc = "Used for allocating local AI network compute and restoring positronic brain AI backups."
 
 /obj/machinery/computer/ai_server_console/network_interface/Initialize(mapload)
 	. = ..()
@@ -124,7 +124,7 @@
 		if("enable_revival")
 			var/list/revival_networks = get_reviving_ainets(connected_networks)
 			if(!length(revival_networks))
-				to_chat(usr, span_warning("No volatile neural cores are inserted into connected AI data cores."))
+				to_chat(usr, span_warning("No AI backup positronic brains are inserted into connected AI data cores."))
 				return TRUE
 
 			var/current_revival_network_cpu = 0

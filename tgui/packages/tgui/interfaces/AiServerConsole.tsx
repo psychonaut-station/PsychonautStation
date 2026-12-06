@@ -95,10 +95,10 @@ export const AiServerConsole = () => {
             </LabeledList>
           )}
         </Section>
-        <Section title="Volatile Neural Core Recovery">
+        <Section title="Positronic Brain AI Recovery">
           {!revivalJobs.length && (
             <NoticeBox>
-              No volatile neural cores are inserted into connected AI data
+              No AI backup positronic brains are inserted into connected AI data
               cores.
             </NoticeBox>
           )}

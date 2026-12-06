@@ -19,7 +19,7 @@
 	var/obj/ai_smoke/smoke
 	var/party_generation = 0
 	var/party_active = FALSE
-	var/obj/item/dead_ai/dead_ai_blackbox
+	var/obj/item/brain_processor/positronic/ai_backup/dead_ai_blackbox
 	var/goon_core_enabled = FALSE
 	var/goon_core_skin = "default"
 	var/goon_background_state = "ai_blue"
@@ -239,7 +239,7 @@
 		return TRUE
 	if(can_ghost_reenter_ai(user, dead_ai_blackbox?.stored_ai))
 		var/reconstruction_progress = round(dead_ai_blackbox.processing_progress, 0.1)
-		to_chat(user, span_notice("Your volatile neural core is loaded in [src], but reconstruction is not complete yet. Use a connected AI server overview console or AI network interface console to prioritize revival compute."))
+		to_chat(user, span_notice("Your positronic brain backup is loaded in [src], but reconstruction is not complete yet. Use a connected AI server overview console or AI network interface console to prioritize revival compute."))
 		to_chat(user, span_notice("Reconstruction progress: <b>[reconstruction_progress]</b> / <b>[AI_BLACKBOX_PROCESSING_REQUIREMENT]</b>."))
 		return TRUE
 	return ..()
@@ -268,20 +268,27 @@
 			ai_mob.create_dead_ai_backup(drop_location(), FALSE)
 
 /obj/machinery/ai/data_core/attackby(obj/item/item, mob/living/user, params)
-	if(istype(item, /obj/item/dead_ai))
+	if(istype(item, /obj/item/brain_processor/positronic/ai_backup))
+		var/obj/item/brain_processor/positronic/ai_backup/blackbox = item
+		if(!blackbox.stored_ai)
+			to_chat(user, span_warning("[blackbox] no longer contains a recoverable AI backup."))
+			return TRUE
 		if(dead_ai_blackbox)
-			to_chat(user, span_warning("There is already a volatile neural core inserted."))
+			to_chat(user, span_warning("There is already a positronic brain backup inserted."))
 			return TRUE
 		if(!can_transfer_ai())
 			to_chat(user, span_warning("[src] is currently unable to host an AI backup."))
 			return TRUE
-		var/obj/item/dead_ai/blackbox = item
 		dead_ai_blackbox = blackbox
 		blackbox.forceMove(src)
 		network?.reviving_ais |= src
 		network?.rebuild_remote()
 		network?.update_resources()
 		to_chat(user, span_notice("You slot [blackbox] into [src]."))
+		return TRUE
+
+	if(istype(item, /obj/item/brain_processor/positronic))
+		to_chat(user, span_warning("[item] does not contain a recoverable AI backup. Use an AI Network Interface console to upload a living positronic brain as a new AI."))
 		return TRUE
 
 	return ..()

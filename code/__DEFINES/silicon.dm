@@ -63,7 +63,7 @@ GLOBAL_LIST_INIT(ainet_activity_tagline, list(
 GLOBAL_LIST_INIT(ainet_activity_description, list(
 	AI_CRYPTO = "Spare cluster compute is diverted into NTCoin mining and automatically deposited into the Cargo Budget.",
 	AI_RESEARCH = "Allocates spare cluster compute to standard station science research, separate from the AI's own dashboard research queue.",
-	AI_REVIVAL = "When a volatile neural core is inserted into an active AI data core, this project feeds compute into reconstructing the stored AI.",
+	AI_REVIVAL = "When an AI backup positronic brain is inserted into an active AI data core, this project feeds compute into reconstructing the stored AI.",
 ))
 
 GLOBAL_LIST_INIT(ai_project_categories, list(

@@ -1,7 +1,7 @@
 /mob/living/silicon/ai/death(gibbed, drop_mmi = TRUE)
 	if(stat == DEAD)
 		return
-	if(!dead_ai_backup_created && !istype(loc, /obj/item/dead_ai) && !istype(loc, /obj/item/aicard))
+	if(!dead_ai_backup_created && !istype(loc, /obj/item/brain_processor/positronic/ai_backup) && !istype(loc, /obj/item/aicard))
 		create_dead_ai_backup(drop_location())
 		return TRUE
 

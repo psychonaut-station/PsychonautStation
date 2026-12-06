@@ -3,7 +3,7 @@
 	var/list/nodes = list()
 	/// Hosted AIs currently assigned to this network.
 	var/list/ai_list = list()
-	/// Data cores currently reviving volatile neural backups.
+	/// Data cores currently reviving positronic brain AI backups.
 	var/list/reviving_ais = list()
 	/// Local cluster tasks that can consume CPU from this network itself.
 	var/list/local_cpu_usage = list()

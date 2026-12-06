@@ -60,7 +60,7 @@
 			if(!occupier)
 				return FALSE
 			if(occupier.stat == DEAD)
-				to_chat(usr, span_warning("Offline AI cores cannot be revived via this terminal. Use a volatile neural core in an active AI Data Core with revival compute allocated."))
+				to_chat(usr, span_warning("Offline AI cores cannot be revived via this terminal. Insert the AI's positronic brain backup into an active AI Data Core with revival compute allocated."))
 				return FALSE
 			if(occupier.health < 100)
 				to_chat(usr, span_notice("Integrity repair in progress. This will take several minutes."))

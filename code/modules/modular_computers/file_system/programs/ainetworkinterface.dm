@@ -88,7 +88,7 @@
 	data["current_ai_ref"] = isAI(user) ? REF(user) : null
 	data["human_only"] = net.resources?.human_lock || FALSE
 	data["network_name"] = net.custom_name || net.label || "Unnamed AI Network"
-	data["connection_type"] = ismachinery(computer?.physical) ? "wired connection" : "local wire shunt"
+	data["connection_type"] = ismachinery(computer?.physical) ? "wireless uplink" : "local wireless uplink"
 	data["can_upload"] = !!net.find_data_core()
 
 	data["total_cpu"] = net.resources?.total_cpu() || 0
@@ -281,6 +281,11 @@
 			if(!mmi)
 				to_chat(user, span_warning("You need to be holding an MMI/Posibrain."))
 				return TRUE
+			if(istype(mmi, /obj/item/brain_processor/positronic/ai_backup))
+				var/obj/item/brain_processor/positronic/ai_backup/backup = mmi
+				if(backup.stored_ai)
+					to_chat(user, span_warning("[backup] holds an AI neural backup. Insert it directly into an active AI data core and allocate Revival compute."))
+					return TRUE
 			if(!mmi.brainmob?.mind || mmi.suicided())
 				to_chat(user, span_warning("[mmi] does not contain an active intelligence."))
 				return TRUE

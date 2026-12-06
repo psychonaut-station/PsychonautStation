@@ -148,7 +148,7 @@
 		if((target == split_network) || (target in network_ais))
 			network_cpu_assign[target] = cpu_assigned[target]
 			split_network_cpu += cpu_assigned[target]
-			cpu_assigned[target] = 0
+			cpu_assigned -= target
 
 	var/total_usage = total_cpu_assigned()
 	if(split_network_cpu)
@@ -166,7 +166,7 @@
 	for(var/target in ram_assigned.Copy())
 		if((target == split_network) || (target in network_ais))
 			network_ram_assign[target] = ram_assigned[target]
-			ram_assigned[target] = 0
+			ram_assigned -= target
 
 	networks -= split_network
 	update_resources()
@@ -211,8 +211,8 @@
 	if(!istype(target, /datum/ai_network) && !isAI(target))
 		stack_trace("Attempted to clear_ai_resources with non-AI/network target! T: [target]")
 		return
-	cpu_assigned[target] = 0
-	ram_assigned[target] = 0
+	cpu_assigned -= target
+	ram_assigned -= target
 	update_allocations()
 
 /datum/ai_shared_resources/proc/update_allocations()

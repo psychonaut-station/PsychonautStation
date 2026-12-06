@@ -167,6 +167,7 @@
 
 /mob/living/silicon/ai/Destroy(force)
 	ai_network?.remove_ai(src)
+	ai_network = null
 	if(GLOB.station_primary_ai == src)
 		GLOB.station_primary_ai = null
 	GLOB.ai_list -= src
@@ -1082,6 +1083,7 @@ GAME_VERB_PROC_DESC(/mob/living/silicon/ai, set_automatic_say_channel, "Set Auto
 	if(!istype(loc, /obj/machinery/ai/data_core))
 		ensure_data_core_residency(TRUE)
 	ai_network?.remove_ai(src)
+	ai_network = null
 	ai_restore_power()//So the AI initially has power.
 	set_control_disabled(TRUE) //Can't control things remotely if you're stuck in a card!
 	radio_enabled = FALSE //No talking on the built-in radio for you either!

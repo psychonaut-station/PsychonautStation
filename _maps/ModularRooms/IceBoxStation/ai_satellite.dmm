@@ -597,12 +597,13 @@
 /turf/open/floor/plating,
 /area/station/ai/satellite/maintenance)
 "bB" = (
+/obj/machinery/ai/server_cabinet,
 /obj/machinery/camera/motion/directional/west{
 	c_tag = "MiniSat Core Hallway";
 	network = list("aicore")
 	},
 /obj/machinery/firealarm/directional/west,
-/turf/open/floor/circuit,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/hallway)
 "bC" = (
 /obj/structure/cable,
@@ -722,6 +723,44 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/service)
+"bS" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	dir = 5
+	},
+/obj/machinery/porta_turret/ai{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/blue/half{
+	dir = 8
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"bT" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{
+	dir = 4
+	},
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"bU" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{
+	dir = 8
+	},
+/obj/structure/cable/layer3,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"bV" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	dir = 9
+	},
+/obj/machinery/porta_turret/ai{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/blue/half{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
 
 (1,1,1) = {"
 bK
@@ -767,7 +806,7 @@ aa
 aa
 aQ
 aI
-an
+bS
 az
 au
 an
@@ -793,7 +832,7 @@ aX
 aU
 ad
 aJ
-ao
+bT
 aA
 av
 ao
@@ -897,7 +936,7 @@ bb
 aU
 ad
 aN
-ar
+bU
 aC
 aw
 ar
@@ -923,7 +962,7 @@ aa
 aa
 aQ
 aO
-as
+bV
 aD
 ax
 as

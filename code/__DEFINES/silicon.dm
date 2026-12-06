@@ -1,6 +1,6 @@
 /// Thermals for decentralized AI server hardware.
 #define AI_TEMPERATURE_MULTIPLIER 3.5
-#define AI_TEMP_LIMIT 333.15
+#define AI_TEMP_LIMIT 373.15
 
 #define AI_HEATSINK_CAPACITY 5000
 /// Thermal conduction factor per second between hardware heatsink and local turf air.

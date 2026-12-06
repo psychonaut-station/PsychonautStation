@@ -107,12 +107,12 @@ export const AiDashboard = () => {
             <LabeledControls.Item label="Uplink Temperature">
               <ProgressBar
                 ranges={{
-                  good: [-Infinity, 305],
-                  average: [305, 333],
-                  bad: [333, Infinity],
+                  good: [-Infinity, 333],
+                  average: [333, 373],
+                  bad: [373, Infinity],
                 }}
                 value={data.temperature || 0}
-                maxValue={360}
+                maxValue={400}
               >
                 {(data.temperature || 0).toFixed(1)}K
               </ProgressBar>

@@ -14,7 +14,7 @@
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
 "ae" = (
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "af" = (
 /turf/open/floor/circuit,
@@ -119,7 +119,7 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "au" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{
@@ -145,7 +145,7 @@
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
 	dir = 4
 	},
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "ax" = (
 /obj/item/radio/intercom/directional/north{
@@ -175,6 +175,7 @@
 /area/station/ai/satellite/chamber)
 "az" = (
 /obj/machinery/ai/data_core/primary,
+/obj/effect/landmark/atmospheric_sanity/ignore_area,
 /obj/item/radio/intercom/directional/west{
 	name = "Common Channel";
 	pixel_y = -8;
@@ -225,7 +226,7 @@
 	},
 /obj/structure/window/reinforced/spawner/directional/north,
 /obj/structure/window/reinforced/spawner/directional/west,
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "aD" = (
 /obj/machinery/power/apc/auto_name/directional/south,
@@ -236,7 +237,7 @@
 	id = "AI";
 	pixel_x = -10
 	},
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "aE" = (
 /obj/machinery/porta_turret/ai{
@@ -291,7 +292,7 @@
 /obj/structure/showcase/cyborg/old{
 	pixel_y = 20
 	},
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "aN" = (
 /obj/structure/showcase/cyborg/old{
@@ -301,7 +302,7 @@
 	network = list("aicore");
 	c_tag = "Secure - AI Core North"
 	},
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "aO" = (
 /obj/machinery/newscaster/directional/north,

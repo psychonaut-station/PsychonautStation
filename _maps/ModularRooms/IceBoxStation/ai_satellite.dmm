@@ -243,6 +243,7 @@
 	pixel_y = -8
 	},
 /obj/machinery/ai/data_core/primary,
+/obj/effect/landmark/atmospheric_sanity/ignore_area,
 /turf/open/floor/circuit,
 /area/station/ai/satellite/chamber)
 "aC" = (

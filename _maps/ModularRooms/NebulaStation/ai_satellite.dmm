@@ -294,6 +294,7 @@
 /area/station/ai/satellite/chamber)
 "aD" = (
 /obj/machinery/ai/data_core/primary,
+/obj/effect/landmark/atmospheric_sanity/ignore_area,
 /obj/item/radio/intercom/directional/north{
 	frequency = 1447;
 	freerange = 1;

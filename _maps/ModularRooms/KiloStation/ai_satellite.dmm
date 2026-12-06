@@ -70,6 +70,7 @@
 /area/station/ai/satellite/chamber)
 "ah" = (
 /obj/machinery/ai/data_core/primary,
+/obj/effect/landmark/atmospheric_sanity/ignore_area,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},

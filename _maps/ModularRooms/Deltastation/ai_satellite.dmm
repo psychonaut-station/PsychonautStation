@@ -66,7 +66,7 @@
 	listening = 0;
 	name = "Private Channel"
 	},
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "ak" = (
 /obj/machinery/light/small/directional/south,
@@ -74,7 +74,7 @@
 /turf/open/floor/glass/reinforced,
 /area/station/ai/satellite/chamber)
 "al" = (
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "am" = (
 /turf/open/floor/catwalk_floor/iron_dark,
@@ -92,7 +92,7 @@
 /area/station/ai/satellite/chamber)
 "ap" = (
 /obj/structure/cable/layer3,
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "aq" = (
 /obj/machinery/requests_console/directional/west{
@@ -104,7 +104,7 @@
 /area/station/ai/satellite/chamber)
 "ar" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "as" = (
 /obj/machinery/flasher/directional/north{
@@ -141,7 +141,7 @@
 /obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{
 	dir = 8
 	},
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "az" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
@@ -154,10 +154,11 @@
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
 	dir = 9
 	},
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "aB" = (
 /obj/machinery/ai/data_core/primary,
+/obj/effect/landmark/atmospheric_sanity/ignore_area,
 /obj/item/radio/intercom/directional/west{
 	freerange = 1;
 	listening = 0;
@@ -195,7 +196,7 @@
 	dir = 5
 	},
 /obj/structure/cable/layer3,
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "aD" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
@@ -209,7 +210,7 @@
 /obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{
 	dir = 4
 	},
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "aF" = (
 /obj/item/radio/intercom/directional/north{
@@ -228,7 +229,7 @@
 	listening = 0;
 	name = "Private Channel"
 	},
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "aG" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
@@ -317,7 +318,7 @@
 	listening = 0;
 	name = "Private Channel"
 	},
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "aQ" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
@@ -359,7 +360,7 @@
 /area/station/ai/satellite/chamber)
 "aV" = (
 /obj/machinery/status_display/evac/directional/west,
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "aW" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
@@ -430,12 +431,12 @@
 /area/station/ai/satellite/chamber)
 "bf" = (
 /obj/machinery/status_display/evac/directional/east,
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "bg" = (
 /obj/machinery/light/small/directional/north,
 /obj/machinery/status_display/ai/directional/north,
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "bh" = (
 /obj/structure/cable,
@@ -470,11 +471,11 @@
 /area/station/ai/satellite/chamber)
 "bm" = (
 /obj/machinery/status_display/ai/directional/north,
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "bn" = (
 /obj/machinery/porta_turret/ai,
-/turf/open/floor/circuit/green/mainframe,
+/turf/open/floor/circuit/green,
 /area/station/ai/satellite/chamber)
 "bo" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/junction/layer2,

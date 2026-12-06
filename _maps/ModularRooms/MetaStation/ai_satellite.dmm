@@ -292,6 +292,7 @@
 /area/station/ai/satellite/chamber)
 "aL" = (
 /obj/machinery/ai/data_core/primary,
+/obj/effect/landmark/atmospheric_sanity/ignore_area,
 /obj/item/radio/intercom/directional/west{
 	freerange = 1;
 	listening = 0;

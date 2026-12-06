@@ -238,9 +238,9 @@ That prevents a few funky behaviors.
 
 /obj/item/circuitboard/aicore/Initialize(mapload)
 	. = ..()
-	if(!mapload)
+	if(!mapload || istype(loc, /obj/structure/ai_core))
 		return
-	if(!HAS_TRAIT(SSstation, STATION_TRAIT_HUMAN_AI) && !istype(loc, /obj/structure/ai_core))
+	if(!HAS_TRAIT(SSstation, STATION_TRAIT_HUMAN_AI))
 		var/obj/item/circuitboard/machine/ai_data_core/replacement = new(loc)
 		replacement.pixel_x = pixel_x
 		replacement.pixel_y = pixel_y

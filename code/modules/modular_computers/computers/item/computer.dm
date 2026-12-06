@@ -1103,8 +1103,6 @@
 #define ALERT_RELEVANCY_PERTINENT 2/// * 2: Danger is around and the user is responsible for handling it.
 /obj/item/modular_computer/proc/get_security_level_relevancy()
 	switch(SSsecurity_level.get_current_level_as_number())
-		if(SEC_LEVEL_BLACK)
-			return ALERT_RELEVANCY_PERTINENT
 		if(SEC_LEVEL_DELTA)
 			return ALERT_RELEVANCY_PERTINENT
 		if(SEC_LEVEL_RED) // all-hands-on-deck situations, everyone is responsible for combatting a threat

@@ -20,10 +20,6 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 	var/secondary_ai_warning_sent = FALSE
 	/// Tracks whether Central Command has already been notified that the primary AI failed.
 	var/primary_ai_failure_announced = FALSE
-	/// Tracks whether an AI failure temporarily elevated the station to black alert.
-	var/primary_ai_black_alert_active = FALSE
-	/// Stores the station alert level from before the AI failure escalation.
-	var/primary_ai_previous_security_level
 
 /mob/living/silicon/ai/proc/register_station_ai_activation()
 	if(QDELETED(src) || stat == DEAD || is_dying || dead_ai_backup_created || is_centcom_level(z))
@@ -50,38 +46,11 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 	secondary_ai_warning_sent = TRUE
 	return TRUE
 
-/mob/living/silicon/ai/proc/engage_primary_ai_black_alert()
-	if(!station_primary_ai || GLOB.station_primary_ai != src || primary_ai_black_alert_active)
-		return FALSE
-
-	var/current_security_level = SSsecurity_level.get_current_level_as_number()
-	if(current_security_level >= SEC_LEVEL_BLACK)
-		return FALSE
-
-	primary_ai_previous_security_level = current_security_level
-	primary_ai_black_alert_active = TRUE
-	SSsecurity_level.set_level(SEC_LEVEL_BLACK, announce = FALSE)
-	return TRUE
-
-/mob/living/silicon/ai/proc/clear_primary_ai_black_alert()
-	if(!primary_ai_black_alert_active)
-		return FALSE
-
-	primary_ai_black_alert_active = FALSE
-	var/restore_level = primary_ai_previous_security_level
-	primary_ai_previous_security_level = null
-	if(isnull(restore_level) || SSsecurity_level.get_current_level_as_number() != SEC_LEVEL_BLACK)
-		return FALSE
-
-	SSsecurity_level.set_level(restore_level, announce = FALSE)
-	return TRUE
-
 /mob/living/silicon/ai/proc/announce_station_primary_ai_disabled()
 	if(!station_primary_ai || GLOB.station_primary_ai != src || primary_ai_failure_announced)
 		return FALSE
 
 	primary_ai_failure_announced = TRUE
-	engage_primary_ai_black_alert()
 	priority_announce(
 		text = "Telemetry confirms catastrophic failure of the station's primary AI core. Command and Engineering personnel are advised to secure the AI chamber and begin recovery if possible.",
 		title = "Central Command AI Oversight",
@@ -96,7 +65,6 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 		return FALSE
 
 	primary_ai_failure_announced = FALSE
-	clear_primary_ai_black_alert()
 	priority_announce(
 		text = "Telemetry from the station's primary AI has been restored. Standard silicon oversight protocols may resume.",
 		title = "Central Command AI Oversight",

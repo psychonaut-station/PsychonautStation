@@ -6,7 +6,7 @@
 /obj/machinery/firealarm/directional/west,
 /obj/machinery/airalarm/directional/south,
 /obj/effect/mapping_helpers/airalarm/tlv_no_checks,
-/obj/structure/hedge,
+/obj/machinery/rack_creator,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/rd)
 "ab" = (

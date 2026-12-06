@@ -80,7 +80,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/item/kirbyplants/random/dead/research_director,
+/obj/machinery/rack_creator,
 /turf/open/floor/circuit/off,
 /area/station/command/heads_quarters/rd)
 "ak" = (

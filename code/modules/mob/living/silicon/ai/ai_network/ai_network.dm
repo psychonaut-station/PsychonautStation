@@ -282,7 +282,7 @@
 
 /datum/ai_network/proc/update_resources()
 	resources?.update_resources()
-	for(var/obj/machinery/ai/data_core/core in nodes)
+	for(var/obj/machinery/ai/data_core/core in get_all_nodes())
 		if(!QDELETED(core))
 			core.update_appearance(UPDATE_ICON)
 

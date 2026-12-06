@@ -277,7 +277,13 @@
 			to_chat(user, span_warning("There is already a positronic brain backup inserted."))
 			return TRUE
 		if(!can_transfer_ai())
-			to_chat(user, span_warning("[src] is currently unable to host an AI backup."))
+			var/failure_reason = get_holder_status()
+			if(!failure_reason && network)
+				var/available_cpu = network.resources ? network.resources.total_cpu() : network.total_cpu()
+				var/available_ram = network.resources ? network.resources.total_ram() : network.total_ram()
+				if(available_cpu < AI_CORE_CPU_REQUIREMENT || available_ram < AI_CORE_RAM_REQUIREMENT)
+					failure_reason = "Insufficient networked compute ([available_cpu]/[AI_CORE_CPU_REQUIREMENT] THz CPU, [available_ram]/[AI_CORE_RAM_REQUIREMENT] TB RAM)"
+			to_chat(user, span_warning("[src] is currently unable to host an AI backup.[failure_reason ? " ([failure_reason])" : ""]"))
 			return TRUE
 		dead_ai_blackbox = blackbox
 		blackbox.forceMove(src)
@@ -294,9 +300,11 @@
 	return ..()
 
 /obj/machinery/ai/data_core/proc/valid_data_core()
-	if(valid_ticks > 0 && network && network.total_cpu() >= AI_CORE_CPU_REQUIREMENT && network.total_ram() >= AI_CORE_RAM_REQUIREMENT)
-		return TRUE
-	return FALSE
+	if(valid_ticks <= 0 || !network)
+		return FALSE
+	var/available_cpu = network.resources ? network.resources.total_cpu() : network.total_cpu()
+	var/available_ram = network.resources ? network.resources.total_ram() : network.total_ram()
+	return available_cpu >= AI_CORE_CPU_REQUIREMENT && available_ram >= AI_CORE_RAM_REQUIREMENT
 
 /obj/machinery/ai/data_core/proc/can_transfer_ai()
 	if(machine_stat & (BROKEN | EMPED) || !has_power())

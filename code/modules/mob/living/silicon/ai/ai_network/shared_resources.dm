@@ -82,6 +82,10 @@
 		cpu_sources[network] += network.total_cpu()
 	prune_invalid_allocations()
 	update_allocations()
+	for(var/datum/ai_network/network in networks)
+		for(var/obj/machinery/ai/data_core/core in network.nodes)
+			if(!QDELETED(core))
+				core.update_appearance(UPDATE_ICON)
 
 /datum/ai_shared_resources/proc/is_valid_allocation_target(target)
 	if(!target)

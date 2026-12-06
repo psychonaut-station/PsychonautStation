@@ -54,6 +54,24 @@
 /datum/dynamic_ruleset/latejoin/changeling/assign_role(datum/mind/candidate)
 	candidate.add_antag_datum(/datum/antagonist/changeling)
 
+/datum/dynamic_ruleset/latejoin/bloodsucker
+	name = "Stowaway Bloodsucker"
+	config_tag = "Latejoin Bloodsucker"
+	preview_antag_datum = /datum/antagonist/bloodsucker
+	pref_flag = ROLE_STOWAWAY_BLOODSUCKER
+	jobban_flag = ROLE_BLOODSUCKER
+	weight = 2
+	min_pop = 20
+	repeatable = FALSE
+	track = EVENT_TRACK_MODERATE
+	tags = list(TAG_COMBAT, TAG_CREW_ANTAG)
+
+/datum/dynamic_ruleset/latejoin/bloodsucker/assign_role(datum/mind/candidate)
+	var/datum/antagonist/bloodsucker/bloodsuckerdatum = new()
+	bloodsuckerdatum.apply_time_scaled_ranks()
+	if(candidate.add_antag_datum(bloodsuckerdatum))
+		bloodsuckerdatum.update_hud()
+
 /datum/dynamic_ruleset/latejoin/revolution
 	name = "Revolution"
 	config_tag = "Latejoin Revolution"

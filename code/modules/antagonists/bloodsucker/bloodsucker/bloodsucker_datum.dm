@@ -208,7 +208,7 @@
 
 ///Called when you get the antag datum, called only ONCE per antagonist.
 /datum/antagonist/bloodsucker/on_gain()
-	GLOB.bloodsucker_sunlight.register_bloodsucker(src)
+	SSsun.register_bloodsucker(src)
 
 	// A Favorite Vassal that an admin also grants the Bloodsucker datum must not get both sets of benefits.
 	if(IS_FAVORITE_VASSAL(owner.current))
@@ -230,7 +230,7 @@
 /// Called by the remove_antag_datum() and remove_all_antag_datums() mind procs for the antag datum to handle its own removal and deletion.
 /datum/antagonist/bloodsucker/on_removal()
 	clear_powers_and_stats()
-	GLOB.bloodsucker_sunlight.unregister_bloodsucker(src)
+	SSsun.unregister_bloodsucker(src)
 	return ..()
 
 /datum/antagonist/bloodsucker/on_body_transfer(mob/living/old_body, mob/living/new_body)
@@ -497,3 +497,25 @@
 			gourmand_objective.owner = owner
 			gourmand_objective.objective_name = "Optional Objective"
 			objectives += gourmand_objective
+
+/datum/antagonist/bloodsucker/proc/apply_time_scaled_ranks()
+	var/time_passed_minutes = STATION_TIME_PASSED() / (1 MINUTES)
+	if(time_passed_minutes >= 35)
+		bloodsucker_level_unspent = 4
+	else if(time_passed_minutes >= 15)
+		bloodsucker_level_unspent = 3
+	else
+		bloodsucker_level_unspent = 2
+
+/datum/outfit/bloodsucker_outfit
+	name = "Bloodsucker outfit (Preview only)"
+	uniform = /obj/item/clothing/under/suit/black
+	suit = /obj/item/clothing/suit/costume/dracula
+	shoes = /obj/item/clothing/shoes/laceup
+
+/datum/outfit/bloodsucker_outfit/post_equip(mob/living/carbon/human/enrico, visuals_only = FALSE)
+	enrico.set_hairstyle("Undercut", update = FALSE)
+	enrico.set_haircolor("#FFFFFF", override = FALSE, update = FALSE)
+	enrico.skin_tone = "albino"
+	enrico.set_eye_color("#AA1010")
+	enrico.update_body()

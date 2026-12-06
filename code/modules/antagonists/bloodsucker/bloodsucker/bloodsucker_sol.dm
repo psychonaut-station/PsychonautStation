@@ -32,7 +32,7 @@
 	INVOKE_ASYNC(src, PROC_REF(handle_sol_effects))
 
 /datum/antagonist/bloodsucker/proc/handle_sol_effects()
-	if(!GLOB.bloodsucker_sunlight.sunlight_active)
+	if(!SSsun.sol_active)
 		return
 	if(!owner?.current)
 		return
@@ -139,7 +139,7 @@
  * Torpor is ended by:
  * - Having less than 10 Brute damage while OUTSIDE of your Coffin while it isnt Sol.
  * - Having less than 10 Brute & Burn Combined while INSIDE of your Coffin while it isnt Sol.
- * - Sol being over, dealt with by /sunlight/process() [bloodsucker_daylight.dm]
+ * - Sol being over, dealt with by SSsun
 */
 /datum/antagonist/bloodsucker/proc/check_begin_torpor(SkipChecks = FALSE)
 	/// Are we entering Torpor via Sol/Death? Then entering it isnt optional!
@@ -149,23 +149,37 @@
 	if(!isliving(owner.current))
 		return
 	var/mob/living/user = owner.current
-	var/total_brute = user.getBruteLoss_nonProsthetic()
-	var/total_burn = user.getFireLoss_nonProsthetic()
+	var/total_brute
+	var/total_burn
+	if(iscarbon(user))
+		var/mob/living/carbon/carbon_user = user
+		total_brute = carbon_user.get_brute_loss_for_type(BODYTYPE_ORGANIC)
+		total_burn = carbon_user.get_fire_loss_for_type(BODYTYPE_ORGANIC)
+	else
+		total_brute = user.get_brute_loss()
+		total_burn = user.get_fire_loss()
 	var/total_damage = total_brute + total_burn
 	/// Checks - Not daylight & Has more than 10 Brute/Burn & not already in Torpor
-	if(!GLOB.bloodsucker_sunlight.sunlight_active && (total_damage >= 10 && !is_in_torpor()))
+	if(!SSsun.sol_active && (total_damage >= 10 && !is_in_torpor()))
 		torpor_begin()
 
 /datum/antagonist/bloodsucker/proc/check_end_torpor()
 	if(!isliving(owner.current))
 		return
 	var/mob/living/user = owner.current
-	var/total_brute = user.getBruteLoss_nonProsthetic()
-	var/total_burn = user.getFireLoss_nonProsthetic()
+	var/total_brute
+	var/total_burn
+	if(iscarbon(user))
+		var/mob/living/carbon/carbon_user = user
+		total_brute = carbon_user.get_brute_loss_for_type(BODYTYPE_ORGANIC)
+		total_burn = carbon_user.get_fire_loss_for_type(BODYTYPE_ORGANIC)
+	else
+		total_brute = user.get_brute_loss()
+		total_burn = user.get_fire_loss()
 	var/total_damage = total_brute + total_burn
 	if(total_burn >= 199)
 		return FALSE
-	if(GLOB.bloodsucker_sunlight.sunlight_active)
+	if(SSsun.sol_active)
 		return FALSE
 	// You are in a Coffin, so instead we'll check TOTAL damage, here.
 	if(istype(user.loc, /obj/structure/closet/crate/coffin))
@@ -214,7 +228,7 @@
 	)
 
 /datum/status_effect/bloodsucker_sol/on_apply()
-	if(!GLOB.bloodsucker_sunlight.sunlight_active)
+	if(!SSsun.sol_active)
 		return FALSE
 	if(istype(owner.loc, /obj/structure/closet/crate/coffin))
 		var/obj/structure/closet/crate/coffin/coffin_loc = owner.loc

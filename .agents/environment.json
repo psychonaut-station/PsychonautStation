@@ -1,3 +1,0 @@
-{
-	"install": "bash .agents/setup.sh"
-}

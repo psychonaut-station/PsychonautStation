@@ -520,6 +520,7 @@
 /turf/open/floor/circuit/red,
 /area/station/ai/satellite/hallway)
 "bo" = (
+/obj/effect/landmark/atmospheric_sanity/ignore_area,
 /obj/machinery/airalarm/directional/west,
 /obj/machinery/ai/server_cabinet,
 /obj/effect/mapping_helpers/airalarm/tlv_ai_server,

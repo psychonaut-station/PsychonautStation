@@ -26,6 +26,7 @@
 	ability.works_on_borgs = TRUE
 	ability.name = ability.works_on_apcs ? "Charge Cyborg/APC" : "Charge Cyborg"
 	ability.desc = ability.works_on_apcs ? "Click a cyborg or APC to charge it by roughly 33%." : "Click a cyborg to charge it by roughly 33%."
+	ability.build_all_button_icons(UPDATE_BUTTON_NAME)
 
 /datum/ai_project/induction_apc
 	name = "Bluespace Induction - APCs"
@@ -46,11 +47,13 @@
 	ability.works_on_apcs = TRUE
 	ability.name = ability.works_on_borgs ? "Charge Cyborg/APC" : "Charge APC"
 	ability.desc = ability.works_on_borgs ? "Click a cyborg or APC to charge it by roughly 33%." : "Click an APC to charge it by roughly 33%."
+	ability.build_all_button_icons(UPDATE_BUTTON_NAME)
 
 /datum/action/innate/ai/ranged/charge_borg_or_apc
 	name = "Charge Cyborg/APC"
 	desc = "Depending on your upgrades, charges a visible cyborg or APC by roughly 33%."
-	button_icon_state = "electrified"
+	button_icon = 'icons/mob/actions/actions_items.dmi'
+	button_icon_state = "bci_electricity"
 	uses = 1
 	delete_on_empty = FALSE
 	var/works_on_borgs = FALSE

@@ -15,7 +15,7 @@
 /datum/action/innate/ai/ranged/firelock_override
 	name = "Emergency Firelock Override"
 	desc = "Click a station area to seal all open firelocks (or reopen them if already sealed)."
-	button_icon_state = "lockdown"
+	button_icon_state = "break_fire_alarms"
 	uses = 2
 	delete_on_empty = FALSE
 	enable_text = span_notice("Firelock override signal primed. Click a station area to toggle its firelocks.")

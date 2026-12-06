@@ -22,7 +22,8 @@
 /datum/action/innate/ai/ranged/remote_unlock
 	name = "Unlock Cyborg"
 	desc = "Unlock an active connected cyborg."
-	button_icon_state = "flightsuit_lock"
+	button_icon = 'icons/mob/actions/actions_revenant.dmi'
+	button_icon_state = "locked"
 	uses = 1
 	delete_on_empty = FALSE
 	enable_text = span_notice("You mimic a robotics console unlock packet. Click a connected cyborg to release its lockdown.")

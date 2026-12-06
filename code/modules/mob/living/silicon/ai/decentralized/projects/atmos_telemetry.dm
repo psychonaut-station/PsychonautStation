@@ -24,7 +24,8 @@
 /datum/action/innate/ai/ranged/atmos_telemetry
 	name = "Atmospheric Telemetry"
 	desc = "Click any camera-visible tile to read its atmospheric pressure, temperature, and gas mix."
-	button_icon_state = "atmos"
+	button_icon = 'icons/psychonaut/obj/device.dmi'
+	button_icon_state = "analyzer"
 	uses = 0
 	delete_on_empty = FALSE
 	enable_text = span_notice("Atmospheric telemetry probe armed. Click any camera-visible turf to scan.")

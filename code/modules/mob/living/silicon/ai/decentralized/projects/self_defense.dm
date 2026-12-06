@@ -16,7 +16,8 @@
 /datum/action/innate/ai/shock_defense
 	name = "Shock Defense"
 	desc = "Discharges nearby data cores, shocking anyone within two tiles."
-	button_icon_state = "emergency_lights"
+	button_icon = 'icons/mob/actions/actions_items.dmi'
+	button_icon_state = "bci_shield"
 	uses = 2
 	delete_on_empty = FALSE
 

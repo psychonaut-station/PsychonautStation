@@ -224,13 +224,16 @@
 	new /obj/item/server_rack/roundstart(src)
 	sync_rack_inventory()
 	network?.update_resources()
+	update_appearance(UPDATE_ICON)
 
 /obj/machinery/ai/server_cabinet/connect_to_ai_network()
 	. = ..()
 	if(network)
 		network.update_resources()
+	update_appearance(UPDATE_ICON)
 
 /obj/machinery/ai/server_cabinet/disconnect_from_ai_network()
 	var/datum/ai_network/old_network = network
 	. = ..()
 	old_network?.update_resources()
+	update_appearance(UPDATE_ICON)

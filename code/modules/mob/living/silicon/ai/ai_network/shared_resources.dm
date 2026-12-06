@@ -262,6 +262,7 @@
 	to_chat(affected_ais, span_warning("You have been deducted memory capacity. Please contact your network administrator if you believe this to be an error."))
 
 /datum/ai_shared_resources/proc/get_all_ais()
+	RETURN_TYPE(/list)
 	. = list()
 	for(var/datum/ai_network/network in networks)
 		. |= network.ai_list

@@ -55,21 +55,25 @@
 	name = "standard memory"
 	desc = "A basic memory module suitable for decentralized AI racks."
 	capacity = 1
+	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 10, /datum/material/glass = SHEET_MATERIAL_AMOUNT * 10)
 
 /obj/item/ai_ram/ram2
 	name = "high-capacity memory"
 	desc = "A denser memory module with improved capacity at standard performance."
 	capacity = 2
+	custom_materials = list(/datum/material/glass = SHEET_MATERIAL_AMOUNT * 20, /datum/material/iron = SHEET_MATERIAL_AMOUNT * 20, /datum/material/silver = SHEET_MATERIAL_AMOUNT * 10)
 
 /obj/item/ai_ram/ram3
 	name = "hyper-capacity memory"
 	desc = "A tightly packed memory module built for heavier AI workloads."
 	capacity = 3
+	custom_materials = list(/datum/material/glass = SHEET_MATERIAL_AMOUNT * 40, /datum/material/iron = SHEET_MATERIAL_AMOUNT * 40, /datum/material/silver = SHEET_MATERIAL_AMOUNT * 20, /datum/material/gold = SHEET_MATERIAL_AMOUNT * 10)
 
 /obj/item/ai_ram/ram4
 	name = "bluespace memory"
 	desc = "A bleeding-edge memory module that leverages bluespace compression."
 	capacity = 4
+	custom_materials = list(/datum/material/glass = SHEET_MATERIAL_AMOUNT * 80, /datum/material/iron = SHEET_MATERIAL_AMOUNT * 80, /datum/material/silver = SHEET_MATERIAL_AMOUNT * 40, /datum/material/gold = SHEET_MATERIAL_AMOUNT * 20, /datum/material/bluespace = SHEET_MATERIAL_AMOUNT * 10)
 
 /datum/design/cpu_basic
 	name = "neural processing unit"

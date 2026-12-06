@@ -11,6 +11,7 @@
 	icon = 'icons/psychonaut/obj/module.dmi'
 	icon_state = "cpuboard"
 	w_class = WEIGHT_CLASS_SMALL
+	custom_materials = list(/datum/material/glass = SHEET_MATERIAL_AMOUNT * 20, /datum/material/iron = SHEET_MATERIAL_AMOUNT * 20)
 	var/speed = 1
 	var/base_power_usage = AI_CPU_BASE_POWER_USAGE
 	var/power_multiplier = 1
@@ -52,6 +53,7 @@
 	icon_state = "cpuboard_adv"
 	speed = 2
 	base_power_usage = 1.75 * AI_CPU_BASE_POWER_USAGE
+	custom_materials = list(/datum/material/glass = SHEET_MATERIAL_AMOUNT * 40, /datum/material/iron = SHEET_MATERIAL_AMOUNT * 40, /datum/material/gold = SHEET_MATERIAL_AMOUNT * 20)
 
 /obj/item/ai_cpu/bluespace
 	name = "bluespace neural processing unit"
@@ -59,6 +61,7 @@
 	icon_state = "cpuboard_super"
 	speed = 3
 	base_power_usage = 2.5 * AI_CPU_BASE_POWER_USAGE
+	custom_materials = list(/datum/material/glass = SHEET_MATERIAL_AMOUNT * 80, /datum/material/iron = SHEET_MATERIAL_AMOUNT * 40, /datum/material/gold = SHEET_MATERIAL_AMOUNT * 40, /datum/material/bluespace = SHEET_MATERIAL_AMOUNT * 20)
 
 /obj/item/ai_cpu/experimental
 	name = "experimental neural processing unit"
@@ -66,6 +69,7 @@
 	icon_state = "cpuboard_adv"
 	speed = 2
 	base_power_usage = 2 * AI_CPU_BASE_POWER_USAGE
+	custom_materials = list(/datum/material/glass = SHEET_MATERIAL_AMOUNT * 60, /datum/material/gold = SHEET_MATERIAL_AMOUNT * 60, /datum/material/iron = SHEET_MATERIAL_AMOUNT * 40)
 	minimum_max_power = 1.1
 	maximum_max_power = 2.5
 	minimum_growth = 0.5

@@ -276,7 +276,7 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 		if(forced_network)
 			return forced_network.find_data_core(excluded_core)
 		if(!ai_network)
-			return FALSE
+			return null
 		return ai_network.find_data_core(excluded_core)
 
 	var/obj/machinery/ai/data_core/new_data_core = (GLOB.primary_data_core != excluded_core) ? GLOB.primary_data_core : null
@@ -288,7 +288,7 @@ GLOBAL_VAR_INIT(ai_hardware_bootstrap_blockers, 0)
 				new_data_core = data_core
 				break
 	if(!new_data_core || !new_data_core.can_transfer_ai())
-		return FALSE
+		return null
 	return new_data_core
 
 /mob/living/silicon/ai/proc/relocate(silent = FALSE, forced = FALSE, datum/ai_network/forced_network)

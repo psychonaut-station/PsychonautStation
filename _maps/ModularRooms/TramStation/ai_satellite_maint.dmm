@@ -26,6 +26,7 @@
 /turf/open/floor/iron/white,
 /area/station/ai/satellite/maintenance)
 "ad" = (
+/obj/effect/landmark/atmospheric_sanity/ignore_area,
 /obj/structure/cable,
 /turf/open/floor/circuit/red,
 /area/station/ai/satellite/maintenance)

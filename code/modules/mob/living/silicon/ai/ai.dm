@@ -97,8 +97,8 @@
 		ASSIGN_GAME_VERB(src, /mob/living/silicon/ai, control_integrated_radio)
 		ASSIGN_GAME_VERB(src, /mob/living/silicon/ai, set_automatic_say_channel)
 
-	GLOB.ai_list += src
-	GLOB.shuttle_caller_list += src
+	GLOB.ai_list |= src
+	GLOB.shuttle_caller_list |= src
 
 	//They aren't given a c_tag so they don't show up in camera consoles
 	builtInCamera = new(src)

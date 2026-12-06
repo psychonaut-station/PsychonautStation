@@ -104,6 +104,7 @@
 /obj/structure/cable,
 /turf/open/floor/engine,
 /area/station/ai/satellite/chamber)
+
 (1,1,1) = {"
 af
 aa

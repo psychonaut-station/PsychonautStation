@@ -126,7 +126,7 @@
 	dir = 4
 	},
 /obj/machinery/ai/networking{
-	label = "AI-SAT-SEsRVER";
+	label = "AI-SAT-SERVER";
 	roundstart_connection = "SERVER-ROOM"
 	},
 /turf/open/floor/iron/dark,
@@ -136,8 +136,8 @@
 	dir = 8
 	},
 /obj/machinery/ai/networking{
-	label = "AI-SAT-SEsRVER";
-	roundstart_connection = "SERVER-ROOM"
+	label = "AI-SAT-CONTROL";
+	roundstart_connection = "CONTROL-ROOM"
 	},
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)

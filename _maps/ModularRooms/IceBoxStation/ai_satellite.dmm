@@ -565,7 +565,7 @@
 /turf/open/floor/plating,
 /area/station/ai/satellite/atmos)
 "bv" = (
-/obj/machinery/ai/server_cabinet,
+/obj/machinery/ai/server_cabinet/prefilled,
 /turf/open/floor/circuit/green,
 /area/station/ai/satellite/hallway)
 "bw" = (
@@ -761,6 +761,29 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/ai/satellite/chamber)
+"bW" = (
+/obj/machinery/ai/master_subcontroller,
+/turf/open/floor/circuit,
+/area/station/ai/satellite/chamber)
+"bX" = (
+/obj/machinery/ai/networking{
+	label = "AI-SAT-CHAMBER";
+	roundstart_connection = "AI-SAT-HALLWAY"
+	},
+/turf/open/floor/circuit,
+/area/station/ai/satellite/chamber)
+"bY" = (
+/obj/machinery/computer/ai_server_console{
+	dir = 1
+	},
+/turf/open/floor/circuit,
+/area/station/ai/satellite/chamber)
+"bZ" = (
+/obj/machinery/ai/networking{
+	label = "AI-SAT-HALLWAY"
+	},
+/turf/open/floor/circuit,
+/area/station/ai/satellite/hallway)
 
 (1,1,1) = {"
 bK
@@ -837,7 +860,7 @@ aA
 av
 ao
 ah
-ad
+bW
 ab
 "}
 (4,1,1) = {"
@@ -846,7 +869,7 @@ bH
 bm
 bm
 bm
-bm
+bZ
 bw
 bp
 bm
@@ -915,7 +938,7 @@ aa
 aa
 aa
 ak
-ad
+bX
 aa
 "}
 (7,1,1) = {"
@@ -941,7 +964,7 @@ aC
 aw
 ar
 al
-ad
+bY
 ab
 "}
 (8,1,1) = {"

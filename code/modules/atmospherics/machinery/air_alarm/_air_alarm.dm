@@ -120,6 +120,9 @@ GLOBAL_LIST_EMPTY_TYPED(air_alarms, /obj/machinery/airalarm)
 		else
 			tlv_collection[gas_path] = new /datum/tlv/no_checks
 
+	if(tlv_ai_server)
+		set_tlv_ai_server()
+
 	my_area = connected_sensor ? get_area(connected_sensor) : get_area(src)
 	alarm_manager = new(src)
 	select_mode(src, /datum/air_alarm_mode/filtering, should_apply = FALSE)

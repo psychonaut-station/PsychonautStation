@@ -368,7 +368,7 @@
 		log_mapping("[src] spawned outside of mapload!")
 		return INITIALIZE_HINT_QDEL
 
-	var/obj/machinery/airalarm/target = locate(/obj/machinery/airalarm) in loc
+	var/obj/machinery/airalarm/target = find_target_airalarm()
 	if(isnull(target))
 		var/area/target_area = get_area(src)
 		log_mapping("[src] failed to find an air alarm at [AREACOORD(src)] ([target_area.type]).")
@@ -377,8 +377,15 @@
 
 	return INITIALIZE_HINT_LATELOAD
 
+/obj/effect/mapping_helpers/airalarm/proc/find_target_airalarm()
+	for(var/obj/machinery/airalarm/candidate in loc)
+		if(candidate in SSmapping.machines_delete_after)
+			continue
+		return candidate
+	return null
+
 /obj/effect/mapping_helpers/airalarm/LateInitialize()
-	var/obj/machinery/airalarm/target = locate(/obj/machinery/airalarm) in loc
+	var/obj/machinery/airalarm/target = find_target_airalarm()
 
 	if(isnull(target))
 		qdel(src)

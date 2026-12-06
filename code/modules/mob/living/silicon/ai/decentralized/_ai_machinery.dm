@@ -219,12 +219,15 @@ GLOBAL_LIST_EMPTY(ai_hardware_machines)
 /obj/machinery/atmospherics/components/unary/thermomachine/freezer/on/ai_cooling
 	name = "AI server cooling unit"
 	piping_layer = 2
-	target_temperature = 268.15
+	/// Target nitrogen loop temperature (K). With H/E pipes' 20K conduction threshold, 260K keeps room air around ~280K (+7C) — cool for servers without tripping firelock cold alarms (270.15K).
+	var/ai_cooling_target_temp = 260
 	/// Initial nitrogen pressure (kPa) loaded into the freezer port before pipeline reconciliation.
 	var/starting_n2_pressure = 2500
 
 /obj/machinery/atmospherics/components/unary/thermomachine/freezer/on/ai_cooling/Initialize(mapload)
 	. = ..()
+	// Override parent freezer/on/Initialize(), which resets target_temperature to min_temperature (73.15K) when unchanged from initial().
+	target_temperature = ai_cooling_target_temp
 	var/datum/gas_mixture/port = airs[1]
 	if(port)
 		port.temperature = target_temperature

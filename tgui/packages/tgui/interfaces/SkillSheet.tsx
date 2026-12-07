@@ -108,12 +108,12 @@ export const CompetencyOverview = (props: CompetencyOverviewProps) => {
                             {comp.owned ? (
                               <Box inline bold color="good">
                                 <Icon name="check-circle" mr={0.5} />
-                                Learned
+                                Trained
                               </Box>
                             ) : (
                               <Box inline color="grey">
                                 <Icon name="circle" mr={0.5} />
-                                Unlearned
+                                Untrained
                               </Box>
                             )}
                           </Stack.Item>
@@ -158,7 +158,7 @@ export const SkillSheet = () => {
           title="Skill Competencies"
           buttons={
             <Box color="label" bold>
-              {learnedCount} / {competencyList.length} Learned
+              {learnedCount} / {competencyList.length} Trained
             </Box>
           }
         >

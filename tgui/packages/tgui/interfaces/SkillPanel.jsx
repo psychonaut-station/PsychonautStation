@@ -58,7 +58,7 @@ export const SkillPanel = (props) => {
                   <Button
                     selected={comp.owned}
                     icon={comp.owned ? 'check' : 'plus'}
-                    content={comp.owned ? 'Learned' : 'Grant'}
+                    content={comp.owned ? 'Trained' : 'Grant'}
                     onClick={() =>
                       act('toggle_competency', {
                         competency: comp.path,

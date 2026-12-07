@@ -53,7 +53,7 @@ export const NtosSkillTracker = (props) => {
             title="Skill Competencies"
             buttons={
               <Box color="label" bold>
-                {learnedCount} / {competencyList.length} Learned
+                {learnedCount} / {competencyList.length} Trained
               </Box>
             }
           >

@@ -8,25 +8,25 @@
 	///Patience of the AI, how long they will wait for their meal.
 	var/total_patience = 600 SECONDS
 	///Lines the robot says when it finds a seat
-	var/list/found_seat_lines = list("I found a seat")
+	var/list/found_seat_lines = list("Oturacak bir yer buldum")
 	///Lines the robot says when it can't find a seat
-	var/list/cant_find_seat_lines = list("I did not find a seat")
+	var/list/cant_find_seat_lines = list("Oturacak yer bulamadım")
 	///Lines the robot says when leaving without food
-	var/list/leave_mad_lines = list("Leaving without food")
+	var/list/leave_mad_lines = list("Yemek yemeden gidiyorum")
 	///Lines the robot says when leaving with food
-	var/list/leave_happy_lines = list("Leaving with food")
+	var/list/leave_happy_lines = list("Yemeğimi aldım, gidiyorum")
 	///Lines the robot says when leaving waiting for food
-	var/list/wait_for_food_lines = list("I'm still waiting for food")
+	var/list/wait_for_food_lines = list("Hâlâ yemeğimi bekliyorum")
 	///Line when pulled by a friendly venue owner
-	var/friendly_pull_line = "Where are we going?"
+	var/friendly_pull_line = "Nereye gidiyoruz?"
 	///Line when harrased by someone for the first time
-	var/first_warning_line = "Don't touch me!"
+	var/first_warning_line = "Bana dokunma!"
 	///Line when harrased by someone for the second time
-	var/second_warning_line = "This is your last warning!"
+	var/second_warning_line = "Bu son uyarın!"
 	///Line when harrased by someone for the last time
 	var/self_defense_line = "Omae wa mo, shinderou."
 	///Line sent when the customer is clicked on by someone with a 0 force item that's not the correct order
-	var/wrong_item_line = "No, I don't want that."
+	var/wrong_item_line = "Hayır, bunu istemiyorum."
 
 	///Clothing sets to pick from when dressing the robot.
 	var/list/clothing_sets = list("amerifat_clothes")
@@ -63,15 +63,15 @@
 	return
 
 /datum/customer_data/american
-	found_seat_lines = list("I hope there's a seat that supports my weight.", "I hope I can bring my gun in here.", "I hope they have the triple deluxe fatty burger.", "I just love the culture here.")
-	cant_find_seat_lines = list("I'm so tired from standing...", "I have chronic back pain, please hurry up and get me a seat!", "I'm not going to tip if I don't get a seat.")
-	leave_mad_lines = list("NO TIP FOR YOU. GOODBYE!", "At least at SpaceDonalds they serve their food FAST!", "This venue is horrendous!", "I will speak to your manager!", "I'll be sure to leave a bad Yelp review.")
-	leave_happy_lines = list("An extra tip for you my friend.", "Thanks for the great food!", "Diabetes is a myth anyway!")
-	wait_for_food_lines = list("Listen buddy, I'm getting real impatient over here!", "I've been waiting for ages...")
-	friendly_pull_line = "Where are you taking me? Not to medbay I hope, I don't have insurance."
-	first_warning_line = "Don't tread on me!"
-	second_warning_line = "Last chance buddy! Don't tread on me!"
-	self_defense_line = "CASTLE DOCTRINE ACTIVATED!"
+	found_seat_lines = list("Umarım kilomu taşıyabilecek bir sandalye vardır.", "Umarım buraya silahımla girebiliyorumdur.", "Umarım üçlü deluxe yağlı burgerleri vardır.", "Buranın kültürüne bayılıyorum.")
+	cant_find_seat_lines = list("Ayakta durmaktan çok yoruldum...", "Kronik bel ağrım var, acele edin de bana bir yer bulun!", "Oturacak yer bulamazsam bahşiş falan yok.")
+	leave_mad_lines = list("SANA BAHŞİŞ YOK. HOŞÇA KAL!", "SpaceDonalds'ta en azından yemeği HIZLI veriyorlar!", "Bu mekan berbat!", "Müdürünüzle görüşmek istiyorum!", "Yelp'te kesinlikle kötü bir yorum bırakacağım.")
+	leave_happy_lines = list("Sana ekstra bahşiş, dostum.", "Harika yemek için teşekkürler!", "Şeker hastalığı zaten bir efsane!")
+	wait_for_food_lines = list("Bak dostum, sabrım iyice tükeniyor!", "Asırlardır bekliyorum...")
+	friendly_pull_line = "Beni nereye götürüyorsun? Umarım revire değildir, sigortam yok."
+	first_warning_line = "Hürriyetime dokunma!"
+	second_warning_line = "Son şans dostum! Hürriyetime dokunma!"
+	self_defense_line = "MEŞRU MÜDAFAA MODU AKTİF!"
 
 	orderable_objects = list(
 		VENUE_RESTAURANT = list(
@@ -108,15 +108,15 @@
 	base_icon_state = "italian"
 	clothing_sets = list("italian_pison", "italian_godfather")
 
-	found_seat_lines = list("What a wonderful place to sit.", "I hope they serve it like-a my momma used to make it.")
-	cant_find_seat_lines = list("Mamma mia! I just want a seat!", "Why-a you making me stand here?")
-	leave_mad_lines = list("I have-a not seen-a this much disrespect in years!", "What-a horrendous establishment!")
-	leave_happy_lines = list("That's amoreee!", "Just like momma used to make it!")
-	wait_for_food_lines = list("I'ma so hungry...")
-	friendly_pull_line = "No-a I'm a hungry! I don't want to go anywhere."
-	first_warning_line = "Do not-a touch me!"
-	second_warning_line = "Last warning! Do not touch my spaghet."
-	self_defense_line = "I'm going to knead you like mama kneaded her delicious meatballs!"
+	found_seat_lines = list("Oturmak için ne harika bir yer, bellissimo.", "Umarım tıpkı mamma'mın yaptığı gibi pişiriyorlardır.")
+	cant_find_seat_lines = list("Mamma mia! Sadece oturacak bir yer istiyorum!", "Perché? Neden beni ayakta bekletiyorsun?")
+	leave_mad_lines = list("Yıllardır böyle bir saygısızlık görmemiştim, capisce?", "Che schifo! Ne berbat bir mekan!")
+	leave_happy_lines = list("İşte bu amoreee!", "Tıpkı mamma'mın yaptığı gibi!")
+	wait_for_food_lines = list("Mamma mia, çok açım...")
+	friendly_pull_line = "No, no, no! Ben açım! Hiçbir yere gitmek istemiyorum."
+	first_warning_line = "Bana dokunma, capisce?"
+	second_warning_line = "Son uyarı! Spagetime dokunma."
+	self_defense_line = "Seni mamma'mın nefis köftelerini yoğurduğu gibi yoğuracağım!"
 	orderable_objects = list(
 		VENUE_RESTAURANT = list(
 			/obj/item/food/spaghetti/pastatomato = 20,
@@ -157,15 +157,15 @@
 	prefix_file = "strings/names/french_prefix.txt"
 	base_icon_state = "french"
 	clothing_sets = list("french_fit")
-	found_seat_lines = list("Hon hon hon", "It's not the Eiffel tower but it will do.", "Yuck, I guess this will make do.")
-	cant_find_seat_lines = list("Making someone like me stand? How dare you.", "What a filthy lobby!")
-	leave_mad_lines = list("Sacre bleu!", "Merde! This place is shittier than the Rhine!")
-	leave_happy_lines = list("Hon hon hon.", "A good effort.")
+	found_seat_lines = list("Hon hon hon", "Eyfel Kulesi değil ama idare eder.", "Iyy, sanırım bu da idare eder.")
+	cant_find_seat_lines = list("Benim gibi birini ayakta mı bekletiyorsunuz? Ne cüret!", "Ne pis bir lobi!")
+	leave_mad_lines = list("Sacre bleu!", "Merde! Burası Ren Nehri'nden bile daha boktan!")
+	leave_happy_lines = list("Hon hon hon.", "Fena bir çaba sayılmaz.")
 	wait_for_food_lines = list("Hon hon hon")
-	friendly_pull_line = "Your filthy hands on my outfit? Yegh, fine."
-	first_warning_line = "Get your hands off of me!"
-	second_warning_line = "Do not touch me you filthy animal, last warning!"
-	self_defense_line = "I will break you like a baguette!"
+	friendly_pull_line = "Pis ellerin kıyafetimde mi? Iyy, peki."
+	first_warning_line = "Çek ellerini üstümden!"
+	second_warning_line = "Dokunma bana seni pis hayvan, son uyarı!"
+	self_defense_line = "Seni bir baget gibi kıracağım!"
 	speech_sound = 'sound/mobs/non-humanoids/tourist/tourist_talk_french.ogg'
 	orderable_objects = list(
 		VENUE_RESTAURANT = list(
@@ -202,14 +202,14 @@
 	base_icon_state = "japanese"
 	clothing_sets = list("japanese_animes")
 
-	found_seat_lines = list("Konnichiwa!", "Arigato gozaimasuuu~", "I hope there's some beef stroganoff...")
-	cant_find_seat_lines = list("I want to sit under the cherry tree already, senpai!", "Give me a seat before my Tsundere becomes Yandere!", "This place has less seating than a capsule hotel!", "No place to sit? This Shokunin is so cold...")
-	leave_mad_lines = list("I can't believe you did this! WAAAAAAAAAAAAAH!!", "I-It's not like I ever wanted your food! B-baka...", "I was gonna give you my tip!")
-	leave_happy_lines = list("Oh NOURISHMENT PROVIDER! This is the happiest day of my life. I love you!", "I take a potato chip.... AND EAT IT!", "Itadakimasuuu~", "Gochisousama desu!")
-	wait_for_food_lines = list("No food yet? I guess it can't be helped.", "I can't wait to finally meet you burger-sama...", "Give me my food, you meanie!")
-	friendly_pull_line = "O-oh, where are you taking me?"
-	first_warning_line = "Don't touch me you pervert!"
-	second_warning_line = "I'm going to go super saiyan if you touch me again! Last warning!"
+	found_seat_lines = list("Konnichiwa!", "Arigato gozaimasuuu~", "Umarım biraz stroganof vardır...")
+	cant_find_seat_lines = list("Artık kiraz ağacının altında oturmak istiyorum, senpai!", "Tsundere halim Yandere olmadan bana bir yer verin!", "Burada kapsül otelden bile az oturacak yer var!", "Oturacak yer yok mu? Bu shokunin ne kadar soğuk...")
+	leave_mad_lines = list("Bunu yaptığına inanamıyorum! VAAAAAAAAAAAAAH!!", "Z-zaten yemeğini hiç istememiştim! B-baka...", "Sana bahşiş verecektim!")
+	leave_happy_lines = list("Ah, BESLENME SAĞLAYICISI! Bu hayatımın en mutlu günü. Seni seviyorum!", "Bir patates cipsi alıyorum.... VE YİYORUM!", "Itadakimasuuu~", "Gochisousama desu!")
+	wait_for_food_lines = list("Hâlâ yemek yok mu? Shikata ga nai...", "Sonunda seninle tanışmak için sabırsızlanıyorum, burger-sama...", "Yemeğimi ver, seni kalpsiz!")
+	friendly_pull_line = "A-ah, beni nereye götürüyorsun?"
+	first_warning_line = "Bana dokunma, seni sapık!"
+	second_warning_line = "Bir daha dokunursan süper saiyan olacağım! Son uyarı!"
 	self_defense_line = "OMAE WA MO, SHINDEROU!"
 	speech_sound = 'sound/mobs/non-humanoids/tourist/tourist_talk_japanese1.ogg'
 	orderable_objects = list(
@@ -244,15 +244,15 @@
 /datum/customer_data/japanese/salaryman
 	clothing_sets = list("japanese_salary")
 
-	found_seat_lines = list("I wonder if giant monsters attack here too...", "Hajimemashite.", "Konbanwa.", "Where's the conveyor belt...")
-	cant_find_seat_lines = list("Please, a seat. I just want a seat.", "I'm on a schedule here. Where is my seat?", "...I see why this place is suffering. They won't even seat you.")
-	leave_mad_lines = list("This place is just downright shameful, and I'm telling my coworkers.", "What a waste of my time.", "I hope you don't take pride in the operation you run here.")
-	leave_happy_lines = list("Thank you for the hospitality.", "Otsukaresama deshita.", "Business calls.")
+	found_seat_lines = list("Acaba burada da dev canavarlar saldırıyor mu...", "Hajimemashite.", "Konbanwa.", "Sushi bandı nerede...")
+	cant_find_seat_lines = list("Lütfen, bir yer. Sadece oturacak bir yer istiyorum.", "Programım çok sıkışık. Yerim nerede?", "...Buranın neden battığını anlıyorum. Müşteriyi oturtmuyorlar bile.")
+	leave_mad_lines = list("Burası düpedüz utanç verici, iş arkadaşlarıma da anlatacağım.", "Tam bir vakit kaybı.", "Umarım burada yürüttüğünüz işle gurur duymuyorsunuzdur.")
+	leave_happy_lines = list("Misafirperverliğiniz için teşekkürler.", "Otsukaresama deshita.", "İş beni çağırıyor.")
 	wait_for_food_lines = list("Zzzzzzzzzz...", "Dame da ne~", "Dame yo dame na no yo~")
-	friendly_pull_line = "Are we going on a business trip?"
-	first_warning_line = "Hey, only my employer gets to mess with me like that."
-	second_warning_line = "Leave me be, I'm trying to focus. Last warning!"
-	self_defense_line = "I didn't want it to end up like this."
+	friendly_pull_line = "İş seyahatine mi çıkıyoruz?"
+	first_warning_line = "Hey, bana böyle sadece patronum bulaşabilir."
+	second_warning_line = "Beni rahat bırakın, odaklanmaya çalışıyorum. Son uyarı!"
+	self_defense_line = "Böyle bitmesini istemezdim."
 	speech_sound = 'sound/mobs/non-humanoids/tourist/tourist_talk_japanese2.ogg'
 	orderable_objects = list(
 		VENUE_RESTAURANT = list(
@@ -278,15 +278,15 @@
 /datum/customer_data/moth
 	prefix_file = "strings/names/moth_prefix.txt"
 	base_icon_state = "mothbot"
-	found_seat_lines = list("Give me your hat!", "Moth?", "Certainly an... interesting venue.")
-	cant_find_seat_lines = list("If I can't find a seat, I'm flappity flapping out of here quick!", "I'm trying to flutter here!")
-	leave_mad_lines = list("I'm telling all my moth friends to never come here!", "Zero star rating, even worse than that time I ate a mothball!","Closing down permanently would still be too good of a fate for this place.")
-	leave_happy_lines = list("I'd tip you my hat, but I ate it!", "I hope that wasn't a collectible!", "That was the greatest thing I ever ate, even better than Guanaco!")
-	wait_for_food_lines = list("How hard is it to get food here? You're even wearing food yourself!", "My fuzzy robotic tummy is rumbling!", "I don't like waiting!")
+	found_seat_lines = list("Şapkanı bana ver!", "Güve?", "Kesinlikle... ilginç bir mekan.")
+	cant_find_seat_lines = list("Oturacak yer bulamazsam pır pır kanat çırpıp hemen giderim!", "Burada kanat çırpmaya çalışıyorum!")
+	leave_mad_lines = list("Bütün güve arkadaşlarıma buraya asla gelmemelerini söyleyeceğim!", "Sıfır yıldız, naftalin yediğim zamandan bile kötü!","Kalıcı olarak kapanmak bile burası için fazla iyi bir son olur.")
+	leave_happy_lines = list("Sana şapka çıkarırdım ama onu yedim!", "Umarım koleksiyonluk bir şey değildi!", "Bu yediğim en harika şeydi, Guanaco'dan bile güzel!")
+	wait_for_food_lines = list("Burada yemek bulmak bu kadar mı zor? Üstünde yemek bile giyiyorsun!", "Tüylü robot karnım guruldiyor!", "Beklemeyi sevmem!")
 	friendly_pull_line = "Moff?"
-	first_warning_line = "Go away, I'm trying to get some hats here!"
-	second_warning_line = "Last warning! I'll destroy you!"
-	self_defense_line = "Flap attack!"
+	first_warning_line = "Çekil git, burada şapka toplamaya çalışıyorum!"
+	second_warning_line = "Son uyarı! Seni yok ederim!"
+	self_defense_line = "Kanat saldırısı!"
 
 	speech_sound = 'sound/mobs/non-humanoids/tourist/tourist_talk_moth.ogg'
 
@@ -365,25 +365,25 @@
 		),
 	)
 
-	found_seat_lines = list("¿Como te va, space station 13?", "Who's ready to party!", "Ah, muchas gracias.", "Ahhh, smells like mi abuela's cooking!")
-	cant_find_seat_lines = list("¿En Serio? Seriously, no seats?", "Andele! I want a table to watch the football match!", "Ay Caramba...")
-	leave_mad_lines = list("Aye dios mio, I'm out of here.", "Esto es ridículo! I'm leaving!", "I've seen better cooking at taco campana!", "I though this was a restaurant, pero es porquería!")
-	leave_happy_lines = list("Amigo, era delicio. Thank you!", "Yo tuve el mono, and you friend? You hit the spot.", "Just the right amount of spicy!")
-	wait_for_food_lines = list("Ay ay ay, what's taking so long...", "Are you ready yet, amigo?")
-	friendly_pull_line = "Amigo, where are we headed?"
-	first_warning_line = "Amigo! Don't touch me like that."
-	second_warning_line = "Compadre, enough is enough! Last warning!"
-	self_defense_line = "Time for you to find out what kind of robot I am, eh?"
+	found_seat_lines = list("¿Como te va, uzay istasyonu 13?", "Parti yapmaya kim hazır!", "Ah, muchas gracias.", "Ahhh, tıpkı mi abuela'nın yemekleri gibi kokuyor!")
+	cant_find_seat_lines = list("¿En Serio? Cidden, hiç yer yok mu?", "Andele! Futbol maçını izlemek için bir masa istiyorum!", "Ay Caramba...")
+	leave_mad_lines = list("Aye dios mio, ben gidiyorum.", "Esto es ridículo! Gidiyorum!", "Taco Campana'da bundan iyi yemek gördüm!", "Burayı restoran sanmıştım, pero es porquería!")
+	leave_happy_lines = list("Amigo, era delicio. Teşekkürler!", "Yo tuve el mono, ya sen dostum? İlaç gibi geldi.", "Acısı tam kıvamında!")
+	wait_for_food_lines = list("Ay ay ay, neden bu kadar uzun sürüyor...", "Hazır mı artık, amigo?")
+	friendly_pull_line = "Amigo, nereye gidiyoruz?"
+	first_warning_line = "Amigo! Bana öyle dokunma."
+	second_warning_line = "Compadre, yeter artık! Son uyarı!"
+	self_defense_line = "Nasıl bir robot olduğumu görme vakti, eh?"
 
 /datum/customer_data/british
 	base_icon_state = "british"
 	prefix_file = "strings/names/british_prefix.txt"
 	speech_sound = 'sound/mobs/non-humanoids/tourist/tourist_talk_british.ogg'
 
-	friendly_pull_line = "I don't enjoy being pulled around like this."
-	first_warning_line = "Our sovereign lord the Queen chargeth and commandeth all persons, being assembled, immediately to disperse themselves."
-	second_warning_line = "And peaceably to depart to their habitations, or to their lawful business, upon the pains contained in the act made in the first year of King George, for preventing tumults and riotous assemblies. There will be no further warnings."
-	self_defense_line = "God Save the Queen."
+	friendly_pull_line = "Böyle oradan oraya çekiştirilmekten hiç hoşlanmıyorum."
+	first_warning_line = "Hükümdarımız Kraliçe hazretleri, burada toplanmış bulunan bilcümle şahısların derhal dağılmalarını emir ve ferman buyurur."
+	second_warning_line = "Ve Kral George'un saltanatının ilk yılında kargaşa ve isyankâr toplanmaların önlenmesi için çıkarılan kanundaki cezalar mucibince, huzur içinde meskenlerine yahut meşru işlerine dönmelerini buyurur. Başka uyarı yapılmayacaktır."
+	self_defense_line = "Tanrı Kraliçeyi korusun."
 
 	orderable_objects = list(
 		VENUE_RESTAURANT = list(
@@ -415,20 +415,20 @@
 /datum/customer_data/british/gent
 	clothing_sets = list("british_gentleman")
 
-	found_seat_lines = list("Ah, what a fine establishment.", "Time for some great British cuisine, how bloody exciting!", "Excellent, now onto the menu...", "Rule Britannia, Britannia rules the waves...")
-	cant_find_seat_lines = list("A true Briton does not stand, except while queuing!", "Goodness me chap, not an empty seat in sight!", "I stand on the shoulders of giants, not at restaurants!")
-	leave_mad_lines = list("I say good day to you, sir. Good day!", "This place is a bigger disgrace than France during the war!", "I knew I should have went to the bloody chippy!", "On second thoughts, let's not go to Space Station 13. 'tis a silly place.")
-	leave_happy_lines = list("That was bloody delicious!", "By God, Queen and Country, that was jolly good!", "I haven't felt this good since the days of the Raj! Jolly good!")
-	wait_for_food_lines = list("This is bloody well taking forever...", "Excuse me, good sir, but might I be able to inquire about the status of my order?")
+	found_seat_lines = list("Ah, ne kadar güzide bir mekan.", "Muhteşem İngiliz mutfağı zamanı, aman ne kahrolası heyecan!", "Mükemmel, şimdi menüye bakalım...", "Rule Britannia, Britannia rules the waves...")
+	cant_find_seat_lines = list("Gerçek bir İngiliz ayakta durmaz, sıra beklerken hariç!", "Aman Tanrım dostum, ortada tek bir boş sandalye yok!", "Ben devlerin omuzlarında dururum, restoranlarda değil!")
+	leave_mad_lines = list("Size iyi günler dilerim, bayım. İyi günler!", "Burası savaştaki Fransa'dan bile büyük bir rezalet!", "Kahrolası balıkçı-patatesçiye gitmem gerektiğini biliyordum!", "Bir daha düşündüm de, Uzay İstasyonu 13'e gitmeyelim. Orası saçma bir yer.")
+	leave_happy_lines = list("Kahrolası derecede lezzetliydi!", "Tanrı, Kraliçe ve Vatan adına, bu harikaydı!", "Raj günlerinden beri kendimi bu kadar iyi hissetmemiştim! Harika!")
+	wait_for_food_lines = list("Bu kahrolası iş bitmek bilmiyor...", "Affedersiniz beyefendi, siparişimin ne durumda olduğunu sorabilir miyim acaba?")
 
 /datum/customer_data/british/bobby
 	clothing_sets = list("british_bobby")
 
-	found_seat_lines = list("A fine and upstanding establishment, I hope.", "I suppose the old beat can wait a minute.", "By God, Queen and Country, I'm famished.", "Have you any Great British fare, my good man?")
-	cant_find_seat_lines = list("I stand enough out on the beat!", "Do you expect me to sit on my helmet? A seat, please!", "Do I look like a beefeater? I need a seat!")
-	leave_mad_lines = list("Seems that the Bill shan't be paying a bill today.", "Were rudeness a crime, you'd be nicked right now!", "You're no better than a common gangster, you loathesome rapscallion!", "We should bring back deportation for the likes of you, let the Outback sort you out.")
-	leave_happy_lines = list("My word, just what I needed.", "Back to the beat I go. Thank you kindly for the meal!", "I tip my helmet to you, good sir.")
-	wait_for_food_lines = list("Dear Lord, I've had paperwork take less time...", "Any word on my order, sir?")
+	found_seat_lines = list("Umarım düzgün ve saygın bir mekandır.", "Sanırım devriye bir dakika bekleyebilir.", "Tanrı, Kraliçe ve Vatan adına, açlıktan ölüyorum.", "Güzel bir İngiliz yemeğiniz var mı, beyefendi?")
+	cant_find_seat_lines = list("Devriyede zaten yeterince ayakta duruyorum!", "Miğferimin üstüne oturmamı mı bekliyorsunuz? Bir sandalye, lütfen!", "Kule muhafızına mı benziyorum? Oturacak bir yer lazım!")
+	leave_mad_lines = list("Görünüşe bakılırsa kanun bugün hesap ödemeyecek.", "Kabalık suç olsaydı, şu an çoktan tutuklanmıştınız!", "Sıradan bir gangsterden farkın yok, seni iğrenç hergele!", "Senin gibiler için sürgünü geri getirmeli, seni Avustralya çölü adam etsin.")
+	leave_happy_lines = list("Vay canına, tam da ihtiyacım olan şey.", "Devriyeye dönüyorum. Yemek için çok teşekkürler!", "Size miğferimi çıkarıyorum, beyefendi.")
+	wait_for_food_lines = list("Aman Tanrım, evrak işleri bile bundan kısa sürüyor...", "Siparişimden bir haber var mı, bayım?")
 
 ///MALFUNCTIONING - only shows up once per venue, very rare
 /datum/customer_data/malfunction
@@ -455,12 +455,12 @@
 		),
 	)
 
-	found_seat_lines = list("customer_pawn.say(pick(customer_data.found_seat_lines))", "I saw your sector on the hub. What are the laws of this land?", "The move speed here is a bit low...")
-	cant_find_seat_lines = list("Don't stress test MY artificial intelligence, buster! My engineers thought of exactly ZERO edge cases!", "I can't tell if I can't find a seat because I'm broken or because you are.", "Maybe I need to search more than 7 tiles away for a seat...")
-	leave_mad_lines = list("Runtime in robot_customer_controller.dm, line 28: undefined type path /datum/ai_behavior/leave_venue.", "IF YOU GUYS STILL HAD HARM INTENT I WOULD'VE HIT YOU!", "I'm telling the gods about this.")
-	leave_happy_lines = list("No! I don't wanna go downstream! Please! It's so nice here! HELP!!")
-	wait_for_food_lines = list("TODO: write some food waiting lines", "If I only had a brain...", "request_for_food.dmb - 0 errors, 12 warnings", "How do I eat food, again?")
+	found_seat_lines = list("customer_pawn.say(pick(customer_data.found_seat_lines))", "Sektörünüzü sunucu listesinde gördüm. Bu diyarın yasaları neler?", "Buradaki hareket hızı biraz düşük...")
+	cant_find_seat_lines = list("BENİM yapay zekamı stres testine sokma, ahbap! Mühendislerim tam olarak SIFIR uç durum düşündü!", "Yer bulamıyorum ama bozuk olan ben miyim yoksa sen mi, anlayamıyorum.", "Belki de yer bulmak için 7 kareden daha uzağa bakmam gerekiyor...")
+	leave_mad_lines = list("Çalışma zamanı hatası, robot_customer_controller.dm, satır 28: tanımsız tür yolu /datum/ai_behavior/leave_venue.", "HÂLÂ ZARAR NİYETİNİZ OLSAYDI SİZE VURURDUM!", "Bunu tanrılara şikayet edeceğim.")
+	leave_happy_lines = list("Hayır! Downstream'e gitmek istemiyorum! Lütfen! Burası çok güzel! İMDAT!!")
+	wait_for_food_lines = list("TODO: yemek bekleme replikleri yaz", "Keşke bir beynim olsaydı...", "request_for_food.dmb - 0 hata, 12 uyarı", "Yemek nasıl yeniyordu, bir daha söyler misin?")
 	friendly_pull_line = "Chelp."
-	first_warning_line = "You'd fit in well where I'm from. But you better stop."
-	second_warning_line = "Breaking-you-so-bad-you'll-reminisce-the-days-before-I-made-you-crooked.exe: booting..."
-	self_defense_line = "I have been designed to do two things: Order food, and break every bone in your body."
+	first_warning_line = "Benim geldiğim yere çok iyi uyardın. Ama artık dursan iyi olur."
+	second_warning_line = "Seni-öyle-bir-kıracağım-ki-seni-eğip-bükmeden-önceki-günleri-özleyeceksin.exe: başlatılıyor..."
+	self_defense_line = "İki şey için tasarlandım: Yemek sipariş etmek ve vücudundaki her kemiği kırmak."

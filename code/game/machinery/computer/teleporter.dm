@@ -89,10 +89,10 @@
 		return
 
 	if(!check_hub_connection())
-		say("Error: Unable to detect hub.")
+		say("Hata: Merkez birim algılanamıyor.")
 		return
 	if(calibrating)
-		say("Error: Calibration in progress. Stand by.")
+		say("Hata: Kalibrasyon sürüyor. Lütfen bekleyin.")
 		return
 
 	switch(action)
@@ -106,13 +106,13 @@
 			. = TRUE
 		if("calibrate")
 			if(!target_ref)
-				say("Error: No target set to calibrate to.")
+				say("Hata: Kalibrasyon için hedef belirlenmedi.")
 				return
 			if(power_station.teleporter_hub.calibrated || power_station.teleporter_hub.accuracy >= 3)
-				say("Hub is already calibrated!")
+				say("Merkez birim zaten kalibre edilmiş!")
 				return
 
-			say("Processing hub calibration to target...")
+			say("Merkez birim hedefe göre kalibre ediliyor...")
 			calibrating = TRUE
 			power_station.update_appearance()
 			addtimer(CALLBACK(src, PROC_REF(finish_calibration)), 5 SECONDS * (3 - power_station.teleporter_hub.accuracy)) //Better parts mean faster calibration
@@ -136,9 +136,9 @@
 	calibrating = FALSE
 	if(check_hub_connection())
 		power_station.teleporter_hub.calibrated = TRUE
-		say("Calibration complete.")
+		say("Kalibrasyon tamamlandı.")
 	else
-		say("Error: Unable to detect hub.")
+		say("Hata: Merkez birim algılanamıyor.")
 	power_station.update_appearance()
 
 /obj/machinery/computer/teleporter/proc/check_hub_connection()

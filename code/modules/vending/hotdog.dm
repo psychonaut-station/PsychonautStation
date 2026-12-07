@@ -5,9 +5,9 @@
 	icon_state = "hotdog-vendor"
 	icon_deny = "hotdog-vendor-deny"
 	panel_type = "panel17"
-	product_slogans = "Meatier than ever!;Now with 20% more MSG!;HOTDOGS!;Now Tirizan-friendly!"
+	product_slogans = "Her zamankinden daha etli!;Şimdi yüzde 20 daha fazla çin tuzuyla!;SOSİSLİLER!;Artık Tirizan dostu!"
 	product_ads = "Your best and only automatic hotdog dispenser!;Serving you the finest buns since 2469!;Comes in 12 different flavors!"
-	vend_reply = "Have a scrumptious meal!"
+	vend_reply = "Afiyet bal şeker olsun!"
 	light_mask = "hotdog-vendor-light-mask"
 	default_price = PAYCHECK_LOWER
 	product_categories = list(

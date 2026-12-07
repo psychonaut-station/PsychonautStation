@@ -46,7 +46,7 @@
 /obj/machinery/computer/emergency_shuttle/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	if(!isidcard(tool))
 		return NONE
-	say("Please equip your ID card into your ID slot to authenticate.")
+	say("Kimlik doğrulaması için lütfen kimlik kartınızı kart yuvasına takın.")
 	return ITEM_INTERACT_SUCCESS
 
 /obj/machinery/computer/emergency_shuttle/ui_state(mob/user)
@@ -96,7 +96,7 @@
 
 	var/area/my_area = get_area(src)
 	if(!istype(my_area, /area/shuttle/escape))
-		say("Error - Network connectivity: Console has lost connection to the shuttle.")
+		say("Hata, ağ bağlantısı: Konsolun mekikle bağlantısı kesildi.")
 		return
 
 	var/mob/living/user = usr
@@ -212,7 +212,7 @@
 	if(hijack_announce)
 		announce_hijack_stage()
 	hijack_last_stage_increase = world.time
-	say("Navigational protocol error! Rebooting systems.")
+	say("Navigasyon protokolü hatası! Sistemler yeniden başlatılıyor.")
 	if(shuttle.mode == SHUTTLE_ESCAPE)
 		if(shuttle.hijack_status == HIJACK_COMPLETED)
 			shuttle.setTimer(hijack_completion_flight_time_set)
@@ -234,7 +234,7 @@
 		return
 	var/area/my_area = get_area(src)
 	if(!istype(my_area, /area/shuttle/escape))
-		say("Error - Network connectivity: Console has lost connection to the shuttle.")
+		say("Hata, ağ bağlantısı: Konsolun mekikle bağlantısı kesildi.")
 		return
 	if(!user?.mind?.get_hijack_speed())
 		to_chat(user, span_warning("You manage to open a user-mode shell on [src], and hundreds of lines of debugging output fly through your vision. It is probably best to leave this alone."))
@@ -248,11 +248,11 @@
 		to_chat(user, span_warning("The emergency shuttle is already loaded with a corrupt navigational payload. What more do you want from it?"))
 		return
 	if(hijack_last_stage_increase >= world.time - hijack_stage_cooldown)
-		say("Error - Catastrophic software error detected. Input is currently on timeout.")
+		say("Hata, ciddi bir yazılım hatası tespit edildi. Giriş geçici olarak devre dışı.")
 		return
 	hijack_hacking = TRUE
 	to_chat(user, span_boldwarning("You [SSshuttle.emergency.hijack_status == HIJACK_NOT_BEGUN? "begin" : "continue"] to override [src]'s navigational protocols."))
-	say("Software override initiated.")
+	say("Yazılım geçersiz kılma işlemi başlatıldı.")
 	var/turf/console_hijack_turf = get_turf(src)
 	message_admins("[src] is being overriden for hijack by [ADMIN_LOOKUPFLW(user)] in [ADMIN_VERBOSEJMP(console_hijack_turf)]")
 	user.log_message("is hijacking [src].", LOG_GAME)

@@ -186,19 +186,19 @@
 	var/obj/item/card/id/id_card = inserted.GetID()
 	if(isidcard(id_card))
 		if(house_bank_account)
-			say("Already linked to [house_bank_account.account_holder]!")
+			say("Zaten [house_bank_account.account_holder] adlı hesaba bağlı!")
 			playsound(src, 'sound/machines/buzz/buzz-two.ogg', 30, TRUE)
 			return ITEM_INTERACT_BLOCKING
 
 		var/datum/bank_account/id_bank_account = id_card.registered_account
 
 		if(!id_bank_account)
-			say("No bank account detected on id card!")
+			say("Kimlik kartında banka hesabı tespit edilmedi!")
 			playsound(src, 'sound/machines/buzz/buzz-two.ogg', 30, TRUE)
 			return ITEM_INTERACT_BLOCKING
 
 		if(!id_bank_account.has_money(PRIZE_SMALL))
-			say("Insufficent funds for potential payout. Minimum of [PRIZE_SMALL] credits needed!")
+			say("Olası ödeme için bakiye yetersiz. En az [PRIZE_SMALL] kredi gerekli!")
 			playsound(src, 'sound/machines/buzz/buzz-two.ogg', 30, TRUE)
 			return ITEM_INTERACT_BLOCKING
 
@@ -216,7 +216,7 @@
 
 /obj/machinery/computer/slot_machine/multitool_act(mob/living/user, obj/item/tool)
 	if(balance > 0)
-		say("ERROR! Please empty the machine balance before altering paymode.") //Prevents converting coins into holocredits and vice versa
+		say("HATA! Ödeme modunu değiştirmeden önce lütfen makinedeki bakiyeyi boşaltın.") //Prevents converting coins into holocredits and vice versa
 		return ITEM_INTERACT_BLOCKING
 
 	if(paymode == HOLOCHIP)
@@ -314,7 +314,7 @@
 	if(house_bank_account.has_money(payout))
 		return TRUE
 
-	say("The bank account of [house_bank_account.account_holder] does not have enough funds to pay out the potential prize, contact them to fill up their account or lower your bet!")
+	say("[house_bank_account.account_holder] adlı kişinin banka hesabında olası ödülü karşılayacak kadar bakiye yok, hesabını doldurması için kendisiyle iletişime geçin ya da bahsinizi düşürün!")
 	playsound(src, 'sound/machines/buzz/buzz-two.ogg', 30, TRUE)
 	return FALSE
 
@@ -326,7 +326,7 @@
 		return
 
 	if(!use_energy(active_power_usage, force = FALSE))
-		say("Not enough energy!")
+		say("Yeterli enerji yok!")
 		return
 
 	var/the_name
@@ -394,7 +394,7 @@
 
 /// Triggers a negative effect for a slot machine if all trap icons are lined up in the middle
 /obj/machinery/computer/slot_machine/proc/activate_trap(mob/living/user)
-	say("Big Loser! Prepare for your special prize!")
+	say("Büyük Kaybeden! Özel ödülünüze hazırlanın!")
 
 	switch(trap_path)
 		if(/obj/item/restraints/handcuffs)
@@ -422,7 +422,7 @@
 	else if(check_middle_row_all(jackpot_path))
 		winning = WINNING_JACKPOT
 		var/prize = money + PRIZE_JACKPOT
-		say("JACKPOT! You win [prize] [MONEY_NAME]!")
+		say("BÜYÜK İKRAMİYE! [prize] kredi kazandınız!")
 		priority_announce("[user ? user.real_name : usrname] adlı kişiyi [get_area(src)] alanındaki slot makinesinde büyük ikramiyeyi kazandığı için tebrik ederiz!")
 		user.add_mood_event(SLOTS_MOOD_CATEGORY, /datum/mood_event/slots/win/jackpot)
 		add_memory_in_range(user, 7, /datum/memory/won_jackpot, protagonist = user, deuteragonist = src)
@@ -440,13 +440,13 @@
 
 	else if(linelength == 5)
 		winning = WINNING_BIG
-		say("Big Winner! You win a thousand [MONEY_NAME]!")
+		say("Büyük Kazanan! Bin kredi kazandınız!")
 		give_money(PRIZE_BIG)
 		user.add_mood_event(SLOTS_MOOD_CATEGORY, /datum/mood_event/slots/win/big)
 
 	else if(linelength == 4)
 		winning = WINNING_SMALL
-		say("Winner! You win four hundred [MONEY_NAME]!")
+		say("Kazanan! Dört yüz kredi kazandınız!")
 		give_money(PRIZE_SMALL)
 		user.add_mood_event(SLOTS_MOOD_CATEGORY, /datum/mood_event/slots/win)
 

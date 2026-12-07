@@ -13,28 +13,12 @@
 	mood_change = -7
 	timeout = 8 MINUTES
 
-/datum/mood_event/drankblood_synth
-	description = "<span class='boldwarning'>I drank synthetic blood. What is wrong with me?</span>\n"
-	mood_change = -7
-	timeout = 8 MINUTES
-
 /datum/mood_event/drankkilled
 	description = "<span class='boldwarning'>I drank someone to death. I feel... less human.</span>\n"
 	mood_change = -15
 	timeout = 10 MINUTES
 
-/datum/mood_event/madevamp
-	description = "<span class='boldwarning'>A mortal has reached an apotheosis- undeath- by my own hand.</span>\n"
-	mood_change = 15
-	timeout = 20 MINUTES
-
 /datum/mood_event/coffinsleep
 	description = "<span class='nicegreen'>I slept in a coffin during the day. I feel whole again.</span>\n"
 	mood_change = 10
 	timeout = 6 MINUTES
-
-///Candelabrum's mood event to non Bloodsucker/Vassals
-/datum/mood_event/vampcandle
-	description = "<span class='boldwarning'>Something is making your mind feel... loose.</span>\n"
-	mood_change = -15
-	timeout = 5 MINUTES

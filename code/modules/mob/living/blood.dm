@@ -380,8 +380,6 @@
 	if (!blood_type)
 		return 0
 
-	var/datum/antagonist/bloodsucker/bloodsuckerdatum = IS_BLOODSUCKER(src)
-
 	var/blood_reagent = get_blood_reagent()
 	var/list/blood_data = get_blood_data()
 
@@ -397,8 +395,6 @@
 		// Further caps the amount to how much blood we were able to add to the target.
 		amount = receiver.reagents.add_reagent(blood_reagent, amount, blood_data, bodytemperature, creation_callback = CALLBACK(src, PROC_REF(on_blood_created), blood_type))
 		adjust_blood_volume(-amount)
-		if(amount > 0)
-			bloodsuckerdatum?.add_blood_volume(-amount)
 		return amount
 
 	if(blood_data["viruses"] && transfer_viruses)
@@ -411,8 +407,6 @@
 		// Yes, we cap it to the amount of toxin. This is ridiculously niche, but we do it anyway.
 		amount = target.reagents.add_reagent(/datum/reagent/toxin, amount * 0.5) * 2
 		adjust_blood_volume(-amount)
-		if(amount > 0)
-			bloodsuckerdatum?.add_blood_volume(-amount)
 		return amount
 
 	var/cached_target_blood_volume = target.get_blood_volume()
@@ -430,8 +424,6 @@
 			target.AddComponent(/datum/component/synth_blood, (added_synth_volume + existing_synth_volume) / (amount + cached_target_blood_volume))
 
 	adjust_blood_volume(-amount)
-	if(amount > 0)
-		bloodsuckerdatum?.add_blood_volume(-amount)
 	return amount
 
 /// Callback that adds blood_reagent to any blood extracted from ourselves

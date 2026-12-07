@@ -1,46 +1,126 @@
-/datum/antagonist/bloodsucker/proc/claim_coffin(obj/structure/closet/crate/coffin/claimed, area/current_area)
-	// ALREADY CLAIMED
-	if(claimed.resident)
-		if(claimed.resident == owner.current)
-			to_chat(owner, "This is your [claimed].")
-		else
-			to_chat(owner, "This [claimed] has already been claimed by another.")
-		return FALSE
-	if(!(GLOB.the_station_areas.Find(current_area.type)))
-		claimed.balloon_alert(owner.current, "not part of station!")
-		return
-	// This is my Lair
-	coffin = claimed
-	bloodsucker_lair_area = current_area
-	if(!owner?.has_crafting_recipe(/datum/crafting_recipe/vassalrack))
-		owner.teach_crafting_recipe(/datum/crafting_recipe/vassalrack)
-		owner.teach_crafting_recipe(/datum/crafting_recipe/bloodthrone)
-		owner.current.balloon_alert(owner.current, "new recipes learned!")
-	to_chat(owner, span_userdanger("You have claimed the [claimed] as your place of immortal rest! Your lair is now [bloodsucker_lair_area]."))
-	to_chat(owner, span_announce("Bloodsucker Tip: Find new lair recipes in the Structures tab of the <i>Crafting Menu</i>, including the <i>Persuasion Rack</i> for converting crew into Vassals."))
-	return TRUE
-
-/// From crate.dm
 /obj/structure/closet/crate/coffin
 	breakout_time = 20 SECONDS
-	///The resident (owner) of this crate/coffin.
+	/// The bloodsucker that claimed this coffin as their lair.
 	var/mob/living/resident
-	///The time it takes to pry this open with a crowbar.
 	var/pry_lid_timer = 25 SECONDS
+
+/obj/structure/closet/crate/coffin/Destroy()
+	unclaim()
+	return ..()
 
 /obj/structure/closet/crate/coffin/examine(mob/user)
 	. = ..()
 	if(user == resident)
-		. += span_cult("This is your Claimed Coffin.")
-		. += span_cult("Rest in it while injured to enter Torpor. Awakening from it with unspent Ranks will allow you to spend one.")
-		. += span_cult("Alt-Click while inside the Coffin to Lock/Unlock.")
-		. += span_cult("Alt-Click while outside of your Coffin to Unclaim it, unwrenching it and all your other structures as a result.")
+		. += span_cult("This is your Claimed Coffin. Rest in it while injured to enter Torpor. Awakening from it with unspent Ranks will allow you to spend one.")
+		. += span_cult("Alt-Click while inside to lock or unlock it, or from outside to unclaim it, unbolting all your other structures with it.")
+
+/// Makes this coffin, and the area it is in, our lair.
+/obj/structure/closet/crate/coffin/proc/claim(mob/living/claimant)
+	var/datum/antagonist/bloodsucker/vamp = IS_BLOODSUCKER(claimant)
+	var/area/lair = get_area(src)
+	if(!(lair.type in GLOB.the_station_areas))
+		balloon_alert(claimant, "not part of the station!")
+		return
+	resident = claimant
+	vamp.coffin = src
+	vamp.bloodsucker_lair_area = lair
+	set_anchored(TRUE)
+	if(!claimant.mind.has_crafting_recipe(/datum/crafting_recipe/vassalrack))
+		claimant.mind.teach_crafting_recipe(/datum/crafting_recipe/vassalrack)
+		claimant.balloon_alert(claimant, "new recipe learned!")
+	to_chat(claimant, span_userdanger("You have claimed [src] as your place of immortal rest! Your lair is now [lair]."))
+	to_chat(claimant, span_announce("Bloodsucker Tip: Find the <i>Persuasion Rack</i> in the Structures tab of the Crafting Menu, to convert crew into Vassals."))
+
+/obj/structure/closet/crate/coffin/proc/unclaim()
+	if(!resident)
+		return
+	set_anchored(FALSE)
+	var/datum/antagonist/bloodsucker/vamp = IS_BLOODSUCKER(resident)
+	if(vamp?.coffin == src)
+		for(var/turf/lair_turf as anything in vamp.bloodsucker_lair_area.get_turfs_from_all_zlevels())
+			for(var/obj/structure/bloodsucker/structure in lair_turf)
+				if(structure.owner == resident)
+					structure.unbolt()
+		vamp.coffin = null
+		vamp.bloodsucker_lair_area = null
+	to_chat(resident, span_cult_italic("The link with your coffin and your sacred lair has been broken! You will need to seek another."))
+	resident = null
+
+/// Only the resident can open a locked coffin from the inside.
+/obj/structure/closet/crate/coffin/can_open(mob/living/user, force = FALSE)
+	if(locked && !force && (user == resident || (!resident && (user in src))))
+		locked = FALSE
+	else if(locked && !force)
+		playsound(src, 'sound/machines/airlock/doorclick.ogg', 20, TRUE)
+		balloon_alert(user, "locked tight from the inside!")
+	return ..()
+
+/obj/structure/closet/crate/coffin/open(mob/living/user, force = FALSE, special_effects = TRUE)
+	var/datum/antagonist/bloodsucker/waking_vamp
+	if((resident in src) && resident.stat != DEAD)
+		waking_vamp = IS_BLOODSUCKER(resident)
+	. = ..()
+	if(. && waking_vamp?.bloodsucker_level_unspent > 0)
+		INVOKE_ASYNC(waking_vamp, TYPE_PROC_REF(/datum/antagonist/bloodsucker, spend_rank))
+
+/obj/structure/closet/crate/coffin/after_close(mob/living/user)
+	. = ..()
+	if((user in src) && IS_BLOODSUCKER(user))
+		INVOKE_ASYNC(src, PROC_REF(settle_in), user)
+
+/// Offers to claim the coffin, locks it and checks for Torpor.
+/obj/structure/closet/crate/coffin/proc/settle_in(mob/living/user)
+	var/datum/antagonist/bloodsucker/vamp = IS_BLOODSUCKER(user)
+	if(!vamp.coffin && !resident && tgui_alert(user, "Do you wish to claim this as your coffin? [get_area(src)] will be your lair.", "Claim Lair", list("Yes", "No")) == "Yes")
+		if(QDELETED(src) || opened || !(user in src))
+			return
+		claim(user)
+	if(QDELETED(src) || opened || !(user in src) || (resident && user != resident))
+		return
+	set_locked(user, TRUE)
+	vamp.check_begin_torpor(user)
+
+/obj/structure/closet/crate/coffin/proc/set_locked(mob/user, new_locked)
+	if(broken)
+		balloon_alert(user, "the latch is broken!")
+		return
+	locked = new_locked
+	to_chat(user, span_notice("You flip a secret latch and [locked ? "lock" : "unlock"] [src]."))
+
+/obj/structure/closet/crate/coffin/click_alt(mob/user)
+	if((user in src) && (!resident || user == resident))
+		set_locked(user, !locked)
+		return CLICK_ACTION_SUCCESS
+	if(user == resident && tgui_alert(user, "Unclaim [src]? All your other structures will be unbolted.", "Unclaim Coffin", list("Yes", "No")) == "Yes")
+		unclaim()
+		return CLICK_ACTION_SUCCESS
+	return ..()
+
+/obj/structure/closet/crate/coffin/crowbar_act(mob/living/user, obj/item/tool)
+	if(!locked || (user in src))
+		return ..()
+	user.visible_message(span_notice("[user] tries to pry the lid off of [src] with [tool]."), span_notice("You begin prying the lid off of [src] with [tool]."))
+	if(!tool.use_tool(src, user, pry_lid_timer, volume = 50))
+		return ITEM_INTERACT_BLOCKING
+	bust_open()
+	user.visible_message(span_notice("[user] snaps the door of [src] wide open."), span_notice("The door of [src] snaps open."))
+	return ITEM_INTERACT_SUCCESS
+
+/obj/structure/closet/crate/coffin/welder_act(mob/living/user, obj/item/tool)
+	if(resident && user != resident)
+		balloon_alert(user, "too complex to cut apart!")
+		return ITEM_INTERACT_BLOCKING
+	return ..()
+
+/obj/structure/closet/crate/coffin/wrench_act_secondary(mob/living/user, obj/item/tool)
+	if(resident)
+		balloon_alert(user, "bolted to the floor!")
+		return ITEM_INTERACT_BLOCKING
+	return ..()
 
 /obj/structure/closet/crate/coffin/blackcoffin
 	name = "black coffin"
 	desc = "For those departed who are not so dear."
-	icon_state = "coffin"
-	base_icon_state = "coffin"
 	icon = 'icons/bloodsuckers/vamp_obj.dmi'
 	open_sound = 'sound/bloodsuckers/coffin_open.ogg'
 	close_sound = 'sound/bloodsuckers/coffin_close.ogg'
@@ -62,9 +142,9 @@
 /obj/structure/closet/crate/coffin/metalcoffin
 	name = "metal coffin"
 	desc = "A big metal sardine can inside of another big metal sardine can, in space."
+	icon = 'icons/bloodsuckers/vamp_obj.dmi'
 	icon_state = "metalcoffin"
 	base_icon_state = "metalcoffin"
-	icon = 'icons/bloodsuckers/vamp_obj.dmi'
 	resistance_flags = FIRE_PROOF | LAVA_PROOF
 	open_sound = 'sound/effects/pressureplate.ogg'
 	close_sound = 'sound/effects/pressureplate.ogg'
@@ -82,169 +162,26 @@
 	fire = 70
 	acid = 60
 
-//////////////////////////////////////////////
+/datum/crafting_recipe/blackcoffin
+	name = "Black Coffin"
+	result = /obj/structure/closet/crate/coffin/blackcoffin
+	tool_behaviors = list(TOOL_WELDER, TOOL_SCREWDRIVER)
+	reqs = list(
+		/obj/item/stack/sheet/cloth = 1,
+		/obj/item/stack/sheet/mineral/wood = 5,
+		/obj/item/stack/sheet/iron = 2,
+	)
+	time = 15 SECONDS
+	category = CAT_STRUCTURE
+	crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_SKIP_MATERIALS_PARITY
 
-/// NOTE: This can be any coffin that you are resting AND inside of.
-/obj/structure/closet/crate/coffin/proc/claim_coffin(mob/living/claimant, area/current_area)
-	var/datum/antagonist/bloodsucker/bloodsuckerdatum = claimant.mind?.has_antag_datum(/datum/antagonist/bloodsucker)
-	if(!bloodsuckerdatum)
-		return
-	// Successfully claimed?
-	if(bloodsuckerdatum.claim_coffin(src, current_area))
-		resident = claimant
-		anchored = TRUE
-
-/obj/structure/closet/crate/coffin/Destroy()
-	unclaim_coffin()
-	return ..()
-
-/obj/structure/closet/crate/coffin/proc/unclaim_coffin(manual = FALSE)
-	// Unanchor it (If it hasn't been broken, anyway)
-	anchored = FALSE
-	if(!resident)
-		return
-	// Unclaiming
-	var/datum/antagonist/bloodsucker/bloodsuckerdatum = resident.mind?.has_antag_datum(/datum/antagonist/bloodsucker)
-	var/area/coffin_area = bloodsuckerdatum?.bloodsucker_lair_area || get_area(src)
-	if(bloodsuckerdatum && bloodsuckerdatum.coffin == src)
-		bloodsuckerdatum.coffin = null
-		bloodsuckerdatum.bloodsucker_lair_area = null
-	if(coffin_area)
-		for(var/turf/T in coffin_area)
-			for(var/obj/structure/bloodsucker/bloodsucker_structure in T)
-				if(bloodsucker_structure.owner == resident)
-					bloodsucker_structure.unbolt()
-	if(!QDELETED(resident))
-		if(manual)
-			to_chat(resident, span_cult_italic("You have unclaimed your coffin! This also unclaims all your other Bloodsucker structures!"))
-		else
-			to_chat(resident, span_cult_italic("You sense that the link with your coffin and your sacred lair has been broken! You will need to seek another."))
-	// Remove resident. Because this object isnt removed from the game immediately (GC?) we need to give them a way to see they don't have a home anymore.
-	resident = null
-
-/// You cannot lock in/out a coffin's owner. SORRY.
-/obj/structure/closet/crate/coffin/can_open(mob/living/user, force = FALSE)
-	if(force)
-		return TRUE
-	if(!locked)
-		return ..()
-	if(user == resident)
-		if(welded)
-			welded = FALSE
-			update_icon()
-		locked = FALSE
-		return TRUE
-	if(!resident && !welded && (user in src))
-		locked = FALSE
-		return TRUE
-	playsound(get_turf(src), 'sound/machines/airlock/doorclick.ogg', 20, 1)
-	to_chat(user, span_notice("[src] appears to be locked tight from the inside."))
-	return FALSE
-
-/obj/structure/closet/crate/coffin/open(mob/living/user, force = FALSE, special_effects = TRUE)
-	var/mob/living/waking_resident
-	if(resident && (resident in src) && ishuman(resident) && resident.stat != DEAD)
-		waking_resident = resident
-	. = ..()
-	if(!.)
-		return FALSE
-	if(waking_resident)
-		var/datum/antagonist/bloodsucker/bloodsuckerdatum = waking_resident.mind?.has_antag_datum(/datum/antagonist/bloodsucker)
-		if(bloodsuckerdatum && bloodsuckerdatum.bloodsucker_level_unspent > 0)
-			INVOKE_ASYNC(bloodsuckerdatum, TYPE_PROC_REF(/datum/antagonist/bloodsucker, spend_rank))
-
-/obj/structure/closet/crate/coffin/close(mob/living/user)
-	. = ..()
-	if(!.)
-		return FALSE
-	// Only the User can put themself into Torpor. If already in it, you'll start to heal.
-	if(user in src)
-		var/datum/antagonist/bloodsucker/bloodsuckerdatum = user.mind?.has_antag_datum(/datum/antagonist/bloodsucker)
-		if(bloodsuckerdatum)
-			var/area/current_area = get_area(src)
-			INVOKE_ASYNC(src, PROC_REF(prompt_claim_and_torpor), user, current_area)
-	return TRUE
-
-/obj/structure/closet/crate/coffin/proc/prompt_claim_and_torpor(mob/living/user, area/current_area)
-	var/datum/antagonist/bloodsucker/bloodsuckerdatum = user.mind?.has_antag_datum(/datum/antagonist/bloodsucker)
-	if(!bloodsuckerdatum)
-		return
-	if(!bloodsuckerdatum.coffin && !resident)
-		var/choice = tgui_alert(user, "Do you wish to claim this as your coffin? [current_area] will be your lair.", "Claim Lair", list("Yes", "No"))
-		if(QDELETED(src) || QDELETED(user) || opened || !(user in src))
-			return
-		bloodsuckerdatum = user.mind?.has_antag_datum(/datum/antagonist/bloodsucker)
-		if(!bloodsuckerdatum)
-			return
-		if(choice == "Yes")
-			claim_coffin(user, current_area)
-		else
-			return
-	if(QDELETED(src) || QDELETED(user) || opened || !(user in src))
-		return
-	set_locked(user)
-	if(QDELETED(src) || QDELETED(user) || opened || !(user in src))
-		return
-	// You're in a Coffin, everything else is done, you're likely here to heal. Let's offer them the oppertunity to do so.
-	bloodsuckerdatum.check_begin_torpor()
-
-/// You cannot weld or deconstruct an owned coffin. Only the owner can destroy their own coffin.
-/obj/structure/closet/crate/coffin/attackby(obj/item/item, mob/user, params)
-	if(!resident)
-		return ..()
-	if(user != resident)
-		if(istype(item, cutting_tool))
-			to_chat(user, span_notice("This is a much more complex mechanical structure than you thought. You don't know where to begin cutting [src]."))
-			return
-	if(anchored && (item.tool_behaviour == TOOL_WRENCH))
-		to_chat(user, span_danger("The coffin won't come unanchored from the floor.[user == resident ? " You can Alt-Click to unclaim and unwrench your Coffin." : ""]"))
-		return
-
-	if(locked && (item.tool_behaviour == TOOL_CROWBAR))
-		var/pry_time = pry_lid_timer * item.toolspeed // Pry speed must be affected by the speed of the tool.
-		user.visible_message(
-			span_notice("[user] tries to pry the lid off of [src] with [item]."),
-			span_notice("You begin prying the lid off of [src] with [item]. This should take about [DisplayTimeText(pry_time)]."))
-		if(!do_after(user, pry_time, src))
-			return
-		bust_open()
-		user.visible_message(
-			span_notice("[user] snaps the door of [src] wide open."),
-			span_notice("The door of [src] snaps open."))
-		return
-	return ..()
-
-/// Distance Check (Inside Of)
-/obj/structure/closet/crate/coffin/click_alt(mob/user)
-	. = ..()
-	if(user in src)
-		set_locked(user, !locked)
-		return
-
-	if(user == resident && user.Adjacent(src))
-		balloon_alert(user, "unclaim coffin?")
-		var/static/list/unclaim_options = list(
-			"Yes" = image(icon = 'icons/hud/radial.dmi', icon_state = "radial_yes"),
-			"No" = image(icon = 'icons/hud/radial.dmi', icon_state = "radial_no"))
-		var/unclaim_response = show_radial_menu(user, src, unclaim_options, radius = 36, require_near = TRUE)
-		switch(unclaim_response)
-			if("Yes")
-				unclaim_coffin(TRUE)
-
-/obj/structure/closet/crate/coffin/proc/set_locked(mob/user, in_locked = TRUE)
-	if(!resident || user == resident)
-		if(!broken)
-			locked = in_locked
-			if(locked)
-				to_chat(user, span_notice("You flip a secret latch and lock yourself inside [src]."))
-			else
-				to_chat(user, span_notice("You flip a secret latch and unlock [src]."))
-			return
-		// Broken? Let's fix it.
-		to_chat(user, span_notice("The secret latch that would lock [src] from the inside is broken. You set it back into place..."))
-		if(!do_after(user, 5 SECONDS, src))
-			to_chat(user, span_notice("You fail to fix [src]'s mechanism."))
-			return
-		to_chat(user, span_notice("You fix the mechanism and lock it."))
-		broken = FALSE
-		locked = TRUE
+/datum/crafting_recipe/metalcoffin
+	name = "Metal Coffin"
+	result = /obj/structure/closet/crate/coffin/metalcoffin
+	reqs = list(
+		/obj/item/stack/sheet/iron = 6,
+		/obj/item/stack/rods = 2,
+	)
+	time = 10 SECONDS
+	category = CAT_STRUCTURE
+	crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_SKIP_MATERIALS_PARITY

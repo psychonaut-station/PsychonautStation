@@ -3,269 +3,177 @@
 	desc = "A vampiric gift."
 	background_icon = 'icons/bloodsuckers/actions_bloodsucker.dmi'
 	background_icon_state = "vamp_power_off"
+	active_background_icon_state = "vamp_power_on"
 	button_icon = 'icons/bloodsuckers/actions_bloodsucker.dmi'
 	button_icon_state = "power_feed"
 	buttontooltipstyle = "cult"
 	transparent_when_unavailable = TRUE
-
-	/// Cooldown you'll have to wait between each use, decreases depending on level.
+	check_flags = AB_CHECK_CONSCIOUS|AB_CHECK_INCAPACITATED
 	cooldown_time = 2 SECONDS
 
-	///Background icon when the Power is active.
-	active_background_icon_state = "vamp_power_on"
-	///Background icon when the Power is NOT active.
-	base_background_icon_state = "vamp_power_off"
-
-	/// The text that appears when using the help verb, meant to explain how the Power changes when ranking up.
+	/// Shown in the antag info UI.
 	var/power_explanation = ""
-	///The owner's stored Bloodsucker datum
-	var/datum/antagonist/bloodsucker/bloodsuckerdatum_power
-
-	// FLAGS //
-	/// The effects on this Power (Toggled/Single Use/Static Cooldown)
-	var/power_flags = BP_AM_TOGGLE|BP_AM_STATIC_COOLDOWN|BP_AM_COSTLESS_UNCONSCIOUS
-	/// Requirement flags for checks
-	check_flags = BP_CANT_USE_IN_TORPOR|BP_CANT_USE_IN_FRENZY|BP_CANT_USE_WHILE_STAKED|BP_CANT_USE_WHILE_INCAPACITATED|BP_CANT_USE_WHILE_UNCONSCIOUS
-	/// Who can purchase the Power
-	var/purchase_flags = NONE // BLOODSUCKER_CAN_BUY|BLOODSUCKER_DEFAULT_POWER|VASSAL_CAN_BUY
-
-	// VARS //
-	/// If the Power is currently active, differs from action cooldown because of how powers are handled.
+	/// Whether this power stays on until clicked again.
+	var/toggled = FALSE
+	/// Whether a toggled power is currently on.
 	var/active = FALSE
-	///Can increase to yield new abilities - Each Power ranks up each Rank
+	/// Every bloodsucker starts with this power.
+	var/default_power = FALSE
+	/// Whether this power can be bought with a rank.
+	var/purchasable = TRUE
+	/// Whether this power works during a Frenzy.
+	var/usable_in_frenzy = FALSE
+	/// Whether this power works while the owner burns under Sol.
+	var/usable_during_sol = TRUE
+	/// Power level, raised every time the owner ranks up.
 	var/level_current = 0
-	///If this power scales with levels. If FALSE, no level is displayed or increased for this power.
-	var/can_level = TRUE
-	///Maximum level this power can reach.
 	var/max_level = 4
-	///The cost to ACTIVATE this Power
+	var/can_level = TRUE
+	/// Blood paid on activation.
 	var/bloodcost = 0
-	///The cost to MAINTAIN this Power - Only used for Constant Cost Powers
+	/// Blood paid every second while a toggled power is on.
 	var/constant_bloodcost = 0
-	/// A multiplier for the bloodcost during sol.
-	var/sol_multiplier
+	/// Cost multiplier while the owner burns under Sol.
+	var/sol_multiplier = 1
+	/// Toggled powers that force walking and hurt the owner for running.
+	var/prevent_running = FALSE
+	/// Whether we should go back to running once the power ends.
+	var/was_running = FALSE
+	/// A power that cannot be on at the same time as this one.
+	var/exclusive_power
 
-// Modify description to add cost.
 /datum/action/cooldown/bloodsucker/New(Target)
 	. = ..()
 	update_desc()
 
-/datum/action/cooldown/bloodsucker/proc/update_desc(rebuild = TRUE)
+/datum/action/cooldown/bloodsucker/proc/update_desc()
 	desc = initial(desc)
-	if(bloodcost > 0)
+	if(bloodcost)
 		desc += "<br><br><b>COST:</b> [bloodcost] Blood"
-	if(constant_bloodcost > 0)
-		desc += "<br><br><b>CONSTANT COST:</b><i> [name] costs [constant_bloodcost] Blood maintain active.</i>"
-	if(power_flags & BP_AM_SINGLEUSE)
-		desc += "<br><br><b>SINGLE USE:</b><i> [name] can only be used once per night.</i>"
-	if(rebuild)
-		build_all_button_icons(UPDATE_BUTTON_NAME)
+	if(constant_bloodcost)
+		desc += "<br><b>UPKEEP:</b> [constant_bloodcost] Blood per second"
+	if(can_level)
+		desc += "<br><b>LEVEL:</b> [level_current]"
+	build_all_button_icons(UPDATE_BUTTON_NAME)
 
-/datum/action/cooldown/bloodsucker/Destroy()
-	if(active)
-		deactivate_power()
-	bloodsuckerdatum_power = null
-	return ..()
+/datum/action/cooldown/bloodsucker/proc/set_level(new_level)
+	if(!can_level)
+		return
+	level_current = clamp(new_level, 0, max_level)
+	update_desc()
 
-/datum/action/cooldown/bloodsucker/Remove(mob/remove_from)
-	if(active)
-		deactivate_power()
-	return ..()
+/datum/action/cooldown/bloodsucker/proc/get_blood_cost(base_cost = bloodcost)
+	if(owner?.has_status_effect(/datum/status_effect/bloodsucker_sol))
+		return base_cost * sol_multiplier
+	return base_cost
 
 /datum/action/cooldown/bloodsucker/IsAvailable(feedback = FALSE)
-	if(!owner || action_disabled)
-		return FALSE
-	return COOLDOWN_FINISHED(src, next_use_time)
-
-/datum/action/cooldown/bloodsucker/Grant(mob/user)
 	. = ..()
-	find_bloodsucker_datum()
+	if(!. || active || !isliving(owner))
+		return
+	var/mob/living/user = owner
+	var/datum/antagonist/bloodsucker/vamp = IS_BLOODSUCKER(user)
+	var/problem
+	if(vamp?.frenzied && !usable_in_frenzy)
+		problem = "in a frenzy!"
+	else if(!usable_during_sol && user.has_status_effect(/datum/status_effect/bloodsucker_sol))
+		problem = "sol is up!"
+	else if(user.am_staked())
+		problem = "staked!"
+	else if(!vamp?.frenzied && CAN_HAVE_BLOOD(user) && user.get_blood_volume() < get_blood_cost())
+		problem = "not enough blood!"
+	else if(exclusive_power)
+		for(var/datum/action/cooldown/bloodsucker/other in user.actions)
+			if(other.active && istype(other, exclusive_power))
+				problem = "cannot use with [other.name]!"
+	if(!problem)
+		return TRUE
+	if(feedback)
+		user.balloon_alert(user, problem)
+	return FALSE
 
-//This is when we CLICK on the ability Icon, not USING.
 /datum/action/cooldown/bloodsucker/Trigger(mob/clicker, trigger_flags, atom/target)
-	SHOULD_CALL_PARENT(FALSE)
-	find_bloodsucker_datum()
-	if(active && can_deactivate()) // Active? DEACTIVATE AND END!
+	if(active)
 		deactivate_power()
-		return FALSE
-	if(!can_pay_cost() || !can_use(owner, trigger_flags))
-		return FALSE
-	if(SEND_SIGNAL(src, COMSIG_ACTION_TRIGGER, src) & COMPONENT_ACTION_BLOCK_TRIGGER)
-		return FALSE
-	pay_cost()
-	activate_power(trigger_flags)
-	if(!(power_flags & BP_AM_TOGGLE) || !active)
+		return TRUE
+	return ..()
+
+/// Targeted powers call this once their effect went off.
+/datum/action/cooldown/bloodsucker/Activate(atom/target)
+	var/mob/living/user = owner
+	var/datum/antagonist/bloodsucker/vamp = IS_BLOODSUCKER(user)
+	if(!vamp?.frenzied)
+		user.adjust_blood_volume(-get_blood_cost())
+	user.log_message("used [src][bloodcost ? " for [get_blood_cost()] blood" : ""].", LOG_ATTACK, color = "red")
+	if(!toggled)
 		StartCooldown()
-	return TRUE
-
-/datum/action/cooldown/bloodsucker/proc/find_bloodsucker_datum()
-	bloodsuckerdatum_power ||= IS_BLOODSUCKER(owner)
-
-/datum/action/cooldown/bloodsucker/proc/can_pay_cost()
-	if(QDELETED(owner) || QDELETED(owner.mind))
-		return FALSE
-	// Cooldown?
-	if(!COOLDOWN_FINISHED(src, next_use_time))
-		owner.balloon_alert(owner, "power unavailable!")
-		return FALSE
-	if(!bloodsuckerdatum_power)
-		var/mob/living/living_owner = owner
-		if(!HAS_TRAIT(living_owner, TRAIT_NOBLOOD) && living_owner.blood_volume < bloodcost)
-			to_chat(owner, span_warning("You need at least [bloodcost] blood to activate [name]"))
-			return FALSE
 		return TRUE
+	active = TRUE
+	if(prevent_running && user.move_intent == MOVE_INTENT_RUN)
+		was_running = TRUE
+		user.toggle_move_intent()
+	RegisterSignal(user, COMSIG_LIVING_LIFE, PROC_REF(on_life))
+	build_all_button_icons(UPDATE_BUTTON_BACKGROUND|UPDATE_BUTTON_STATUS)
+	return TRUE
 
-	// Have enough blood? Bloodsuckers in a Frenzy don't need to pay them
-	if(bloodsuckerdatum_power.frenzied)
+/datum/action/cooldown/bloodsucker/proc/deactivate_power()
+	if(!active)
+		return
+	active = FALSE
+	UnregisterSignal(owner, COMSIG_LIVING_LIFE)
+	var/mob/living/user = owner
+	if(was_running && user.move_intent == MOVE_INTENT_WALK)
+		user.toggle_move_intent()
+	was_running = FALSE
+	StartCooldown()
+	build_all_button_icons(UPDATE_BUTTON_BACKGROUND|UPDATE_BUTTON_STATUS)
+
+/datum/action/cooldown/bloodsucker/proc/on_life(mob/living/source, seconds_per_tick, times_fired)
+	SIGNAL_HANDLER
+	if(!upkeep(source, seconds_per_tick))
+		deactivate_power()
+
+/// Runs every life tick while a toggled power is on. Return FALSE to turn the power off.
+/datum/action/cooldown/bloodsucker/proc/upkeep(mob/living/user, seconds_per_tick)
+	if(prevent_running && user.move_intent == MOVE_INTENT_RUN)
+		user.toggle_move_intent()
+		user.balloon_alert(user, "you attempt to run, crushing yourself!")
+		user.apply_damage(rand(5, 15), BRUTE, spread_damage = TRUE)
+	if(user.stat != STABLE || !constant_bloodcost)
 		return TRUE
-	if(bloodsuckerdatum_power.bloodsucker_blood_volume < bloodcost)
-		to_chat(owner, span_warning("You need at least [bloodcost] blood to activate [name]"))
-		return FALSE
-	return TRUE
-
-///Called when the Power is upgraded.
-/datum/action/cooldown/bloodsucker/proc/upgrade_power()
-	if(!can_level || level_current >= max_level)
-		return
-	level_current++
-	update_desc()
-
-///Called when the Power is downgraded.
-/datum/action/cooldown/bloodsucker/proc/downgrade_power()
-	if(!can_level || level_current <= 0)
-		return
-	level_current--
-	update_desc()
-
-///Checks if the Power is available to use.
-/datum/action/cooldown/bloodsucker/proc/can_use(mob/living/carbon/user, trigger_flags)
-	if(QDELETED(owner))
-		return FALSE
-	if(!isliving(user))
-		return FALSE
-	// Torpor?
-	if((check_flags & BP_CANT_USE_IN_TORPOR) && bloodsuckerdatum_power?.is_in_torpor())
-		to_chat(user, span_warning("Not while you're in Torpor."))
-		return FALSE
-	// Frenzy?
-	if((check_flags & BP_CANT_USE_IN_FRENZY) && (bloodsuckerdatum_power?.frenzied))
-		to_chat(user, span_warning("You cannot use powers while in a Frenzy!"))
-		return FALSE
-	// Stake?
-	if((check_flags & BP_CANT_USE_WHILE_STAKED) && user.am_staked())
-		to_chat(user, span_warning("You have a stake in your chest! Your powers are useless."))
-		return FALSE
-	// Conscious? -- We use our own (AB_CHECK_CONSCIOUS) here so we can control it more, like the error message.
-	if((check_flags & BP_CANT_USE_WHILE_UNCONSCIOUS) && user.stat != STABLE)
-		to_chat(user, span_warning("You can't do this while you are unconcious!"))
-		return FALSE
-	// Incapacitated?
-	if((check_flags & BP_CANT_USE_WHILE_INCAPACITATED) && (user.incapacitated))
-		to_chat(user, span_warning("Not while you're incapacitated!"))
-		return FALSE
-	// Constant Cost (out of blood)
-	if(constant_bloodcost > 0)
-		var/can_upkeep = bloodsuckerdatum_power ? (bloodsuckerdatum_power.bloodsucker_blood_volume > 0) : (HAS_TRAIT(user, TRAIT_NOBLOOD) || (user.blood_volume > (bloodcost + BLOOD_VOLUME_OKAY)))
-		if(!can_upkeep)
-			to_chat(user, span_warning("You don't have the blood to upkeep [src]!"))
-			return FALSE
-	if((check_flags & BP_CANT_USE_DURING_SOL) && user.has_status_effect(/datum/status_effect/bloodsucker_sol))
-		to_chat(user, span_warning("You can't use [src] during Sol!"))
-		return FALSE
-	return TRUE
-
-/// NOTE: With this formula, you'll hit half cooldown at level 8 for that power.
-/datum/action/cooldown/bloodsucker/StartCooldown(override_cooldown_time)
-	// Calculate Cooldown (by power's level)
-	if(power_flags & BP_AM_STATIC_COOLDOWN)
-		cooldown_time = initial(cooldown_time)
-	else
-		if(max_level > 1)
-			var/effective_level = max(1, level_current)
-			cooldown_time = max(initial(cooldown_time) / 2, initial(cooldown_time) - (initial(cooldown_time) / (2 * (max_level - 1)) * (effective_level - 1)))
-		else
-			cooldown_time = initial(cooldown_time)
-
-	return ..(override_cooldown_time)
-
-/datum/action/cooldown/bloodsucker/proc/can_deactivate()
-	return TRUE
+	user.adjust_blood_volume(-get_blood_cost(constant_bloodcost) * seconds_per_tick)
+	if(user.get_blood_volume() > 0)
+		return TRUE
+	user.balloon_alert(user, "out of blood!")
+	return FALSE
 
 /datum/action/cooldown/bloodsucker/is_action_active(atom/movable/screen/movable/action_button/current_button)
 	return active || ..()
 
-/datum/action/cooldown/bloodsucker/proc/pay_cost()
-	// Non-bloodsuckers will pay in other ways.
-	if(!bloodsuckerdatum_power)
-		var/mob/living/living_owner = owner
-		if(!HAS_TRAIT(living_owner, TRAIT_NOBLOOD))
-			living_owner.blood_volume -= bloodcost
-		return
-	// Bloodsuckers in a Frenzy don't have enough Blood to pay it, so just don't.
-	if(bloodsuckerdatum_power.frenzied)
-		return
-	bloodsuckerdatum_power.bloodsucker_blood_volume -= bloodcost
-	bloodsuckerdatum_power.update_hud()
-
-/datum/action/cooldown/bloodsucker/proc/activate_power(trigger_flags)
-	active = TRUE
-	if(power_flags & BP_AM_TOGGLE)
-		START_PROCESSING(SSprocessing, src)
-
-	owner.log_message("used [src][bloodcost != 0 ? " at the cost of [bloodcost]" : ""].", LOG_ATTACK, color="red")
-	build_all_button_icons()
-
-/datum/action/cooldown/bloodsucker/proc/deactivate_power()
-	if(!active) //Already inactive? Return
-		return
-	active = FALSE
-	if(power_flags & BP_AM_TOGGLE)
-		STOP_PROCESSING(SSprocessing, src)
-	StartCooldown()
-	build_all_button_icons()
-	if(power_flags & BP_AM_SINGLEUSE)
-		remove_after_use()
-
-///Used by powers that are continuously active (That have BP_AM_TOGGLE flag)
-/datum/action/cooldown/bloodsucker/process(seconds_per_tick)
-	SHOULD_CALL_PARENT(TRUE) //Need this to call parent so the cooldown system works
+// Core only refreshes the status when aiming, we also swap the background to show it.
+/datum/action/cooldown/bloodsucker/set_click_ability(mob/on_who)
 	. = ..()
-	if(!active) // if we're not active anyways, then we shouldn't be processing!!!
-		return
-	if(!continue_active(owner)) // We can't afford the Power? Deactivate it.
-		deactivate_power()
-		return
-	// We can keep this up (For now), so Pay Cost!
-	if(constant_bloodcost > 0 && (owner.stat == STABLE || !(power_flags & BP_AM_COSTLESS_UNCONSCIOUS)))
-		find_bloodsucker_datum()
-		if(bloodsuckerdatum_power)
-			bloodsuckerdatum_power.add_blood_volume(-constant_bloodcost)
-			bloodsuckerdatum_power.update_hud()
-		else
-			var/mob/living/living_owner = owner
-			if(!HAS_TRAIT(living_owner, TRAIT_NOBLOOD))
-				living_owner.blood_volume -= constant_bloodcost
-	return TRUE
+	build_all_button_icons(UPDATE_BUTTON_BACKGROUND)
 
-/// Checks to make sure this power can stay active
-/datum/action/cooldown/bloodsucker/proc/continue_active(mob/living/user, mob/living/target)
-	if(QDELETED(user))
-		return FALSE
-	if(constant_bloodcost <= 0)
-		return TRUE
-	find_bloodsucker_datum()
-	if(bloodsuckerdatum_power)
-		if(bloodsuckerdatum_power.bloodsucker_blood_volume <= 0)
-			to_chat(user, span_warning("You ran out of blood to upkeep [name]!"))
-			return FALSE
-		return TRUE
-	var/mob/living/living_owner = user
-	if(!HAS_TRAIT(living_owner, TRAIT_NOBLOOD) && living_owner.blood_volume <= 0)
-		to_chat(user, span_warning("You ran out of blood to upkeep [name]!"))
-		return FALSE
-	return TRUE
+/datum/action/cooldown/bloodsucker/unset_click_ability(mob/on_who, refund_cooldown)
+	. = ..()
+	build_all_button_icons(UPDATE_BUTTON_BACKGROUND)
 
-/// Used to unlearn Single-Use Powers
-/datum/action/cooldown/bloodsucker/proc/remove_after_use()
-	bloodsuckerdatum_power?.powers -= src
-	Remove(owner)
+/datum/action/cooldown/bloodsucker/Remove(mob/removed_from)
+	deactivate_power()
+	return ..()
+
+/// Higher levels shorten the cooldown, down to half of it at max level.
+/datum/action/cooldown/bloodsucker/StartCooldown(override_cooldown_time, override_melee_cooldown_time)
+	if(isnull(override_cooldown_time) && can_level && max_level > 1)
+		override_cooldown_time = initial(cooldown_time) * (1 - 0.5 * clamp(level_current - 1, 0, max_level - 1) / (max_level - 1))
+	return ..(override_cooldown_time, override_melee_cooldown_time)
+
+/// Whether a mortal who could tell what we are is watching us.
+/datum/action/cooldown/bloodsucker/proc/is_seen_by_mortals(range, mob/living/ignored)
+	for(var/mob/living/watcher in oviewers(range, owner))
+		if(watcher == ignored || !watcher.client || issilicon(watcher) || watcher.stat == DEAD || watcher.is_blind())
+			continue
+		if(!IS_BLOODSUCKER(watcher) && !IS_VASSAL(watcher))
+			return TRUE
+	return FALSE

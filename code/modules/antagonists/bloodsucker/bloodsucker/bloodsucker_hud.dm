@@ -1,106 +1,73 @@
-/// 1 tile down
-#define UI_BLOOD_DISPLAY "WEST:6,CENTER-1:0"
-/// 2 tiles down
-#define UI_VAMPRANK_DISPLAY "WEST:6,CENTER-2:-5"
-/// 6 pixels to the right, zero tiles & 5 pixels DOWN.
-#define UI_SUNLIGHT_DISPLAY "WEST:6,CENTER-0:0"
-
-///Maptext define for Bloodsucker HUDs
-#define FORMAT_BLOODSUCKER_HUD_TEXT(valuecolor, value) MAPTEXT("<div align='center' valign='middle' style='position:relative; top:0px; left:6px'><font color='[valuecolor]'>[round(value,1)]</font></div>")
-///Maptext define for Bloodsucker Sunlight HUDs
+#define FORMAT_BLOODSUCKER_HUD_TEXT(valuecolor, value) MAPTEXT("<div align='center' valign='middle' style='position:relative; top:0px; left:6px'><font color='[valuecolor]'>[value]</font></div>")
+/// Sits in the dark box under the sun, leaving the NIGHT/DAY label visible.
 #define FORMAT_BLOODSUCKER_SUNLIGHT_TEXT(valuecolor, value) MAPTEXT("<div align='center' valign='bottom' style='position:relative; top:0px; left:6px'><font color='[valuecolor]'>[value]</font></div>")
+
+/datum/antagonist/bloodsucker/proc/on_hud_created(mob/living/source)
+	SIGNAL_HANDLER
+	var/datum/hud/hud = source.hud_used
+	if(!hud.screen_objects[HUD_MOB_BLOOD_LEVEL])
+		hud.add_screen_object(/atom/movable/screen/blood_level, HUD_MOB_BLOOD_LEVEL, HUD_GROUP_INFO, update_screen = TRUE)
+	hud.add_screen_object(/atom/movable/screen/bloodsucker/rank_counter, HUD_BLOODSUCKER_RANK, HUD_GROUP_INFO, update_screen = TRUE)
+	hud.add_screen_object(/atom/movable/screen/bloodsucker/sunlight_counter, HUD_BLOODSUCKER_SUNLIGHT, HUD_GROUP_INFO, update_screen = TRUE)
+	UnregisterSignal(source, COMSIG_MOB_HUD_CREATED)
+	update_hud()
+
+/datum/antagonist/bloodsucker/proc/update_hud()
+	var/datum/hud/hud = owner.current?.hud_used
+	if(!hud)
+		return
+	var/atom/movable/screen/bloodsucker/rank_display = hud.screen_objects[HUD_BLOODSUCKER_RANK]
+	rank_display?.set_display(bloodsucker_level_unspent > 0 ? "rank_up" : "rank", FORMAT_BLOODSUCKER_HUD_TEXT("#FFDDDD", bloodsucker_level))
+	var/atom/movable/screen/bloodsucker/sunlight_display = hud.screen_objects[HUD_BLOODSUCKER_SUNLIGHT]
+	if(!sunlight_display)
+		return
+	var/seconds_left = SSsun.get_sol_time_remaining()
+	var/valuecolor = "#FFFFFF"
+	var/state = "sunlight_night"
+	if(SSsun.sol_active)
+		valuecolor = "#FF5555"
+		state = "sunlight_day"
+	else if(seconds_left <= 30)
+		valuecolor = "#FFCCCC"
+		state = "sunlight_30"
+	else if(seconds_left <= 60)
+		valuecolor = "#FFE6CC"
+		state = "sunlight_60"
+	else if(seconds_left <= 90)
+		valuecolor = "#FFFFCC"
+		state = "sunlight_90"
+	sunlight_display.set_display(state, FORMAT_BLOODSUCKER_SUNLIGHT_TEXT(valuecolor, seconds_left >= 60 ? "[round(seconds_left / 60, 1)] m" : "[seconds_left] s"))
 
 /atom/movable/screen/bloodsucker
 	icon = 'icons/bloodsuckers/actions_bloodsucker.dmi'
 
-/atom/movable/screen/bloodsucker/blood_counter
-	name = "Blood Consumed"
-	icon_state = "blood_display"
-	screen_loc = UI_BLOOD_DISPLAY
+/// Only touches the appearance when something actually changed.
+/atom/movable/screen/bloodsucker/proc/set_display(new_icon_state, new_maptext)
+	if(icon_state != new_icon_state)
+		icon_state = new_icon_state
+	if(maptext != new_maptext)
+		maptext = new_maptext
 
 /atom/movable/screen/bloodsucker/rank_counter
 	name = "Bloodsucker Rank"
 	icon_state = "rank"
-	screen_loc = UI_VAMPRANK_DISPLAY
+	screen_loc = "WEST:6,CENTER-1:-2"
 
 /atom/movable/screen/bloodsucker/rank_counter/Click()
-	var/mob/living/user = usr
-	if(!istype(user))
+	var/datum/antagonist/bloodsucker/vamp = IS_BLOODSUCKER(usr)
+	if(!vamp)
 		return
-	var/datum/antagonist/bloodsucker/bloodsuckerdatum = user.mind?.has_antag_datum(/datum/antagonist/bloodsucker)
-	if(!bloodsuckerdatum)
-		return
-	if(bloodsuckerdatum.bloodsucker_level_unspent <= 0)
-		to_chat(user, span_notice("You are currently Rank [bloodsuckerdatum.bloodsucker_level]. You have no unspent Ranks."))
-		return
-	if(!istype(user.loc, /obj/structure/closet/crate/coffin))
-		to_chat(user, span_notice("You have [bloodsuckerdatum.bloodsucker_level_unspent] unspent Rank\s! Awaken from your claimed coffin to thicken your blood and embrace new power."))
-		return
-	INVOKE_ASYNC(bloodsuckerdatum, TYPE_PROC_REF(/datum/antagonist/bloodsucker, spend_rank))
+	if(vamp.bloodsucker_level_unspent <= 0)
+		to_chat(usr, span_notice("You are currently Rank [vamp.bloodsucker_level]. You have no unspent Ranks."))
+	else if(!IN_COFFIN(usr))
+		to_chat(usr, span_notice("You have [vamp.bloodsucker_level_unspent] unspent Rank\s! Awaken from your claimed coffin to thicken your blood and embrace new power."))
+	else
+		INVOKE_ASYNC(vamp, TYPE_PROC_REF(/datum/antagonist/bloodsucker, spend_rank))
 
 /atom/movable/screen/bloodsucker/sunlight_counter
 	name = "Solar Flare Timer"
 	icon_state = "sunlight_night"
-	screen_loc = UI_SUNLIGHT_DISPLAY
-#ifdef BLOODSUCKER_TESTING
-	var/datum/controller/subsystem/sun/sunlight_subsystem
+	screen_loc = "WEST:6,CENTER+1:-2"
 
-/atom/movable/screen/bloodsucker/sunlight_counter/New(loc, ...)
-	. = ..()
-	sunlight_subsystem = SSsun
-#endif
-
-/// Update Blood Counter + Rank Counter
-/datum/antagonist/bloodsucker/proc/update_hud()
-	var/valuecolor
-	if(bloodsucker_blood_volume > BLOOD_VOLUME_SAFE)
-		valuecolor = "#FFDDDD"
-	else if(bloodsucker_blood_volume > BLOOD_VOLUME_BAD)
-		valuecolor = "#FFAAAA"
-	else
-		valuecolor = "#FF5555"
-
-	blood_display?.maptext = FORMAT_BLOODSUCKER_HUD_TEXT(valuecolor, bloodsucker_blood_volume)
-
-	if(vamprank_display)
-		if(bloodsucker_level_unspent > 0)
-			vamprank_display.icon_state = "rank_up"
-		else
-			vamprank_display.icon_state = "rank"
-		vamprank_display.maptext = FORMAT_BLOODSUCKER_HUD_TEXT(valuecolor, bloodsucker_level)
-
-	if(sunlight_display)
-		var/time_seconds = SSsun.get_sol_time_remaining()
-		if(SSsun.sol_active)
-			valuecolor = "#FF5555"
-			sunlight_display.icon_state = "sunlight_day"
-		else
-			switch(round(time_seconds, 1))
-				if(0 to 30)
-					sunlight_display.icon_state = "sunlight_30"
-					valuecolor = "#FFCCCC"
-				if(31 to 60)
-					sunlight_display.icon_state = "sunlight_60"
-					valuecolor = "#FFE6CC"
-				if(61 to 180)
-					sunlight_display.icon_state = "sunlight_90"
-					valuecolor = "#FFFFCC"
-				else
-					sunlight_display.icon_state = "sunlight_night"
-					valuecolor = "#FFFFFF"
-		sunlight_display.maptext = FORMAT_BLOODSUCKER_SUNLIGHT_TEXT( \
-			valuecolor, \
-			(time_seconds >= 60) ? "[round(time_seconds / 60, 0.1)] m" : "[round(time_seconds, 1)] s" \
-		)
-
-/// 1 tile down
-#undef UI_BLOOD_DISPLAY
-/// 2 tiles down
-#undef UI_VAMPRANK_DISPLAY
-/// 6 pixels to the right, zero tiles & 5 pixels DOWN.
-#undef UI_SUNLIGHT_DISPLAY
-
-///Maptext define for Bloodsucker HUDs
 #undef FORMAT_BLOODSUCKER_HUD_TEXT
-///Maptext define for Bloodsucker Sunlight HUDs
 #undef FORMAT_BLOODSUCKER_SUNLIGHT_TEXT

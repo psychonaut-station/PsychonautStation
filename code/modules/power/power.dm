@@ -333,7 +333,7 @@
 		return ITEM_INTERACT_BLOCKING
 	if(get_dist(src, user) > 1)
 		return ITEM_INTERACT_BLOCKING
-	coil.place_turf(userturf, user)
+	coil.place_turf(userturf, user, skill_delay = TRUE)
 	return ITEM_INTERACT_SUCCESS
 
 ///////////////////////////////////////////

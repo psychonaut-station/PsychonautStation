@@ -555,3 +555,8 @@
 
 /// Disables skill competency requirements so all mobs act as competent.
 /datum/config_entry/flag/disable_skill_competencies
+
+/// At or below this many active crew, anyone can print skill books from the library console. 0 disables the exception.
+/datum/config_entry/number/skeleton_crew_threshold
+	default = 15
+	min_val = 0

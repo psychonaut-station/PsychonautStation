@@ -487,6 +487,7 @@
 // SNIPER //
 
 /obj/item/gun/ballistic/rifle/sniper_rifle
+	required_competency = /datum/competency/combat/heavy
 	name = "anti-materiel sniper rifle"
 	desc = "A surprisingly compact bolt-action anti-materiel rifle, utilizing .50 BMG cartridges. \
 		While technically outdated in modern arms markets, it still works exceptionally well \

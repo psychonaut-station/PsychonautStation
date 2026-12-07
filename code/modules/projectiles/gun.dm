@@ -63,6 +63,8 @@
 	/// firing cooldown, true if this gun shouldn't be allowed to manually fire
 	var/fire_cd = 0
 	var/weapon_weight = WEAPON_LIGHT
+	/// [/datum/competency] typepath needed to handle this gun well. Users without it get spread, recoil and handling penalties. Null means anyone can use it.
+	var/required_competency = null
 	///Can we hold up our target with this? Default to yes
 	var/can_hold_up = TRUE
 	/// If TRUE, and we aim at ourselves, it will initiate a do after to fire at ourselves.
@@ -253,6 +255,7 @@
 	if(!tk_firing(user))
 		var/actual_angle = get_angle((user || get_turf(src)), pbtarget)
 		simulate_recoil(user, recoil, actual_angle)
+		handle_unskilled_heavy_recoil(user)
 	fire_sounds()
 	muzzle_flash_on()
 	if(suppressed || !message)
@@ -525,6 +528,9 @@
  * The clamped recoil value after applying all modifiers.
  */
 /obj/item/gun/proc/calculate_recoil(mob/living/user, recoil_amount = 0)
+	var/unskilled_recoil_mult = get_unskilled_recoil_mult(user)
+	if(unskilled_recoil_mult != 1)
+		recoil_amount = max(recoil_amount, UNSKILLED_MIN_RECOIL) * unskilled_recoil_mult
 	var/used_min_recoil = min_recoil
 	if(user.client)
 		used_min_recoil *= (user.client.prefs.read_preference(/datum/preference/numeric/min_recoil_multiplier) / 100)
@@ -555,6 +561,7 @@
 		SEND_SIGNAL(user, COMSIG_MOB_FIRED_GUN, src, target, params, zone_override, bonus_spread_values)
 		base_bonus_spread = bonus_spread_values[MIN_BONUS_SPREAD_INDEX]
 		bonus_spread = bonus_spread_values[MAX_BONUS_SPREAD_INDEX]
+		bonus_spread += get_unskilled_spread(user)
 
 	SEND_SIGNAL(src, COMSIG_GUN_FIRED, user, target, params, zone_override)
 
@@ -737,3 +744,51 @@
 
 #undef FIRING_PIN_REMOVAL_DELAY
 #undef DUALWIELD_PENALTY_EXTRA_MULTIPLIER
+
+/// Returns TRUE if `user` lacks this gun's required_competency. Mindless mobs (NPCs, AI monkeys, mimics) are never penalized.
+/obj/item/gun/proc/is_unskilled_user(mob/living/user)
+	if(!user || isnull(required_competency) || !user.mind)
+		return FALSE
+	return !user.has_competency(required_competency)
+
+/// Returns the extra max spread (degrees) `user` gets with this gun for lacking its required_competency.
+/obj/item/gun/proc/get_unskilled_spread(mob/living/user)
+	if(!is_unskilled_user(user))
+		return 0
+	switch(required_competency)
+		if(/datum/competency/combat/laser)
+			return UNSKILLED_LASER_SPREAD
+		if(/datum/competency/combat/firearms)
+			return UNSKILLED_FIREARM_SPREAD
+		if(/datum/competency/combat/heavy)
+			return UNSKILLED_HEAVY_SPREAD
+	return 0
+
+/// Returns the recoil multiplier `user` gets with this gun for lacking its required_competency.
+/obj/item/gun/proc/get_unskilled_recoil_mult(mob/living/user)
+	if(!is_unskilled_user(user))
+		return 1
+	switch(required_competency)
+		if(/datum/competency/combat/laser)
+			return UNSKILLED_LASER_RECOIL_MULT
+		if(/datum/competency/combat/firearms)
+			return UNSKILLED_FIREARM_RECOIL_MULT
+		if(/datum/competency/combat/heavy)
+			return UNSKILLED_HEAVY_RECOIL_MULT
+	return 1
+
+/// Heavy weapons can knock unskilled users back a tile or slip out of their hands after a shot.
+/obj/item/gun/proc/handle_unskilled_heavy_recoil(mob/living/user)
+	if(!isliving(user) || required_competency != /datum/competency/combat/heavy || !is_unskilled_user(user))
+		return
+	if(prob(UNSKILLED_HEAVY_DROP_CHANCE) && user.is_holding(src) && user.dropItemToGround(src))
+		user.visible_message(
+			span_warning("[src] kicks out of [user]'s hands!"),
+			span_userdanger("[src] kicks out of your hands!"),
+		)
+		return
+	if(prob(UNSKILLED_HEAVY_KNOCKBACK_CHANCE) && !user.anchored && !user.buckled)
+		var/facing = user.dir
+		if(step(user, REVERSE_DIR(facing)))
+			user.setDir(facing)
+			to_chat(user, span_warning("The recoil of [src] shoves you back!"))

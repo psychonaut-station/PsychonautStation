@@ -6,6 +6,7 @@
 	icon_state = "debug"
 	abstract_type = /obj/item/gun/ballistic
 	w_class = WEIGHT_CLASS_NORMAL
+	required_competency = /datum/competency/combat/firearms
 	pickup_sound = 'sound/items/handling/gun/gun_pick_up.ogg'
 	drop_sound = 'sound/items/handling/gun/gun_drop.ogg'
 	sound_vary = TRUE
@@ -101,6 +102,8 @@
 	var/recent_rack = 0
 	///Whether the gun can be tacloaded by slapping a fresh magazine directly on it
 	var/tac_reloads = TRUE //Snowflake mechanic no more.
+	/// If TRUE, an unskilled user jammed this gun and it must be cleared with attack_self before it fires again.
+	var/competency_jammed = FALSE
 	///Whether we need to hold the gun in our off-hand to load it. FALSE means we can load it literally anywhere. Important for weapons like bows.
 	var/must_hold_to_load = FALSE
 	///Whether the gun can be sawn off by sawing tools
@@ -554,6 +557,9 @@
 		return
 
 	if (!internal_magazine && istype(tool, /obj/item/ammo_box/magazine))
+		if (!magazine || tac_reloads)
+			if (!unskilled_handling_check(user, "fumbling with [magazine_wording]...") || !user.is_holding(tool))
+				return ITEM_INTERACT_BLOCKING
 		if (!magazine)
 			insert_magazine(user, tool)
 			return ITEM_INTERACT_SUCCESS
@@ -570,6 +576,8 @@
 			return NONE
 
 		if (bolt_type == BOLT_TYPE_NO_BOLT || internal_magazine)
+			if (!unskilled_handling_check(user, "fumbling with [cartridge_wording]s...") || !user.is_holding(tool))
+				return ITEM_INTERACT_BLOCKING
 			if (load_gun(tool, user))
 				return ITEM_INTERACT_SUCCESS
 			return ITEM_INTERACT_FAILURE
@@ -623,6 +631,17 @@
 	return TRUE
 
 /obj/item/gun/ballistic/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
+	if(competency_jammed)
+		if(user)
+			balloon_alert(user, "jammed!")
+		playsound(src, dry_fire_sound, dry_fire_sound_volume, TRUE)
+		return NONE
+	if(target != user && chambered?.loaded_projectile && roll_unskilled_jam(user))
+		if(user)
+			balloon_alert(user, "jammed!")
+		playsound(src, dry_fire_sound, dry_fire_sound_volume, TRUE)
+		return NONE
+
 	var/could_it_misfire = can_misfire || chambered.can_misfire
 	if(target != user && chambered.loaded_projectile && could_it_misfire && prob(misfire_probability) && blow_up(user))
 		to_chat(user, span_userdanger("[src] misfires!"))
@@ -706,6 +725,13 @@
 	return ..()
 
 /obj/item/gun/ballistic/attack_self(mob/living/user)
+	if(competency_jammed)
+		if(!unskilled_handling_check(user, "clearing jam..."))
+			return
+		competency_jammed = FALSE
+		balloon_alert(user, "jam cleared")
+		playsound(src, rack_sound, rack_sound_volume, rack_sound_vary)
+		return
 	if(!internal_magazine && magazine)
 		if(!magazine.ammo_count())
 			eject_magazine(user)
@@ -719,6 +745,8 @@
 	if (recent_rack > world.time)
 		return
 	recent_rack = world.time + rack_delay
+	if(!unskilled_handling_check(user, "fumbling with [bolt_wording]..."))
+		return
 	rack(user)
 	return
 
@@ -933,3 +961,21 @@ GLOBAL_LIST_INIT(gun_saw_types, typecacheof(list(
 	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT, /datum/material/silver = HALF_SHEET_MATERIAL_AMOUNT)
 	/// How quiet should the gun be when we're installed?
 	var/suppression = SUPPRESSED_QUIET
+
+/**
+ * Makes users without this gun's required_competency spend UNSKILLED_GUN_HANDLING_DELAY on a handling action.
+ * Returns TRUE if the action may go ahead.
+ */
+/obj/item/gun/ballistic/proc/unskilled_handling_check(mob/living/user, alert_text)
+	if(!is_unskilled_user(user))
+		return TRUE
+	if(alert_text)
+		balloon_alert(user, alert_text)
+	return do_after(user, UNSKILLED_GUN_HANDLING_DELAY, target = src)
+
+/// Rolls a jam for an unskilled `user`. Returns TRUE and jams the gun if it happened.
+/obj/item/gun/ballistic/proc/roll_unskilled_jam(mob/living/user, chance = UNSKILLED_JAM_CHANCE)
+	if(!is_unskilled_user(user) || !prob(chance))
+		return FALSE
+	competency_jammed = TRUE
+	return TRUE

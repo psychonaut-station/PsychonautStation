@@ -444,6 +444,7 @@
 			adjusted_time = (recipe.time * recipe.trait_modifier)
 		else
 			adjusted_time = recipe.time
+		adjusted_time = builder.get_competency_delay(/datum/competency/engineering/basic, adjusted_time)
 		if(!do_after(builder, adjusted_time, target = builder))
 			builder.balloon_alert(builder, "interrupted!")
 			return

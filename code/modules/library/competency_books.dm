@@ -2,8 +2,8 @@
 /obj/item/book/competency
 	name = "training manual"
 	desc = "A Nanotrasen standardized technical training manual."
-	icon = 'icons/obj/service/library.dmi'
-	icon_state = "book1"
+	icon = 'icons/obj/service/competency_books.dmi'
+	icon_state = "book_basic_construction"
 	unique = TRUE
 	/// Typepath of the [/datum/competency] taught by this manual.
 	var/competency_type
@@ -60,6 +60,9 @@
 		if(length(prereq_names))
 			. += span_notice("Requires: [english_list(prereq_names)].")
 	. += span_notice("Use in-hand to study ([DisplayTimeText(comp.study_time)]), or bonk someone over the head while not in combat mode to teach them (requires Curator training or knowing the skill).")
+
+/obj/item/book/competency/gen_random_icon_state()
+	return
 
 /obj/item/book/competency/get_attack_self_context(mob/living/user)
 	return "Study"
@@ -171,50 +174,50 @@
 
 /obj/item/book/competency/laser
 	name = "Energy Weapons Primer"
-	icon_state = "book2"
+	icon_state = "book_laser"
 	competency_type = /datum/competency/combat/laser
 
 /obj/item/book/competency/firearms
 	name = "Ballistic Firearms Manual"
-	icon_state = "book2"
+	icon_state = "book_firearms"
 	competency_type = /datum/competency/combat/firearms
 
 /obj/item/book/competency/heavy
 	name = "Heavy Ordnance Field Guide"
-	icon_state = "book5"
+	icon_state = "book_heavy"
 	competency_type = /datum/competency/combat/heavy
 
 /obj/item/book/competency/basic_medicine
 	name = "First Aid & Field Triage"
-	icon_state = "book3"
+	icon_state = "book_basic_medicine"
 	competency_type = /datum/competency/medical/basic
 
 /obj/item/book/competency/surgery
 	name = "Principles of Modern Surgery"
-	icon_state = "book3"
+	icon_state = "book_surgery"
 	competency_type = /datum/competency/medical/surgery
 
 /obj/item/book/competency/pharmacology
 	name = "Applied Pharmacology"
-	icon_state = "book6"
+	icon_state = "book_pharmacology"
 	competency_type = /datum/competency/chemistry/pharmacology
 
 /obj/item/book/competency/pharmaceuticals
 	name = "Advanced Pharmaceutical Synthesis"
-	icon_state = "book6"
+	icon_state = "book_pharmaceuticals"
 	competency_type = /datum/competency/chemistry/pharmaceuticals
 
 /obj/item/book/competency/basic_construction
 	name = "Station Construction Basics"
-	icon_state = "book4"
+	icon_state = "book_basic_construction"
 	competency_type = /datum/competency/engineering/basic
 
 /obj/item/book/competency/machinery
 	name = "Industrial Machinery Assembly"
-	icon_state = "book4"
+	icon_state = "book_machinery"
 	competency_type = /datum/competency/engineering/machinery
 
 /obj/item/book/competency/advanced_machinery
 	name = "High-Voltage & Circuit Mastery"
-	icon_state = "book7"
+	icon_state = "book_advanced_machinery"
 	competency_type = /datum/competency/engineering/advanced

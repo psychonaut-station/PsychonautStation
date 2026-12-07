@@ -609,3 +609,7 @@ DEFAULT_STORYTELLER Random
 
 ## Uncomment to disable skill competency requirements so all mobs act as competent.
 #DISABLE_SKILL_COMPETENCIES
+
+## Skeleton crew exception: at or below this many living, active crew, anyone can print skill books from the library console
+## so every skill can be self-studied without a Curator. Prerequisites still apply. Set to 0 to disable.
+SKELETON_CREW_THRESHOLD 15

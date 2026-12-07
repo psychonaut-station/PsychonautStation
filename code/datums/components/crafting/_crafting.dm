@@ -276,6 +276,11 @@
 			for(var/behavior in recipe.tool_behaviors)
 				recipe_time += dynamic_recipe_time * found_behaviors[behavior]
 
+		// Cooking is not construction work, so food recipes skip the Basic Construction penalty
+		if(ismob(crafter) && !istype(recipe, /datum/crafting_recipe/food))
+			var/mob/crafting_mob = crafter
+			recipe_time = crafting_mob.get_competency_delay(/datum/competency/engineering/basic, recipe_time)
+
 		if(!do_after(crafter, round(recipe_time, 0.1 SECONDS), target = crafter))
 			return "."
 		contents = get_surroundings(crafter, recipe.blacklist)

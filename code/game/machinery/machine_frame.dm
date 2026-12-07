@@ -400,7 +400,8 @@
 					return ITEM_INTERACT_BLOCKING
 
 				balloon_alert(user, "adding cables...")
-				if(!tool.use_tool(src, user, 2 SECONDS, volume = 50, amount = 5) || state != FRAME_STATE_EMPTY)
+				var/wiring_delay = user.get_competency_delay(/datum/competency/engineering/machinery, 2 SECONDS)
+				if(!tool.use_tool(src, user, wiring_delay, volume = 50, amount = 5) || state != FRAME_STATE_EMPTY)
 					return ITEM_INTERACT_BLOCKING
 
 				state = FRAME_STATE_WIRED
@@ -462,8 +463,21 @@
 		new_machine.set_anchored(anchored)
 		//Inform machine that its finished & cleanup
 		new_machine.on_construction(user)
+		roll_faulty_wiring(new_machine, user)
 		components = null
 	qdel(src)
+	return TRUE
+
+/**
+ * Gives `new_machine` faulty wiring with FAULTY_WIRING_CHANCE if `user` lacks Machine Construction.
+ * Returns TRUE if the machine ended up with faulty wiring.
+ */
+/obj/structure/frame/machine/proc/roll_faulty_wiring(obj/machinery/new_machine, mob/living/user, chance = FAULTY_WIRING_CHANCE)
+	if(!istype(new_machine) || !user || user.has_competency(/datum/competency/engineering/machinery))
+		return FALSE
+	if(!prob(chance))
+		return FALSE
+	new_machine.AddComponent(/datum/component/faulty_wiring)
 	return TRUE
 
 /obj/structure/frame/machine/secured

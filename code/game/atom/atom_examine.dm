@@ -39,11 +39,17 @@
 				if(reagents.total_volume)
 					. += "It contains <b>[reagents.total_volume]</b> units of various reagents[user_sees_reagents ? ":" : "."]"
 					if(user_sees_reagents || (reagent_sigreturn & ALLOW_GENERIC_REAGENT_EXAMINE)) //Show each individual reagent for detailed examination
+						// Scanners show what is there, but only Pharmacology tells you what it is. Food and drink examines stay readable.
+						var/names_readable = (reagent_sigreturn & ALLOW_GENERIC_REAGENT_EXAMINE) || user.can_identify_reagents()
 						for(var/datum/reagent/current_reagent as anything in reagents.reagent_list)
-							. += "&bull; [round(current_reagent.volume, CHEMICAL_VOLUME_ROUNDING)] units of [current_reagent.name]"
+							var/reagent_label = names_readable ? current_reagent.name : current_reagent.get_unskilled_label()
+							. += "&bull; [round(current_reagent.volume, CHEMICAL_VOLUME_ROUNDING)] units of [reagent_label]"
 						if(reagents.is_reacting)
 							. += span_warning("It is currently reacting!")
-						. += span_notice("The solution's pH is [round(reagents.ph, 0.01)] and has a temperature of [reagents.chem_temp]K.")
+						if(names_readable)
+							. += span_notice("The solution's pH is [round(reagents.ph, 0.01)] and has a temperature of [reagents.chem_temp]K.")
+						else
+							. += span_notice("The solution has a temperature of [reagents.chem_temp]K. You can't make sense of the rest.")
 				else
 					. += "It contains:<br>Nothing."
 			else if(reagents.flags & AMOUNT_VISIBLE)

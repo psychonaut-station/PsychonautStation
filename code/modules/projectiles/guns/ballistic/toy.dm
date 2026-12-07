@@ -1,4 +1,5 @@
 /obj/item/gun/ballistic/automatic/toy
+	required_competency = null
 	name = "foam force SMG"
 	desc = "A prototype three-round burst toy submachine gun. Ages 8 and up."
 	icon_state = "saber"
@@ -21,6 +22,7 @@
 	spawn_magazine_type = /obj/item/ammo_box/magazine/toy/smg/riot
 
 /obj/item/gun/ballistic/automatic/pistol/toy
+	required_competency = null
 	name = "foam force pistol"
 	desc = "A small, easily concealable toy handgun. Ages 8 and up."
 	accepted_magazine_type = /obj/item/ammo_box/magazine/toy/pistol
@@ -39,6 +41,7 @@
 	projectile_damage_multiplier = 1.4
 
 /obj/item/gun/ballistic/shotgun/toy
+	required_competency = null
 	name = "foam force shotgun"
 	desc = "A toy shotgun with wood furniture and a four-shell capacity underneath. Ages 8 and up."
 	force = 0
@@ -87,6 +90,7 @@
 	spawn_magazine_type =  /obj/item/ammo_box/magazine/internal/shot/toy/crossbow/riot
 
 /obj/item/gun/ballistic/automatic/c20r/toy //This is the syndicate variant with syndicate firing pin and riot darts.
+	required_competency = null
 	name = "donksoft SMG"
 	desc = "A bullpup three-round burst toy SMG, designated 'C-20r'. Ages 8 and up."
 	can_suppress = TRUE
@@ -107,6 +111,7 @@
 	spawn_magazine_type = /obj/item/ammo_box/magazine/toy/smgm45/riot
 
 /obj/item/gun/ballistic/automatic/l6_saw/toy //This is the syndicate variant with syndicate firing pin and riot darts.
+	required_competency = null
 	name = "donksoft LMG"
 	desc = "A heavily modified toy light machine gun, designated 'L6 SAW'. Ages 8 and up."
 	fire_sound = 'sound/items/syringeproj.ogg'

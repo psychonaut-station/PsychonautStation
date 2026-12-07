@@ -21,6 +21,7 @@ export function Print(props) {
     deity,
     posters,
     religion,
+    skeleton_crew,
     skill_books = [],
     skill_books_disabled,
   } = data;
@@ -64,6 +65,14 @@ export function Print(props) {
             <Stack.Item>
               <NoticeBox>
                 Library authorization is required to print skill manuals.
+              </NoticeBox>
+            </Stack.Item>
+          )}
+          {!!skeleton_crew && (
+            <Stack.Item>
+              <NoticeBox info>
+                Skeleton crew protocol: library authorization is waived so
+                any crew member can print and self-study skill manuals.
               </NoticeBox>
             </Stack.Item>
           )}

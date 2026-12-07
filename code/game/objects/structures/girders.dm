@@ -123,6 +123,7 @@
 	add_fingerprint(user)
 	tool.add_fingerprint(user)
 
+	delay = user.get_competency_delay(/datum/competency/engineering/basic, delay)
 	return tool.use_tool(src, user, delay, amount, volume, CALLBACK(src, PROC_REF(check_state), user, req_state, req_floor))
 
 /obj/structure/girder/proc/check_state(mob/living/user, req_state, req_anchored, req_floor)

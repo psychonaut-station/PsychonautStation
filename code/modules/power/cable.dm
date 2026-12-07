@@ -698,7 +698,8 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(
 //////////////////////////////////////////////
 
 // called when cable_coil is clicked on a turf
-/obj/item/stack/cable_coil/proc/place_turf(turf/target_turf, mob/user, dirnew)
+/// Lays a cable on `target_turf`. `skill_delay` makes unskilled users wait (only for manual placement, not automatic layers like the RWD).
+/obj/item/stack/cable_coil/proc/place_turf(turf/target_turf, mob/user, dirnew, skill_delay = FALSE)
 	if(!isturf(user.loc))
 		return
 
@@ -718,6 +719,16 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(
 		if(old_cable.cable_layer & target_layer)
 			to_chat(user, span_warning("There's already a cable at that position!"))
 			return
+
+	if(skill_delay && !user.has_competency(/datum/competency/engineering/basic))
+		user.balloon_alert(user, "laying cable...")
+		if(!do_after(user, user.get_competency_delay(/datum/competency/engineering/basic), target_turf))
+			return
+		if(get_amount() < 1 || get_dist(target_turf, user) > 1)
+			return
+		for(var/obj/structure/cable/old_cable in target_turf)
+			if(old_cable.cable_layer & target_layer)
+				return
 
 	var/obj/structure/cable/new_cable = new target_type(target_turf)
 

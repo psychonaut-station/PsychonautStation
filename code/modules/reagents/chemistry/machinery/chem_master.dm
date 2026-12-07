@@ -34,6 +34,8 @@
 	var/pill_layers = 3
 	/// Current custom transfer amount
 	var/custom_transfer_amount = 15
+	/// Competency needed to read reagent names and analysis results. Null means anyone can.
+	var/required_competency = /datum/competency/chemistry/pharmacology
 
 /obj/machinery/chem_master/Initialize(mapload)
 	create_reagents(100)
@@ -284,6 +286,8 @@
 	var/obj/item/held_item = user.get_active_held_item()
 	.["hasBeakerInHand"] = held_item?.is_chem_container() || FALSE
 	.["customTransferAmount"] = custom_transfer_amount
+	var/labels_readable = can_read_labels(user)
+	.["canReadLabels"] = labels_readable
 
 	//contents of source beaker
 	var/list/beaker_data = null
@@ -294,18 +298,7 @@
 		var/list/beakerContents = list()
 		if(length(beaker.reagents.reagent_list))
 			for(var/datum/reagent/reagent as anything in beaker.reagents.reagent_list)
-				beakerContents += list(list(
-					"ref" = "[reagent.type]",
-					"name" = reagent.name,
-					"volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING),
-					"pH" = reagent.ph,
-					"color" = reagent.color,
-					"description" = reagent.description,
-					"purity" = reagent.purity,
-					"metaRate" = reagent.metabolization_rate,
-					"overdose" = reagent.overdose_threshold,
-					"addictionTypes" = reagents.parse_addictions(reagent),
-				))
+				beakerContents += list(get_reagent_ui_entry(reagent, user, labels_readable))
 		beaker_data["contents"] = beakerContents
 	.["beaker"] = beaker_data
 
@@ -316,18 +309,7 @@
 	var/list/beakerContents = list()
 	if(length(reagents.reagent_list))
 		for(var/datum/reagent/reagent as anything in reagents.reagent_list)
-			beakerContents += list(list(
-				"ref" = "[reagent.type]",
-				"name" = reagent.name,
-				"volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING),
-				"pH" = reagent.ph,
-				"color" = reagent.color,
-				"description" = reagent.description,
-				"purity" = reagent.purity,
-				"metaRate" = reagent.metabolization_rate,
-				"overdose" = reagent.overdose_threshold,
-				"addictionTypes" = reagents.parse_addictions(reagent),
-			))
+			beakerContents += list(get_reagent_ui_entry(reagent, user, labels_readable))
 	beaker_data["contents"] = beakerContents
 	.["buffer"] = beaker_data
 
@@ -358,6 +340,38 @@
 		if (selected_container in printable_containers[category])
 			.["selectedContainerCategory"] = category
 			break
+
+/// Returns TRUE if `user` can read reagent names and analysis results on this machine.
+/obj/machinery/chem_master/proc/can_read_labels(mob/user)
+	return isnull(required_competency) || isobserver(user) || user.has_competency(required_competency)
+
+/// Builds the UI entry for one reagent. Users who cannot read labels get an obvious property or formula instead of the name, and no analysis data.
+/obj/machinery/chem_master/proc/get_reagent_ui_entry(datum/reagent/reagent, mob/user, labels_readable)
+	if(!labels_readable)
+		return list(
+			"ref" = "[reagent.type]",
+			"name" = reagent.get_unskilled_label(),
+			"volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING),
+			"pH" = null,
+			"color" = reagent.color,
+			"description" = "You have no idea what this is.",
+			"purity" = null,
+			"metaRate" = null,
+			"overdose" = null,
+			"addictionTypes" = list(),
+		)
+	return list(
+		"ref" = "[reagent.type]",
+		"name" = reagent.name,
+		"volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING),
+		"pH" = reagent.ph,
+		"color" = reagent.color,
+		"description" = reagent.description,
+		"purity" = reagent.purity,
+		"metaRate" = reagent.metabolization_rate,
+		"overdose" = reagent.overdose_threshold,
+		"addictionTypes" = reagents.parse_addictions(reagent),
+	)
 
 /**
  * Transfers a single reagent between buffer & beaker
@@ -516,10 +530,11 @@
 			// Generate item name
 			var/item_name_default = initial(selected_container.name)
 			var/datum/reagent/master_reagent = reagents.get_master_reagent()
+			var/master_name = can_read_labels(ui.user) ? master_reagent.name : master_reagent.get_unskilled_label()
 			if(selected_container == default_container) // Tubes and bottles gain reagent name
-				item_name_default = "[master_reagent.name] [item_name_default]"
+				item_name_default = "[master_name] [item_name_default]"
 			if(!(initial(selected_container.initial_reagent_flags) & OPENCONTAINER)) // Closed containers get both reagent name and units in the name
-				item_name_default = "[master_reagent.name] [item_name_default] ([volume_in_each]u)"
+				item_name_default = "[master_name] [item_name_default] ([volume_in_each]u)"
 			var/item_name = tgui_input_text(
 				usr,
 				"Container name",
@@ -586,6 +601,7 @@
 	name = "CondiMaster 3000"
 	desc = "Used to create condiments and other cooking supplies."
 	icon_state = "condimaster"
+	required_competency = null
 
 /obj/machinery/chem_master/condimaster/load_printable_containers()
 	var/static/list/containers

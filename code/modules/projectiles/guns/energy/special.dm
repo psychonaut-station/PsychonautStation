@@ -37,6 +37,7 @@
 	AddComponent(/datum/component/seclite_attachable, overlay_x = 18, overlay_y = 11)
 
 /obj/item/gun/energy/floragun
+	required_competency = null
 	name = "floral somatoray"
 	desc = "A tool that discharges controlled radiation which induces mutation in plant cells."
 	icon_state = "flora"
@@ -85,6 +86,7 @@
 #define PLASMA_CUTTER_CHARGE_WELD (0.025 * STANDARD_CELL_CHARGE)
 
 /obj/item/gun/energy/plasmacutter
+	required_competency = null
 	name = "plasma cutter"
 	desc = "A mining tool capable of expelling concentrated plasma bursts. You could use it to cut limbs off xenos! Or, you know, mine stuff."
 	icon_state = "plasmacutter"
@@ -204,6 +206,7 @@
 #define AMMO_SELECT_ORANGE 2
 
 /obj/item/gun/energy/wormhole_projector
+	required_competency = null
 	name = "bluespace wormhole projector"
 	desc = "A projector that emits high density quantum-coupled bluespace beams. Requires a bluespace anomaly core to function. Fits in a bag."
 	ammo_type = list(/obj/item/ammo_casing/energy/wormhole, /obj/item/ammo_casing/energy/wormhole/orange)
@@ -357,6 +360,7 @@
 	ammo_type = list(/obj/item/ammo_casing/energy/temp)
 
 /obj/item/gun/energy/gravity_gun
+	required_competency = null
 	name = "one-point gravitational manipulator"
 	desc = "An experimental, multi-mode device that fires bolts of Zero-Point Energy, causing local distortions in gravity. Requires a gravitational anomaly core to function."
 	w_class = WEIGHT_CLASS_BULKY
@@ -405,6 +409,7 @@ The power level is somewhat tempered by several drawbacks such as research requi
 it is often confused with the mech weapon of the same name, since it is a bit more obscure despite being very powerful. Formerly called the tesla revolver.
 **/
 /obj/item/gun/energy/tesla_cannon
+	required_competency = /datum/competency/combat/heavy
 	name = "tesla cannon"
 	icon = 'icons/obj/weapons/guns/wide_guns.dmi'
 	icon_state = "tesla"
@@ -524,6 +529,7 @@ it is often confused with the mech weapon of the same name, since it is a bit mo
 	return ITEM_INTERACT_SUCCESS
 
 /obj/item/gun/energy/photon
+	required_competency = /datum/competency/combat/heavy
 	name = "photon cannon"
 	desc = "A competitive design to the tesla cannon, that instead of charging latent electrons, releases energy into photons. Eye protection is recommended."
 	icon_state = "photon"

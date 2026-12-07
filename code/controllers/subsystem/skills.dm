@@ -15,6 +15,13 @@ SUBSYSTEM_DEF(skills)
 	var/list/competencies_by_id = list()
 	/// List of competency tier names indexed by COMPETENCY_TIER_*.
 	var/list/competency_tier_names = list("Basic", "Intermediate", "Advanced")
+	/// If not null, forces [/datum/controller/subsystem/skills/proc/is_skeleton_crew] to return this. Used by admins and unit tests.
+	var/skeleton_crew_override = null
+	/// Competencies handed to latejoiners who arrive at a depowered arrivals, in prerequisite order.
+	var/list/power_crisis_competencies = list(
+		/datum/competency/engineering/basic,
+		/datum/competency/engineering/machinery,
+	)
 
 /datum/controller/subsystem/skills/Initialize()
 	InitializeSkills()
@@ -38,3 +45,32 @@ SUBSYSTEM_DEF(skills)
 			continue
 		all_competencies[comp_type] = comp
 		competencies_by_id[comp.id] = comp
+
+/// Returns TRUE if the station is running on a skeleton crew, so anyone may print skill books and teach themselves every skill.
+/datum/controller/subsystem/skills/proc/is_skeleton_crew()
+	if(!isnull(skeleton_crew_override))
+		return skeleton_crew_override
+	var/threshold = CONFIG_GET(number/skeleton_crew_threshold)
+	if(threshold <= 0)
+		return FALSE
+	return get_active_player_count(alive_check = TRUE, afk_check = TRUE, human_check = TRUE) <= threshold
+
+/// Teaches `spawned` Basic Construction and Machine Construction because they arrived at a depowered station. Returns TRUE if they learned anything.
+/// Called from latejoin next to the emergency crowbar handout.
+/datum/controller/subsystem/skills/proc/grant_power_crisis_training(mob/living/spawned)
+	if(CONFIG_GET(flag/disable_skill_competencies))
+		return FALSE
+	if(!istype(spawned) || !spawned.mind || issilicon(spawned))
+		return FALSE
+	var/list/learned = list()
+	for(var/comp_type in power_crisis_competencies)
+		if(spawned.mind.has_competency(comp_type))
+			continue
+		if(spawned.mind.add_competency(comp_type, silent = TRUE))
+			var/datum/competency/comp = GetCompetencyRef(comp_type)
+			learned += comp.name
+	if(!length(learned))
+		return FALSE
+	to_chat(spawned, span_boldnotice("Due to the station's power problems, Nanotrasen has provided you with extra engineering education."))
+	to_chat(spawned, span_notice("You now know [english_list(learned)]."))
+	return TRUE

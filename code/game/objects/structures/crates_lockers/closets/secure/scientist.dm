@@ -17,6 +17,9 @@
 	new /obj/item/door_remote/research_director(src)
 	new /obj/item/circuitboard/machine/techfab/department/science(src)
 	new /obj/item/storage/box/skillchips/science(src)
+	new /obj/item/skill_injector/chip/basic_construction(src)
+	new /obj/item/skill_injector/chip/machinery(src)
+	new /obj/item/skill_injector/chip/pharmacology(src)
 
 /obj/structure/closet/secure_closet/research_director/populate_contents_immediate()
 	. = ..()

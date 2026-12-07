@@ -1050,6 +1050,12 @@
 	if(screwdriver.tool_behaviour != TOOL_SCREWDRIVER)
 		return NONE
 
+	if(!user.has_competency(/datum/competency/engineering/machinery))
+		balloon_alert(user, "fumbling with screws...")
+		var/was_open = panel_open
+		if(!do_after(user, user.get_competency_delay(/datum/competency/engineering/machinery), target = src) || panel_open != was_open)
+			return ITEM_INTERACT_BLOCKING
+
 	screwdriver.play_tool_sound(src, 50)
 	toggle_panel_open()
 	balloon_alert(user, "maintenance hatch [panel_open ? "opened" : "closed"]")
@@ -1101,6 +1107,16 @@
 	var/list/part_list = replacer_tool.get_sorted_parts(ignore_stacks = TRUE)
 	if(!part_list.len)
 		return FALSE
+
+	if(user && !user.has_competency(/datum/competency/engineering/advanced))
+		balloon_alert(user, "swapping parts carefully...")
+		if(!do_after(user, user.get_competency_delay(/datum/competency/engineering/advanced), target = src))
+			return FALSE
+		if(QDELETED(replacer_tool) || !component_parts || (!panel_open && !works_from_distance))
+			return FALSE
+		part_list = replacer_tool.get_sorted_parts(ignore_stacks = TRUE)
+		if(!part_list.len)
+			return FALSE
 
 	replacer_tool.atom_storage.block_insert_remove_updates = TRUE
 	var/update_storage = FALSE

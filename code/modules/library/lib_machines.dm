@@ -409,6 +409,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			var/skill_books_disabled = CONFIG_GET(flag/disable_skill_competencies)
 			data["skill_books_disabled"] = skill_books_disabled
 			data["can_print_skill_books"] = can_print_skill_books(user)
+			data["skeleton_crew"] = !skill_books_disabled && SSskills.is_skeleton_crew()
 			var/list/skill_books_data = list()
 			if(!skill_books_disabled)
 				var/list/datum/competency/sorted_comps = list()
@@ -690,6 +691,9 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 	if(CONFIG_GET(flag/disable_skill_competencies) || !user)
 		return FALSE
 	if((obj_flags & EMAGGED) || HAS_MIND_TRAIT(user, TRAIT_UNIVERSAL_TEACHER) || issilicon(user))
+		return TRUE
+	// With barely anyone aboard there may be no Curator, so everyone gets to teach themselves
+	if(SSskills.is_skeleton_crew())
 		return TRUE
 	return (ACCESS_LIBRARY in user.get_access())
 

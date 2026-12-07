@@ -133,6 +133,7 @@
 	linked_beacon = null
 
 /obj/item/gun/energy/e_gun/turret
+	required_competency = null
 	name = "hybrid turret gun"
 	desc = "A heavy hybrid energy cannon with two settings: Stun and kill."
 	icon_state = "turretlaser"

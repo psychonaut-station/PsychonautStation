@@ -137,7 +137,13 @@
  * If auto_change_zone is set to FALSE, it'll give the user a chance to pick a new zone to heal
  * If continuous is set to true, it will play the continuous sound for healing
  */
+/// Returns how long `user` needs to apply this item, given its normal `base_delay`. Users without Basic Medicine are slower.
+/obj/item/stack/medical/proc/get_treatment_delay(mob/user, base_delay)
+	return user.get_competency_delay(/datum/competency/medical/basic, base_delay)
+
 /obj/item/stack/medical/proc/try_heal(mob/living/patient, mob/living/user, healed_zone, silent = FALSE, auto_change_zone = TRUE, continuous = FALSE)
+	var/self_time = get_treatment_delay(user, self_delay)
+	var/other_time = get_treatment_delay(user, other_delay)
 	if(heal_begin_sound && !continuous)
 		playsound(patient, heal_begin_sound, 75, TRUE, MEDIUM_RANGE_SOUND_EXTRARANGE)
 	if(patient == user)
@@ -149,7 +155,7 @@
 			)
 		if(!do_after(
 			user,
-			self_delay * (auto_change_zone ? 1 : 0.9),
+			self_time * (auto_change_zone ? 1 : 0.9),
 			patient,
 			extra_checks = CALLBACK(src, PROC_REF(can_heal), patient, user, healed_zone),
 		))
@@ -159,7 +165,7 @@
 		if(!try_heal_checks(patient, user, healed_zone))
 			return
 
-	else if(other_delay)
+	else if(other_time)
 		if(!silent)
 			user.visible_message(
 				span_notice("[user] starts to apply [src] on [patient]."),
@@ -168,7 +174,7 @@
 			)
 		if(!do_after(
 			user,
-			other_delay * (auto_change_zone ? 1 : 0.9),
+			other_time * (auto_change_zone ? 1 : 0.9),
 			patient,
 			extra_checks = CALLBACK(src, PROC_REF(can_heal), patient, user, healed_zone),
 		))
@@ -456,7 +462,7 @@
 		if(any_wound && scanned_wound)
 			break
 
-	var/treatment_delay = (user == patient ? self_delay : other_delay)
+	var/treatment_delay = get_treatment_delay(user, (user == patient ? self_delay : other_delay))
 	if(any_wound)
 		if(scanned_wound)
 			treatment_delay *= 0.5

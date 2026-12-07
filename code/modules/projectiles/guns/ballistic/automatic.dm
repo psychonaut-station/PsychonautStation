@@ -238,6 +238,7 @@
 // L6 SAW //
 
 /obj/item/gun/ballistic/automatic/l6_saw
+	required_competency = /datum/competency/combat/heavy
 	name = "\improper L6 SAW"
 	desc = "A heavily modified 7mm light machine gun, designated 'L6 SAW'. Has 'Aussec Armoury - 2531' engraved on the receiver below the designation."
 	icon_state = "l6"
@@ -340,6 +341,7 @@
 // NT Battle Rifle //
 
 /obj/item/gun/ballistic/automatic/battle_rifle
+	required_competency = /datum/competency/combat/heavy
 	name = "\improper NT BR-38 battle rifle"
 	desc = "Nanotrasen's latest prototype .38 Special longarm, found exclusively in the hands of their private security teams. \
 		Technically a pistol-caliber carbine, despite the name and its use as a designated marksman rifle. Acceleration technology \

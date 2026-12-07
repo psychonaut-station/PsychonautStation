@@ -1,4 +1,5 @@
 /obj/item/gun/energy
+	required_competency = /datum/competency/combat/laser
 	icon_state = "energy"
 	name = "energy gun"
 	desc = "A basic energy-based gun."

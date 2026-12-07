@@ -1729,6 +1729,22 @@ GAME_VERB_NATIVE(/mob, DisDblClick, ".dblclick", null, argu = null as anything, 
 /mob/proc/get_competency_time_multiplier(competency_type, unskilled_multiplier = UNSKILLED_TIME_MULTIPLIER)
 	return has_competency(competency_type) ? 1 : unskilled_multiplier
 
+/**
+ * Returns the delay this mob needs for an action gated by `competency_type`.
+ *
+ * Skilled mobs get `base_time` unchanged (an instant action stays instant).
+ * Unskilled mobs get `base_time` multiplied by UNSKILLED_TIME_MULTIPLIER, with
+ * instant actions treated as taking UNSKILLED_INSTANT_ACTION_DELAY first.
+ */
+/mob/proc/get_competency_delay(competency_type, base_time = 0)
+	if(has_competency(competency_type))
+		return base_time
+	return max(base_time, UNSKILLED_INSTANT_ACTION_DELAY) * UNSKILLED_TIME_MULTIPLIER
+
+/// Returns TRUE if this mob knows reagents by name when it sees them, for example through science goggles.
+/mob/proc/can_identify_reagents()
+	return isobserver(src) || has_competency(/datum/competency/chemistry/pharmacology)
+
 /// Opens this mob's private skill competency sheet UI.
 /mob/proc/open_competency_sheet()
 	if(!competency_sheet)

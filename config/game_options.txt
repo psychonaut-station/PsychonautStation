@@ -613,7 +613,7 @@ DEFAULT_STORYTELLER Random
 ## Uncomment to disable learning by doing, where people slowly learn a competency by successfully doing the work it covers.
 #DISABLE_LEARN_BY_DOING
 
-## Practice points needed to learn a competency by doing: one point per successful job, at most one every 10 seconds per competency.
+## Practice points needed to learn a competency by doing: one point per successful job.
 ## Set to 0 to turn it off for that tier. Advanced competencies can never be learned by doing.
 PRACTICE_THRESHOLD_BASIC 25
 PRACTICE_THRESHOLD_INTERMEDIATE 50

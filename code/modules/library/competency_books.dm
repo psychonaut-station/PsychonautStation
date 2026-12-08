@@ -119,7 +119,7 @@
 	attempt_self_study(user)
 
 /obj/item/book/competency/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
-	if(!isliving(interacting_with))
+	if(!isliving(interacting_with) || user.combat_mode)
 		return NONE
 	if(interacting_with == user)
 		attempt_self_study(user)
@@ -195,7 +195,7 @@
 /// Uplink manual that teaches a Syndicate agent every competency at once. Fireproof, so it cannot be burned to destroy evidence by accident.
 /obj/item/book/syndicate_training
 	name = "Syndicate Accelerated Training Manual"
-	desc = "A heavy, blood-red binder of compressed Syndicate field training, covering every skill an operative could need. 		Its pages are printed on fireproof polymer, so it will not burn. Only a Syndicate agent can make sense of its coded shorthand."
+	desc = "A heavy, blood-red binder of compressed Syndicate field training, covering every skill an operative could need. Its pages are printed on fireproof polymer, so it will not burn. Only a Syndicate agent can make sense of its coded shorthand."
 	icon = 'icons/obj/service/competency_books.dmi'
 	icon_state = "book_syndicate"
 	unique = TRUE

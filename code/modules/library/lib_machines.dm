@@ -419,7 +419,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 					var/datum/competency/comp = SSskills.competencies_by_id[comp_id]
 					if(comp)
 						sorted_comps += comp
-				sort_list(sorted_comps, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
+				sortTim(sorted_comps, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
 				for(var/datum/competency/comp as anything in sorted_comps)
 					var/obj/item/book/competency/book_type = SSlibrary.printable_skill_books[comp.id]
 					skill_books_data += list(list(

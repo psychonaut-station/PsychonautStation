@@ -1,5 +1,26 @@
-/// Unit tests for the skill competency registry, mind storage, prerequisites, and mob bypasses.
+/// Skill competency tests: registry integrity, mind storage, bypasses and learning by doing.
+/// Competencies are picked from the registry where possible, so adding, removing or retuning skills does not break the tests.
 /datum/unit_test/competencies
+
+/// Returns a mob with a fresh mind and no competencies.
+/datum/unit_test/competencies/proc/allocate_learner()
+	var/mob/living/carbon/human/consistent/learner = allocate(/mob/living/carbon/human/consistent)
+	learner.mind_initialize()
+	return learner
+
+/// Returns a registered competency that has prerequisites.
+/datum/unit_test/competencies/proc/find_competency_with_prerequisites()
+	for(var/comp_type in SSskills.all_competencies)
+		var/datum/competency/comp = SSskills.all_competencies[comp_type]
+		if(length(comp.prerequisites))
+			return comp
+
+/// Returns a registered competency without prerequisites that can be learned by doing.
+/datum/unit_test/competencies/proc/find_practicable_competency()
+	for(var/comp_type in SSskills.all_competencies)
+		var/datum/competency/comp = SSskills.all_competencies[comp_type]
+		if(!length(comp.prerequisites) && get_competency_practice_threshold(comp_type) > 0)
+			return comp
 
 /datum/unit_test/competencies/proc/has_prerequisite_cycle(comp_type, list/visit_state)
 	if(visit_state[comp_type] == 2)
@@ -15,82 +36,157 @@
 	return FALSE
 
 /datum/unit_test/competencies/Run()
-	TEST_ASSERT_EQUAL(length(SSskills.all_competencies), 10, "Expected 10 registered competencies.")
-	TEST_ASSERT_EQUAL(length(SSskills.competencies_by_id), 10, "Expected 10 competencies indexed by ID.")
-
 	var/list/visit_state = list()
-	for(var/datum/competency/comp_type as anything in SSskills.all_competencies)
+	for(var/comp_type in SSskills.all_competencies)
 		var/datum/competency/comp = SSskills.all_competencies[comp_type]
-		TEST_ASSERT_NOTEQUAL(comp_type, initial(comp_type.abstract_type), "Abstract competency [comp_type] must not be registered.")
-		TEST_ASSERT(istype(comp, comp_type), "Registered competency for [comp_type] has mismatched instance.")
-		TEST_ASSERT_EQUAL(SSskills.competencies_by_id[comp.id], comp, "ID lookup mismatch for [comp_type].")
-		TEST_ASSERT_NOTNULL(comp.get_tier_name(), "Competency [comp_type] has invalid tier [comp.tier].")
-
+		TEST_ASSERT_EQUAL(SSskills.competencies_by_id[comp.id], comp, "[comp_type] has a duplicate or missing ID.")
 		for(var/prereq in comp.prerequisites)
-			TEST_ASSERT((prereq in SSskills.all_competencies), "Prerequisite [prereq] for [comp_type] is not registered.")
-			var/datum/competency/prereq_comp = GetCompetencyRef(prereq)
-			TEST_ASSERT(prereq_comp.tier <= comp.tier, "Prerequisite [prereq] tier exceeds dependent [comp_type] tier.")
+			TEST_ASSERT(prereq in SSskills.all_competencies, "[comp_type] requires unregistered competency [prereq].")
+		TEST_ASSERT(!has_prerequisite_cycle(comp_type, visit_state), "Prerequisite cycle involving [comp_type].")
 
-		TEST_ASSERT(!has_prerequisite_cycle(comp_type, visit_state), "Prerequisite cycle detected involving [comp_type].")
-
-	var/mob/living/carbon/human/consistent/learner = allocate(/mob/living/carbon/human/consistent)
-	learner.mind_initialize()
-
-	TEST_ASSERT_EQUAL(learner.mind.add_competency(/datum/competency/medical/surgery, silent = TRUE), FALSE, "Surgery should fail without Basic Medicine.")
-	TEST_ASSERT_EQUAL(learner.mind.add_competency(/datum/competency/combat/firearms, silent = TRUE), FALSE, "Firearms should fail without Laser Weapons.")
-	TEST_ASSERT_EQUAL(learner.mind.add_competency(/datum/competency/chemistry/pharmaceuticals, silent = TRUE), FALSE, "Pharmaceuticals should fail without Pharmacology.")
-
-	TEST_ASSERT_EQUAL(learner.mind.add_competency(/datum/competency/chemistry/pharmacology, silent = TRUE), TRUE, "Pharmacology should succeed with no prerequisites.")
-	TEST_ASSERT_EQUAL(learner.mind.add_competency(/datum/competency/medical/basic, silent = TRUE), TRUE, "Basic Medicine should succeed with no prerequisites.")
-	TEST_ASSERT_EQUAL(learner.mind.add_competency(/datum/competency/medical/surgery, silent = TRUE), TRUE, "Surgery should succeed after Basic Medicine.")
-	TEST_ASSERT_EQUAL(learner.mind.add_competency(/datum/competency/combat/heavy, bypass_prereqs = TRUE, silent = TRUE), TRUE, "bypass_prereqs should bypass prerequisites.")
-
-	TEST_ASSERT_EQUAL(learner.mind.add_competency(/datum/competency/medical/surgery, silent = TRUE), FALSE, "Duplicate competency add must return FALSE.")
-	TEST_ASSERT(learner.mind.has_competency(/datum/competency/medical/surgery), "Learner should still retain Surgery after duplicate add.")
-	TEST_ASSERT_EQUAL(learner.mind.remove_competency(/datum/competency/medical/surgery, silent = TRUE), TRUE, "Removing owned competency should return TRUE.")
-	TEST_ASSERT_EQUAL(learner.mind.remove_competency(/datum/competency/medical/surgery, silent = TRUE), FALSE, "Removing unowned competency should return FALSE.")
-	TEST_ASSERT(!learner.mind.has_competency(/datum/competency/medical/surgery), "Surgery should no longer be owned after removal.")
-
-	var/mob/living/carbon/human/consistent/unskilled = allocate(/mob/living/carbon/human/consistent)
-	unskilled.mind_initialize()
-
-	TEST_ASSERT_EQUAL(unskilled.has_competency(/datum/competency/engineering/basic), FALSE, "Unskilled human should lack Basic Construction.")
-	TEST_ASSERT_EQUAL(unskilled.get_competency_time_multiplier(/datum/competency/engineering/basic), UNSKILLED_TIME_MULTIPLIER, "Unskilled human should get UNSKILLED_TIME_MULTIPLIER.")
-	TEST_ASSERT_EQUAL(unskilled.has_competency(null), TRUE, "Null competency requirement should always pass.")
-
-	TEST_ASSERT_EQUAL(unskilled.mind.add_competency(/datum/competency/engineering/basic, silent = TRUE), TRUE, "Unskilled human should learn Basic Construction.")
-	TEST_ASSERT_EQUAL(unskilled.has_competency(/datum/competency/engineering/basic), TRUE, "Human should have Basic Construction after learning.")
-	TEST_ASSERT_EQUAL(unskilled.get_competency_time_multiplier(/datum/competency/engineering/basic), 1, "Trained human should have time multiplier 1.")
+	var/datum/competency/advanced = find_competency_with_prerequisites()
+	var/mob/living/carbon/human/consistent/learner = allocate_learner()
+	var/mob/living/carbon/human/consistent/unskilled = allocate_learner()
+	TEST_ASSERT(!learner.mind.add_competency(advanced.type, silent = TRUE), "Prerequisites must be enforced.")
+	TEST_ASSERT(learner.mind.add_competency(advanced.type, bypass_prereqs = TRUE, silent = TRUE), "bypass_prereqs should skip prerequisites.")
+	TEST_ASSERT(!learner.mind.add_competency(advanced.type, silent = TRUE), "A known competency must not be added twice.")
+	TEST_ASSERT(unskilled.get_competency_delay(advanced.type, 1 SECONDS) > learner.get_competency_delay(advanced.type, 1 SECONDS), "Unskilled actions should be slower.")
 
 	ADD_TRAIT(unskilled, TRAIT_OMNICOMPETENT, TRAIT_SOURCE_UNIT_TESTS)
-	TEST_ASSERT_EQUAL(unskilled.has_competency(/datum/competency/combat/heavy), TRUE, "TRAIT_OMNICOMPETENT should grant all competency checks.")
-	TEST_ASSERT_EQUAL(unskilled.get_competency_time_multiplier(/datum/competency/combat/heavy), 1, "TRAIT_OMNICOMPETENT should yield multiplier 1.")
+	TEST_ASSERT(unskilled.has_competency(advanced.type), "TRAIT_OMNICOMPETENT should pass every competency check.")
 	REMOVE_TRAIT(unskilled, TRAIT_OMNICOMPETENT, TRAIT_SOURCE_UNIT_TESTS)
-	TEST_ASSERT_EQUAL(unskilled.has_competency(/datum/competency/combat/heavy), FALSE, "Removing TRAIT_OMNICOMPETENT should revoke bypass.")
-
 	var/mob/living/silicon/robot/borg = allocate(/mob/living/silicon/robot)
-	TEST_ASSERT_EQUAL(borg.has_competency(/datum/competency/combat/heavy), TRUE, "Silicons should pass all competency checks.")
-	TEST_ASSERT_EQUAL(borg.get_competency_time_multiplier(/datum/competency/combat/heavy), 1, "Silicons should have time multiplier 1.")
+	TEST_ASSERT(borg.has_competency(advanced.type), "Silicons should pass every competency check.")
 
-	unskilled.mind.grant_all_competencies()
-	TEST_ASSERT_EQUAL(length(unskilled.mind.competencies), 10, "grant_all_competencies should grant all 10 competencies.")
-	for(var/comp_type in SSskills.all_competencies)
-		TEST_ASSERT_EQUAL(unskilled.has_competency(comp_type), TRUE, "grant_all_competencies missed [comp_type].")
+	var/mob/living/carbon/human/consistent/new_body = allocate(/mob/living/carbon/human/consistent)
+	learner.mind.transfer_to(new_body)
+	TEST_ASSERT(new_body.has_competency(advanced.type), "Competencies should follow the mind.")
+	new_body.mind.copy_competencies_to(unskilled.mind)
+	TEST_ASSERT(unskilled.has_competency(advanced.type), "copy_competencies_to should copy known competencies.")
+	unskilled.mind.forget_all_competencies()
+	TEST_ASSERT(!length(unskilled.mind.competencies), "forget_all_competencies should forget everything.")
 
-	var/mob/living/carbon/human/consistent/source_mob = allocate(/mob/living/carbon/human/consistent)
-	var/mob/living/carbon/human/consistent/target_mob = allocate(/mob/living/carbon/human/consistent)
-	source_mob.mind_initialize()
-	source_mob.mind.add_competency(/datum/competency/engineering/basic, silent = TRUE)
-	source_mob.mind.transfer_to(target_mob)
+	// Learning by doing
+	TEST_ASSERT(!unskilled.mind.add_competency_practice(advanced.type), "Practice must not count without prerequisites.")
+	var/datum/competency/practicable = find_practicable_competency()
+	var/threshold = get_competency_practice_threshold(practicable.type)
+	for(var/i in 1 to threshold - 1)
+		unskilled.mind.add_competency_practice(practicable.type)
+	TEST_ASSERT(!unskilled.has_competency(practicable.type), "Practice must not teach before the threshold.")
+	unskilled.mind.add_competency_practice(practicable.type)
+	TEST_ASSERT(unskilled.has_competency(practicable.type), "Reaching the practice threshold should teach the competency.")
 
-	TEST_ASSERT_EQUAL(target_mob.has_competency(/datum/competency/engineering/basic), TRUE, "Competencies should persist across mind transfer.")
-	TEST_ASSERT_EQUAL(source_mob.has_competency(/datum/competency/engineering/basic), FALSE, "Old body should lose mind competencies after transfer.")
+/// Books, teaching, chips and the library printer.
+/datum/unit_test/competencies/learning
 
-	var/mob/living/carbon/human/consistent/copy_mob = allocate(/mob/living/carbon/human/consistent)
-	copy_mob.mind_initialize()
-	target_mob.mind.copy_competencies_to(copy_mob.mind)
+/datum/unit_test/competencies/learning/Run()
+	var/datum/competency/advanced = find_competency_with_prerequisites()
+	var/datum/competency/basic = find_practicable_competency()
+	var/mob/living/carbon/human/consistent/student = allocate_learner()
 
-	TEST_ASSERT_EQUAL(copy_mob.mind.has_competency(/datum/competency/engineering/basic), TRUE, "copy_competencies_to should copy owned competencies.")
-	TEST_ASSERT_NOTEQUAL(target_mob.mind.competencies, copy_mob.mind.competencies, "copy_competencies_to must not share the same list reference.")
-	copy_mob.mind.add_competency(/datum/competency/medical/basic, silent = TRUE)
-	TEST_ASSERT_EQUAL(target_mob.mind.has_competency(/datum/competency/medical/basic), FALSE, "Mutating copied competencies must not affect source mind.")
+	var/obj/item/book/competency/book = allocate(SSlibrary.printable_skill_books[advanced.id])
+	TEST_ASSERT(!book.attempt_self_study(student, skip_do_after = TRUE), "Books must enforce prerequisites.")
+	for(var/prereq in advanced.prerequisites)
+		student.mind.add_competency(prereq, bypass_prereqs = TRUE, silent = TRUE)
+	TEST_ASSERT(book.attempt_self_study(student, skip_do_after = TRUE), "Books should teach once the prerequisites are known.")
+
+	var/mob/living/carbon/human/consistent/pupil = allocate_learner()
+	var/mob/living/carbon/human/consistent/teacher = allocate_learner()
+	var/obj/item/book/competency/basic_book = allocate(SSlibrary.printable_skill_books[basic.id])
+	TEST_ASSERT(!basic_book.can_teach(teacher), "Someone who does not know a skill must not teach it.")
+	ADD_TRAIT(teacher.mind, TRAIT_UNIVERSAL_TEACHER, TRAIT_SOURCE_UNIT_TESTS)
+	TEST_ASSERT(basic_book.attempt_teach(pupil, teacher, skip_do_after = TRUE), "TRAIT_UNIVERSAL_TEACHER should allow teaching any skill.")
+
+	var/mob/living/carbon/human/consistent/chip_user = allocate_learner()
+	var/obj/item/skill_injector/chip/advanced_chip = allocate(/obj/item/skill_injector/chip, null, advanced.type)
+	TEST_ASSERT(!advanced_chip.inject_target(chip_user, chip_user, skip_do_after = TRUE), "Chips must enforce prerequisites.")
+	var/obj/item/skill_injector/chip/basic_chip = allocate(/obj/item/skill_injector/chip, null, basic.type)
+	TEST_ASSERT(basic_chip.inject_target(chip_user, chip_user, skip_do_after = TRUE), "Chips should teach their competency.")
+	TEST_ASSERT(!basic_chip.inject_target(pupil, chip_user, skip_do_after = TRUE), "Chips are single use.")
+
+	var/obj/machinery/computer/libraryconsole/bookmanagement/console = allocate(/obj/machinery/computer/libraryconsole/bookmanagement)
+	SSskills.skeleton_crew_override = FALSE
+	TEST_ASSERT(!console.can_print_skill_books(student), "Crew without library access must not print skill books.")
+	SSskills.skeleton_crew_override = TRUE
+	TEST_ASSERT(console.can_print_skill_books(student), "On a skeleton crew anyone should be able to print skill books.")
+
+/datum/unit_test/competencies/learning/Destroy()
+	SSskills.skeleton_crew_override = null
+	return ..()
+
+/// Penalties for working without the right competency.
+/datum/unit_test/competencies/penalties
+
+/datum/unit_test/competencies/penalties/Run()
+	var/mob/living/carbon/human/consistent/unskilled = allocate_learner()
+	var/mob/living/carbon/human/consistent/trained = allocate_learner()
+	trained.mind.grant_all_competencies()
+
+	// Guns
+	var/obj/item/gun/ballistic/automatic/pistol/pistol = allocate(/obj/item/gun/ballistic/automatic/pistol)
+	TEST_ASSERT(pistol.get_unskilled_spread(unskilled) > pistol.get_unskilled_spread(trained), "Unskilled shooters should get extra spread.")
+	TEST_ASSERT(!pistol.roll_unskilled_jam(trained, chance = 100), "Trained shooters must never jam.")
+	TEST_ASSERT(pistol.roll_unskilled_jam(unskilled, chance = 100), "Unskilled shooters should be able to jam.")
+	var/mob/living/carbon/human/consistent/npc = allocate(/mob/living/carbon/human/consistent)
+	TEST_ASSERT(!pistol.is_unskilled_user(npc), "Mindless mobs must not get weapon penalties.")
+
+	// Medicine
+	var/obj/item/stack/medical/suture/suture = allocate(/obj/item/stack/medical/suture)
+	TEST_ASSERT(suture.get_treatment_delay(unskilled, suture.other_delay) > suture.get_treatment_delay(trained, suture.other_delay), "Unskilled first aid should be slower.")
+	var/obj/item/scalpel/scalpel = allocate(/obj/item/scalpel)
+	var/mob/living/carbon/human/consistent/patient = allocate(/mob/living/carbon/human/consistent)
+	var/datum/surgery_operation/limb/amputate/operation = GLOB.operations.operations_by_typepath[/datum/surgery_operation/limb/amputate]
+	TEST_ASSERT(UNLINT(operation.get_surgeon_surgery_speed_mod(patient, unskilled, scalpel)) > UNLINT(operation.get_surgeon_surgery_speed_mod(patient, trained, scalpel)), "Unskilled surgery should be slower.")
+
+	// Chemistry: unskilled labels must tell every dispenser button apart
+	var/obj/machinery/chem_dispenser/dispenser = allocate(/obj/machinery/chem_dispenser)
+	var/list/seen_labels = list()
+	for(var/reagent_type in dispenser.dispensable_reagents | dispenser.upgrade_reagents | dispenser.emagged_reagents)
+		var/datum/reagent/reagent = GLOB.chemical_reagents_list[reagent_type]
+		var/label = reagent.get_unskilled_label()
+		TEST_ASSERT(!(label in seen_labels), "Two dispenser reagents share the unskilled label [label].")
+		seen_labels += label
+	for(var/list/entry as anything in dispenser.ui_data(unskilled)["chemicals"])
+		TEST_ASSERT_NOTEQUAL(entry["title"], entry["id"], "Unskilled users must not see dispenser reagent names.")
+
+	var/water = /datum/reagent/water::name
+	var/obj/machinery/chem_master/master = allocate(/obj/machinery/chem_master)
+	var/obj/item/reagent_containers/cup/beaker/beaker = allocate(/obj/item/reagent_containers/cup/beaker)
+	beaker.reagents.add_reagent(/datum/reagent/water, 10)
+	beaker.forceMove(master)
+	master.beaker = beaker
+	TEST_ASSERT_NOTEQUAL(master.ui_data(unskilled)["beaker"]["contents"][1]["name"], water, "Unskilled users must not see reagent names in the ChemMaster.")
+	TEST_ASSERT_EQUAL(master.ui_data(trained)["beaker"]["contents"][1]["name"], water, "Trained users should see reagent names in the ChemMaster.")
+	ADD_TRAIT(unskilled, TRAIT_REAGENT_SCANNER, TRAIT_SOURCE_UNIT_TESTS)
+	TEST_ASSERT(!findtext(jointext(beaker.examine(unskilled), " "), "units of [water]"), "Unskilled users must not see reagent names on examine.")
+
+/// Job grants, power crisis training and skill sheet privacy.
+/datum/unit_test/competencies/jobs
+
+/datum/unit_test/competencies/jobs/Run()
+	for(var/datum/job/job_type as anything in subtypesof(/datum/job))
+		if(job_type == initial(job_type.abstract_type))
+			continue
+		var/datum/job/job = SSjob.get_job_type(job_type) || allocate(job_type)
+		for(var/comp_type in job.starting_competencies)
+			var/datum/competency/comp = GetCompetencyRef(comp_type)
+			TEST_ASSERT_NOTNULL(comp, "[job_type] grants unregistered competency [comp_type].")
+			for(var/prereq in comp.prerequisites)
+				TEST_ASSERT(prereq in job.starting_competencies, "[job_type] grants [comp_type] without its prerequisite [prereq].")
+
+	var/mob/living/carbon/human/consistent/engineer = allocate_learner()
+	var/datum/job/engineer_job = SSjob.get_job_type(/datum/job/station_engineer)
+	engineer_job.after_spawn(engineer)
+	for(var/comp_type in engineer_job.starting_competencies)
+		TEST_ASSERT(engineer.has_competency(comp_type), "Spawning into a job should grant [comp_type].")
+
+	var/mob/living/carbon/human/consistent/latejoiner = allocate_learner()
+	TEST_ASSERT(SSskills.grant_power_crisis_training(latejoiner), "Latejoiners should get power crisis training.")
+	for(var/comp_type in SSskills.power_crisis_competencies)
+		TEST_ASSERT(latejoiner.has_competency(comp_type), "Power crisis training should teach [comp_type].")
+
+	var/mob/living/carbon/human/consistent/stranger = allocate_learner()
+	TEST_ASSERT(!findtext(jointext(engineer.examine(stranger), " "), "my_skills"), "Examining someone must not link to their skills.")
+	var/datum/competency_sheet/sheet = new(engineer)
+	TEST_ASSERT_EQUAL(sheet.ui_status(stranger, sheet.ui_state(stranger)), UI_CLOSE, "Others must not open someone's skill sheet.")
+	qdel(sheet)

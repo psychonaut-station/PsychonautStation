@@ -11,8 +11,6 @@
 	w_class = WEIGHT_CLASS_TINY
 	/// Typepath of the [/datum/competency] imprinted by this injector.
 	var/competency_type
-	/// Whether this injector bypasses prerequisite requirements.
-	var/bypass_prereqs = FALSE
 	/// Whether this injector has already been expended.
 	var/used = FALSE
 	/// Base description before used-state suffix is applied.
@@ -33,7 +31,7 @@
 		base_desc = initial(desc)
 		return
 	name = "[initial(name)] ([comp.name])"
-	base_desc = "A single-use neural injector loaded with [comp.name] engrams.[bypass_prereqs ? " Bypasses prerequisites." : ""]"
+	base_desc = "A single-use neural injector loaded with [comp.name] engrams."
 
 /obj/item/skill_injector/update_icon_state()
 	icon_state = inhand_icon_state = "[initial(icon_state)][used ? "0" : null]"
@@ -44,7 +42,7 @@
 	desc = used ? "[base_desc] This one is used up." : base_desc
 
 /obj/item/skill_injector/proc/can_inject_target(mob/living/target, mob/living/user, silent = FALSE)
-	var/blocker = used ? "injector is empty!" : get_competency_learning_blocker(target, competency_type, bypass_prereqs, self = (target == user))
+	var/blocker = used ? "injector is empty!" : get_competency_learning_blocker(target, competency_type, self = (target == user))
 	if(blocker && !silent && user)
 		balloon_alert(user, blocker)
 	return !blocker
@@ -60,7 +58,7 @@
 		if(!can_inject_target(target, user))
 			return FALSE
 
-	if(!target.mind.add_competency(competency_type, bypass_prereqs = bypass_prereqs))
+	if(!target.mind.add_competency(competency_type))
 		return FALSE
 
 	var/datum/competency/comp = GetCompetencyRef(competency_type)
@@ -93,28 +91,3 @@
 		if(length(candidates))
 			competency_type = pick(candidates)
 	return ..()
-
-/obj/item/skill_injector/syndicate
-	name = "Syndicate neural skill injector"
-	desc = "An illicit single-use neural injector capable of imprinting any competency directly, bypassing all prerequisites."
-	bypass_prereqs = TRUE
-
-/obj/item/skill_injector/syndicate/attack_self(mob/user)
-	if(!used && !competency_type)
-		if(CONFIG_GET(flag/disable_skill_competencies))
-			balloon_alert(user, "skill competencies are disabled!")
-			return
-		var/list/datum/competency/sorted_comps = list()
-		for(var/comp_type in SSskills.all_competencies)
-			sorted_comps += SSskills.all_competencies[comp_type]
-		sort_list(sorted_comps, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
-		var/list/choices = list()
-		for(var/datum/competency/comp as anything in sorted_comps)
-			choices[comp.name] = comp.type
-		var/choice = tgui_input_list(user, "Select a skill competency to imprint:", "Syndicate Neural Skill Injector", choices)
-		if(!choice || used || QDELETED(src) || QDELETED(user) || user.get_active_held_item() != src)
-			return
-		competency_type = choices[choice]
-		sync_competency_metadata()
-		update_appearance()
-	return inject_target(user, user)

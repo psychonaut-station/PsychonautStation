@@ -19,13 +19,6 @@
 /datum/competency/engineering/machinery
 	id = "machine_construction"
 	name = "Machine Construction"
-	desc = "Reading circuit boards and machine frames to know which components a machine needs."
+	desc = "Reading circuit boards and machine frames to know which components a machine needs, and swapping parts quickly."
 	tier = COMPETENCY_TIER_INTERMEDIATE
 	prerequisites = list(/datum/competency/engineering/basic)
-
-/datum/competency/engineering/advanced
-	id = "advanced_machinery"
-	name = "Advanced Machinery"
-	desc = "Rapid component replacement and high-tier machinery maintenance."
-	tier = COMPETENCY_TIER_ADVANCED
-	prerequisites = list(/datum/competency/engineering/machinery)

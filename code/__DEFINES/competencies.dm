@@ -9,18 +9,11 @@
 /// Base delay given to normally-instant actions when the user is unskilled, before UNSKILLED_TIME_MULTIPLIER is applied.
 #define UNSKILLED_INSTANT_ACTION_DELAY (1 SECONDS)
 
-/// Percent chance that a machine finished by someone without Machine Construction gets faulty wiring.
-#define FAULTY_WIRING_CHANCE 50
-/// Percent chance that touching a machine with faulty wiring shocks the user.
-#define FAULTY_WIRING_SHOCK_CHANCE 50
-/// Time a skilled engineer needs to repair faulty wiring.
-#define FAULTY_WIRING_REPAIR_TIME (5 SECONDS)
+/// How many chips of each competency a head of staff's competency chip box holds.
+#define CHIPS_PER_COMPETENCY 3
 
 /// Time someone without Robotics needs to open a mech's maintenance panel or a cyborg's chassis cover.
 #define UNSKILLED_ROBOTICS_PANEL_DELAY (5 SECONDS)
-
-/// Learning by doing only counts one practice point per competency in this window, so spamming a trivial action does not teach anything.
-#define COMPETENCY_PRACTICE_COOLDOWN (10 SECONDS)
 
 /// Time multiplier for cooking (crafting food, cutting, microwaving, grilling, baking) without Cooking.
 #define UNSKILLED_COOKING_TIME_MULTIPLIER 2

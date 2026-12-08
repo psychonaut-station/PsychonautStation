@@ -472,18 +472,6 @@
 	qdel(src)
 	return TRUE
 
-/**
- * Gives `new_machine` faulty wiring with FAULTY_WIRING_CHANCE if `user` lacks Machine Construction.
- * Returns TRUE if the machine ended up with faulty wiring.
- */
-/obj/structure/frame/machine/proc/roll_faulty_wiring(obj/machinery/new_machine, mob/living/user, chance = FAULTY_WIRING_CHANCE)
-	if(!istype(new_machine) || !user || user.has_competency(/datum/competency/engineering/machinery))
-		return FALSE
-	if(!prob(chance))
-		return FALSE
-	new_machine.AddComponent(/datum/component/faulty_wiring)
-	return TRUE
-
 /obj/structure/frame/machine/secured
 	icon_state = "box_1"
 	state = FRAME_STATE_WIRED

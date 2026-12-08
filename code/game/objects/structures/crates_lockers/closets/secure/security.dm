@@ -42,9 +42,7 @@
 	new /obj/item/circuitboard/machine/techfab/department/service(src)
 	new /obj/item/storage/lockbox/medal/hop(src)
 	new /obj/item/storage/box/stamps(src)
-	new /obj/item/skill_injector/chip/basic_construction(src)
-	new /obj/item/skill_injector/chip/basic_medicine(src)
-	new /obj/item/skill_injector/chip/laser(src)
+	new /obj/item/storage/box/competency_chips/service(src)
 
 /obj/structure/closet/secure_closet/hop/populate_contents_immediate()
 	new /obj/item/gun/energy/e_gun(src)
@@ -71,9 +69,7 @@
 	new /obj/item/shield/riot/tele(src)
 	new /obj/item/storage/belt/security/full(src)
 	new /obj/item/circuitboard/machine/techfab/department/security(src)
-	new /obj/item/skill_injector/chip/laser(src)
-	new /obj/item/skill_injector/chip/firearms(src)
-	new /obj/item/skill_injector/chip/heavy(src)
+	new /obj/item/storage/box/competency_chips/security(src)
 
 /obj/structure/closet/secure_closet/hos/populate_contents_immediate()
 	. = ..()

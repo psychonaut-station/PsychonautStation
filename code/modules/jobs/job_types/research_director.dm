@@ -31,7 +31,6 @@
 	starting_competencies = list(
 		/datum/competency/engineering/basic,
 		/datum/competency/engineering/machinery,
-		/datum/competency/engineering/advanced,
 		/datum/competency/medical/basic,
 		/datum/competency/medical/surgery,
 		/datum/competency/chemistry/pharmacology,

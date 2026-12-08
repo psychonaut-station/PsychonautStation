@@ -559,7 +559,7 @@
 /// Disables learning by doing: people can then only learn competencies from books, chips and their job.
 /datum/config_entry/flag/disable_learn_by_doing
 
-/// Practice points (successful jobs, at most one per 10 seconds) needed to learn a Basic competency by doing. 0 disables it for Basic.
+/// Practice points (one per successful job) needed to learn a Basic competency by doing. 0 disables it for Basic.
 /datum/config_entry/number/practice_threshold_basic
 	default = 25
 	min_val = 0

@@ -23,7 +23,6 @@
 /**
  * Adds practice points towards `competency_type`, teaching it once the threshold is reached.
  *
- * Only one point per COMPETENCY_PRACTICE_COOLDOWN is counted for each competency, so repeating a trivial action over and over does not help.
  * Returns TRUE if the practice counted.
  */
 /datum/mind/proc/add_competency_practice(competency_type, points = 1)
@@ -34,17 +33,11 @@
 		return FALSE
 	if(length(get_missing_competency_prerequisites(competency_type)))
 		return FALSE
-	var/last_practice = competency_practice_times[competency_type]
-	if(last_practice && world.time < last_practice + COMPETENCY_PRACTICE_COOLDOWN)
-		return FALSE
-	competency_practice_times[competency_type] = world.time
-
 	var/datum/competency/comp = GetCompetencyRef(competency_type)
 	var/old_points = get_competency_practice(competency_type)
 	var/new_points = min(old_points + points, threshold)
 	if(new_points >= threshold)
 		competency_practice -= competency_type
-		competency_practice_times -= competency_type
 		if(!add_competency(competency_type, silent = TRUE))
 			return FALSE
 		if(current)
@@ -58,7 +51,6 @@
 /// Clears all practice progress, for example after a lobotomy or by admins.
 /datum/mind/proc/clear_competency_practice()
 	competency_practice.Cut()
-	competency_practice_times.Cut()
 
 /// Credits this mob with having successfully done work covered by `competency_type`. Returns TRUE if it counted as practice.
 /mob/proc/practice_competency(competency_type, points = 1)

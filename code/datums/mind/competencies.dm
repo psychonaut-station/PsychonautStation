@@ -21,7 +21,7 @@
  * Returns why `student` can't learn `competency_type` from a book, chip or injector right now, as a balloon alert, or null if they can.
  * `self` words the "already known" reason for when the student is the one being told.
  */
-/proc/get_competency_learning_blocker(mob/living/student, competency_type, bypass_prereqs = FALSE, self = TRUE)
+/proc/get_competency_learning_blocker(mob/living/student, competency_type, self = TRUE)
 	if(CONFIG_GET(flag/disable_skill_competencies))
 		return "skill competencies are disabled!"
 	var/datum/competency/comp = GetCompetencyRef(competency_type)
@@ -33,10 +33,9 @@
 		return "they are dead!"
 	if(student.mind.has_competency(competency_type))
 		return self ? "you already know this!" : "already knows this!"
-	if(!bypass_prereqs)
-		var/list/missing = comp.get_prerequisite_names(student.mind)
-		if(length(missing))
-			return "requires [english_list(missing)] first!"
+	var/list/missing = comp.get_prerequisite_names(student.mind)
+	if(length(missing))
+		return "requires [english_list(missing)] first!"
 	return null
 
 /// Returns TRUE if this mind is eligible to learn `competency_type`.

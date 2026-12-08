@@ -24,7 +24,6 @@
 	starting_competencies = list(
 		/datum/competency/engineering/basic,
 		/datum/competency/engineering/machinery,
-		/datum/competency/engineering/advanced,
 	)
 	liver_traits = list(TRAIT_HUMAN_AI_METABOLISM)
 

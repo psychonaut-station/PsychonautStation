@@ -20,7 +20,6 @@
 	starting_competencies = list(
 		/datum/competency/medical/basic,
 		/datum/competency/chemistry/pharmacology,
-		/datum/competency/chemistry/pharmaceuticals,
 	)
 	liver_traits = list(TRAIT_MEDICAL_METABOLISM)
 

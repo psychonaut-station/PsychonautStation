@@ -647,7 +647,13 @@
  */
 /obj/machinery/microwave/proc/start(mob/cooker)
 	wzhzhzh()
-	cook_loop(type = MICROWAVE_NORMAL, cycles = 10, cooker = cooker)
+	cook_loop(type = MICROWAVE_NORMAL, cycles = get_cook_cycles(cooker), cooker = cooker)
+
+/// Number of cook loop cycles for a normal cook. People without Cooking take longer.
+/obj/machinery/microwave/proc/get_cook_cycles(mob/cooker)
+	if(!cooker)
+		return 10
+	return 10 * cooker.get_competency_time_multiplier(/datum/competency/service/cooking, UNSKILLED_COOKING_TIME_MULTIPLIER)
 
 /**
  * The start of the cook loop, but can fail (result in a splat / dirty microwave)
@@ -767,7 +773,7 @@
 	after_finish_loop()
 
 /obj/machinery/microwave/proc/pre_success(mob/cooker)
-	cook_loop(type = MICROWAVE_NORMAL, cycles = 10, cooker = cooker)
+	cook_loop(type = MICROWAVE_NORMAL, cycles = get_cook_cycles(cooker), cooker = cooker)
 
 /obj/machinery/microwave/proc/muck_finish()
 	visible_message(span_warning("\The [src] gets covered in muck!"))

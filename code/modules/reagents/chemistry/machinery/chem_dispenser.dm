@@ -22,10 +22,10 @@
 	var/dispensed_temperature = DEFAULT_REAGENT_TEMPERATURE
 	/// If the UI has the pH meter shown
 	var/show_ph = TRUE
-	/// [/datum/competency] needed to read this dispenser's labels and dispense accurately. Null means anyone can.
+	/// [/datum/competency] needed to read this dispenser's labels. Null means anyone can.
 	var/required_competency = /datum/competency/chemistry/pharmacology
 	/// [/datum/competency] needed to record and replay recipes and look up reactions. Null means anyone can.
-	var/advanced_competency = /datum/competency/chemistry/pharmaceuticals
+	var/advanced_competency = /datum/competency/chemistry/pharmacology
 	/// The overlay used to display the beaker on the machine
 	VAR_PRIVATE/mutable_appearance/beaker_overlay
 	/// Icon to display when the machine is powered
@@ -244,8 +244,10 @@
 			var/chemcolor = temp.color
 			if(!labels_readable)
 				// The id stays real so dispensing works; the user only sees an obvious property or a formula
-				chemicals += list(list("title" = temp.get_unskilled_label(), "id" = temp.name, "pH" = 7, "color" = "#808080", "pHCol" = convert_ph_to_readable_color(7)))
+				chemicals += list(list("title" = temp.get_label_for(user), "id" = temp.name, "pH" = 7, "color" = "#808080", "pHCol" = convert_ph_to_readable_color(7)))
 				continue
+			if(!user.can_identify_reagent(temp))
+				chemname = temp.get_unskilled_label()
 			if(is_hallucinating && prob(5))
 				chemname = "[pick_list_replacements("hallucination.json", "chemicals")]"
 				chemcolor = random_colour()
@@ -273,7 +275,7 @@
 		if(length(beaker.reagents.reagent_list))
 			for(var/datum/reagent/reagent as anything in beaker.reagents.reagent_list)
 				// Unskilled users see the same label here as on the dispense button
-				var/display_name = labels_readable ? reagent.name : reagent.get_unskilled_label()
+				var/display_name = reagent.get_label_for(user)
 				beakerContents += list(list("name" = display_name, "volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING))) // list in a list because Byond merges the first list...
 		beaker_data["contents"] = beakerContents
 	.["beaker"] = beaker_data
@@ -313,7 +315,7 @@
 				var/reagent = GLOB.name2reagent[reagent_name]
 				if(beaker && dispensable_reagents.Find(reagent))
 					var/datum/reagents/holder = beaker.reagents
-					var/to_dispense = max(0, min(get_dispense_amount(ui.user, amount), holder.maximum_volume - holder.total_volume))
+					var/to_dispense = max(0, min(amount, holder.maximum_volume - holder.total_volume))
 					if(!to_dispense)
 						say("The container is full!")
 						return
@@ -433,19 +435,13 @@
 		result = FALSE
 	return result
 
-/// Returns TRUE if `user` can read this dispenser's labels and dispense accurately.
+/// Returns TRUE if `user` can read this dispenser's labels.
 /obj/machinery/chem_dispenser/proc/can_read_labels(mob/user)
 	return isobserver(user) || user.has_competency(required_competency)
 
 /// Returns TRUE if `user` can record and replay recipes and look up reactions on this dispenser.
 /obj/machinery/chem_dispenser/proc/can_use_recipes(mob/user)
 	return isobserver(user) || user.has_competency(advanced_competency)
-
-/// Returns how much actually comes out when `user` asks for `requested` units. Users who cannot read the labels are inaccurate.
-/obj/machinery/chem_dispenser/proc/get_dispense_amount(mob/user, requested)
-	if(can_read_labels(user))
-		return requested
-	return max(CHEMICAL_VOLUME_ROUNDING, round(requested * rand(70, 130) / 100, CHEMICAL_VOLUME_ROUNDING))
 
 /// Sorts dispenser chemical UI entries by their displayed title.
 /proc/cmp_dispenser_chemical_title(list/first, list/second)
@@ -619,7 +615,7 @@
 	return info
 
 /obj/machinery/chem_dispenser/drinks
-	required_competency = null
+	required_competency = /datum/competency/service/mixology
 	advanced_competency = null
 	name = "soda dispenser"
 	desc = "Contains a large reservoir of soft drinks."

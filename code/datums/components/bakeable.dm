@@ -13,6 +13,8 @@
 
 	/// REF() to the mind which placed us in an oven
 	var/who_baked_us
+	/// How fast this bakes, slower when whoever put it in the oven cannot cook
+	var/bake_speed = 1
 
 	/// Reagents that should be added to the result
 	var/list/added_reagents
@@ -67,6 +69,7 @@
 
 	if(baker && baker.mind)
 		who_baked_us = REF(baker.mind)
+		bake_speed = get_cooking_speed(who_baked_us)
 
 ///Ran every time an item is baked by something
 /datum/component/bakeable/proc/on_bake(datum/source, atom/used_oven, seconds_per_tick = 1)
@@ -75,7 +78,7 @@
 	// Let our signal know if we're baking something good or ... burning something
 	var/baking_result = positive_result ? COMPONENT_BAKING_GOOD_RESULT : COMPONENT_BAKING_BAD_RESULT
 
-	current_bake_time += seconds_per_tick * 10 //turn it into ds
+	current_bake_time += seconds_per_tick * 10 * bake_speed //turn it into ds
 	if(current_bake_time >= required_bake_time)
 		finish_baking(used_oven)
 

@@ -39,10 +39,11 @@
 				if(reagents.total_volume)
 					. += "It contains <b>[reagents.total_volume]</b> units of various reagents[user_sees_reagents ? ":" : "."]"
 					if(user_sees_reagents || (reagent_sigreturn & ALLOW_GENERIC_REAGENT_EXAMINE)) //Show each individual reagent for detailed examination
-						// Scanners show what is there, but only Pharmacology tells you what it is. Food and drink examines stay readable.
-						var/names_readable = (reagent_sigreturn & ALLOW_GENERIC_REAGENT_EXAMINE) || user.can_identify_reagents()
+						// Scanners show what is there, but only training (Pharmacology for chemicals, Mixology for drinks) tells you what it is
+						var/generic_examine = (reagent_sigreturn & ALLOW_GENERIC_REAGENT_EXAMINE)
+						var/names_readable = generic_examine || isobserver(user) || user.has_competency(/datum/competency/chemistry/pharmacology)
 						for(var/datum/reagent/current_reagent as anything in reagents.reagent_list)
-							var/reagent_label = names_readable ? current_reagent.name : current_reagent.get_unskilled_label()
+							var/reagent_label = generic_examine ? current_reagent.name : current_reagent.get_label_for(user)
 							. += "&bull; [round(current_reagent.volume, CHEMICAL_VOLUME_ROUNDING)] units of [reagent_label]"
 						if(reagents.is_reacting)
 							. += span_warning("It is currently reacting!")

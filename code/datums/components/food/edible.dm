@@ -276,6 +276,8 @@ Behavior that's still missing from this component that original food items had t
 	var/datum/mind/mind = user.mind
 	if(mind && HAS_TRAIT_FROM(owner, TRAIT_HANDMADE, REF(mind)))
 		examine_list += span_green("[owner] was made by you!")
+	if(made_by_unskilled_cook())
+		examine_list += span_notice("It looks like an amateur made it.")
 
 	if(!(food_flags & FOOD_IN_CONTAINER))
 		switch(bitecount)
@@ -650,7 +652,17 @@ Behavior that's still missing from this component that original food items had t
 		complexity += handmade_complexity
 	var/list/complexity_holder = list(complexity)
 	SEND_SIGNAL(parent, COMSIG_FOOD_GET_EXTRA_COMPLEXITY, complexity_holder)
+	if(made_by_unskilled_cook())
+		return max(complexity_holder[1] - UNSKILLED_COOKING_QUALITY_PENALTY, 0)
 	return complexity_holder[1]
+
+/// Returns TRUE if anyone who had a hand in making this food did not know how to cook.
+/datum/component/edible/proc/made_by_unskilled_cook()
+	for(var/source in GET_TRAIT_SOURCES(parent, TRAIT_HANDMADE))
+		var/datum/mind/cook = locate(source)
+		if(istype(cook) && !knows_cooking(cook))
+			return TRUE
+	return FALSE
 
 /// Get food quality adjusted according to eater's preferences
 /datum/component/edible/proc/get_perceived_food_quality(mob/living/eater)

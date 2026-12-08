@@ -109,7 +109,7 @@ export const ChemDispenser = (props) => {
   } = data;
   const recipeTooltip = canUseRecipes
     ? undefined
-    : 'You do not know enough pharmaceuticals for this.';
+    : 'You do not know enough pharmacology for this.';
   const [showPhCol, setShowPhCol] = useSharedState('showbaseph', false);
   const [showReactionList, setShowReactionList] = useSharedState(
     'showreactions',

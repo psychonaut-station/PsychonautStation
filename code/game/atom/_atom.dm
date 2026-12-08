@@ -680,6 +680,8 @@
 
 /atom/proc/StartProcessingAtom(mob/living/user, obj/item/process_item, list/chosen_option)
 	var/processing_time = chosen_option[TOOL_PROCESSING_TIME]
+	if(IS_EDIBLE(src))
+		processing_time *= user.get_competency_time_multiplier(/datum/competency/service/cooking, UNSKILLED_COOKING_TIME_MULTIPLIER)
 	var/sound_to_play = chosen_option[TOOL_PROCESSING_SOUND]
 	to_chat(user, span_notice("You start working on [src]."))
 	if(sound_to_play)

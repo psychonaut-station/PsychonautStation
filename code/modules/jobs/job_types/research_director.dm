@@ -35,7 +35,6 @@
 		/datum/competency/medical/basic,
 		/datum/competency/medical/surgery,
 		/datum/competency/chemistry/pharmacology,
-		/datum/competency/chemistry/pharmaceuticals,
 	)
 	liver_traits = list(TRAIT_ROYAL_METABOLISM, TRAIT_SCIENTIST_LIVER)
 

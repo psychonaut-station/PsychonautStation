@@ -18,6 +18,10 @@
 	desensitized_base = DESENSITIZED_THRESHOLD // butcher
 	liver_traits = list(TRAIT_CULINARY_METABOLISM)
 
+	starting_competencies = list(
+		/datum/competency/service/cooking,
+	)
+
 	display_order = JOB_DISPLAY_ORDER_COOK
 	bounty_types = CIV_JOB_CHEF
 	departments_list = list(

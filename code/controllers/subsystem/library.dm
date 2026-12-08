@@ -34,37 +34,42 @@ SUBSYSTEM_DEF(library)
 
 /datum/controller/subsystem/library/proc/load_shelves()
 	var/list/datum/callback/load_callbacks = list()
-	var/obj/structure/bookcase/stock_shelf
+	var/list/obj/structure/bookcase/library_shelves = list()
 
 	for(var/obj/structure/bookcase/case_to_load as anything in shelves_to_load)
 		if(!case_to_load)
 			stack_trace("A null bookcase somehow ended up in SSlibrary's shelves_to_load list. Did something harddel?")
 			continue
-		if(!stock_shelf)
-			var/area/case_area = get_area(case_to_load)
-			if(case_area && (case_area.type in library_areas))
-				stock_shelf = case_to_load
+		var/area/case_area = get_area(case_to_load)
+		if(case_area && (case_area.type in library_areas))
+			library_shelves += case_to_load
 		load_callbacks += CALLBACK(case_to_load, TYPE_PROC_REF(/obj/structure/bookcase, load_shelf))
 	shelves_to_load = null
 
 	//Load all of the shelves asyncronously at the same time, blocking until the last one is finished.
 	callback_select(load_callbacks, savereturns = FALSE)
 
-	if(!QDELETED(stock_shelf) && !CONFIG_GET(flag/disable_skill_competencies))
-		var/area/shelf_area = get_area(stock_shelf)
-		var/area_type = shelf_area?.type
-		if(area_type && !books_by_area[area_type])
-			books_by_area[area_type] = list()
-		var/list/starter_books = list(
-			/obj/item/book/competency/laser,
-			/obj/item/book/competency/basic_medicine,
-			/obj/item/book/competency/basic_construction,
-		)
-		for(var/book_type in starter_books)
-			var/obj/item/book/competency/manual = new book_type(stock_shelf)
-			if(area_type && manual.book_data)
-				books_by_area[area_type] += manual.book_data.return_copy()
-		stock_shelf.update_appearance()
+	if(!CONFIG_GET(flag/disable_skill_competencies))
+		stock_skill_books(library_shelves)
+
+/// Puts one copy of every basic-tier skill book into a random library bookcase. Higher tiers only come from the printer.
+/datum/controller/subsystem/library/proc/stock_skill_books(list/obj/structure/bookcase/library_shelves)
+	for(var/obj/structure/bookcase/shelf as anything in library_shelves)
+		if(QDELETED(shelf))
+			library_shelves -= shelf
+	if(!length(library_shelves))
+		return
+	for(var/comp_id in printable_skill_books)
+		var/datum/competency/comp = SSskills.competencies_by_id[comp_id]
+		if(comp?.tier != COMPETENCY_TIER_BASIC)
+			continue
+		var/obj/structure/bookcase/shelf = pick(library_shelves)
+		var/book_type = printable_skill_books[comp_id]
+		var/obj/item/book/competency/manual = new book_type(shelf)
+		var/area/shelf_area = get_area(shelf)
+		if(shelf_area && manual.book_data)
+			LAZYADD(books_by_area[shelf_area.type], manual.book_data.return_copy())
+		shelf.update_appearance()
 
 /// Returns a list of copied book datums that we consider to be "in" the passed in area at roundstart
 /datum/controller/subsystem/library/proc/get_area_books(area/book_parent)

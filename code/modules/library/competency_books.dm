@@ -202,11 +202,6 @@
 	icon_state = "book_pharmacology"
 	competency_type = /datum/competency/chemistry/pharmacology
 
-/obj/item/book/competency/pharmaceuticals
-	name = "Advanced Pharmaceutical Synthesis"
-	icon_state = "book_pharmaceuticals"
-	competency_type = /datum/competency/chemistry/pharmaceuticals
-
 /obj/item/book/competency/basic_construction
 	name = "Station Construction Basics"
 	icon_state = "book_basic_construction"
@@ -217,7 +212,62 @@
 	icon_state = "book_machinery"
 	competency_type = /datum/competency/engineering/machinery
 
-/obj/item/book/competency/advanced_machinery
-	name = "High-Voltage & Circuit Mastery"
-	icon_state = "book_advanced_machinery"
-	competency_type = /datum/competency/engineering/advanced
+/obj/item/book/competency/mixology
+	name = "The Bartender's Companion"
+	icon_state = "book_mixology"
+	competency_type = /datum/competency/service/mixology
+
+/obj/item/book/competency/cooking
+	name = "Galley Cookery Handbook"
+	icon_state = "book_cooking"
+	competency_type = /datum/competency/service/cooking
+
+/// Uplink manual that teaches a Syndicate agent every competency at once. Fireproof, so it cannot be burned to destroy evidence by accident.
+/obj/item/book/syndicate_training
+	name = "Syndicate Accelerated Training Manual"
+	desc = "A heavy, blood-red binder of compressed Syndicate field training, covering every skill an operative could need. 		Its pages are printed on fireproof polymer, so it will not burn. Only a Syndicate agent can make sense of its coded shorthand."
+	icon = 'icons/obj/service/competency_books.dmi'
+	icon_state = "book_syndicate"
+	unique = TRUE
+	resistance_flags = FIRE_PROOF
+	starting_title = "Syndicate Accelerated Training Manual"
+	starting_author = "Syndicate Training Directorate"
+	starting_content = "The pages are dense with coded shorthand."
+	/// How long reading the manual takes.
+	var/study_time = 5 SECONDS
+
+/obj/item/book/syndicate_training/gen_random_icon_state()
+	return
+
+/obj/item/book/syndicate_training/get_attack_self_context(mob/living/user)
+	return "Study"
+
+/// Returns TRUE if `user` works for the Syndicate and can read the manual.
+/obj/item/book/syndicate_training/proc/is_syndicate_agent(mob/living/user)
+	return IS_TRAITOR(user) || IS_NUKE_OP(user) || (ROLE_SYNDICATE in user.faction)
+
+/obj/item/book/syndicate_training/attack_self(mob/living/user)
+	if(!isliving(user) || !user.mind)
+		return
+	if(CONFIG_GET(flag/disable_skill_competencies))
+		balloon_alert(user, "nothing to learn!")
+		return
+	if(!can_read_book(user))
+		return
+	if(!is_syndicate_agent(user))
+		balloon_alert(user, "it's all coded gibberish!")
+		return
+	balloon_alert(user, "studying...")
+	if(!do_after(user, study_time, target = user))
+		return
+	var/list/learned = list()
+	for(var/comp_type in SSskills.all_competencies)
+		if(user.mind.has_competency(comp_type))
+			continue
+		var/datum/competency/comp = GetCompetencyRef(comp_type)
+		learned += comp.name
+	if(!length(learned))
+		balloon_alert(user, "you already know it all!")
+		return
+	user.mind.grant_all_competencies(silent = TRUE)
+	to_chat(user, span_notice("You absorb the Syndicate's accelerated training and learn [english_list(learned)]."))

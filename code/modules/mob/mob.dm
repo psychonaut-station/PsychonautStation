@@ -1741,9 +1741,26 @@ GAME_VERB_NATIVE(/mob, DisDblClick, ".dblclick", null, argu = null as anything, 
 		return base_time
 	return max(base_time, UNSKILLED_INSTANT_ACTION_DELAY) * UNSKILLED_TIME_MULTIPLIER
 
-/// Returns TRUE if this mob knows reagents by name when it sees them, for example through science goggles.
-/mob/proc/can_identify_reagents()
-	return isobserver(src) || has_competency(/datum/competency/chemistry/pharmacology)
+/// Returns the cooking speed (1 = normal) for the mind behind `mind_ref`, a REF() as stored by TRAIT_HANDMADE. Unknown sources cook normally.
+/proc/get_cooking_speed(mind_ref)
+	var/datum/mind/cook = locate(mind_ref)
+	if(!istype(cook) || knows_cooking(cook))
+		return 1
+	return 1 / UNSKILLED_COOKING_TIME_MULTIPLIER
+
+/// Returns TRUE if `cook` knows how to cook, going through their body when they have one so bypasses (silicons, admins, disabled config) apply.
+/proc/knows_cooking(datum/mind/cook)
+	if(cook.current)
+		return cook.current.has_competency(/datum/competency/service/cooking)
+	return CONFIG_GET(flag/disable_skill_competencies) || cook.has_competency(/datum/competency/service/cooking)
+
+/// Returns TRUE if this mob knows `reagent` by name when it sees it, for example through science goggles.
+/mob/proc/can_identify_reagent(datum/reagent/reagent)
+	return isobserver(src) || has_competency(reagent.get_identifying_competency())
+
+/// Returns TRUE if this mob can tell which components a machine frame or circuit board needs.
+/mob/proc/can_see_machine_requirements()
+	return isobserver(src) || has_competency(/datum/competency/engineering/machinery)
 
 /// Opens this mob's private skill competency sheet UI.
 /mob/proc/open_competency_sheet()

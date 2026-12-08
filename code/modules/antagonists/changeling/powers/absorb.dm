@@ -68,6 +68,8 @@
 	if(target.mind && owner.mind)//if the victim and owner have minds
 		absorb_memories(target)
 
+	absorb_competencies(target)
+
 	qdel(absorbing_loop)
 	is_absorbing = FALSE
 
@@ -80,6 +82,22 @@
 	target.death(FALSE)
 	target.Drain()
 	return TRUE
+
+/// Copies every competency the victim knew onto the changeling.
+/datum/action/changeling/absorb_dna/proc/absorb_competencies(mob/living/carbon/human/target)
+	var/datum/mind/victim_mind = target.mind || target.last_mind
+	if(!victim_mind || !owner.mind || CONFIG_GET(flag/disable_skill_competencies))
+		return
+	var/list/learned = list()
+	for(var/comp_type in victim_mind.competencies)
+		if(owner.mind.has_competency(comp_type))
+			continue
+		owner.mind.competencies[comp_type] = TRUE
+		var/datum/competency/comp = GetCompetencyRef(comp_type)
+		if(comp)
+			learned += comp.name
+	if(length(learned))
+		to_chat(owner, span_changeling("We take [target]'s training as our own: [english_list(learned)]."))
 
 /datum/action/changeling/absorb_dna/proc/absorb_memories(mob/living/carbon/human/target)
 	var/datum/mind/suckedbrain = target.mind

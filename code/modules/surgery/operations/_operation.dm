@@ -857,7 +857,12 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 		return ITEM_INTERACT_BLOCKING
 
 	if(!surgeon.has_competency(/datum/competency/medical/surgery))
-		surgeon.balloon_alert(surgeon, "not sure what you're doing...")
+		var/tool_name = isatom(tool) ? "[tool]" : "[surgeon.p_their()] hands"
+		var/self_tool_name = isatom(tool) ? "[tool]" : "your hands"
+		surgeon.visible_message(
+			span_warning("[surgeon] fumbles around with [tool_name]."),
+			span_warning("You fumble around with [self_tool_name]."),
+		)
 
 	var/was_sleeping = FALSE
 	var/result = NONE

@@ -1,0 +1,17 @@
+/datum/competency/service
+	abstract_type = /datum/competency/service
+	department_color = COMPETENCY_COLOR_SERVICE
+
+/datum/competency/service/mixology
+	id = "mixology"
+	name = "Mixology"
+	desc = "Mixing cocktails, pouring drinks, and running a bar."
+	tier = COMPETENCY_TIER_BASIC
+	prerequisites = list()
+
+/datum/competency/service/cooking
+	id = "cooking"
+	name = "Cooking"
+	desc = "Preparing ingredients, following recipes, and running a kitchen."
+	tier = COMPETENCY_TIER_BASIC
+	prerequisites = list()

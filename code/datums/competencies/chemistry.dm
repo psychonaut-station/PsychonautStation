@@ -5,13 +5,6 @@
 /datum/competency/chemistry/pharmacology
 	id = "pharmacology"
 	name = "Pharmacology"
-	desc = "Operating chemical dispensers and understanding standard reagents."
+	desc = "Operating chemical dispensers, understanding standard reagents, recording recipes, and looking up chemical reactions."
 	tier = COMPETENCY_TIER_INTERMEDIATE
 	prerequisites = list()
-
-/datum/competency/chemistry/pharmaceuticals
-	id = "pharmaceuticals"
-	name = "Pharmaceuticals"
-	desc = "Advanced pharmaceutical synthesis, recipe recording, and chemical reaction lookup."
-	tier = COMPETENCY_TIER_ADVANCED
-	prerequisites = list(/datum/competency/chemistry/pharmacology)

@@ -12,7 +12,7 @@
 /datum/competency/engineering/machinery
 	id = "machine_construction"
 	name = "Machine Construction"
-	desc = "Assembling machine frames, wiring panels safely, and repairing faulty wiring."
+	desc = "Reading circuit boards and machine frames to know which components a machine needs."
 	tier = COMPETENCY_TIER_INTERMEDIATE
 	prerequisites = list(/datum/competency/engineering/basic)
 

@@ -350,7 +350,7 @@
 	if(!labels_readable)
 		return list(
 			"ref" = "[reagent.type]",
-			"name" = reagent.get_unskilled_label(),
+			"name" = reagent.get_label_for(user),
 			"volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING),
 			"pH" = null,
 			"color" = reagent.color,
@@ -362,7 +362,7 @@
 		)
 	return list(
 		"ref" = "[reagent.type]",
-		"name" = reagent.name,
+		"name" = reagent.get_label_for(user),
 		"volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING),
 		"pH" = reagent.ph,
 		"color" = reagent.color,
@@ -530,7 +530,7 @@
 			// Generate item name
 			var/item_name_default = initial(selected_container.name)
 			var/datum/reagent/master_reagent = reagents.get_master_reagent()
-			var/master_name = can_read_labels(ui.user) ? master_reagent.name : master_reagent.get_unskilled_label()
+			var/master_name = master_reagent.get_label_for(ui.user)
 			if(selected_container == default_container) // Tubes and bottles gain reagent name
 				item_name_default = "[master_name] [item_name_default]"
 			if(!(initial(selected_container.initial_reagent_flags) & OPENCONTAINER)) // Closed containers get both reagent name and units in the name

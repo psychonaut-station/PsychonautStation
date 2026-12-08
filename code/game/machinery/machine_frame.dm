@@ -65,7 +65,7 @@
 				if(!needs_components)
 					context[SCREENTIP_CONTEXT_LMB] = "Complete frame"
 					return CONTEXTUAL_SCREENTIP_SET
-			else if(!istype(held_item, /obj/item/storage/part_replacer))
+			else if(!istype(held_item, /obj/item/storage/part_replacer) && user.can_see_machine_requirements())
 				for(var/component in req_components)
 					if(!req_components[component])
 						continue
@@ -92,6 +92,11 @@
 		. += span_notice("Its wires can be [EXAMINE_HINT("cut")].")
 	if(state != FRAME_STATE_BOARD_INSTALLED)
 		. += span_warning("It's missing a circuit board!")
+		return
+	var/mob/examiner = user
+	if(!examiner.can_see_machine_requirements())
+		. += span_warning("You can't tell which components it still needs.")
+		. += span_notice("All the components can be [EXAMINE_HINT("pried")] out.")
 		return
 	if(!length(req_components))
 		. += span_info("It requires no components.")
@@ -400,8 +405,7 @@
 					return ITEM_INTERACT_BLOCKING
 
 				balloon_alert(user, "adding cables...")
-				var/wiring_delay = user.get_competency_delay(/datum/competency/engineering/machinery, 2 SECONDS)
-				if(!tool.use_tool(src, user, wiring_delay, volume = 50, amount = 5) || state != FRAME_STATE_EMPTY)
+				if(!tool.use_tool(src, user, 2 SECONDS, volume = 50, amount = 5) || state != FRAME_STATE_EMPTY)
 					return ITEM_INTERACT_BLOCKING
 
 				state = FRAME_STATE_WIRED
@@ -463,7 +467,6 @@
 		new_machine.set_anchored(anchored)
 		//Inform machine that its finished & cleanup
 		new_machine.on_construction(user)
-		roll_faulty_wiring(new_machine, user)
 		components = null
 	qdel(src)
 	return TRUE

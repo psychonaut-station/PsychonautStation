@@ -38,7 +38,6 @@
 		/datum/competency/medical/basic,
 		/datum/competency/medical/surgery,
 		/datum/competency/chemistry/pharmacology,
-		/datum/competency/chemistry/pharmaceuticals,
 		/datum/competency/combat/laser,
 	)
 

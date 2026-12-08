@@ -44,9 +44,6 @@
 /obj/item/skill_injector/chip/pharmacology
 	competency_type = /datum/competency/chemistry/pharmacology
 
-/obj/item/skill_injector/chip/pharmaceuticals
-	competency_type = /datum/competency/chemistry/pharmaceuticals
-
 /obj/item/skill_injector/chip/laser
 	competency_type = /datum/competency/combat/laser
 

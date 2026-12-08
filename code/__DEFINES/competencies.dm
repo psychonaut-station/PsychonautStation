@@ -16,6 +16,11 @@
 /// Time a skilled engineer needs to repair faulty wiring.
 #define FAULTY_WIRING_REPAIR_TIME (5 SECONDS)
 
+/// Time multiplier for cooking (crafting food, cutting, microwaving, grilling, baking) without Cooking.
+#define UNSKILLED_COOKING_TIME_MULTIPLIER 2
+/// How many food quality levels are lost when someone without Cooking made the food. Never goes below edible.
+#define UNSKILLED_COOKING_QUALITY_PENALTY 2
+
 // Weapon handling penalties for users lacking the gun's required_competency
 /// Extra max spread (degrees) for unskilled laser/energy weapon users.
 #define UNSKILLED_LASER_SPREAD 18
@@ -45,6 +50,7 @@
 #define COMPETENCY_COLOR_MEDICAL "#4ea1f3"
 #define COMPETENCY_COLOR_CHEMISTRY "#9b6ef3"
 #define COMPETENCY_COLOR_ENGINEERING "#e6b422"
+#define COMPETENCY_COLOR_SERVICE "#58b368"
 
 /// Returns the singleton [/datum/competency] instance for the given competency typepath.
 #define GetCompetencyRef(A) (SSskills.all_competencies[A])

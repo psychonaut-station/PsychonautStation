@@ -31,7 +31,6 @@
 		/datum/competency/medical/basic,
 		/datum/competency/medical/surgery,
 		/datum/competency/chemistry/pharmacology,
-		/datum/competency/chemistry/pharmaceuticals,
 	)
 	desensitized_base = DESENSITIZED_THRESHOLD
 	liver_traits = list(TRAIT_MEDICAL_METABOLISM, TRAIT_ROYAL_METABOLISM)

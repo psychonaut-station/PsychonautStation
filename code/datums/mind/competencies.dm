@@ -58,6 +58,17 @@
 			var/datum/competency/comp = GetCompetencyRef(comp_type)
 			to_chat(current, span_notice("You have learned [comp.name]."))
 
+/// Wipes every competency from this mind, for example after a lobotomy. Returns the names of the forgotten competencies.
+/datum/mind/proc/forget_all_competencies()
+	var/list/forgotten = list()
+	for(var/comp_type in competencies)
+		var/datum/competency/comp = GetCompetencyRef(comp_type)
+		if(comp)
+			forgotten += comp.name
+	competencies.Cut()
+	clear_competency_practice()
+	return forgotten
+
 /// Copies all competencies from this mind onto `target_mind`.
 /datum/mind/proc/copy_competencies_to(datum/mind/target_mind)
 	if(!target_mind)

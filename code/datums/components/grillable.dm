@@ -172,6 +172,8 @@
 	SEND_SIGNAL(grilled_result, COMSIG_ITEM_GRILLED_RESULT, parent)
 	if(who_placed_us)
 		ADD_TRAIT(grilled_result, TRAIT_HANDMADE, who_placed_us)
+		if(istype(grilled_result, /obj/item/food) && !istype(grilled_result, /obj/item/food/badrecipe))
+			practice_cooking_by_ref(who_placed_us)
 
 	grill_source.visible_message("<span class='[HAS_TRAIT(parent, TRAIT_GRILLABLE) ? "notice" : "warning"]'>[parent] turns into \a [grilled_result]!</span>")
 	grilled_result.pixel_x = original_object.pixel_x

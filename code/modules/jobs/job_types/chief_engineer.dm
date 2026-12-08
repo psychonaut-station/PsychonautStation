@@ -31,6 +31,7 @@
 		/datum/competency/engineering/basic,
 		/datum/competency/engineering/machinery,
 		/datum/competency/engineering/advanced,
+		/datum/competency/engineering/atmospherics,
 	)
 	liver_traits = list(TRAIT_ENGINEER_METABOLISM, TRAIT_ROYAL_METABOLISM)
 

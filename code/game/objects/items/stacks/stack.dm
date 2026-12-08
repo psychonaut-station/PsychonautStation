@@ -474,6 +474,7 @@
 	created.on_craft_completion(list(used_stack), null, builder)
 
 	builder.investigate_log("crafted [recipe.title]", INVESTIGATE_CRAFTING)
+	builder.practice_competency(/datum/competency/engineering/basic)
 
 	// Apply mat datums
 	if(LAZYLEN(used_stack.mats_per_unit) && !(recipe.crafting_flags & CRAFT_NO_MATERIALS))

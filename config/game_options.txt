@@ -610,6 +610,14 @@ DEFAULT_STORYTELLER Random
 ## Uncomment to disable skill competency requirements so all mobs act as competent.
 #DISABLE_SKILL_COMPETENCIES
 
+## Uncomment to disable learning by doing, where people slowly learn a competency by successfully doing the work it covers.
+#DISABLE_LEARN_BY_DOING
+
+## Practice points needed to learn a competency by doing: one point per successful job, at most one every 10 seconds per competency.
+## Set to 0 to turn it off for that tier. Advanced competencies can never be learned by doing.
+PRACTICE_THRESHOLD_BASIC 25
+PRACTICE_THRESHOLD_INTERMEDIATE 50
+
 ## Skeleton crew exception: at or below this many living, active crew, anyone can print skill books from the library console
 ## so every skill can be self-studied without a Curator. Prerequisites still apply. Set to 0 to disable.
 SKELETON_CREW_THRESHOLD 15

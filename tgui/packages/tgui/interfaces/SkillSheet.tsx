@@ -1,4 +1,11 @@
-import { Box, Icon, NoticeBox, Section, Stack } from 'tgui-core/components';
+import {
+  Box,
+  Icon,
+  NoticeBox,
+  ProgressBar,
+  Section,
+  Stack,
+} from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
@@ -13,6 +20,10 @@ export type CompetencyEntry = {
   color: string;
   owned: BooleanLike;
   prerequisites: string[];
+  /** Learning-by-doing points earned so far. */
+  practice: number;
+  /** Points needed to learn it by doing; 0 when it cannot be learned that way. */
+  practice_needed: number;
 };
 
 type SkillSheetData = {
@@ -126,6 +137,16 @@ export const CompetencyOverview = (props: CompetencyOverviewProps) => {
                             <Icon name="lock" mr={0.5} />
                             Requires: {prerequisites.join(', ')}
                           </Box>
+                        )}
+                        {!comp.owned && comp.practice_needed > 0 && (
+                          <ProgressBar
+                            mt={0.5}
+                            value={comp.practice}
+                            maxValue={comp.practice_needed}
+                            color={comp.color}
+                          >
+                            Practice: {comp.practice} / {comp.practice_needed}
+                          </ProgressBar>
                         )}
                       </Box>
                     </Stack.Item>

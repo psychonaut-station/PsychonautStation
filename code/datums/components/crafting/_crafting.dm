@@ -339,6 +339,9 @@
 			qdel(component)
 	if(!PERFORM_ALL_TESTS(crafting))
 		SSblackbox.record_feedback("tally", "object_crafted", 1, result.type)
+	if(ismob(crafter))
+		var/mob/crafting_mob = crafter
+		crafting_mob.practice_competency(istype(recipe, /datum/crafting_recipe/food) ? /datum/competency/service/cooking : /datum/competency/engineering/basic)
 	return result //Send the item back to whatever called this proc so it can handle whatever it wants to do with the new item
 
 ///This proc performs all the necessary conditional control statement to ensure that the object is allowed to be crafted by the crafter.

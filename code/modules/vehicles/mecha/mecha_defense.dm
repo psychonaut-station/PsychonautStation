@@ -389,6 +389,13 @@
 		balloon_alert(user, "panel blocked")
 		return
 
+	if(!(mecha_flags & PANEL_OPEN) && !user.has_competency(/datum/competency/science/robotics))
+		balloon_alert(user, "looking for the panel screws...")
+		if(!do_after(user, UNSKILLED_ROBOTICS_PANEL_DELAY, target = src))
+			return
+		if(LAZYLEN(occupants) || (mecha_flags & PANEL_OPEN))
+			return
+
 	mecha_flags ^= PANEL_OPEN
 	balloon_alert(user, (mecha_flags & PANEL_OPEN) ? "panel open" : "panel closed")
 	tool.play_tool_sound(src)

@@ -9,6 +9,13 @@
 	tier = COMPETENCY_TIER_BASIC
 	prerequisites = list()
 
+/datum/competency/service/botany
+	id = "botany"
+	name = "Botany"
+	desc = "Reading plant analyzers to judge a plant's genetics, traits and growth."
+	tier = COMPETENCY_TIER_BASIC
+	prerequisites = list()
+
 /datum/competency/service/cooking
 	id = "cooking"
 	name = "Cooking"

@@ -102,6 +102,8 @@
 
 	if(who_baked_us)
 		ADD_TRAIT(baked_result, TRAIT_HANDMADE, who_baked_us)
+		if(positive_result)
+			practice_cooking_by_ref(who_baked_us)
 
 	if(original_object.custom_materials)
 		baked_result.set_custom_materials(original_object.custom_materials, 1)

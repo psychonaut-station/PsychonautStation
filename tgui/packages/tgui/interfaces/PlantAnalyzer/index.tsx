@@ -1,4 +1,4 @@
-import { Button, Section, Stack } from 'tgui-core/components';
+import { Button, NoticeBox, Section, Stack } from 'tgui-core/components';
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
 import { PlantAnalyzerGraft } from './Graft';
@@ -13,7 +13,14 @@ import { PlantAnalyzerTabs } from './types';
 
 export function PlantAnalyzer(props) {
   const { act, data } = useBackend<PlantAnalyzerData>();
-  const { graft_data, seed_data, tray_data, plant_data, active_tab } = data;
+  const {
+    graft_data,
+    seed_data,
+    tray_data,
+    plant_data,
+    active_tab,
+    genetics_unreadable,
+  } = data;
 
   return (
     <Window width={475} height={625}>
@@ -45,6 +52,11 @@ export function PlantAnalyzer(props) {
             </Stack.Item>
           </Stack>
         </Section>
+        {!!genetics_unreadable && (
+          <NoticeBox>
+            You can't make sense of this plant's genetic readings.
+          </NoticeBox>
+        )}
         {active_tab === PlantAnalyzerTabs.STATS || graft_data ? (
           <>
             {graft_data && <PlantAnalyzerGraft />}

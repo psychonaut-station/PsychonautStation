@@ -23,6 +23,8 @@
 			"color" = comp.department_color,
 			"owned" = target?.mind?.has_competency(comp.type) || FALSE,
 			"prerequisites" = prereq_names,
+			"practice" = target?.mind?.get_competency_practice(comp.type) || 0,
+			"practice_needed" = learning_by_doing_enabled() ? get_competency_practice_threshold(comp.type) : 0,
 		))
 
 	return list(

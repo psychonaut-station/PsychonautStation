@@ -16,6 +16,12 @@
 /// Time a skilled engineer needs to repair faulty wiring.
 #define FAULTY_WIRING_REPAIR_TIME (5 SECONDS)
 
+/// Time someone without Robotics needs to open a mech's maintenance panel or a cyborg's chassis cover.
+#define UNSKILLED_ROBOTICS_PANEL_DELAY (5 SECONDS)
+
+/// Learning by doing only counts one practice point per competency in this window, so spamming a trivial action does not teach anything.
+#define COMPETENCY_PRACTICE_COOLDOWN (10 SECONDS)
+
 /// Time multiplier for cooking (crafting food, cutting, microwaving, grilling, baking) without Cooking.
 #define UNSKILLED_COOKING_TIME_MULTIPLIER 2
 /// How many food quality levels are lost when someone without Cooking made the food. Never goes below edible.
@@ -51,6 +57,7 @@
 #define COMPETENCY_COLOR_CHEMISTRY "#9b6ef3"
 #define COMPETENCY_COLOR_ENGINEERING "#e6b422"
 #define COMPETENCY_COLOR_SERVICE "#58b368"
+#define COMPETENCY_COLOR_SCIENCE "#d65db1"
 
 /// Returns the singleton [/datum/competency] instance for the given competency typepath.
 #define GetCompetencyRef(A) (SSskills.all_competencies[A])

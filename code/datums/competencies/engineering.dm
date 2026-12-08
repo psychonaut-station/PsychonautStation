@@ -9,6 +9,13 @@
 	tier = COMPETENCY_TIER_BASIC
 	prerequisites = list()
 
+/datum/competency/engineering/atmospherics
+	id = "atmospherics"
+	name = "Atmospherics"
+	desc = "Reading gas analyzers precisely and understanding gas mixtures."
+	tier = COMPETENCY_TIER_BASIC
+	prerequisites = list()
+
 /datum/competency/engineering/machinery
 	id = "machine_construction"
 	name = "Machine Construction"

@@ -104,6 +104,7 @@
 		var/obj/structure/falsewall/griderholder = wall
 		griderholder.girder_type = structure.type
 
+	user.practice_competency(/datum/competency/engineering/basic)
 	user.visible_message(
 		message = span_notice("\The [user] finish[user.p_es()] building \a [wall] on \the [structure]."),
 		self_message = span_notice("You finish building \a [wall] on \the [structure]."),

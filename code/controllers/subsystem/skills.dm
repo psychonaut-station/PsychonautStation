@@ -17,6 +17,9 @@ SUBSYSTEM_DEF(skills)
 	var/list/competency_tier_names = list("Basic", "Intermediate", "Advanced")
 	/// If not null, forces [/datum/controller/subsystem/skills/proc/is_skeleton_crew] to return this. Used by admins and unit tests.
 	var/skeleton_crew_override = null
+	/// Last result of the player count in [/datum/controller/subsystem/skills/proc/is_skeleton_crew], reused until the recheck cooldown ends so UIs refreshing every second do not recount players.
+	var/skeleton_crew_cached = FALSE
+	COOLDOWN_DECLARE(skeleton_crew_recheck)
 	/// Competencies handed to latejoiners who arrive at a depowered arrivals, in prerequisite order.
 	var/list/power_crisis_competencies = list(
 		/datum/competency/engineering/basic,
@@ -53,7 +56,11 @@ SUBSYSTEM_DEF(skills)
 	var/threshold = CONFIG_GET(number/skeleton_crew_threshold)
 	if(threshold <= 0)
 		return FALSE
-	return get_active_player_count(alive_check = TRUE, afk_check = TRUE, human_check = TRUE) <= threshold
+	if(!COOLDOWN_FINISHED(src, skeleton_crew_recheck))
+		return skeleton_crew_cached
+	COOLDOWN_START(src, skeleton_crew_recheck, 5 SECONDS)
+	skeleton_crew_cached = get_active_player_count(alive_check = TRUE, afk_check = TRUE, human_check = TRUE) <= threshold
+	return skeleton_crew_cached
 
 /// Teaches `spawned` Basic Construction and Machine Construction because they arrived at a depowered station. Returns TRUE if they learned anything.
 /// Called from latejoin next to the emergency crowbar handout.

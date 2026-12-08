@@ -20,6 +20,7 @@
 		/datum/competency/engineering/basic,
 		/datum/competency/engineering/machinery,
 		/datum/competency/chemistry/pharmacology,
+		/datum/competency/engineering/atmospherics,
 	)
 	liver_traits = list(TRAIT_SCIENTIST_LIVER)
 

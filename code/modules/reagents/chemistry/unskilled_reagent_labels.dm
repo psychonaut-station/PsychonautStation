@@ -185,26 +185,43 @@ GLOBAL_LIST_INIT(unskilled_drink_labels, list(
 
 /// Returns the [/datum/competency] needed to recognise this reagent by name, or null if anyone can.
 /datum/reagent/proc/get_identifying_competency()
+	// Fixed per type, so worked out once. FALSE stands for "anyone can".
+	var/static/list/competency_cache = list()
+	var/cached = competency_cache[type]
+	if(!isnull(cached))
+		return cached || null
+	var/competency = /datum/competency/chemistry/pharmacology
 	if(is_drink())
-		return /datum/competency/service/mixology
-	if(istype(src, /datum/reagent/consumable) && !GLOB.unskilled_reagent_labels[type])
-		return null // Food is recognisable without any training
-	return /datum/competency/chemistry/pharmacology
+		competency = /datum/competency/service/mixology
+	else if(istype(src, /datum/reagent/consumable) && !GLOB.unskilled_reagent_labels[type])
+		competency = null // Food is recognisable without any training
+	competency_cache[type] = competency || FALSE
+	return competency
 
 /// Returns what `user` sees for this reagent: its name if they know it, otherwise its unskilled label.
-/datum/reagent/proc/get_label_for(mob/user)
+/// `knowledge` is an optional list from get_reagent_knowledge(), so labelling many reagents for one user checks their skills only once.
+/datum/reagent/proc/get_label_for(mob/user, list/knowledge)
+	if(knowledge)
+		var/competency = get_identifying_competency()
+		return (!competency || knowledge[competency]) ? name : get_unskilled_label()
 	return user?.can_identify_reagent(src) ? name : get_unskilled_label()
 
-/// Returns what someone who does not know this reagent sees instead of its name.
+/// Returns what someone who does not know this reagent sees instead of its name. Fixed per type, so cached.
 /datum/reagent/proc/get_unskilled_label()
-	var/label = GLOB.unskilled_reagent_labels[type]
+	var/static/list/label_cache = list()
+	var/label = label_cache[type]
 	if(label)
 		return label
-	if(is_drink())
-		return get_unskilled_drink_label()
-	if(istype(src, /datum/reagent/consumable))
-		return name
-	return generate_unskilled_formula()
+	label = GLOB.unskilled_reagent_labels[type]
+	if(!label)
+		if(is_drink())
+			label = get_unskilled_drink_label()
+		else if(istype(src, /datum/reagent/consumable))
+			label = name
+		else
+			label = generate_unskilled_formula()
+	label_cache[type] = label
+	return label
 
 /// Obvious property of a drink for people without Mixology: a written label, or else how it tastes.
 /datum/reagent/proc/get_unskilled_drink_label()
@@ -241,20 +258,34 @@ GLOBAL_LIST_INIT(unskilled_drink_labels, list(
 		return ""
 	return count == 1 ? symbol : "[symbol][count]"
 
+/// Returns which kinds of reagents `user` recognises by name: identifying competency -> TRUE/FALSE. Pass it to get_label_for() when labelling many reagents.
+/proc/get_reagent_knowledge(mob/user)
+	var/observer = isobserver(user)
+	return list(
+		/datum/competency/chemistry/pharmacology = observer || !!user?.has_competency(/datum/competency/chemistry/pharmacology),
+		/datum/competency/service/mixology = observer || !!user?.has_competency(/datum/competency/service/mixology),
+	)
+
 /// Returns what `user` sees for the reagent `reagent_type`: its name if they know it, otherwise its unskilled label.
-/proc/get_reagent_label_for(mob/user, datum/reagent/reagent_type)
+/proc/get_reagent_label_for(mob/user, datum/reagent/reagent_type, list/knowledge)
 	var/datum/reagent/reagent = GLOB.chemical_reagents_list[reagent_type]
-	return reagent ? reagent.get_label_for(user) : initial(reagent_type.name)
+	return reagent ? reagent.get_label_for(user, knowledge) : initial(reagent_type.name)
 
 /// Returns an assoc list of displayed name -> reagent typepath for picking a reagent from a list.
 /// Reagents the user does not know show their unskilled label; labels that are shared get a number so every entry stays pickable.
+/// The list only depends on which kinds of reagents the user knows, so each variant is built once and shared. Do not modify the result.
 /proc/get_reagent_selection_list(mob/user)
 	if(isobserver(user))
 		return GLOB.name2reagent
+	var/list/knowledge = get_reagent_knowledge(user)
+	var/cache_key = "[knowledge[/datum/competency/chemistry/pharmacology]]-[knowledge[/datum/competency/service/mixology]]"
+	var/static/list/selection_cache = list()
+	if(selection_cache[cache_key])
+		return selection_cache[cache_key]
 	var/list/choices = list()
 	for(var/reagent_name in GLOB.name2reagent)
 		var/reagent_type = GLOB.name2reagent[reagent_name]
-		var/label = get_reagent_label_for(user, reagent_type)
+		var/label = get_reagent_label_for(user, reagent_type, knowledge)
 		var/unique_label = label
 		var/copy = 1
 		while(choices[unique_label])
@@ -264,4 +295,5 @@ GLOBAL_LIST_INIT(unskilled_drink_labels, list(
 	var/list/sorted_choices = list()
 	for(var/label in sort_list(choices.Copy()))
 		sorted_choices[label] = choices[label]
+	selection_cache[cache_key] = sorted_choices
 	return sorted_choices

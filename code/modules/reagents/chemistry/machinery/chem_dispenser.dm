@@ -232,6 +232,7 @@
 	.["hasBeakerInHand"] = held_item?.is_chem_container() || FALSE
 
 	var/list/chemicals = list()
+	var/list/knowledge = get_reagent_knowledge(user) // Checked once rather than for every reagent
 	var/is_hallucinating = FALSE
 	if(isliving(user))
 		var/mob/living/living_user = user
@@ -244,10 +245,9 @@
 			var/chemcolor = temp.color
 			if(!labels_readable)
 				// The id stays real so dispensing works; the user only sees an obvious property or a formula
-				chemicals += list(list("title" = temp.get_label_for(user), "id" = temp.name, "pH" = 7, "color" = "#808080", "pHCol" = convert_ph_to_readable_color(7)))
+				chemicals += list(list("title" = temp.get_label_for(user, knowledge), "id" = temp.name, "pH" = 7, "color" = "#808080", "pHCol" = convert_ph_to_readable_color(7)))
 				continue
-			if(!user.can_identify_reagent(temp))
-				chemname = temp.get_unskilled_label()
+			chemname = temp.get_label_for(user, knowledge)
 			if(is_hallucinating && prob(5))
 				chemname = "[pick_list_replacements("hallucination.json", "chemicals")]"
 				chemcolor = random_colour()
@@ -275,7 +275,7 @@
 		if(length(beaker.reagents.reagent_list))
 			for(var/datum/reagent/reagent as anything in beaker.reagents.reagent_list)
 				// Unskilled users see the same label here as on the dispense button
-				var/display_name = reagent.get_label_for(user)
+				var/display_name = reagent.get_label_for(user, knowledge)
 				beakerContents += list(list("name" = display_name, "volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING))) // list in a list because Byond merges the first list...
 		beaker_data["contents"] = beakerContents
 	.["beaker"] = beaker_data

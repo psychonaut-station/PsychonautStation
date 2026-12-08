@@ -42,6 +42,11 @@ export const SkillPanel = (props) => {
                 content="Clear All"
                 onClick={() => act('clear_competencies')}
               />
+              <Button
+                icon="rotate-left"
+                content="Reset Practice"
+                onClick={() => act('reset_practice')}
+              />
             </>
           }
         >
@@ -70,6 +75,11 @@ export const SkillPanel = (props) => {
                 <Box color="label">
                   [{comp.tier_name}] {comp.desc}
                 </Box>
+                {!comp.owned && comp.practice_needed > 0 && (
+                  <Box color="average">
+                    Practice: {comp.practice} / {comp.practice_needed}
+                  </Box>
+                )}
               </LabeledList.Item>
             ))}
           </LabeledList>

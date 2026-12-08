@@ -1169,6 +1169,10 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 
 	SEND_SIGNAL(surgeon, COMSIG_ATOM_SURGERY_SUCCESS, src, operating_on, tool)
 	play_operation_sound(operating_on, surgeon, tool, success_sound)
+	// Only operating on someone else who is alive teaches surgery
+	var/mob/living/practice_patient = get_patient(operating_on)
+	if(practice_patient && practice_patient != surgeon && practice_patient.stat != DEAD)
+		surgeon.practice_competency(/datum/competency/medical/surgery)
 	on_success(operating_on, surgeon, tool, operation_args)
 
 /**

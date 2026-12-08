@@ -212,6 +212,21 @@
 	icon_state = "book_machinery"
 	competency_type = /datum/competency/engineering/machinery
 
+/obj/item/book/competency/atmospherics
+	name = "Atmospherics & Gas Handling"
+	icon_state = "book_atmospherics"
+	competency_type = /datum/competency/engineering/atmospherics
+
+/obj/item/book/competency/robotics
+	name = "Cybernetics & Exosuit Engineering"
+	icon_state = "book_robotics"
+	competency_type = /datum/competency/science/robotics
+
+/obj/item/book/competency/botany
+	name = "Hydroponics Field Manual"
+	icon_state = "book_botany"
+	competency_type = /datum/competency/service/botany
+
 /obj/item/book/competency/mixology
 	name = "The Bartender's Companion"
 	icon_state = "book_mixology"

@@ -161,6 +161,9 @@
 	return TRUE
 
 /obj/item/analyzer/attack_self_secondary(mob/user, modifiers)
+	if(!user.has_competency(/datum/competency/engineering/atmospherics))
+		to_chat(user, span_warning("The detailed readout is a mess of numbers you can't make sense of."))
+		return TRUE
 	ui_interact(user)
 	return TRUE
 
@@ -222,6 +225,11 @@
 		user.visible_message(span_notice("[user] uses the analyzer on [icon2html(icon, viewers(user))] [target]."), span_notice("You use the analyzer on [icon2html(icon, user)] [target]."))
 	message += span_boldnotice("Results of analysis of [icon2html(icon, user)] [target].")
 
+	// People without Atmospherics only get a rough idea of what is in the air
+	var/rough_readings = isliving(user) && !user.has_competency(/datum/competency/engineering/atmospherics)
+	if(rough_readings)
+		message += span_warning("You can only make rough sense of these readings.")
+
 	var/list/airs = islist(mixture) ? mixture : list(mixture)
 	for(var/datum/gas_mixture/air as anything in airs)
 		var/mix_name = capitalize(LOWER_TEXT(target.name))
@@ -229,6 +237,10 @@
 			var/mix_number = airs.Find(air)
 			message += span_boldnotice("Node [mix_number]")
 			mix_name += " - Node [mix_number]"
+
+		if(rough_readings)
+			message += get_rough_atmos_readings(air, target, airs.len > 1)
+			continue
 
 		var/total_moles = air.total_moles()
 		var/pressure = air.return_pressure()
@@ -256,6 +268,24 @@
 	// we let the join apply newlines so we do need handholding
 	to_chat(user, boxed_message(jointext(message, "\n")), type = MESSAGE_TYPE_INFO)
 	return TRUE
+
+/// Rough gas analyzer readings for people without Atmospherics: approximate pressure and temperature, and which gases are present without exact amounts.
+/proc/get_rough_atmos_readings(datum/gas_mixture/air, atom/target, multiple_nodes)
+	var/list/message = list()
+	var/total_moles = air.total_moles()
+	if(total_moles <= 0)
+		message += multiple_nodes ? span_notice("This node seems empty.") : span_notice("[target] seems empty.")
+		return message
+	var/list/cached_gas_name = GAS_META[META_GAS_NAME]
+	for(var/id, amount in air.moles)
+		var/percent = amount / total_moles * 100
+		if(percent < 5)
+			message += span_notice("[cached_gas_name[id]]: traces")
+		else
+			message += span_notice("[cached_gas_name[id]]: about [round(percent, 10)] %")
+	message += span_notice("Temperature: about [round(air.return_temperature() - T0C, 10)] &deg;C")
+	message += span_notice("Pressure: about [round(air.return_pressure(), 10)] kPa")
+	return message
 
 /obj/item/analyzer/ranged
 	desc = "A hand-held long-range environmental scanner which reports current gas levels."

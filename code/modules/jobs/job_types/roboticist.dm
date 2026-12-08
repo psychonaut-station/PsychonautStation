@@ -25,6 +25,7 @@
 		/datum/competency/engineering/machinery,
 		/datum/competency/medical/basic,
 		/datum/competency/medical/surgery,
+		/datum/competency/science/robotics,
 	)
 
 	display_order = JOB_DISPLAY_ORDER_ROBOTICIST

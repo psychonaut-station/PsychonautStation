@@ -53,6 +53,8 @@
 			"tier_name" = comp.get_tier_name(),
 			"color" = comp.department_color,
 			"owned" = targetmind.has_competency(comp.type),
+			"practice" = targetmind.get_competency_practice(comp.type),
+			"practice_needed" = learning_by_doing_enabled() ? get_competency_practice_threshold(comp.type) : 0,
 		))
 	.["competencies"] = competencies_data
 
@@ -88,6 +90,9 @@
 			return TRUE
 		if ("grant_all_competencies")
 			targetmind?.grant_all_competencies()
+			return TRUE
+		if ("reset_practice")
+			targetmind?.clear_competency_practice()
 			return TRUE
 		if ("clear_competencies")
 			if(targetmind)

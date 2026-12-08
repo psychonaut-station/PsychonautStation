@@ -28,6 +28,7 @@
 		/datum/competency/engineering/basic,
 		/datum/competency/engineering/machinery,
 		/datum/competency/engineering/advanced,
+		/datum/competency/engineering/atmospherics,
 		/datum/competency/combat/laser,
 	)
 

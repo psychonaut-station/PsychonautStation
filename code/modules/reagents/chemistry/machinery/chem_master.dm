@@ -288,6 +288,7 @@
 	.["customTransferAmount"] = custom_transfer_amount
 	var/labels_readable = can_read_labels(user)
 	.["canReadLabels"] = labels_readable
+	var/list/knowledge = get_reagent_knowledge(user) // Checked once rather than for every reagent
 
 	//contents of source beaker
 	var/list/beaker_data = null
@@ -298,7 +299,7 @@
 		var/list/beakerContents = list()
 		if(length(beaker.reagents.reagent_list))
 			for(var/datum/reagent/reagent as anything in beaker.reagents.reagent_list)
-				beakerContents += list(get_reagent_ui_entry(reagent, user, labels_readable))
+				beakerContents += list(get_reagent_ui_entry(reagent, user, labels_readable, knowledge))
 		beaker_data["contents"] = beakerContents
 	.["beaker"] = beaker_data
 
@@ -309,7 +310,7 @@
 	var/list/beakerContents = list()
 	if(length(reagents.reagent_list))
 		for(var/datum/reagent/reagent as anything in reagents.reagent_list)
-			beakerContents += list(get_reagent_ui_entry(reagent, user, labels_readable))
+			beakerContents += list(get_reagent_ui_entry(reagent, user, labels_readable, knowledge))
 	beaker_data["contents"] = beakerContents
 	.["buffer"] = beaker_data
 
@@ -346,11 +347,11 @@
 	return isnull(required_competency) || isobserver(user) || user.has_competency(required_competency)
 
 /// Builds the UI entry for one reagent. Users who cannot read labels get an obvious property or formula instead of the name, and no analysis data.
-/obj/machinery/chem_master/proc/get_reagent_ui_entry(datum/reagent/reagent, mob/user, labels_readable)
+/obj/machinery/chem_master/proc/get_reagent_ui_entry(datum/reagent/reagent, mob/user, labels_readable, list/knowledge)
 	if(!labels_readable)
 		return list(
 			"ref" = "[reagent.type]",
-			"name" = reagent.get_label_for(user),
+			"name" = reagent.get_label_for(user, knowledge),
 			"volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING),
 			"pH" = null,
 			"color" = reagent.color,
@@ -362,7 +363,7 @@
 		)
 	return list(
 		"ref" = "[reagent.type]",
-		"name" = reagent.get_label_for(user),
+		"name" = reagent.get_label_for(user, knowledge),
 		"volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING),
 		"pH" = reagent.ph,
 		"color" = reagent.color,

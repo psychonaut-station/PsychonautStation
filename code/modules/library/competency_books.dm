@@ -214,7 +214,7 @@
 
 /// Returns TRUE if `user` works for the Syndicate and can read the manual.
 /obj/item/book/syndicate_training/proc/is_syndicate_agent(mob/living/user)
-	return IS_TRAITOR(user) || IS_NUKE_OP(user) || (ROLE_SYNDICATE in user.faction)
+	return IS_TRAITOR(user) || IS_NUKE_OP(user) || user.has_faction(ROLE_SYNDICATE)
 
 /obj/item/book/syndicate_training/attack_self(mob/living/user)
 	if(!isliving(user) || !user.mind)

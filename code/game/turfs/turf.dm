@@ -430,7 +430,7 @@ GLOBAL_LIST_EMPTY(station_turfs)
 /turf/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	if(can_lay_cable() && istype(tool, /obj/item/stack/cable_coil))
 		var/obj/item/stack/cable_coil/coil = tool
-		coil.place_turf(src, user, skill_delay = TRUE)
+		coil.manual_place_turf(src, user)
 		return ITEM_INTERACT_SUCCESS
 
 	if(can_have_cabling() && istype(tool, /obj/item/stack/pipe_cleaner_coil))

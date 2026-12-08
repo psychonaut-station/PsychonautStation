@@ -1,6 +1,6 @@
 /datum/action/cooldown/bloodsucker/haste
 	name = "Immortal Haste"
-	desc = "Accelerate your perception and reflexes to supernatural extremes, evading gunfire and moving with blurring swiftness."
+	desc = "Accelerate your perception and reflexes to supernatural extremes, evading gunfire and acting with blurring swiftness."
 	button_icon_state = "power_speed"
 	power_explanation = "Immortal Haste:\n\
 		Accelerate your unholy senses and reflexes to a blinding blur, dodging ranged projectiles and incoming gunfire through supernatural celerity.\n\

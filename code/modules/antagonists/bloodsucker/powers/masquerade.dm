@@ -30,15 +30,19 @@
 	user.apply_status_effect(/datum/status_effect/masquerade)
 	var/obj/item/organ/heart/heart = user.get_organ_slot(ORGAN_SLOT_HEART)
 	heart?.Restart()
+	update_fake_blood(user)
 	user.balloon_alert(user, "masquerade turned on")
 	to_chat(user, span_notice("Your heart beats falsely within your lifeless chest. You may yet pass for a mortal, but your vampiric healing is halted."))
 	return ..()
 
-/// Scanners always see a healthy amount of blood.
 /datum/action/cooldown/bloodsucker/masquerade/upkeep(mob/living/user, seconds_per_tick)
 	. = ..()
 	if(.)
-		user.set_blood_volume_modifier(REF(src), BLOOD_VOLUME_NORMAL / max(user.get_blood_volume(), 1))
+		update_fake_blood(user)
+
+/// Scanners always see a healthy amount of blood.
+/datum/action/cooldown/bloodsucker/masquerade/proc/update_fake_blood(mob/living/user)
+	user.set_blood_volume_modifier(REF(src), BLOOD_VOLUME_NORMAL / max(user.get_blood_volume(), 1))
 
 /datum/action/cooldown/bloodsucker/masquerade/deactivate_power()
 	if(!active)

@@ -54,6 +54,7 @@
 #define LANGUAGE_EMP "emp"
 #define LANGUAGE_TONGUE "tongue"
 #define LANGUAGE_BLOOD_WORM "blood_worm"
+#define LANGUAGE_BLOODSUCKER "bloodsucker"
 
 // Language flags. Used in granting and removing languages.
 /// This language can be spoken.

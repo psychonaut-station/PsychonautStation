@@ -6,13 +6,17 @@
 	if(!tool.reagents.total_volume)
 		user.balloon_alert(user, "empty!")
 		return ITEM_INTERACT_BLOCKING
+	if(user.get_blood_volume() >= max_blood_volume)
+		user.balloon_alert(user, "full on blood!")
+		return ITEM_INTERACT_BLOCKING
 	user.visible_message(span_notice("[user] sinks [user.p_their()] fangs into [tool]!"), span_notice("You sink your fangs into [tool] and drink."))
 	INVOKE_ASYNC(src, PROC_REF(drain_bloodbag), user, tool)
 	return ITEM_INTERACT_BLOCKING
 
 /datum/antagonist/bloodsucker/proc/drain_bloodbag(mob/living/user, obj/item/reagent_containers/blood/bag)
-	while(bag.reagents.total_volume && do_after(user, 1 SECONDS, bag))
-		bag.reagents.trans_to(user, 5, transferred_by = user, methods = INGEST)
+	// Ingested blood goes through the core reagent code, which only caps at BLOOD_VOLUME_MAXIMUM.
+	while(bag.reagents.total_volume && user.get_blood_volume() < max_blood_volume && do_after(user, 1 SECONDS, bag))
+		bag.reagents.trans_to(user, min(5, max_blood_volume - user.get_blood_volume()), transferred_by = user, methods = INGEST)
 		playsound(user, 'sound/items/drink.ogg', 30, TRUE)
 
 /// Whether a stake is lodged in our heart.

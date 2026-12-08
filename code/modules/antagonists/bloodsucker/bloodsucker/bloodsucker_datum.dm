@@ -85,9 +85,6 @@
 		user.dna.remove_all_mutations()
 	for(var/addiction_type in subtypesof(/datum/addiction))
 		owner.remove_addiction_points(addiction_type, MAX_ADDICTION_POINTS)
-	REMOVE_TRAIT(owner.current, TRAIT_SKITTISH, ROUNDSTART_TRAIT)
-	owner.current.grant_all_languages(UNDERSTOOD_LANGUAGE, grant_omnitongue = FALSE, source = LANGUAGE_MIND)
-	owner.current.grant_language(/datum/language/vampiric, source = LANGUAGE_MIND)
 	heal_vampire_organs()
 
 /datum/antagonist/bloodsucker/on_removal()
@@ -96,7 +93,6 @@
 	user?.remove_status_effect(/datum/status_effect/frenzy)
 	user?.remove_status_effect(/datum/status_effect/torpor)
 	user?.remove_status_effect(/datum/status_effect/bloodsucker_sol)
-	user?.remove_language(/datum/language/vampiric, source = LANGUAGE_MIND)
 	QDEL_LIST(powers)
 	free_all_vassals()
 	QDEL_NULL(court)
@@ -114,7 +110,11 @@
 	RegisterSignal(user, COMSIG_HUMAN_ON_HANDLE_BLOOD, PROC_REF(on_handle_blood))
 	RegisterSignal(user, COMSIG_MOB_GET_STATUS_TAB_ITEMS, PROC_REF(on_status_tab))
 	RegisterSignal(user, COMSIG_ATOM_ITEM_INTERACTION, PROC_REF(on_item_interaction))
+	RegisterSignal(user, COMSIG_CARBON_POST_ATTACH_LIMB, PROC_REF(on_limb_attached))
+	RegisterSignal(user, COMSIG_CARBON_REMOVE_LIMB, PROC_REF(on_limb_removed))
 	user.add_traits(bloodsucker_traits, BLOODSUCKER_TRAIT)
+	user.grant_all_languages(UNDERSTOOD_LANGUAGE, grant_omnitongue = FALSE, source = LANGUAGE_BLOODSUCKER)
+	user.grant_language(/datum/language/vampiric, source = LANGUAGE_BLOODSUCKER)
 	apply_punch_bonus(user, punch_bonus)
 	handle_clown_mutation(user, mob_override ? null : "As a vampiric clown, you are no longer a danger to yourself. Your clownish nature has been subdued by your thirst for blood.")
 	add_team_hud(user)
@@ -128,8 +128,9 @@
 	var/mob/living/user = mob_override || owner.current
 	if(QDELETED(user))
 		return
-	UnregisterSignal(user, list(COMSIG_ATOM_EXAMINE, COMSIG_LIVING_LIFE, COMSIG_LIVING_DEATH, COMSIG_HUMAN_ON_HANDLE_BLOOD, COMSIG_MOB_GET_STATUS_TAB_ITEMS, COMSIG_MOB_HUD_CREATED, COMSIG_ATOM_ITEM_INTERACTION))
+	UnregisterSignal(user, list(COMSIG_ATOM_EXAMINE, COMSIG_LIVING_LIFE, COMSIG_LIVING_DEATH, COMSIG_HUMAN_ON_HANDLE_BLOOD, COMSIG_MOB_GET_STATUS_TAB_ITEMS, COMSIG_MOB_HUD_CREATED, COMSIG_ATOM_ITEM_INTERACTION, COMSIG_CARBON_POST_ATTACH_LIMB, COMSIG_CARBON_REMOVE_LIMB))
 	user.remove_traits(bloodsucker_traits, BLOODSUCKER_TRAIT)
+	user.remove_all_languages(LANGUAGE_BLOODSUCKER)
 	apply_punch_bonus(user, -punch_bonus)
 	handle_clown_mutation(user, removing = FALSE)
 	user.hud_used?.remove_screen_object(HUD_MOB_BLOOD_LEVEL)
@@ -154,13 +155,29 @@
 		examine_text += "[icon] [span_warning("<EM>[return_full_name()]</EM>")]"
 
 /// Adds punch damage to both arms. Pass a negative amount to take it back.
+/// Arms only carry the bonus while attached to us, see on_limb_attached() and on_limb_removed().
 /datum/antagonist/bloodsucker/proc/apply_punch_bonus(mob/living/user, amount)
 	if(!amount || !iscarbon(user))
 		return
 	var/mob/living/carbon/carbon_user = user
 	for(var/obj/item/bodypart/arm/arm in carbon_user.bodyparts)
-		arm.unarmed_damage_low += amount
-		arm.unarmed_damage_high += amount
+		adjust_arm_damage(arm, amount)
+
+/datum/antagonist/bloodsucker/proc/adjust_arm_damage(obj/item/bodypart/arm/arm, amount)
+	arm.unarmed_damage_low += amount
+	arm.unarmed_damage_high += amount
+
+/// New and regrown arms gain our strength.
+/datum/antagonist/bloodsucker/proc/on_limb_attached(mob/living/carbon/source, obj/item/bodypart/limb, special, lazy)
+	SIGNAL_HANDLER
+	if(punch_bonus && istype(limb, /obj/item/bodypart/arm))
+		adjust_arm_damage(limb, punch_bonus)
+
+/// Severed arms lose it, so they cannot be grafted onto someone else.
+/datum/antagonist/bloodsucker/proc/on_limb_removed(mob/living/carbon/source, obj/item/bodypart/limb, special, dismembered)
+	SIGNAL_HANDLER
+	if(punch_bonus && istype(limb, /obj/item/bodypart/arm))
+		adjust_arm_damage(limb, -punch_bonus)
 
 /datum/antagonist/bloodsucker/proc/add_punch_bonus(amount)
 	punch_bonus += amount
@@ -189,7 +206,7 @@
 	to_chat(owner, span_userdanger("You are [return_full_name()], a strain of vampire known as a Bloodsucker!"))
 	owner.announce_objectives()
 	if(bloodsucker_level_unspent >= 2)
-		to_chat(owner, span_announce("As a latejoiner, you have [bloodsucker_level_unspent] bonus Ranks, entering your claimed coffin allows you to spend a Rank."))
+		to_chat(owner, span_announce("As a latejoiner, you have [bloodsucker_level_unspent] bonus Ranks. Rest in your claimed coffin, then climb out of it or click the Rank counter to spend them."))
 	owner.current.playsound_local(null, 'sound/bloodsuckers/BloodsuckerAlert.ogg', 100, FALSE, pressure_affected = FALSE)
 	antag_memory += "Although you were born a mortal, in undeath you earned the name <b>[return_full_name()]</b>.<br>"
 
@@ -259,7 +276,7 @@
 /datum/antagonist/bloodsucker/proc/rank_up()
 	bloodsucker_level_unspent++
 	update_hud()
-	to_chat(owner, span_notice("<EM>You have grown more ancient! Awaken from your coffin to thicken your blood and embrace new power.</EM>"))
+	to_chat(owner, span_notice("<EM>You have grown more ancient! Awaken from your claimed coffin to thicken your blood and embrace new power.</EM>"))
 
 /datum/antagonist/bloodsucker/proc/rank_down()
 	bloodsucker_level_unspent = max(bloodsucker_level_unspent - 1, 0)

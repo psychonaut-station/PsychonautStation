@@ -25,6 +25,5 @@
 
 #define IS_BLOODSUCKER(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/bloodsucker))
 #define IS_VASSAL(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/vassal))
-#define IS_FAVORITE_VASSAL(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/vassal/favorite))
 /// Whether a mob is resting inside a coffin. Being inside a closet means it is closed.
 #define IN_COFFIN(mob) istype(mob.loc, /obj/structure/closet/crate/coffin)

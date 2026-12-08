@@ -40,8 +40,6 @@
 	protect.target = master.owner
 	protect.update_explanation_text()
 	objectives += protect
-	owner.current.grant_all_languages(UNDERSTOOD_LANGUAGE, grant_omnitongue = FALSE, source = LANGUAGE_MIND)
-	owner.current.grant_language(/datum/language/vampiric, source = LANGUAGE_MIND)
 	var/mob/living/master_mob = master.owner.current
 	var/datum/component/mind_linker/blood_bond = master_mob.GetComponent(/datum/component/mind_linker) || master_mob.AddComponent(/datum/component/mind_linker, "Blood Bond", "#B5002E")
 	blood_bond.link_mob(owner.current)
@@ -54,7 +52,6 @@
 		var/datum/component/mind_linker/blood_bond = master.owner.current?.GetComponent(/datum/component/mind_linker)
 		blood_bond?.unlink_mob(owner.current)
 	owner.enslaved_to = null
-	owner.current.remove_language(/datum/language/vampiric, source = LANGUAGE_MIND)
 	QDEL_LIST(powers)
 	return ..()
 
@@ -62,6 +59,8 @@
 	. = ..()
 	var/mob/living/user = mob_override || owner.current
 	RegisterSignal(user, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
+	user.grant_all_languages(UNDERSTOOD_LANGUAGE, grant_omnitongue = FALSE, source = LANGUAGE_BLOODSUCKER)
+	user.grant_language(/datum/language/vampiric, source = LANGUAGE_BLOODSUCKER)
 	user.apply_status_effect(/datum/status_effect/agent_pinpointer/vassal_edition)
 	add_team_hud(user)
 
@@ -69,6 +68,7 @@
 	. = ..()
 	var/mob/living/user = mob_override || owner.current
 	UnregisterSignal(user, COMSIG_ATOM_EXAMINE)
+	user.remove_all_languages(LANGUAGE_BLOODSUCKER)
 	user.remove_status_effect(/datum/status_effect/agent_pinpointer/vassal_edition)
 
 /datum/antagonist/vassal/proc/buy_power(power_type)

@@ -52,6 +52,8 @@
 	return ..()
 
 /datum/action/cooldown/bloodsucker/veil/Destroy()
+	// Core Destroy() calls Remove(), which would try to restore from an already deleted copy.
+	deactivate_power()
 	QDEL_NULL(old_dna)
 	return ..()
 

@@ -53,6 +53,10 @@
 		return ..()
 	var/mob/living/charger = source
 	var/mob/living/victim = target
+	if(ishuman(victim))
+		var/mob/living/carbon/human/human_victim = victim
+		if(human_victim.check_block(charger, 0, "	he [charger]", attack_type = LEAP_ATTACK))
+			return
 	victim.visible_message(span_danger("[charger] ferociously charges into [victim]!"), span_userdanger("[charger] charges into you!"))
 	victim.apply_damage(15 + level * 3, BRUTE, wound_bonus = CANT_WOUND)
 	victim.Knockdown(2 SECONDS + level * 0.5 SECONDS)

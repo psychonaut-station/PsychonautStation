@@ -59,7 +59,7 @@
 		return
 	if(vamp.bloodsucker_level_unspent <= 0)
 		to_chat(usr, span_notice("You are currently Rank [vamp.bloodsucker_level]. You have no unspent Ranks."))
-	else if(!IN_COFFIN(usr))
+	else if(!vamp.coffin || usr.loc != vamp.coffin)
 		to_chat(usr, span_notice("You have [vamp.bloodsucker_level_unspent] unspent Rank\s! Awaken from your claimed coffin to thicken your blood and embrace new power."))
 	else
 		INVOKE_ASYNC(vamp, TYPE_PROC_REF(/datum/antagonist/bloodsucker, spend_rank))

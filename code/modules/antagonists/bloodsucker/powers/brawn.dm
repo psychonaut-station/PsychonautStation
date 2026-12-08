@@ -41,10 +41,13 @@
 		if(!do_after(user, 2.5 SECONDS, target))
 			return FALSE
 		var/obj/machinery/door/door = target
-		door.visible_message(span_danger("[door] breaks open as [user] bashes it!"))
 		user.do_attack_animation(door, ATTACK_EFFECT_SMASH)
+		// Bolted and welded doors hold.
+		if(!door.open(BYPASS_DOOR_CHECKS))
+			user.balloon_alert(user, "it won't budge!")
+			return FALSE
+		door.visible_message(span_danger("[door] breaks open as [user] bashes it!"))
 		playsound(door, 'sound/effects/bang.ogg', 30, TRUE, -1)
-		door.open(BYPASS_DOOR_CHECKS)
 	else
 		user.balloon_alert(user, "not strong enough!")
 		return FALSE

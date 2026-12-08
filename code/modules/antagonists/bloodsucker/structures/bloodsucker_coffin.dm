@@ -1,7 +1,7 @@
 /obj/structure/closet/crate/coffin
 	breakout_time = 20 SECONDS
-	/// The bloodsucker that claimed this coffin as their lair.
-	var/mob/living/resident
+	/// Mind of the bloodsucker that claimed this coffin as their lair. A mind, so it survives body swaps and Final Death.
+	var/datum/mind/resident
 	var/pry_lid_timer = 25 SECONDS
 
 /obj/structure/closet/crate/coffin/Destroy()
@@ -10,7 +10,7 @@
 
 /obj/structure/closet/crate/coffin/examine(mob/user)
 	. = ..()
-	if(user == resident)
+	if(resident && user.mind == resident)
 		. += span_cult("This is your Claimed Coffin. Rest in it while injured to enter Torpor. Awakening from it with unspent Ranks will allow you to spend one.")
 		. += span_cult("Alt-Click while inside to lock or unlock it, or from outside to unclaim it, unbolting all your other structures with it.")
 
@@ -21,7 +21,7 @@
 	if(!(lair.type in GLOB.the_station_areas))
 		balloon_alert(claimant, "not part of the station!")
 		return
-	resident = claimant
+	resident = claimant.mind
 	vamp.coffin = src
 	vamp.bloodsucker_lair_area = lair
 	set_anchored(TRUE)
@@ -35,7 +35,7 @@
 	if(!resident)
 		return
 	set_anchored(FALSE)
-	var/datum/antagonist/bloodsucker/vamp = IS_BLOODSUCKER(resident)
+	var/datum/antagonist/bloodsucker/vamp = resident.has_antag_datum(/datum/antagonist/bloodsucker)
 	if(vamp?.coffin == src)
 		for(var/turf/lair_turf as anything in vamp.bloodsucker_lair_area.get_turfs_from_all_zlevels())
 			for(var/obj/structure/bloodsucker/structure in lair_turf)
@@ -48,17 +48,20 @@
 
 /// Only the resident can open a locked coffin from the inside.
 /obj/structure/closet/crate/coffin/can_open(mob/living/user, force = FALSE)
-	if(locked && !force && (user == resident || (!resident && (user in src))))
+	if(locked && !force && ((resident && user?.mind == resident) || (!resident && (user in src))))
 		locked = FALSE
 	else if(locked && !force)
 		playsound(src, 'sound/machines/airlock/doorclick.ogg', 20, TRUE)
 		balloon_alert(user, "locked tight from the inside!")
 	return ..()
 
+/// Ranks are spent by waking up and climbing out of our claimed coffin.
 /obj/structure/closet/crate/coffin/open(mob/living/user, force = FALSE, special_effects = TRUE)
 	var/datum/antagonist/bloodsucker/waking_vamp
-	if((resident in src) && resident.stat != DEAD)
-		waking_vamp = IS_BLOODSUCKER(resident)
+	if(resident && user?.mind == resident && (user in src) && user.stat != DEAD && !user.has_status_effect(/datum/status_effect/torpor))
+		waking_vamp = IS_BLOODSUCKER(user)
+		if(waking_vamp?.coffin != src)
+			waking_vamp = null
 	. = ..()
 	if(. && waking_vamp?.bloodsucker_level_unspent > 0)
 		INVOKE_ASYNC(waking_vamp, TYPE_PROC_REF(/datum/antagonist/bloodsucker, spend_rank))
@@ -75,7 +78,7 @@
 		if(QDELETED(src) || opened || !(user in src))
 			return
 		claim(user)
-	if(QDELETED(src) || opened || !(user in src) || (resident && user != resident))
+	if(QDELETED(src) || opened || !(user in src) || (resident && user.mind != resident))
 		return
 	set_locked(user, TRUE)
 	vamp.check_begin_torpor(user)
@@ -88,10 +91,10 @@
 	to_chat(user, span_notice("You flip a secret latch and [locked ? "lock" : "unlock"] [src]."))
 
 /obj/structure/closet/crate/coffin/click_alt(mob/user)
-	if((user in src) && (!resident || user == resident))
+	if((user in src) && (!resident || user.mind == resident))
 		set_locked(user, !locked)
 		return CLICK_ACTION_SUCCESS
-	if(user == resident && tgui_alert(user, "Unclaim [src]? All your other structures will be unbolted.", "Unclaim Coffin", list("Yes", "No")) == "Yes")
+	if(resident && user.mind == resident && tgui_alert(user, "Unclaim [src]? All your other structures will be unbolted.", "Unclaim Coffin", list("Yes", "No")) == "Yes")
 		unclaim()
 		return CLICK_ACTION_SUCCESS
 	return ..()
@@ -107,7 +110,7 @@
 	return ITEM_INTERACT_SUCCESS
 
 /obj/structure/closet/crate/coffin/welder_act(mob/living/user, obj/item/tool)
-	if(resident && user != resident)
+	if(resident && user.mind != resident)
 		balloon_alert(user, "too complex to cut apart!")
 		return ITEM_INTERACT_BLOCKING
 	return ..()

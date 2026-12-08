@@ -1,7 +1,8 @@
 /// Structures that only work once their owner bolts them down inside their lair.
 /obj/structure/bloodsucker
 	icon = 'icons/bloodsuckers/vamp_obj.dmi'
-	var/mob/living/owner
+	/// Mind of the bloodsucker that bolted us down.
+	var/datum/mind/owner
 	var/ghost_desc
 	var/vamp_desc
 	var/vassal_desc
@@ -31,13 +32,13 @@
 	return TRUE
 
 /obj/structure/bloodsucker/click_alt(mob/user)
-	if(user != owner || tgui_alert(user, "Unbolt [src]?", "Unbolt Structure", list("Yes", "No")) != "Yes")
+	if(!owner || user.mind != owner || tgui_alert(user, "Unbolt [src]?", "Unbolt Structure", list("Yes", "No")) != "Yes")
 		return CLICK_ACTION_BLOCKING
 	unbolt()
 	return CLICK_ACTION_SUCCESS
 
 /obj/structure/bloodsucker/proc/bolt(mob/living/user)
-	owner = user
+	owner = user.mind
 	set_anchored(TRUE)
 	user.playsound_local(null, 'sound/items/tools/ratchet.ogg', 70, FALSE, pressure_affected = FALSE)
 	to_chat(user, span_danger("You have secured [src] in place. Examine it to understand how it functions!"))

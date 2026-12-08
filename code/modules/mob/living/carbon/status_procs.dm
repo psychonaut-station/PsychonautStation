@@ -16,8 +16,6 @@
 
 /mob/living/carbon/proc/get_traumas()
 	. = list()
-	if(!QDELETED(mind) && IS_BLOODSUCKER(src) && HAS_TRAIT(src, TRAIT_MASQUERADE))
-		return
 	var/obj/item/organ/brain/B = get_organ_slot(ORGAN_SLOT_BRAIN)
 	if(B)
 		. = B.traumas

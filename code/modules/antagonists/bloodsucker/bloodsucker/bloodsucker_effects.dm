@@ -19,13 +19,16 @@
 	REMOVE_TRAIT(owner, TRAIT_SLEEPIMMUNE, BLOODSUCKER_TRAIT)
 	owner.add_traits(torpor_traits, TRAIT_STATUS_EFFECT(id))
 	owner.remove_status_effect(/datum/status_effect/jitter)
+	// A frenzy would keep burning our corpse with no way to ever feed our way out of it.
+	owner.remove_status_effect(/datum/status_effect/frenzy)
 	vamp.disable_all_powers()
 	return TRUE
 
 /datum/status_effect/torpor/on_remove()
 	owner.remove_traits(torpor_traits, TRAIT_STATUS_EFFECT(id))
 	var/datum/antagonist/bloodsucker/vamp = IS_BLOODSUCKER(owner)
-	if(!vamp)
+	// The body is being deleted, usually after Final Death, so there is nothing to wake up.
+	if(!vamp || vamp.final_dead || QDELETED(owner))
 		return
 	if(!HAS_TRAIT(owner, TRAIT_MASQUERADE))
 		ADD_TRAIT(owner, TRAIT_SLEEPIMMUNE, BLOODSUCKER_TRAIT)
@@ -34,8 +37,6 @@
 	to_chat(owner, span_warning("You have recovered from Torpor."))
 	vamp.heal_vampire_organs()
 	owner.update_stat()
-	if(vamp.bloodsucker_level_unspent > 0 && !IN_COFFIN(owner))
-		INVOKE_ASYNC(vamp, TYPE_PROC_REF(/datum/antagonist/bloodsucker, spend_rank))
 
 /// Starving rage. Strong and fast, but burning and unable to use most powers.
 /datum/status_effect/frenzy

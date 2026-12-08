@@ -11,6 +11,7 @@ SUBSYSTEM_DEF(sun)
 	azimuth_mod = round(rand(50, 200)/100, 0.01) // 50% - 200% of standard rotation
 	if(prob(50))
 		azimuth_mod *= -1
+	update_sol(silent = TRUE)
 	return SS_INIT_SUCCESS
 
 /datum/controller/subsystem/sun/fire(resumed = FALSE)
@@ -24,74 +25,82 @@ SUBSYSTEM_DEF(sun)
 
 /datum/controller/subsystem/sun/proc/complete_movement()
 	SEND_SIGNAL(src, COMSIG_SUN_MOVED, azimuth)
+	update_sol()
 
 /datum/controller/subsystem/sun/vv_edit_var(var_name, var_value)
 	. = ..()
 	if(var_name == NAMEOF(src, azimuth))
 		complete_movement()
 
-// Sol: the bloodsucker day/night cycle. Only runs while there are bloodsuckers.
-#define SOL_DAY_LENGTH (1 MINUTES)
-#define SOL_NIGHT_LENGTH (10 MINUTES)
-#define SOL_NIGHT_VARIANCE (3 MINUTES)
-#define SOL_WARNING_TIME (3 MINUTES)
-#define SOL_FINAL_WARNING_TIME (1 MINUTES)
+// Sol: the bloodsucker day/night cycle, driven by azimuth.
+/// Degrees of sun rotation per full Sol cycle (4 cycles per 360 degree orbit).
+#define SOL_CYCLE_ARC 90
+/// Width of each pre-day/day stage in degrees (>= max step of 12 degrees so no stage is skipped).
+#define SOL_DAY_ARC 12
+#define SOL_FINAL_WARNING_ARC 12
+#define SOL_WARNING_ARC 12
+#define SOL_DAY_START (SOL_CYCLE_ARC - SOL_DAY_ARC)
+#define SOL_FINAL_WARNING_START (SOL_DAY_START - SOL_FINAL_WARNING_ARC)
+#define SOL_WARNING_START (SOL_FINAL_WARNING_START - SOL_WARNING_ARC)
 
 /datum/controller/subsystem/sun
 	/// Bloodsuckers notified about Sol.
 	var/list/datum/antagonist/bloodsucker/bloodsuckers = list()
-	/// Current SOL_STAGE_* define.
+	/// Current SOL_STAGE_* define, derived from azimuth.
 	var/sol_stage = SOL_STAGE_NIGHT
 	/// Whether it is currently day and bloodsuckers are burning.
 	var/sol_active = FALSE
-	/// world.time when the next day starts, or the current day ends.
-	var/sol_next_transition = 0
-	var/sol_timer
 
 /datum/controller/subsystem/sun/proc/add_bloodsucker(datum/antagonist/bloodsucker/vamp)
 	bloodsuckers |= vamp
-	if(!sol_timer)
-		set_sol_stage(SOL_STAGE_NIGHT, silent = TRUE)
 
 /datum/controller/subsystem/sun/proc/remove_bloodsucker(datum/antagonist/bloodsucker/vamp)
 	bloodsuckers -= vamp
-	if(length(bloodsuckers))
-		return
-	deltimer(sol_timer)
-	sol_timer = null
-	sol_active = FALSE
-	sol_stage = SOL_STAGE_NIGHT
+
+/// Progress in [0, SOL_CYCLE_ARC) along the sun's direction of travel.
+/datum/controller/subsystem/sun/proc/get_sol_phase()
+	var/normalized = ((azimuth % 360) + 360) % 360
+	var/oriented = azimuth_mod < 0 ? (360 - normalized) : normalized
+	return oriented % SOL_CYCLE_ARC
+
+/datum/controller/subsystem/sun/proc/get_sol_stage()
+	var/phase = get_sol_phase()
+	if(phase >= SOL_DAY_START)
+		return SOL_STAGE_DAY
+	if(phase >= SOL_FINAL_WARNING_START)
+		return SOL_STAGE_FINAL_WARNING
+	if(phase >= SOL_WARNING_START)
+		return SOL_STAGE_WARNING
+	return SOL_STAGE_NIGHT
 
 /// Seconds until the next day starts, or until the current day ends.
 /datum/controller/subsystem/sun/proc/get_sol_time_remaining()
-	return max(0, round((sol_next_transition - world.time) / (1 SECONDS)))
+	var/step = abs(azimuth_mod * base_rotation)
+	if(step <= 0)
+		return 0
+	var/phase = get_sol_phase()
+	var/degrees_left = sol_active ? (SOL_CYCLE_ARC - phase) : (SOL_DAY_START - phase)
+	var/ticks_left = ROUND_UP(degrees_left / step)
+	var/time_to_next_tick = state == SS_RUNNING ? wait : max(0, next_fire - world.time)
+	return max(0, round((time_to_next_tick + max(0, ticks_left - 1) * wait) / (1 SECONDS)))
 
-/datum/controller/subsystem/sun/proc/set_sol_stage(stage, silent = FALSE)
-	sol_stage = stage
-	var/next_stage_in
-	switch(stage)
-		if(SOL_STAGE_NIGHT)
-			sol_active = FALSE
-			var/night_length = rand(SOL_NIGHT_LENGTH - SOL_NIGHT_VARIANCE, SOL_NIGHT_LENGTH + SOL_NIGHT_VARIANCE)
-			sol_next_transition = world.time + night_length
-			next_stage_in = night_length - SOL_WARNING_TIME
-		if(SOL_STAGE_WARNING)
-			next_stage_in = SOL_WARNING_TIME - SOL_FINAL_WARNING_TIME
-		if(SOL_STAGE_FINAL_WARNING)
-			next_stage_in = SOL_FINAL_WARNING_TIME
-		if(SOL_STAGE_DAY)
-			sol_active = TRUE
-			sol_next_transition = world.time + SOL_DAY_LENGTH
-			next_stage_in = SOL_DAY_LENGTH
-			message_admins("BLOODSUCKER NOTICE: Sol has risen for [DisplayTimeText(SOL_DAY_LENGTH)].")
-	sol_timer = addtimer(CALLBACK(src, PROC_REF(set_sol_stage), (stage + 1) % 4), next_stage_in, TIMER_STOPPABLE)
-	if(silent)
+/datum/controller/subsystem/sun/proc/update_sol(silent = FALSE)
+	var/new_stage = get_sol_stage()
+	sol_active = (new_stage == SOL_STAGE_DAY)
+	if(new_stage == sol_stage)
 		return
+	sol_stage = new_stage
+	if(silent || !length(bloodsuckers))
+		return
+	if(sol_stage == SOL_STAGE_DAY)
+		message_admins("BLOODSUCKER NOTICE: Sol has risen for [DisplayTimeText(get_sol_time_remaining() * (1 SECONDS))].")
 	for(var/datum/antagonist/bloodsucker/vamp as anything in bloodsuckers)
-		vamp.on_sol_stage(stage)
+		vamp.on_sol_stage(sol_stage)
 
-#undef SOL_DAY_LENGTH
-#undef SOL_NIGHT_LENGTH
-#undef SOL_NIGHT_VARIANCE
-#undef SOL_WARNING_TIME
-#undef SOL_FINAL_WARNING_TIME
+#undef SOL_CYCLE_ARC
+#undef SOL_DAY_ARC
+#undef SOL_FINAL_WARNING_ARC
+#undef SOL_WARNING_ARC
+#undef SOL_DAY_START
+#undef SOL_FINAL_WARNING_START
+#undef SOL_WARNING_START

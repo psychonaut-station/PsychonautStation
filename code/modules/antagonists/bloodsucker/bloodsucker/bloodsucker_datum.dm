@@ -348,7 +348,7 @@
 	var/mob/living/user = owner.current
 	switch(stage)
 		if(SOL_STAGE_WARNING)
-			to_chat(user, span_danger("Solar flares will bombard the station with dangerous UV radiation in [SSsun.get_sol_time_remaining() / 60] minutes. <b>Prepare to seek cover in a coffin or closet.</b>"))
+			to_chat(user, span_danger("Solar flares will bombard the station with dangerous UV radiation in [round(SSsun.get_sol_time_remaining() / 60, 0.1)] minutes. <b>Prepare to seek cover in a coffin or closet.</b>"))
 			user.playsound_local(null, 'sound/bloodsuckers/griffin_3.ogg', 50, TRUE)
 		if(SOL_STAGE_FINAL_WARNING)
 			message_court(span_userdanger("Solar flares are about to bombard the station! You have [SSsun.get_sol_time_remaining()] seconds to find cover!"), span_danger("In [SSsun.get_sol_time_remaining()] seconds, your master will be at risk of a Solar Flare. Make sure they find cover!"))

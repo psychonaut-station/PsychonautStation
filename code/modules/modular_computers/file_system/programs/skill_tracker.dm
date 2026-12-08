@@ -17,15 +17,18 @@
 
 	var/datum/mind/targetmind = user.mind
 	if(targetmind)
-		for (var/type in GLOB.skill_types)
+		for(var/type in GLOB.skill_types)
 			var/datum/skill/skill = GetSkillRef(type)
+			if(skill.skill_category != SKILL_CATEGORY_EXPERIENCE)
+				continue
+			var/list/thresholds = skill.get_exp_thresholds()
 			var/lvl_num = targetmind.get_skill_level(type)
 			var/lvl_name = uppertext(targetmind.get_skill_level_name(type))
 			var/exp = targetmind.get_skill_exp(type)
 			var/xp_prog_to_level = targetmind.exp_needed_to_level_up(type)
 			var/xp_req_to_level = 0
-			if (xp_prog_to_level && lvl_num < length(SKILL_EXP_LIST)) // is it even possible to level up?
-				xp_req_to_level = SKILL_EXP_LIST[lvl_num+1] - SKILL_EXP_LIST[lvl_num]
+			if(xp_prog_to_level && lvl_num < length(thresholds)) // is it even possible to level up?
+				xp_req_to_level = thresholds[lvl_num + 1] - thresholds[lvl_num]
 
 			var/list/skilldata = list(
 				"name" = skill.name,
@@ -33,10 +36,10 @@
 				"title" = skill.title,
 				"lvl_name" = lvl_name
 			)
-			if (exp && xp_req_to_level)
-				skilldata["progress_percent"] = (xp_req_to_level-xp_prog_to_level)/xp_req_to_level
-				skilldata["overall_percent"] = exp / SKILL_EXP_LIST[length(SKILL_EXP_LIST)]
-			if (lvl_num >= length(SKILL_EXP_LIST) && !(type in targetmind.skills_rewarded))
+			if(exp && xp_req_to_level)
+				skilldata["progress_percent"] = (xp_req_to_level - xp_prog_to_level) / xp_req_to_level
+				skilldata["overall_percent"] = exp / thresholds[length(thresholds)]
+			if(lvl_num >= length(thresholds) && !(type in targetmind.skills_rewarded))
 				skilldata["reward"] = TRUE
 			skills[++skills.len] = skilldata
 
@@ -51,7 +54,7 @@
 /datum/computer_file/program/skill_tracker/proc/find_skilltype(name)
 	for(var/type in GLOB.skill_types)
 		var/datum/skill/skill = GetSkillRef(type)
-		if(skill.name == name)
+		if(skill.skill_category == SKILL_CATEGORY_EXPERIENCE && skill.name == name)
 			return type
 
 	return null

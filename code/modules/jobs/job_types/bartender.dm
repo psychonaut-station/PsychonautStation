@@ -15,9 +15,9 @@
 	paycheck_department = ACCOUNT_SRV
 
 	starting_competencies = list(
-		/datum/competency/combat/laser,
-		/datum/competency/combat/firearms,
-		/datum/competency/service/mixology,
+		/datum/skill/competency/combat/laser,
+		/datum/skill/competency/combat/firearms,
+		/datum/skill/competency/service/mixology,
 	)
 	liver_traits = list(TRAIT_BARTENDER_METABOLISM)
 

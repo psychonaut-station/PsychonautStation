@@ -378,7 +378,7 @@ The power level is somewhat tempered by several drawbacks such as research requi
 it is often confused with the mech weapon of the same name, since it is a bit more obscure despite being very powerful. Formerly called the tesla revolver.
 **/
 /obj/item/gun/energy/tesla_cannon
-	required_competency = /datum/competency/combat/heavy
+	required_competency = /datum/skill/competency/combat/heavy
 	name = "tesla cannon"
 	icon = 'icons/obj/weapons/guns/wide_guns.dmi'
 	icon_state = "tesla"
@@ -499,7 +499,7 @@ it is often confused with the mech weapon of the same name, since it is a bit mo
 	return ITEM_INTERACT_SUCCESS
 
 /obj/item/gun/energy/photon
-	required_competency = /datum/competency/combat/heavy
+	required_competency = /datum/skill/competency/combat/heavy
 	name = "photon cannon"
 	desc = "A competitive design to the tesla cannon, that instead of charging latent electrons, releases energy into photons. Eye protection is recommended."
 	icon_state = "photon"

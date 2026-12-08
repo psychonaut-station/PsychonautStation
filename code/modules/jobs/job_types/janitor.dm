@@ -15,7 +15,7 @@
 	paycheck_department = ACCOUNT_SRV
 
 	starting_competencies = list(
-		/datum/competency/engineering/basic,
+		/datum/skill/competency/engineering/basic,
 	)
 
 	display_order = JOB_DISPLAY_ORDER_JANITOR

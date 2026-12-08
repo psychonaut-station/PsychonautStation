@@ -9,10 +9,10 @@ SUBSYSTEM_DEF(skills)
 	var/list/all_skills = list()
 	///List of level names with index corresponding to skill level
 	var/list/level_names = list("None", "Novice", "Apprentice", "Journeyman", "Expert", "Master", "Legendary") //List of skill level names. Note that indexes can be accessed like so: level_names[SKILL_LEVEL_NOVICE]
-	/// Dictionary of competency.type -> [/datum/competency] singleton.
-	var/list/all_competencies = list()
-	/// Dictionary of competency string id -> [/datum/competency] singleton.
-	var/list/competencies_by_id = list()
+	/// Dictionary of competency.type -> [/datum/skill/competency] singleton.
+	var/list/competency_skills = list()
+	/// Dictionary of skill string id -> [/datum/skill] singleton.
+	var/list/skills_by_id = list()
 	/// List of competency tier names indexed by COMPETENCY_TIER_*.
 	var/list/competency_tier_names = list("Basic", "Intermediate", "Advanced")
 	/// If not null, forces [/datum/controller/subsystem/skills/proc/is_skeleton_crew] to return this. Used by admins and unit tests.
@@ -22,36 +22,30 @@ SUBSYSTEM_DEF(skills)
 	COOLDOWN_DECLARE(skeleton_crew_recheck)
 	/// Competencies handed to latejoiners who arrive at a depowered arrivals, in prerequisite order.
 	var/list/power_crisis_competencies = list(
-		/datum/competency/engineering/basic,
-		/datum/competency/engineering/machinery,
+		/datum/skill/competency/engineering/basic,
+		/datum/skill/competency/engineering/machinery,
 	)
 
-// Competencies are set up before anything initializes, so mapped books and injectors can always look them up.
+// Skills (including competencies) are set up before anything initializes, so mapped books and injectors can always look them up.
 /datum/controller/subsystem/skills/PreInit()
-	if(!length(all_competencies))
-		InitializeCompetencies()
+	if(!length(all_skills))
+		InitializeSkills()
 
 /datum/controller/subsystem/skills/Initialize()
-	InitializeSkills()
 	return SS_INIT_SUCCESS
 
-///Ran on initialize, populates the skills dictionary
+/// Populates the skill singleton dictionaries from concrete [/datum/skill] subtypes.
 /datum/controller/subsystem/skills/proc/InitializeSkills()
-	for(var/type in GLOB.skill_types)
+	for(var/type in build_concrete_skill_types())
 		var/datum/skill/ref = new type
 		all_skills[type] = ref
-
-/// Populates the competency singleton dictionaries from concrete [/datum/competency] subtypes.
-/datum/controller/subsystem/skills/proc/InitializeCompetencies()
-	for(var/datum/competency/comp_type as anything in subtypesof(/datum/competency))
-		if(comp_type == initial(comp_type.abstract_type))
-			continue
-		var/datum/competency/comp = new comp_type()
-		if(!comp.id)
-			stack_trace("Competency [comp_type] has no id set.")
-			continue
-		all_competencies[comp_type] = comp
-		competencies_by_id[comp.id] = comp
+		if(ref.id)
+			skills_by_id[ref.id] = ref
+		if(ref.skill_category == SKILL_CATEGORY_COMPETENCY)
+			if(!ref.id)
+				stack_trace("Competency [type] has no id set.")
+				continue
+			competency_skills[type] = ref
 
 /// Returns TRUE if the station is running on a skeleton crew, so anyone may print skill books and teach themselves every skill.
 /datum/controller/subsystem/skills/proc/is_skeleton_crew()
@@ -78,7 +72,7 @@ SUBSYSTEM_DEF(skills)
 		if(spawned.mind.has_competency(comp_type))
 			continue
 		if(spawned.mind.add_competency(comp_type, silent = TRUE))
-			var/datum/competency/comp = GetCompetencyRef(comp_type)
+			var/datum/skill/competency/comp = GetSkillRef(comp_type)
 			learned += comp.name
 	if(!length(learned))
 		return FALSE

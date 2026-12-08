@@ -414,13 +414,13 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			data["skeleton_crew"] = !skill_books_disabled && SSskills.is_skeleton_crew()
 			var/list/skill_books_data = list()
 			if(!skill_books_disabled)
-				var/list/datum/competency/sorted_comps = list()
+				var/list/datum/skill/competency/sorted_comps = list()
 				for(var/comp_id in SSlibrary.printable_skill_books)
-					var/datum/competency/comp = SSskills.competencies_by_id[comp_id]
+					var/datum/skill/competency/comp = SSskills.skills_by_id[comp_id]
 					if(comp)
 						sorted_comps += comp
 				sortTim(sorted_comps, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
-				for(var/datum/competency/comp as anything in sorted_comps)
+				for(var/datum/skill/competency/comp as anything in sorted_comps)
 					var/obj/item/book/competency/book_type = SSlibrary.printable_skill_books[comp.id]
 					skill_books_data += list(list(
 						"id" = comp.id,

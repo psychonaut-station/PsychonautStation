@@ -28,9 +28,9 @@
 
 	mind_traits = list(HEAD_OF_STAFF_MIND_TRAITS)
 	starting_competencies = list(
-		/datum/competency/medical/basic,
-		/datum/competency/medical/surgery,
-		/datum/competency/chemistry/pharmacology,
+		/datum/skill/competency/medical/basic,
+		/datum/skill/competency/medical/surgery,
+		/datum/skill/competency/chemistry/pharmacology,
 	)
 	desensitized_base = DESENSITIZED_THRESHOLD
 	liver_traits = list(TRAIT_MEDICAL_METABOLISM, TRAIT_ROYAL_METABOLISM)

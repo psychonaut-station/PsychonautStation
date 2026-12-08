@@ -10,15 +10,15 @@
 
 /// Returns a registered competency that has prerequisites.
 /datum/unit_test/competencies/proc/find_competency_with_prerequisites()
-	for(var/comp_type in SSskills.all_competencies)
-		var/datum/competency/comp = SSskills.all_competencies[comp_type]
+	for(var/comp_type in SSskills.competency_skills)
+		var/datum/skill/competency/comp = SSskills.competency_skills[comp_type]
 		if(length(comp.prerequisites))
 			return comp
 
 /// Returns a registered competency without prerequisites that can be learned by doing.
 /datum/unit_test/competencies/proc/find_practicable_competency()
-	for(var/comp_type in SSskills.all_competencies)
-		var/datum/competency/comp = SSskills.all_competencies[comp_type]
+	for(var/comp_type in SSskills.competency_skills)
+		var/datum/skill/competency/comp = SSskills.competency_skills[comp_type]
 		if(!length(comp.prerequisites) && get_competency_practice_threshold(comp_type) > 0)
 			return comp
 
@@ -28,7 +28,7 @@
 	if(visit_state[comp_type] == 1)
 		return TRUE
 	visit_state[comp_type] = 1
-	var/datum/competency/comp = GetCompetencyRef(comp_type)
+	var/datum/skill/competency/comp = GetSkillRef(comp_type)
 	for(var/prereq in comp.prerequisites)
 		if(has_prerequisite_cycle(prereq, visit_state))
 			return TRUE
@@ -37,14 +37,14 @@
 
 /datum/unit_test/competencies/Run()
 	var/list/visit_state = list()
-	for(var/comp_type in SSskills.all_competencies)
-		var/datum/competency/comp = SSskills.all_competencies[comp_type]
-		TEST_ASSERT_EQUAL(SSskills.competencies_by_id[comp.id], comp, "[comp_type] has a duplicate or missing ID.")
+	for(var/comp_type in SSskills.competency_skills)
+		var/datum/skill/competency/comp = SSskills.competency_skills[comp_type]
+		TEST_ASSERT_EQUAL(SSskills.skills_by_id[comp.id], comp, "[comp_type] has a duplicate or missing ID.")
 		for(var/prereq in comp.prerequisites)
-			TEST_ASSERT(prereq in SSskills.all_competencies, "[comp_type] requires unregistered competency [prereq].")
+			TEST_ASSERT(prereq in SSskills.competency_skills, "[comp_type] requires unregistered competency [prereq].")
 		TEST_ASSERT(!has_prerequisite_cycle(comp_type, visit_state), "Prerequisite cycle involving [comp_type].")
 
-	var/datum/competency/advanced = find_competency_with_prerequisites()
+	var/datum/skill/competency/advanced = find_competency_with_prerequisites()
 	var/mob/living/carbon/human/consistent/learner = allocate_learner()
 	var/mob/living/carbon/human/consistent/unskilled = allocate_learner()
 	TEST_ASSERT(!learner.mind.add_competency(advanced.type, silent = TRUE), "Prerequisites must be enforced.")
@@ -64,11 +64,12 @@
 	new_body.mind.copy_competencies_to(unskilled.mind)
 	TEST_ASSERT(unskilled.has_competency(advanced.type), "copy_competencies_to should copy known competencies.")
 	unskilled.mind.forget_all_competencies()
-	TEST_ASSERT(!length(unskilled.mind.competencies), "forget_all_competencies should forget everything.")
+	for(var/comp_type in SSskills.competency_skills)
+		TEST_ASSERT(!unskilled.mind.has_competency(comp_type), "forget_all_competencies should forget [comp_type].")
 
 	// Learning by doing
 	TEST_ASSERT(!unskilled.mind.add_competency_practice(advanced.type), "Practice must not count without prerequisites.")
-	var/datum/competency/practicable = find_practicable_competency()
+	var/datum/skill/competency/practicable = find_practicable_competency()
 	var/threshold = get_competency_practice_threshold(practicable.type)
 	for(var/i in 1 to threshold - 1)
 		unskilled.mind.add_competency_practice(practicable.type)
@@ -80,8 +81,8 @@
 /datum/unit_test/competencies/learning
 
 /datum/unit_test/competencies/learning/Run()
-	var/datum/competency/advanced = find_competency_with_prerequisites()
-	var/datum/competency/basic = find_practicable_competency()
+	var/datum/skill/competency/advanced = find_competency_with_prerequisites()
+	var/datum/skill/competency/basic = find_practicable_competency()
 	var/mob/living/carbon/human/consistent/student = allocate_learner()
 
 	var/obj/item/book/competency/book = allocate(SSlibrary.printable_skill_books[advanced.id])
@@ -169,8 +170,8 @@
 			continue
 		var/datum/job/job = SSjob.get_job_type(job_type) || allocate(job_type)
 		for(var/comp_type in job.starting_competencies)
-			var/datum/competency/comp = GetCompetencyRef(comp_type)
-			TEST_ASSERT_NOTNULL(comp, "[job_type] grants unregistered competency [comp_type].")
+			var/datum/skill/competency/comp = GetSkillRef(comp_type)
+			TEST_ASSERT(istype(comp), "[job_type] grants unregistered competency [comp_type].")
 			for(var/prereq in comp.prerequisites)
 				TEST_ASSERT(prereq in job.starting_competencies, "[job_type] grants [comp_type] without its prerequisite [prereq].")
 

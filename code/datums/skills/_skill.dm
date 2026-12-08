@@ -1,6 +1,21 @@
-GLOBAL_LIST_INIT(skill_types, subtypesof(/datum/skill))
+/proc/build_concrete_skill_types()
+	var/list/concrete = list()
+	for(var/datum/skill/skill_type as anything in subtypesof(/datum/skill))
+		if(skill_type == initial(skill_type.abstract_type))
+			continue
+		concrete += skill_type
+	return concrete
+
+GLOBAL_LIST_INIT(skill_types, build_concrete_skill_types())
 
 /datum/skill
+	abstract_type = /datum/skill
+	/// Optional string identifier for lookup by ID.
+	var/id
+	/// Skill category bitflag (SKILL_CATEGORY_EXPERIENCE or SKILL_CATEGORY_COMPETENCY).
+	var/skill_category = SKILL_CATEGORY_EXPERIENCE
+	/// Whether mind.experience_multiplier affects adjust_experience for this skill.
+	var/affected_by_exp_multiplier = TRUE
 	var/name = "Skilling"
 	var/title = "Skiller"
 	var/desc = "the art of doing things"
@@ -13,8 +28,19 @@ GLOBAL_LIST_INIT(skill_types, subtypesof(/datum/skill))
 	///List associating different messages that appear on level up with different levels
 	var/list/levelDownMessages = list()
 
+/// Returns the ordered list of experience thresholds for each level of this skill.
+/datum/skill/proc/get_exp_thresholds()
+	return SKILL_EXP_LIST
+
+/// Returns the highest level index supported by this skill.
+/datum/skill/proc/get_max_level()
+	return length(get_exp_thresholds())
+
 /datum/skill/proc/get_skill_modifier(modifier, level)
-	return modifiers[modifier][level] //Levels range from 1 (None) to 7 (Legendary)
+	var/list/mod_list = modifiers?[modifier]
+	if(!length(mod_list))
+		return null
+	return mod_list[clamp(level, 1, length(mod_list))] //Levels range from 1 (None) to 7 (Legendary)
 /**
  * new: sets up some lists.
  *

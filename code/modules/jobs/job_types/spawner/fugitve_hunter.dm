@@ -2,7 +2,7 @@
 	title = ROLE_FUGITIVE_HUNTER
 	policy_index = ROLE_FUGITIVE_HUNTER
 	starting_competencies = list(
-		/datum/competency/combat/laser,
-		/datum/competency/combat/firearms,
-		/datum/competency/medical/basic,
+		/datum/skill/competency/combat/laser,
+		/datum/skill/competency/combat/firearms,
+		/datum/skill/competency/medical/basic,
 	)

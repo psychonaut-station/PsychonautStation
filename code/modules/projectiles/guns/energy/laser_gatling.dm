@@ -84,7 +84,7 @@
 
 
 /obj/item/gun/energy/minigun
-	required_competency = /datum/competency/combat/heavy
+	required_competency = /datum/skill/competency/combat/heavy
 	name = "laser gatling gun"
 	desc = "An advanced laser cannon with an incredible rate of fire. Requires a bulky backpack power source to use."
 	icon = 'icons/obj/weapons/guns/minigun.dmi'

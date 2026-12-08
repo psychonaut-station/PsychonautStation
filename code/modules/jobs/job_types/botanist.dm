@@ -19,7 +19,7 @@
 		/datum/job_department/service,
 		)
 	starting_competencies = list(
-		/datum/competency/service/botany,
+		/datum/skill/competency/service/botany,
 	)
 
 	family_heirlooms = list(

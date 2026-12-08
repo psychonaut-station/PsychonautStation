@@ -653,7 +653,7 @@
 /obj/machinery/microwave/proc/get_cook_cycles(mob/cooker)
 	if(!cooker)
 		return 10
-	return 10 * cooker.get_competency_time_multiplier(/datum/competency/service/cooking, UNSKILLED_COOKING_TIME_MULTIPLIER)
+	return 10 * cooker.get_competency_time_multiplier(/datum/skill/competency/service/cooking, UNSKILLED_COOKING_TIME_MULTIPLIER)
 
 /**
  * The start of the cook loop, but can fail (result in a splat / dirty microwave)
@@ -756,7 +756,7 @@
 		metal_amount += (cooked_item.custom_materials?[SSmaterials.get_material(/datum/material/iron)] || 0)
 
 	if(cooked_anything && !metal_amount)
-		cooker?.practice_competency(/datum/competency/service/cooking)
+		cooker?.practice_competency(/datum/skill/competency/service/cooking)
 
 	if(cursed_chef && (metal_amount || prob(5)))  // If we're unlucky and have metal, we're guaranteed to explode
 		spark()

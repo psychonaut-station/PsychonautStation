@@ -2,7 +2,7 @@
 	title = ROLE_SPACE_DOCTOR
 	policy_index = ROLE_SPACE_DOCTOR
 	starting_competencies = list(
-		/datum/competency/medical/basic,
-		/datum/competency/medical/surgery,
-		/datum/competency/chemistry/pharmacology,
+		/datum/skill/competency/medical/basic,
+		/datum/skill/competency/medical/surgery,
+		/datum/skill/competency/chemistry/pharmacology,
 	)

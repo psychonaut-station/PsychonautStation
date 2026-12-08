@@ -9,7 +9,7 @@
 	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'
 	w_class = WEIGHT_CLASS_TINY
-	/// Typepath of the [/datum/competency] imprinted by this injector.
+	/// Typepath of the [/datum/skill/competency] imprinted by this injector.
 	var/competency_type
 	/// Whether this injector has already been expended.
 	var/used = FALSE
@@ -26,7 +26,7 @@
 	return ..()
 
 /obj/item/skill_injector/proc/sync_competency_metadata()
-	var/datum/competency/comp = GetCompetencyRef(competency_type)
+	var/datum/skill/competency/comp = GetSkillRef(competency_type)
 	if(!comp)
 		base_desc = initial(desc)
 		return
@@ -61,7 +61,7 @@
 	if(!target.mind.add_competency(competency_type))
 		return FALSE
 
-	var/datum/competency/comp = GetCompetencyRef(competency_type)
+	var/datum/skill/competency/comp = GetSkillRef(competency_type)
 	used = TRUE
 	update_appearance()
 	playsound(target, 'sound/items/hypospray.ogg', 50, TRUE)
@@ -84,8 +84,8 @@
 /obj/item/skill_injector/random/Initialize(mapload, chosen_competency)
 	if(!chosen_competency && !competency_type)
 		var/list/candidates = list()
-		for(var/comp_type in SSskills.all_competencies)
-			var/datum/competency/comp = SSskills.all_competencies[comp_type]
+		for(var/comp_type in SSskills.competency_skills)
+			var/datum/skill/competency/comp = SSskills.competency_skills[comp_type]
 			if(comp.tier != COMPETENCY_TIER_ADVANCED)
 				candidates += comp_type
 		if(length(candidates))

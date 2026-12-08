@@ -13,7 +13,7 @@
 
 /obj/item/skill_injector/chip/sync_competency_metadata()
 	. = ..()
-	var/datum/competency/comp = GetCompetencyRef(competency_type)
+	var/datum/skill/competency/comp = GetSkillRef(competency_type)
 	if(!comp)
 		return
 	base_desc = "A single-use Nanotrasen training chip loaded with [comp.name] engrams. Use it in-hand to learn the skill, or on someone else to teach it to them. Prerequisites still apply."
@@ -29,7 +29,7 @@
 	name = "box of competency chips"
 	desc = "Spare Nanotrasen training chips for cross-training department staff."
 	illustration = "disk_kit"
-	/// [/datum/competency] typepaths to put chips of in this box.
+	/// [/datum/skill/competency] typepaths to put chips of in this box.
 	var/list/competency_types = list()
 
 /obj/item/storage/box/competency_chips/create_storage(max_slots, max_specific_storage, max_total_storage, list/canhold, list/canthold, storage_type)
@@ -45,47 +45,47 @@
 /obj/item/storage/box/competency_chips/engineering
 	name = "box of engineering competency chips"
 	competency_types = list(
-		/datum/competency/engineering/basic,
-		/datum/competency/engineering/machinery,
-		/datum/competency/engineering/atmospherics,
+		/datum/skill/competency/engineering/basic,
+		/datum/skill/competency/engineering/machinery,
+		/datum/skill/competency/engineering/atmospherics,
 	)
 
 /obj/item/storage/box/competency_chips/medical
 	name = "box of medical competency chips"
 	competency_types = list(
-		/datum/competency/medical/basic,
-		/datum/competency/medical/surgery,
-		/datum/competency/chemistry/pharmacology,
+		/datum/skill/competency/medical/basic,
+		/datum/skill/competency/medical/surgery,
+		/datum/skill/competency/chemistry/pharmacology,
 	)
 
 /obj/item/storage/box/competency_chips/science
 	name = "box of science competency chips"
 	competency_types = list(
-		/datum/competency/engineering/basic,
-		/datum/competency/engineering/machinery,
-		/datum/competency/science/robotics,
+		/datum/skill/competency/engineering/basic,
+		/datum/skill/competency/engineering/machinery,
+		/datum/skill/competency/science/robotics,
 	)
 
 /obj/item/storage/box/competency_chips/security
 	name = "box of security competency chips"
 	competency_types = list(
-		/datum/competency/combat/laser,
-		/datum/competency/combat/firearms,
-		/datum/competency/combat/heavy,
+		/datum/skill/competency/combat/laser,
+		/datum/skill/competency/combat/firearms,
+		/datum/skill/competency/combat/heavy,
 	)
 
 /obj/item/storage/box/competency_chips/service
 	name = "box of service competency chips"
 	competency_types = list(
-		/datum/competency/service/botany,
-		/datum/competency/service/mixology,
-		/datum/competency/service/cooking,
+		/datum/skill/competency/service/botany,
+		/datum/skill/competency/service/mixology,
+		/datum/skill/competency/service/cooking,
 	)
 
 /obj/item/storage/box/competency_chips/cargo
 	name = "box of cargo competency chips"
 	competency_types = list(
-		/datum/competency/engineering/basic,
-		/datum/competency/medical/basic,
-		/datum/competency/combat/laser,
+		/datum/skill/competency/engineering/basic,
+		/datum/skill/competency/medical/basic,
+		/datum/skill/competency/combat/laser,
 	)

@@ -2,15 +2,8 @@
 
 /// Returns how many practice points `competency_type` needs to be learned by doing, or 0 if it can only be learned from books and chips.
 /proc/get_competency_practice_threshold(competency_type)
-	var/datum/competency/comp = GetCompetencyRef(competency_type)
-	if(!comp)
-		return 0
-	switch(comp.tier)
-		if(COMPETENCY_TIER_BASIC)
-			return CONFIG_GET(number/practice_threshold_basic)
-		if(COMPETENCY_TIER_INTERMEDIATE)
-			return CONFIG_GET(number/practice_threshold_intermediate)
-	return 0
+	var/datum/skill/competency/comp = GetSkillRef(competency_type)
+	return istype(comp) ? comp.get_practice_threshold() : 0
 
 /// Returns TRUE if learning by doing is switched on.
 /proc/learning_by_doing_enabled()
@@ -18,7 +11,9 @@
 
 /// Returns this mind's practice points towards `competency_type`.
 /datum/mind/proc/get_competency_practice(competency_type)
-	return competency_practice[competency_type] || 0
+	if(!competency_type || !(competency_type in known_skills) || has_competency(competency_type))
+		return 0
+	return get_skill_exp(competency_type)
 
 /**
  * Adds practice points towards `competency_type`, teaching it once the threshold is reached.
@@ -33,24 +28,21 @@
 		return FALSE
 	if(length(get_missing_competency_prerequisites(competency_type)))
 		return FALSE
-	var/datum/competency/comp = GetCompetencyRef(competency_type)
+	var/datum/skill/competency/comp = GetSkillRef(competency_type)
 	var/old_points = get_competency_practice(competency_type)
 	var/new_points = min(old_points + points, threshold)
+	set_experience(competency_type, new_points, silent = TRUE)
 	if(new_points >= threshold)
-		competency_practice -= competency_type
-		if(!add_competency(competency_type, silent = TRUE))
-			return FALSE
 		if(current)
 			to_chat(current, span_boldnotice("You've learned [comp.name] through practice!"))
 		return TRUE
-	competency_practice[competency_type] = new_points
 	if(current && old_points < threshold / 2 && new_points >= threshold / 2)
 		to_chat(current, span_notice("You're getting the hang of [comp.name]."))
 	return TRUE
 
 /// Clears all practice progress, for example after a lobotomy or by admins.
 /datum/mind/proc/clear_competency_practice()
-	competency_practice.Cut()
+	clear_skill_practice(SKILL_CATEGORY_COMPETENCY)
 
 /// Credits this mob with having successfully done work covered by `competency_type`. Returns TRUE if it counted as practice.
 /mob/proc/practice_competency(competency_type, points = 1)
@@ -64,4 +56,4 @@
 /proc/practice_cooking_by_ref(mind_ref)
 	var/datum/mind/cook = locate(mind_ref)
 	if(istype(cook))
-		cook.current?.practice_competency(/datum/competency/service/cooking)
+		cook.current?.practice_competency(/datum/skill/competency/service/cooking)

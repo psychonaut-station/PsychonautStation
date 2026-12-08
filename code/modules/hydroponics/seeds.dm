@@ -263,7 +263,7 @@
 		SSblackbox.record_feedback("tally", "food_harvested", product_count, product_name)
 	parent.update_tray(user, product_count)
 	if(length(result))
-		user?.practice_competency(/datum/competency/service/botany)
+		user?.practice_competency(/datum/skill/competency/service/botany)
 
 	return result
 

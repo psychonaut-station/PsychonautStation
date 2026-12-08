@@ -1,18 +1,16 @@
 /// Returns TRUE if this mind has learned `competency_type`.
 /datum/mind/proc/has_competency(competency_type)
-	if(!competency_type)
-		return FALSE
-	return !isnull(competencies[competency_type])
+	return !!(competency_type && (competency_type in SSskills.competency_skills) && (competency_type in known_skills) && get_skill_level(competency_type) >= SKILL_LEVEL_NOVICE)
 
-/// Returns a list of missing prerequisite [/datum/competency] refs for `competency_type`.
+/// Returns a list of missing prerequisite [/datum/skill/competency] refs for `competency_type`.
 /datum/mind/proc/get_missing_competency_prerequisites(competency_type)
 	var/list/missing = list()
-	var/datum/competency/comp = GetCompetencyRef(competency_type)
-	if(!comp)
+	var/datum/skill/competency/comp = GetSkillRef(competency_type)
+	if(!istype(comp))
 		return missing
 	for(var/prereq_type in comp.prerequisites)
 		if(!has_competency(prereq_type))
-			var/datum/competency/prereq = GetCompetencyRef(prereq_type)
+			var/datum/skill/competency/prereq = GetSkillRef(prereq_type)
 			if(prereq)
 				missing += prereq
 	return missing
@@ -24,8 +22,8 @@
 /proc/get_competency_learning_blocker(mob/living/student, competency_type, self = TRUE)
 	if(CONFIG_GET(flag/disable_skill_competencies))
 		return "skill competencies are disabled!"
-	var/datum/competency/comp = GetCompetencyRef(competency_type)
-	if(!comp)
+	var/datum/skill/competency/comp = GetSkillRef(competency_type)
+	if(!istype(comp))
 		return "nothing to learn!"
 	if(!isliving(student) || !student.mind)
 		return "cannot learn this!"
@@ -40,7 +38,7 @@
 
 /// Returns TRUE if this mind is eligible to learn `competency_type`.
 /datum/mind/proc/can_learn_competency(competency_type, bypass_prereqs = FALSE)
-	if(!(competency_type in SSskills.all_competencies))
+	if(!(competency_type in SSskills.competency_skills))
 		return FALSE
 	if(has_competency(competency_type))
 		return FALSE
@@ -52,47 +50,24 @@
 /datum/mind/proc/add_competency(competency_type, bypass_prereqs = FALSE, silent = FALSE)
 	if(!can_learn_competency(competency_type, bypass_prereqs))
 		return FALSE
-	competencies[competency_type] = TRUE
-	if(!silent && current)
-		var/datum/competency/comp = GetCompetencyRef(competency_type)
-		to_chat(current, span_notice("You have learned [comp.name]."))
+	set_level(competency_type, SKILL_LEVEL_NOVICE, silent)
 	return TRUE
 
 /// Removes `competency_type` from this mind if present. Returns TRUE if removed.
 /datum/mind/proc/remove_competency(competency_type, silent = FALSE)
 	if(!has_competency(competency_type))
 		return FALSE
-	competencies -= competency_type
-	if(!silent && current)
-		var/datum/competency/comp = GetCompetencyRef(competency_type)
-		if(comp)
-			to_chat(current, span_notice("You have forgotten [comp.name]."))
+	set_level(competency_type, SKILL_LEVEL_NONE, silent)
 	return TRUE
 
 /// Grants all registered competencies to this mind idempotently.
 /datum/mind/proc/grant_all_competencies(silent = TRUE)
-	for(var/comp_type in SSskills.all_competencies)
-		if(has_competency(comp_type))
-			continue
-		competencies[comp_type] = TRUE
-		if(!silent && current)
-			var/datum/competency/comp = GetCompetencyRef(comp_type)
-			to_chat(current, span_notice("You have learned [comp.name]."))
+	grant_all_skills(SKILL_CATEGORY_COMPETENCY, silent)
 
 /// Wipes every competency from this mind, for example after a lobotomy. Returns the names of the forgotten competencies.
 /datum/mind/proc/forget_all_competencies()
-	var/list/forgotten = list()
-	for(var/comp_type in competencies)
-		var/datum/competency/comp = GetCompetencyRef(comp_type)
-		if(comp)
-			forgotten += comp.name
-	competencies.Cut()
-	clear_competency_practice()
-	return forgotten
+	return forget_skills(SKILL_CATEGORY_COMPETENCY)
 
 /// Copies all competencies from this mind onto `target_mind`.
 /datum/mind/proc/copy_competencies_to(datum/mind/target_mind)
-	if(!target_mind)
-		return
-	for(var/comp_type in competencies)
-		target_mind.competencies[comp_type] = TRUE
+	copy_skills_to(target_mind, SKILL_CATEGORY_COMPETENCY)

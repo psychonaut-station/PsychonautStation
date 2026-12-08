@@ -223,7 +223,7 @@
 	return TRUE
 
 /obj/item/analyzer/attack_self_secondary(mob/user, modifiers)
-	if(!user.has_competency(/datum/competency/engineering/atmospherics))
+	if(!isobserver(user) && !user.has_competency(/datum/skill/competency/engineering/atmospherics))
 		to_chat(user, span_warning("The detailed readout is a mess of numbers you can't make sense of."))
 		return TRUE
 	ui_interact(user)
@@ -288,7 +288,7 @@
 	message += span_boldnotice("Results of analysis of [icon2html(icon, user)] [target].")
 
 	// People without Atmospherics only get a rough idea of what is in the air
-	var/rough_readings = isliving(user) && !user.has_competency(/datum/competency/engineering/atmospherics)
+	var/rough_readings = isliving(user) && !user.has_competency(/datum/skill/competency/engineering/atmospherics)
 	if(rough_readings)
 		message += span_warning("You can only make rough sense of these readings.")
 

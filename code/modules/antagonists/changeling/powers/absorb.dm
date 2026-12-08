@@ -89,12 +89,11 @@
 	if(!victim_mind || !owner.mind || CONFIG_GET(flag/disable_skill_competencies))
 		return
 	var/list/learned = list()
-	for(var/comp_type in victim_mind.competencies)
-		if(owner.mind.has_competency(comp_type))
+	for(var/comp_type in SSskills.competency_skills)
+		if(!victim_mind.has_competency(comp_type) || owner.mind.has_competency(comp_type))
 			continue
-		owner.mind.competencies[comp_type] = TRUE
-		var/datum/competency/comp = GetCompetencyRef(comp_type)
-		if(comp)
+		if(owner.mind.add_competency(comp_type, bypass_prereqs = TRUE, silent = TRUE))
+			var/datum/skill/competency/comp = SSskills.competency_skills[comp_type]
 			learned += comp.name
 	if(length(learned))
 		to_chat(owner, span_changeling("We take [target]'s training as our own: [english_list(learned)]."))

@@ -490,10 +490,10 @@
 
 /// People without Robotics need a while to work out the fabricator's controls. Returns TRUE if they managed it.
 /obj/machinery/mecha_part_fabricator/proc/fumble_with_controls(mob/user)
-	if(user.has_competency(/datum/competency/science/robotics))
+	if(user.has_competency(/datum/skill/competency/science/robotics))
 		return TRUE
 	balloon_alert(user, "working out the controls...")
-	return do_after(user, user.get_competency_delay(/datum/competency/science/robotics), target = src)
+	return do_after(user, user.get_competency_delay(/datum/skill/competency/science/robotics), target = src)
 
 /obj/machinery/mecha_part_fabricator/proc/AfterMaterialInsert(item_inserted, id_inserted, amount_inserted)
 	var/datum/material/M = id_inserted

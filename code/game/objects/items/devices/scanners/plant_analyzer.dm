@@ -155,7 +155,7 @@
 	data["active_tab"] = shown_tab
 	data += last_scan_data
 	// Without Botany the readout of a plant's genetics means nothing; tray conditions and chemicals stay readable
-	if(!isobserver(user) && !user.has_competency(/datum/competency/service/botany) && (data["seed_data"] || data["graft_data"]))
+	if(!isobserver(user) && !user.has_competency(/datum/skill/competency/service/botany) && (data["seed_data"] || data["graft_data"]))
 		data["seed_data"] = null
 		data["graft_data"] = null
 		data["genetics_unreadable"] = TRUE

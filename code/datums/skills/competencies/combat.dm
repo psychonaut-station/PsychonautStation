@@ -1,12 +1,12 @@
-/datum/competency/combat
-	abstract_type = /datum/competency/combat
+/datum/skill/competency/combat
+	abstract_type = /datum/skill/competency/combat
 	department_color = COMPETENCY_COLOR_COMBAT
 	/// Extra max spread (degrees) for people who fire a gun needing this competency without it.
 	var/unskilled_spread = 0
 	/// Recoil multiplier for people who fire a gun needing this competency without it.
 	var/unskilled_recoil_mult = 1
 
-/datum/competency/combat/laser
+/datum/skill/competency/combat/laser
 	id = "laser_weapons"
 	name = "Laser Weapons"
 	desc = "Basic handling and aiming of laser and energy weapons."
@@ -15,20 +15,20 @@
 	unskilled_spread = 18
 	unskilled_recoil_mult = 1.75
 
-/datum/competency/combat/firearms
+/datum/skill/competency/combat/firearms
 	id = "firearms"
 	name = "Firearms"
 	desc = "Intermediate handling, recoil control, and reloading of ballistic firearms."
 	tier = COMPETENCY_TIER_INTERMEDIATE
-	prerequisites = list(/datum/competency/combat/laser)
+	prerequisites = list(/datum/skill/competency/combat/laser)
 	unskilled_spread = 25
 	unskilled_recoil_mult = 2
 
-/datum/competency/combat/heavy
+/datum/skill/competency/combat/heavy
 	id = "heavy_ordnance"
 	name = "Heavy Ordnance"
 	desc = "Advanced control of heavy weapons and high-recoil ordnance."
 	tier = COMPETENCY_TIER_ADVANCED
-	prerequisites = list(/datum/competency/combat/firearms)
+	prerequisites = list(/datum/skill/competency/combat/firearms)
 	unskilled_spread = 35
 	unskilled_recoil_mult = 3

@@ -35,7 +35,7 @@
 	/// Current custom transfer amount
 	var/custom_transfer_amount = 15
 	/// Competency needed to read reagent names and analysis results. Null means anyone can.
-	var/required_competency = /datum/competency/chemistry/pharmacology
+	var/required_competency = /datum/skill/competency/chemistry/pharmacology
 
 /obj/machinery/chem_master/Initialize(mapload)
 	create_reagents(100)

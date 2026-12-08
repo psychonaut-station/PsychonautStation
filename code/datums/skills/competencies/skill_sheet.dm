@@ -1,12 +1,12 @@
 /// Builds the TGUI competency overview payload for `target` without exposing data to other mobs.
 /proc/build_competency_ui_data(mob/target)
 	var/list/competency_datums = list()
-	for(var/comp_type in SSskills.all_competencies)
-		competency_datums += SSskills.all_competencies[comp_type]
+	for(var/comp_type in SSskills.competency_skills)
+		competency_datums += SSskills.competency_skills[comp_type]
 	sortTim(competency_datums, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
 
 	var/list/competencies_data = list()
-	for(var/datum/competency/comp as anything in competency_datums)
+	for(var/datum/skill/competency/comp as anything in competency_datums)
 		competencies_data += list(list(
 			"id" = comp.id,
 			"name" = comp.name,
@@ -17,13 +17,13 @@
 			"owned" = target?.mind?.has_competency(comp.type) || FALSE,
 			"prerequisites" = comp.get_prerequisite_names(),
 			"practice" = target?.mind?.get_competency_practice(comp.type) || 0,
-			"practice_needed" = learning_by_doing_enabled() ? get_competency_practice_threshold(comp.type) : 0,
+			"practice_needed" = learning_by_doing_enabled() ? comp.get_practice_threshold() : 0,
 		))
 
 	return list(
 		"disabled" = CONFIG_GET(flag/disable_skill_competencies),
 		"is_teacher" = target ? HAS_MIND_TRAIT(target, TRAIT_UNIVERSAL_TEACHER) : FALSE,
-		"is_omnicompetent" = target ? (HAS_MIND_TRAIT(target, TRAIT_OMNICOMPETENT) || issilicon(target)) : FALSE,
+		"is_omnicompetent" = target ? (HAS_TRAIT(target, TRAIT_OMNICOMPETENT) || HAS_MIND_TRAIT(target, TRAIT_OMNICOMPETENT) || issilicon(target)) : FALSE,
 		"competencies" = competencies_data,
 	)
 

@@ -21,10 +21,10 @@
 	paycheck_department = ACCOUNT_SEC
 
 	starting_competencies = list(
-		/datum/competency/combat/laser,
-		/datum/competency/combat/firearms,
-		/datum/competency/medical/basic,
-		/datum/competency/engineering/basic,
+		/datum/skill/competency/combat/laser,
+		/datum/skill/competency/combat/firearms,
+		/datum/skill/competency/medical/basic,
+		/datum/skill/competency/engineering/basic,
 	)
 	liver_traits = list(TRAIT_LAW_ENFORCEMENT_METABOLISM)
 

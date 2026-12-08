@@ -189,7 +189,7 @@
 		tool.icon_state = initial(tool.icon_state)
 		tool.cut_overlays()
 		l_leg = tool
-		user.practice_competency(/datum/competency/science/robotics)
+		user.practice_competency(/datum/skill/competency/science/robotics)
 		update_appearance()
 		return ITEM_INTERACT_SUCCESS
 
@@ -201,7 +201,7 @@
 		tool.icon_state = initial(tool.icon_state)
 		tool.cut_overlays()
 		r_leg = tool
-		user.practice_competency(/datum/competency/science/robotics)
+		user.practice_competency(/datum/skill/competency/science/robotics)
 		update_appearance()
 		return ITEM_INTERACT_SUCCESS
 
@@ -213,7 +213,7 @@
 		tool.icon_state = initial(tool.icon_state)
 		tool.cut_overlays()
 		l_arm = tool
-		user.practice_competency(/datum/competency/science/robotics)
+		user.practice_competency(/datum/skill/competency/science/robotics)
 		update_appearance()
 		return ITEM_INTERACT_SUCCESS
 
@@ -225,7 +225,7 @@
 		tool.icon_state = initial(tool.icon_state)//in case it is a dismembered robotic limb
 		tool.cut_overlays()
 		r_arm = tool
-		user.practice_competency(/datum/competency/science/robotics)
+		user.practice_competency(/datum/skill/competency/science/robotics)
 		update_appearance()
 		return ITEM_INTERACT_SUCCESS
 
@@ -248,7 +248,7 @@
 		new_chestpiece.icon_state = initial(new_chestpiece.icon_state) //in case it is a dismembered robotic limb
 		new_chestpiece.cut_overlays()
 		chest = new_chestpiece
-		user.practice_competency(/datum/competency/science/robotics)
+		user.practice_competency(/datum/skill/competency/science/robotics)
 		update_appearance()
 		return ITEM_INTERACT_SUCCESS
 
@@ -267,7 +267,7 @@
 		new_headpiece.icon_state = initial(new_headpiece.icon_state)//in case it is a dismembered robotic limb
 		new_headpiece.cut_overlays()
 		head = new_headpiece
-		user.practice_competency(/datum/competency/science/robotics)
+		user.practice_competency(/datum/skill/competency/science/robotics)
 		update_appearance()
 		return ITEM_INTERACT_SUCCESS
 

@@ -20,7 +20,7 @@
 /// How many food quality levels are lost when someone without Cooking made the food. Never goes below edible.
 #define UNSKILLED_COOKING_QUALITY_PENALTY 2
 
-// Weapon handling penalties for users lacking the gun's required_competency. Spread and recoil are set on each /datum/competency/combat.
+// Weapon handling penalties for users lacking the gun's required_competency. Spread and recoil are set on each /datum/skill/competency/combat.
 /// Recoil floor for unskilled users, so recoil-less guns still kick.
 #define UNSKILLED_MIN_RECOIL 1
 /// Extra time unskilled users need to load a magazine, load rounds, rack or clear a jam.
@@ -39,6 +39,3 @@
 #define COMPETENCY_COLOR_ENGINEERING "#e6b422"
 #define COMPETENCY_COLOR_SERVICE "#58b368"
 #define COMPETENCY_COLOR_SCIENCE "#d65db1"
-
-/// Returns the singleton [/datum/competency] instance for the given competency typepath.
-#define GetCompetencyRef(A) (SSskills.all_competencies[A])

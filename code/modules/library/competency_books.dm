@@ -5,7 +5,7 @@
 	icon = 'icons/obj/service/competency_books.dmi'
 	icon_state = "book_basic_construction"
 	unique = TRUE
-	/// Typepath of the [/datum/competency] taught by this manual.
+	/// Typepath of the [/datum/skill/competency] taught by this manual.
 	var/competency_type
 
 /obj/item/book/competency/Initialize(mapload)
@@ -15,7 +15,7 @@
 	return ..()
 
 /obj/item/book/competency/proc/build_starting_content()
-	var/datum/competency/comp = GetCompetencyRef(competency_type)
+	var/datum/skill/competency/comp = GetSkillRef(competency_type)
 	if(!comp)
 		return "Standardized Nanotrasen training manual."
 	var/list/prereq_names = comp.get_prerequisite_names()
@@ -35,7 +35,7 @@
 	. = ..()
 	if(CONFIG_GET(flag/disable_skill_competencies) || !competency_type)
 		return
-	var/datum/competency/comp = GetCompetencyRef(competency_type)
+	var/datum/skill/competency/comp = GetSkillRef(competency_type)
 	if(!comp)
 		return
 	. += span_notice("Covers <b>[comp.name]</b> ([comp.get_tier_name()]).")
@@ -69,7 +69,7 @@
 	if(!check_study_eligibility(user, user))
 		return FALSE
 
-	var/datum/competency/comp = GetCompetencyRef(competency_type)
+	var/datum/skill/competency/comp = GetSkillRef(competency_type)
 	playsound(user, 'sound/items/handling/paper_pickup.ogg', 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
 	balloon_alert(user, "studying [comp.name]...")
 	user.visible_message(span_notice("[user] opens [src] and begins studying [comp.name]."))
@@ -92,7 +92,7 @@
 	if(!check_study_eligibility(target_mob, user))
 		return FALSE
 
-	var/datum/competency/comp = GetCompetencyRef(competency_type)
+	var/datum/skill/competency/comp = GetSkillRef(competency_type)
 	playsound(target_mob, /datum/sound_effect/punch, 25, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
 	target_mob.visible_message(
 		span_notice("[user] bonks [target_mob] over the head with [src] and starts drilling [comp.name] into [target_mob.p_their()] skull!"),
@@ -130,67 +130,67 @@
 /obj/item/book/competency/laser
 	name = "Energy Weapons Primer"
 	icon_state = "book_laser"
-	competency_type = /datum/competency/combat/laser
+	competency_type = /datum/skill/competency/combat/laser
 
 /obj/item/book/competency/firearms
 	name = "Ballistic Firearms Manual"
 	icon_state = "book_firearms"
-	competency_type = /datum/competency/combat/firearms
+	competency_type = /datum/skill/competency/combat/firearms
 
 /obj/item/book/competency/heavy
 	name = "Heavy Ordnance Field Guide"
 	icon_state = "book_heavy"
-	competency_type = /datum/competency/combat/heavy
+	competency_type = /datum/skill/competency/combat/heavy
 
 /obj/item/book/competency/basic_medicine
 	name = "First Aid & Field Triage"
 	icon_state = "book_basic_medicine"
-	competency_type = /datum/competency/medical/basic
+	competency_type = /datum/skill/competency/medical/basic
 
 /obj/item/book/competency/surgery
 	name = "Principles of Modern Surgery"
 	icon_state = "book_surgery"
-	competency_type = /datum/competency/medical/surgery
+	competency_type = /datum/skill/competency/medical/surgery
 
 /obj/item/book/competency/pharmacology
 	name = "Applied Pharmacology"
 	icon_state = "book_pharmacology"
-	competency_type = /datum/competency/chemistry/pharmacology
+	competency_type = /datum/skill/competency/chemistry/pharmacology
 
 /obj/item/book/competency/basic_construction
 	name = "Station Construction Basics"
 	icon_state = "book_basic_construction"
-	competency_type = /datum/competency/engineering/basic
+	competency_type = /datum/skill/competency/engineering/basic
 
 /obj/item/book/competency/machinery
 	name = "Industrial Machinery Assembly"
 	icon_state = "book_machinery"
-	competency_type = /datum/competency/engineering/machinery
+	competency_type = /datum/skill/competency/engineering/machinery
 
 /obj/item/book/competency/atmospherics
 	name = "Atmospherics & Gas Handling"
 	icon_state = "book_atmospherics"
-	competency_type = /datum/competency/engineering/atmospherics
+	competency_type = /datum/skill/competency/engineering/atmospherics
 
 /obj/item/book/competency/robotics
 	name = "Cybernetics & Exosuit Engineering"
 	icon_state = "book_robotics"
-	competency_type = /datum/competency/science/robotics
+	competency_type = /datum/skill/competency/science/robotics
 
 /obj/item/book/competency/botany
 	name = "Hydroponics Field Manual"
 	icon_state = "book_botany"
-	competency_type = /datum/competency/service/botany
+	competency_type = /datum/skill/competency/service/botany
 
 /obj/item/book/competency/mixology
 	name = "The Bartender's Companion"
 	icon_state = "book_mixology"
-	competency_type = /datum/competency/service/mixology
+	competency_type = /datum/skill/competency/service/mixology
 
 /obj/item/book/competency/cooking
 	name = "Galley Cookery Handbook"
 	icon_state = "book_cooking"
-	competency_type = /datum/competency/service/cooking
+	competency_type = /datum/skill/competency/service/cooking
 
 /// Uplink manual that teaches a Syndicate agent every competency at once. Fireproof, so it cannot be burned to destroy evidence by accident.
 /obj/item/book/syndicate_training
@@ -231,10 +231,10 @@
 	if(!do_after(user, study_time, target = user))
 		return
 	var/list/learned = list()
-	for(var/comp_type in SSskills.all_competencies)
+	for(var/comp_type in SSskills.competency_skills)
 		if(user.mind.has_competency(comp_type))
 			continue
-		var/datum/competency/comp = GetCompetencyRef(comp_type)
+		var/datum/skill/competency/comp = GetSkillRef(comp_type)
 		learned += comp.name
 	if(!length(learned))
 		balloon_alert(user, "you already know it all!")

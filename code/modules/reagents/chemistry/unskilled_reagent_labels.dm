@@ -183,16 +183,16 @@ GLOBAL_LIST_INIT(unskilled_drink_labels, list(
 	var/list/glass_styles = GLOB.glass_style_singletons[/obj/item/reagent_containers/cup/glass/drinkingglass]
 	return !!glass_styles?[type]
 
-/// Returns the [/datum/competency] needed to recognise this reagent by name, or null if anyone can.
+/// Returns the [/datum/skill/competency] needed to recognise this reagent by name, or null if anyone can.
 /datum/reagent/proc/get_identifying_competency()
 	// Fixed per type, so worked out once. FALSE stands for "anyone can".
 	var/static/list/competency_cache = list()
 	var/cached = competency_cache[type]
 	if(!isnull(cached))
 		return cached || null
-	var/competency = /datum/competency/chemistry/pharmacology
+	var/competency = /datum/skill/competency/chemistry/pharmacology
 	if(is_drink())
-		competency = /datum/competency/service/mixology
+		competency = /datum/skill/competency/service/mixology
 	else if(istype(src, /datum/reagent/consumable) && !GLOB.unskilled_reagent_labels[type])
 		competency = null // Food is recognisable without any training
 	competency_cache[type] = competency || FALSE
@@ -262,8 +262,8 @@ GLOBAL_LIST_INIT(unskilled_drink_labels, list(
 /proc/get_reagent_knowledge(mob/user)
 	var/observer = isobserver(user)
 	return list(
-		/datum/competency/chemistry/pharmacology = observer || !!user?.has_competency(/datum/competency/chemistry/pharmacology),
-		/datum/competency/service/mixology = observer || !!user?.has_competency(/datum/competency/service/mixology),
+		/datum/skill/competency/chemistry/pharmacology = observer || !!user?.has_competency(/datum/skill/competency/chemistry/pharmacology),
+		/datum/skill/competency/service/mixology = observer || !!user?.has_competency(/datum/skill/competency/service/mixology),
 	)
 
 /// Returns what `user` sees for the reagent `reagent_type`: its name if they know it, otherwise its unskilled label.
@@ -278,7 +278,7 @@ GLOBAL_LIST_INIT(unskilled_drink_labels, list(
 	if(isobserver(user))
 		return GLOB.name2reagent
 	var/list/knowledge = get_reagent_knowledge(user)
-	var/cache_key = "[knowledge[/datum/competency/chemistry/pharmacology]]-[knowledge[/datum/competency/service/mixology]]"
+	var/cache_key = "[knowledge[/datum/skill/competency/chemistry/pharmacology]]-[knowledge[/datum/skill/competency/service/mixology]]"
 	var/static/list/selection_cache = list()
 	if(selection_cache[cache_key])
 		return selection_cache[cache_key]

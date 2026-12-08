@@ -19,7 +19,7 @@
 	paycheck_department = ACCOUNT_CIV
 
 	starting_competencies = list(
-		/datum/competency/combat/laser,
+		/datum/skill/competency/combat/laser,
 	)
 	liver_traits = list(TRAIT_PRETENDER_ROYAL_METABOLISM)
 

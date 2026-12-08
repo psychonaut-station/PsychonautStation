@@ -26,24 +26,27 @@
 		return
 	.["playername"] = targetmind.name || "[targetmind.current]"
 	if(user?.mind)
-		for (var/type in GLOB.skill_types)
+		for(var/type in GLOB.skill_types)
 			var/datum/skill/S = GetSkillRef(type)
+			if(S.skill_category != SKILL_CATEGORY_EXPERIENCE)
+				continue
+			var/list/thresholds = S.get_exp_thresholds()
 			var/lvl_num = targetmind.get_skill_level(type)
 			var/lvl_name = uppertext(targetmind.get_skill_level_name(type))
 			var/exp = targetmind.get_skill_exp(type)
 			var/xp_prog_to_level = targetmind.exp_needed_to_level_up(type)
 			var/xp_req_to_level = 0
-			if (xp_prog_to_level)//is it even possible to level up?
-				xp_req_to_level = SKILL_EXP_LIST[lvl_num+1] - SKILL_EXP_LIST[lvl_num]
-			var/exp_percent = exp / SKILL_EXP_LIST[SKILL_LEVEL_LEGENDARY]
-			.["skills"] += list(list("playername" = targetmind.current, "path" = type, "name" = S.name, "desc" = S.desc, "lvlnum" = lvl_num, "lvl" = lvl_name, "exp" = exp, "exp_prog" = xp_req_to_level - xp_prog_to_level, "exp_req" = xp_req_to_level, "exp_percent" = exp_percent, "max_exp" = SKILL_EXP_LIST[length(SKILL_EXP_LIST)]))
+			if(xp_prog_to_level)//is it even possible to level up?
+				xp_req_to_level = thresholds[lvl_num + 1] - thresholds[lvl_num]
+			var/exp_percent = exp / thresholds[length(thresholds)]
+			.["skills"] += list(list("playername" = targetmind.current, "path" = type, "name" = S.name, "desc" = S.desc, "lvlnum" = lvl_num, "lvl" = lvl_name, "exp" = exp, "exp_prog" = xp_req_to_level - xp_prog_to_level, "exp_req" = xp_req_to_level, "exp_percent" = exp_percent, "max_exp" = thresholds[length(thresholds)]))
 
 	var/list/competency_datums = list()
-	for(var/comp_type in SSskills.all_competencies)
-		competency_datums += SSskills.all_competencies[comp_type]
+	for(var/comp_type in SSskills.competency_skills)
+		competency_datums += SSskills.competency_skills[comp_type]
 	sortTim(competency_datums, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
 	var/list/competencies_data = list()
-	for(var/datum/competency/comp as anything in competency_datums)
+	for(var/datum/skill/competency/comp as anything in competency_datums)
 		competencies_data += list(list(
 			"path" = comp.type,
 			"id" = comp.id,
@@ -54,7 +57,7 @@
 			"color" = comp.department_color,
 			"owned" = targetmind.has_competency(comp.type),
 			"practice" = targetmind.get_competency_practice(comp.type),
-			"practice_needed" = learning_by_doing_enabled() ? get_competency_practice_threshold(comp.type) : 0,
+			"practice_needed" = learning_by_doing_enabled() ? comp.get_practice_threshold() : 0,
 		))
 	.["competencies"] = competencies_data
 
@@ -75,13 +78,16 @@
 				targetmind.set_experience(skill, number)
 		if ("set_lvl")
 			var/skill = text2path(params["skill"])
-			var/max_skill = length(SKILL_EXP_LIST)
-			var/number = input("Please insert a whole number between 1 (NONE) and [max_skill] (LEGENDARY) corresponding to the level you'd like to set the player to.") as num|null
+			var/datum/skill/S = GetSkillRef(skill)
+			if(!S)
+				return TRUE
+			var/max_skill = S.get_max_level()
+			var/number = input("Please insert a whole number between 1 (NONE) and [max_skill] (MAX) corresponding to the level you'd like to set the player to.") as num|null
 			if (number > 0 && number <= max_skill )
 				targetmind.set_level(skill, number)
 		if ("toggle_competency")
 			var/comp_type = text2path(params["competency"])
-			if(!targetmind || !GetCompetencyRef(comp_type))
+			if(!targetmind || !(comp_type in SSskills.competency_skills) || !GetSkillRef(comp_type))
 				return TRUE
 			if(targetmind.has_competency(comp_type))
 				targetmind.remove_competency(comp_type)
@@ -96,6 +102,7 @@
 			return TRUE
 		if ("clear_competencies")
 			if(targetmind)
-				for(var/comp_type in targetmind.competencies.Copy())
-					targetmind.remove_competency(comp_type, silent = TRUE)
+				for(var/comp_type in SSskills.competency_skills)
+					if(targetmind.has_competency(comp_type))
+						targetmind.remove_competency(comp_type, silent = TRUE)
 			return TRUE

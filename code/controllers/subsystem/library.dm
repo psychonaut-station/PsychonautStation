@@ -60,7 +60,7 @@ SUBSYSTEM_DEF(library)
 	if(!length(library_shelves))
 		return
 	for(var/comp_id in printable_skill_books)
-		var/datum/competency/comp = SSskills.competencies_by_id[comp_id]
+		var/datum/skill/competency/comp = SSskills.skills_by_id[comp_id]
 		if(comp?.tier != COMPETENCY_TIER_BASIC)
 			continue
 		var/obj/structure/bookcase/shelf = pick(library_shelves)
@@ -97,7 +97,7 @@ SUBSYSTEM_DEF(library)
 		var/comp_type = initial(book_type.competency_type)
 		if(!comp_type)
 			continue
-		var/datum/competency/comp = GetCompetencyRef(comp_type)
+		var/datum/skill/competency/comp = GetSkillRef(comp_type)
 		if(!comp?.id)
 			continue
 		printable_skill_books[comp.id] = book_type

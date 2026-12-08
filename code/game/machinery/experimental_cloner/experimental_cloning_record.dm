@@ -34,7 +34,11 @@
 	physique = subject.physique
 	var/datum/mind/source_mind = subject.mind || subject.last_mind
 	athletics_level = source_mind?.get_skill_level(/datum/skill/athletics) || SKILL_LEVEL_NONE
-	competencies = source_mind ? source_mind.competencies.Copy() : list()
+	competencies = list()
+	if(source_mind)
+		for(var/comp_type in SSskills.competency_skills)
+			if(source_mind.has_competency(comp_type))
+				competencies += comp_type
 	height = subject.mob_height
 
 	quirks = list()

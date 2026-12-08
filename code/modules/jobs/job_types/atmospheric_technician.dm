@@ -17,9 +17,9 @@
 	paycheck_department = ACCOUNT_ENG
 
 	starting_competencies = list(
-		/datum/competency/engineering/basic,
-		/datum/competency/engineering/machinery,
-		/datum/competency/engineering/atmospherics,
+		/datum/skill/competency/engineering/basic,
+		/datum/skill/competency/engineering/machinery,
+		/datum/skill/competency/engineering/atmospherics,
 	)
 	liver_traits = list(TRAIT_ENGINEER_METABOLISM)
 

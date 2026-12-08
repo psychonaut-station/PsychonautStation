@@ -29,13 +29,13 @@
 
 	mind_traits = list(HEAD_OF_STAFF_MIND_TRAITS)
 	starting_competencies = list(
-		/datum/competency/engineering/basic,
-		/datum/competency/engineering/machinery,
-		/datum/competency/medical/basic,
-		/datum/competency/medical/surgery,
-		/datum/competency/chemistry/pharmacology,
-		/datum/competency/science/robotics,
-		/datum/competency/engineering/atmospherics,
+		/datum/skill/competency/engineering/basic,
+		/datum/skill/competency/engineering/machinery,
+		/datum/skill/competency/medical/basic,
+		/datum/skill/competency/medical/surgery,
+		/datum/skill/competency/chemistry/pharmacology,
+		/datum/skill/competency/science/robotics,
+		/datum/skill/competency/engineering/atmospherics,
 	)
 	liver_traits = list(TRAIT_ROYAL_METABOLISM, TRAIT_SCIENTIST_LIVER)
 

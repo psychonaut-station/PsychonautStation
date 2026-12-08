@@ -39,11 +39,33 @@
 	. = ..()
 	if(anchored || loc == old_loc)
 		return
+	if(network && length(network.nodes) == 1 && (src in network.nodes) && !linked_network)
+		return
 	refresh_network_connection(FALSE)
+
+/obj/machinery/ai/data_core/wrench_act(mob/living/user, obj/item/tool)
+	switch(default_unfasten_wrench(user, tool, time = 4 SECONDS))
+		if(FAILED_UNFASTEN)
+			return ITEM_INTERACT_BLOCKING
+		if(SUCCESSFUL_UNFASTEN)
+			var/connected_to_network = refresh_network_connection(anchored)
+			for(var/mob/living/silicon/ai/ai_mob in contents)
+				ai_mob.is_anchored = anchored
+				if(anchored)
+					to_chat(ai_mob, span_boldnotice("[user] secures your data core's floor bolts."))
+					if(connected_to_network)
+						to_chat(ai_mob, span_notice("The data core reconnects to the local AI network."))
+				else
+					to_chat(ai_mob, span_boldnotice("[user] loosens your data core's floor bolts. The chassis can now be moved."))
+					to_chat(ai_mob, span_notice("The data core keeps running on battery power, but its server cabinet uplink drops until re-anchored."))
+			return ITEM_INTERACT_SUCCESS
+	return NONE
 
 /obj/machinery/ai/data_core/proc/toggle_floor_bolts(mob/living/silicon/ai/ai_mob)
 	if(anchored)
 		set_anchored(FALSE)
+		for(var/mob/living/silicon/ai/hosted_ai in contents)
+			hosted_ai.is_anchored = FALSE
 		refresh_network_connection(FALSE)
 		playsound(src, 'sound/items/deconstruct.ogg', 50, TRUE)
 		to_chat(ai_mob, span_boldnotice("Your data core floor bolts loosen. The chassis can now be moved."))
@@ -51,6 +73,8 @@
 		return TRUE
 
 	set_anchored(TRUE)
+	for(var/mob/living/silicon/ai/hosted_ai in contents)
+		hosted_ai.is_anchored = TRUE
 	playsound(src, 'sound/items/deconstruct.ogg', 50, TRUE)
 	var/connected_to_cable = refresh_network_connection(TRUE)
 	to_chat(ai_mob, span_boldnotice("Your data core floor bolts lock into place."))
@@ -62,6 +86,8 @@
 
 /obj/machinery/ai/data_core/proc/refresh_network_connection(allow_cable_connection = TRUE)
 	var/datum/ai_network/old_net = network
+	if(!allow_cable_connection)
+		linked_network = null
 	if(old_net)
 		disconnect_from_ai_network()
 
@@ -200,6 +226,7 @@
 	. = ..()
 	if(primary)
 		. += span_notice("This is the <b>primary</b> AI data core.")
+	. += span_notice("Its floor <b>bolts</b> are [anchored ? "tightened" : "loose"].")
 	var/holder_status = get_holder_status()
 	if(holder_status)
 		. += span_warning("Machinery non-functional. Reason: [holder_status]")

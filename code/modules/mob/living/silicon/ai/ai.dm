@@ -628,7 +628,7 @@ GAME_VERB_HIDDEN(/mob/living/silicon/ai, ai_camera_track, "track") //Don't displ
 		eyeobj.glide_size = new_glide_size
 
 GAME_VERB(/mob/living/silicon/ai, toggle_anchor, "Toggle Floor Bolts", "AI Commands")
-	if(!isturf(loc)) // if their location isn't a turf
+	if(!isturf(loc) && !istype(loc, /obj/machinery/ai/data_core))
 		return // stop
 	if(stat == DEAD)
 		return
@@ -642,8 +642,6 @@ GAME_VERB(/mob/living/silicon/ai, toggle_anchor, "Toggle Floor Bolts", "AI Comma
 		var/obj/machinery/ai/data_core/host_core = loc
 		host_core.toggle_floor_bolts(src)
 		return
-	if(!isturf(loc)) // if their location isn't a turf
-		return // stop
 	flip_anchored()
 	to_chat(src, "<b>You are now [is_anchored ? "" : "un"]anchored.</b>")
 

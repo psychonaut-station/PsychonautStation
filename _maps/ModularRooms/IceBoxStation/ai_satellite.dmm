@@ -565,7 +565,7 @@
 /turf/open/floor/plating,
 /area/station/ai/satellite/atmos)
 "bv" = (
-/obj/machinery/ai/server_cabinet/prefilled,
+/obj/machinery/ai/server_cabinet,
 /turf/open/floor/circuit/green,
 /area/station/ai/satellite/hallway)
 "bw" = (
@@ -580,7 +580,7 @@
 /area/station/ai/satellite/hallway)
 "by" = (
 /obj/structure/cable,
-/obj/machinery/ai/server_cabinet/prefilled,
+/obj/machinery/ai/server_cabinet,
 /turf/open/floor/circuit/green,
 /area/station/ai/satellite/hallway)
 "bz" = (
@@ -597,12 +597,12 @@
 /turf/open/floor/plating,
 /area/station/ai/satellite/maintenance)
 "bB" = (
-/obj/machinery/ai/server_cabinet,
 /obj/machinery/camera/motion/directional/west{
 	c_tag = "MiniSat Core Hallway";
 	network = list("aicore")
 	},
 /obj/machinery/firealarm/directional/west,
+/obj/machinery/ai/server_cabinet/prefilled,
 /turf/open/floor/circuit/green,
 /area/station/ai/satellite/hallway)
 "bC" = (
@@ -765,19 +765,6 @@
 /obj/machinery/ai/master_subcontroller,
 /turf/open/floor/circuit,
 /area/station/ai/satellite/chamber)
-"bX" = (
-/obj/machinery/ai/networking{
-	label = "AI-SAT-CHAMBER";
-	roundstart_connection = "AI-SAT-HALLWAY"
-	},
-/turf/open/floor/circuit,
-/area/station/ai/satellite/chamber)
-"bY" = (
-/obj/machinery/computer/ai_server_console{
-	dir = 1
-	},
-/turf/open/floor/circuit,
-/area/station/ai/satellite/chamber)
 "bZ" = (
 /obj/machinery/ai/networking{
 	label = "AI-SAT-HALLWAY"
@@ -938,7 +925,7 @@ aa
 aa
 aa
 ak
-bX
+ad
 aa
 "}
 (7,1,1) = {"
@@ -964,7 +951,7 @@ aC
 aw
 ar
 al
-bY
+ad
 ab
 "}
 (8,1,1) = {"

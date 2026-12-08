@@ -197,11 +197,11 @@
 	room_type = "ai_satellite"
 	station_name = "Kilo Station"
 	mappath = "_maps/ModularRooms/KiloStation/ai_satellite.dmm"
-	template_width = 5
-	template_height = 2
+	template_width = 15
+	template_height = 23
 	coordinates = list(
-		"x" = 110,
-		"y" = 186,
+		"x" = 105,
+		"y" = 168,
 		"z" = 2,
 	)
 

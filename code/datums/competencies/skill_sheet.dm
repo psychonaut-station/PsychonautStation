@@ -1,19 +1,12 @@
 /// Builds the TGUI competency overview payload for `target` without exposing data to other mobs.
 /proc/build_competency_ui_data(mob/target)
 	var/list/competency_datums = list()
-	if(SSskills?.initialized)
-		for(var/comp_type in SSskills.all_competencies)
-			competency_datums += SSskills.all_competencies[comp_type]
-		sortTim(competency_datums, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
+	for(var/comp_type in SSskills.all_competencies)
+		competency_datums += SSskills.all_competencies[comp_type]
+	sortTim(competency_datums, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
 
 	var/list/competencies_data = list()
 	for(var/datum/competency/comp as anything in competency_datums)
-		var/list/prereq_names = list()
-		for(var/prereq_type in comp.prerequisites)
-			var/datum/competency/prereq = GetCompetencyRef(prereq_type)
-			if(prereq)
-				prereq_names += prereq.name
-
 		competencies_data += list(list(
 			"id" = comp.id,
 			"name" = comp.name,
@@ -22,7 +15,7 @@
 			"tier_name" = comp.get_tier_name(),
 			"color" = comp.department_color,
 			"owned" = target?.mind?.has_competency(comp.type) || FALSE,
-			"prerequisites" = prereq_names,
+			"prerequisites" = comp.get_prerequisite_names(),
 			"practice" = target?.mind?.get_competency_practice(comp.type) || 0,
 			"practice_needed" = learning_by_doing_enabled() ? get_competency_practice_threshold(comp.type) : 0,
 		))

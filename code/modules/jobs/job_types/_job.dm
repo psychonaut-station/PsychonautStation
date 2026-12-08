@@ -165,7 +165,7 @@
 
 /// Grants this job's starting skill competencies to `target_mind`.
 /datum/job/proc/grant_starting_competencies(datum/mind/target_mind)
-	if(!target_mind || !SSskills?.initialized)
+	if(!target_mind)
 		return
 	if(grant_all_competencies)
 		target_mind.grant_all_competencies(silent = TRUE)

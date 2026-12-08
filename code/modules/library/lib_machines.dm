@@ -264,8 +264,9 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 #define LIBRARY_UPLOAD 4
 #define LIBRARY_PRINT 5
 #define LIBRARY_TOP_SNEAKY 6
+#define LIBRARY_SKILL_BOOKS 7
 #define MIN_LIBRARY LIBRARY_INVENTORY
-#define MAX_LIBRARY LIBRARY_TOP_SNEAKY
+#define MAX_LIBRARY LIBRARY_SKILL_BOOKS
 
 /*
  * Library Computer
@@ -346,6 +347,8 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 	data["screen_state"] = screen_state
 	data["show_dropdown"] = show_dropdown
 	data["display_lore"] = (obj_flags & EMAGGED && can_spawn_lore)
+	var/skill_books_disabled = CONFIG_GET(flag/disable_skill_competencies)
+	data["skill_books_disabled"] = skill_books_disabled
 	if(dynamic_inv_load) //Time to load those area books in
 		dynamic_inv_load = FALSE
 		load_nearby_books()
@@ -406,8 +409,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			for(var/poster_name in SSlibrary.printable_posters)
 				data["posters"] += poster_name
 
-			var/skill_books_disabled = CONFIG_GET(flag/disable_skill_competencies)
-			data["skill_books_disabled"] = skill_books_disabled
+		if(LIBRARY_SKILL_BOOKS)
 			data["can_print_skill_books"] = can_print_skill_books(user)
 			data["skeleton_crew"] = !skill_books_disabled && SSskills.is_skeleton_crew()
 			var/list/skill_books_data = list()
@@ -909,6 +911,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 #undef LIBRARY_INVENTORY
 #undef LIBRARY_NEWSFEED
 #undef LIBRARY_PRINT
+#undef LIBRARY_SKILL_BOOKS
 #undef LIBRARY_TOP_SNEAKY
 #undef LIBRARY_UPLOAD
 #undef MAX_LIBRARY

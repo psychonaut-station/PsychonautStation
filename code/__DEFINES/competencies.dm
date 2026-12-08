@@ -27,19 +27,7 @@
 /// How many food quality levels are lost when someone without Cooking made the food. Never goes below edible.
 #define UNSKILLED_COOKING_QUALITY_PENALTY 2
 
-// Weapon handling penalties for users lacking the gun's required_competency
-/// Extra max spread (degrees) for unskilled laser/energy weapon users.
-#define UNSKILLED_LASER_SPREAD 18
-/// Extra max spread (degrees) for unskilled firearm users.
-#define UNSKILLED_FIREARM_SPREAD 25
-/// Extra max spread (degrees) for unskilled heavy weapon users.
-#define UNSKILLED_HEAVY_SPREAD 35
-/// Recoil multiplier for unskilled laser/energy weapon users.
-#define UNSKILLED_LASER_RECOIL_MULT 1.75
-/// Recoil multiplier for unskilled firearm users.
-#define UNSKILLED_FIREARM_RECOIL_MULT 2
-/// Recoil multiplier for unskilled heavy weapon users.
-#define UNSKILLED_HEAVY_RECOIL_MULT 3
+// Weapon handling penalties for users lacking the gun's required_competency. Spread and recoil are set on each /datum/competency/combat.
 /// Recoil floor for unskilled users, so recoil-less guns still kick.
 #define UNSKILLED_MIN_RECOIL 1
 /// Extra time unskilled users need to load a magazine, load rounds, rack or clear a jam.

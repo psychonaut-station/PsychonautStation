@@ -755,27 +755,15 @@
 /obj/item/gun/proc/get_unskilled_spread(mob/living/user)
 	if(!is_unskilled_user(user))
 		return 0
-	switch(required_competency)
-		if(/datum/competency/combat/laser)
-			return UNSKILLED_LASER_SPREAD
-		if(/datum/competency/combat/firearms)
-			return UNSKILLED_FIREARM_SPREAD
-		if(/datum/competency/combat/heavy)
-			return UNSKILLED_HEAVY_SPREAD
-	return 0
+	var/datum/competency/combat/needed = GetCompetencyRef(required_competency)
+	return needed.unskilled_spread
 
 /// Returns the recoil multiplier `user` gets with this gun for lacking its required_competency.
 /obj/item/gun/proc/get_unskilled_recoil_mult(mob/living/user)
 	if(!is_unskilled_user(user))
 		return 1
-	switch(required_competency)
-		if(/datum/competency/combat/laser)
-			return UNSKILLED_LASER_RECOIL_MULT
-		if(/datum/competency/combat/firearms)
-			return UNSKILLED_FIREARM_RECOIL_MULT
-		if(/datum/competency/combat/heavy)
-			return UNSKILLED_HEAVY_RECOIL_MULT
-	return 1
+	var/datum/competency/combat/needed = GetCompetencyRef(required_competency)
+	return needed.unskilled_recoil_mult
 
 /// Heavy weapons can knock unskilled users back a tile or slip out of their hands after a shot.
 /obj/item/gun/proc/handle_unskilled_heavy_recoil(mob/living/user)

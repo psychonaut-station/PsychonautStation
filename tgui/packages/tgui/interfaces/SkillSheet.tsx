@@ -161,35 +161,38 @@ export const CompetencyOverview = (props: CompetencyOverviewProps) => {
   );
 };
 
+/** CompetencyOverview in a section that counts how many competencies are trained. */
+export const CompetencySection = (props: CompetencyOverviewProps) => {
+  const { competencies } = props;
+  const learnedCount = competencies.filter((comp) => comp.owned).length;
+
+  return (
+    <Section
+      title="Skill Competencies"
+      buttons={
+        <Box color="label" bold>
+          {learnedCount} / {competencies.length} Trained
+        </Box>
+      }
+    >
+      <CompetencyOverview {...props} />
+    </Section>
+  );
+};
+
 export const SkillSheet = () => {
   const { data } = useBackend<SkillSheetData>();
-  const {
-    disabled,
-    is_teacher,
-    is_omnicompetent,
-    competencies = [],
-  } = data;
-  const competencyList = Array.isArray(competencies) ? competencies : [];
-  const learnedCount = competencyList.filter((comp) => comp.owned).length;
+  const { disabled, is_teacher, is_omnicompetent, competencies = [] } = data;
 
   return (
     <Window title="My Skills" width={520} height={600}>
       <Window.Content scrollable>
-        <Section
-          title="Skill Competencies"
-          buttons={
-            <Box color="label" bold>
-              {learnedCount} / {competencyList.length} Trained
-            </Box>
-          }
-        >
-          <CompetencyOverview
-            competencies={competencyList}
-            disabled={disabled}
-            isTeacher={is_teacher}
-            isOmnicompetent={is_omnicompetent}
-          />
-        </Section>
+        <CompetencySection
+          competencies={Array.isArray(competencies) ? competencies : []}
+          disabled={disabled}
+          isTeacher={is_teacher}
+          isOmnicompetent={is_omnicompetent}
+        />
       </Window.Content>
     </Window>
   );

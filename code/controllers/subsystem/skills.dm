@@ -26,9 +26,13 @@ SUBSYSTEM_DEF(skills)
 		/datum/competency/engineering/machinery,
 	)
 
+// Competencies are set up before anything initializes, so mapped books and injectors can always look them up.
+/datum/controller/subsystem/skills/PreInit()
+	if(!length(all_competencies))
+		InitializeCompetencies()
+
 /datum/controller/subsystem/skills/Initialize()
 	InitializeSkills()
-	InitializeCompetencies()
 	return SS_INIT_SUCCESS
 
 ///Ran on initialize, populates the skills dictionary

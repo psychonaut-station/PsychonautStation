@@ -28,17 +28,12 @@
 	return ..()
 
 /obj/item/skill_injector/proc/sync_competency_metadata()
-	if(!competency_type)
+	var/datum/competency/comp = GetCompetencyRef(competency_type)
+	if(!comp)
 		base_desc = initial(desc)
 		return
-	var/datum/competency/comp = SSskills?.initialized ? GetCompetencyRef(competency_type) : null
-	var/datum/competency/comp_path = competency_type
-	var/comp_name = comp ? comp.name : initial(comp_path.name)
-	name = "[initial(name)] ([comp_name])"
-	if(bypass_prereqs)
-		base_desc = "A single-use neural injector loaded with [comp_name] engrams. Bypasses prerequisites."
-	else
-		base_desc = "A single-use neural injector loaded with [comp_name] engrams."
+	name = "[initial(name)] ([comp.name])"
+	base_desc = "A single-use neural injector loaded with [comp.name] engrams.[bypass_prereqs ? " Bypasses prerequisites." : ""]"
 
 /obj/item/skill_injector/update_icon_state()
 	icon_state = inhand_icon_state = "[initial(icon_state)][used ? "0" : null]"
@@ -49,41 +44,10 @@
 	desc = used ? "[base_desc] This one is used up." : base_desc
 
 /obj/item/skill_injector/proc/can_inject_target(mob/living/target, mob/living/user, silent = FALSE)
-	if(CONFIG_GET(flag/disable_skill_competencies))
-		if(!silent && user)
-			balloon_alert(user, "skill competencies are disabled!")
-		return FALSE
-	if(used)
-		if(!silent && user)
-			balloon_alert(user, "injector is empty!")
-		return FALSE
-	if(!isliving(target) || !target.mind)
-		if(!silent && user)
-			balloon_alert(user, "cannot inject that!")
-		return FALSE
-	if(target.stat == DEAD)
-		if(!silent && user)
-			balloon_alert(user, "they are dead!")
-		return FALSE
-	var/datum/competency/comp = competency_type ? GetCompetencyRef(competency_type) : null
-	if(!comp)
-		if(!silent && user)
-			balloon_alert(user, "no competency loaded!")
-		return FALSE
-	if(target.mind.has_competency(competency_type))
-		if(!silent && user)
-			balloon_alert(user, target == user ? "you already know this!" : "already knows this!")
-		return FALSE
-	if(!bypass_prereqs)
-		var/list/missing = target.mind.get_missing_competency_prerequisites(competency_type)
-		if(length(missing))
-			if(!silent && user)
-				var/list/missing_names = list()
-				for(var/datum/competency/prereq as anything in missing)
-					missing_names += prereq.name
-				balloon_alert(user, "requires [english_list(missing_names)] first!")
-			return FALSE
-	return TRUE
+	var/blocker = used ? "injector is empty!" : get_competency_learning_blocker(target, competency_type, bypass_prereqs, self = (target == user))
+	if(blocker && !silent && user)
+		balloon_alert(user, blocker)
+	return !blocker
 
 /obj/item/skill_injector/proc/inject_target(mob/living/target, mob/living/user, skip_do_after = FALSE)
 	if(!can_inject_target(target, user))
@@ -122,18 +86,10 @@
 /obj/item/skill_injector/random/Initialize(mapload, chosen_competency)
 	if(!chosen_competency && !competency_type)
 		var/list/candidates = list()
-		if(SSskills?.initialized)
-			for(var/comp_type in SSskills.all_competencies)
-				var/datum/competency/comp = SSskills.all_competencies[comp_type]
-				if(comp.tier == COMPETENCY_TIER_BASIC || comp.tier == COMPETENCY_TIER_INTERMEDIATE)
-					candidates += comp_type
-		else
-			for(var/datum/competency/comp_type as anything in subtypesof(/datum/competency))
-				if(comp_type == initial(comp_type.abstract_type))
-					continue
-				var/tier_val = initial(comp_type.tier)
-				if(tier_val == COMPETENCY_TIER_BASIC || tier_val == COMPETENCY_TIER_INTERMEDIATE)
-					candidates += comp_type
+		for(var/comp_type in SSskills.all_competencies)
+			var/datum/competency/comp = SSskills.all_competencies[comp_type]
+			if(comp.tier != COMPETENCY_TIER_ADVANCED)
+				candidates += comp_type
 		if(length(candidates))
 			competency_type = pick(candidates)
 	return ..()

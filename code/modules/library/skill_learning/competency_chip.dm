@@ -13,12 +13,10 @@
 
 /obj/item/skill_injector/chip/sync_competency_metadata()
 	. = ..()
-	if(!competency_type)
+	var/datum/competency/comp = GetCompetencyRef(competency_type)
+	if(!comp)
 		return
-	var/datum/competency/comp = SSskills?.initialized ? GetCompetencyRef(competency_type) : null
-	var/datum/competency/comp_path = competency_type
-	var/comp_name = comp ? comp.name : initial(comp_path.name)
-	base_desc = "A single-use Nanotrasen training chip loaded with [comp_name] engrams. Use it in-hand to learn the skill, or on someone else to teach it to them. Prerequisites still apply."
+	base_desc = "A single-use Nanotrasen training chip loaded with [comp.name] engrams. Use it in-hand to learn the skill, or on someone else to teach it to them. Prerequisites still apply."
 
 /obj/item/skill_injector/chip/update_icon_state()
 	. = ..()

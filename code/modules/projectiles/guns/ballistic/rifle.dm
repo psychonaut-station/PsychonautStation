@@ -468,8 +468,8 @@
 /obj/item/gun/ballistic/rifle/enchanted/proc/discard_gun(mob/living/user)
 	user.throw_item(pick(oview(7,get_turf(user))))
 
-/obj/item/gun/ballistic/rifle/enchanted/attack_self()
-	return
+/obj/item/gun/ballistic/rifle/enchanted/attack_self(mob/living/user)
+	try_clear_competency_jam(user)
 
 /obj/item/gun/ballistic/rifle/enchanted/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
 	. = ..()

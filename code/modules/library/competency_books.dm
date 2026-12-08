@@ -15,32 +15,20 @@
 	return ..()
 
 /obj/item/book/competency/proc/build_starting_content()
-	if(!competency_type)
+	var/datum/competency/comp = GetCompetencyRef(competency_type)
+	if(!comp)
 		return "Standardized Nanotrasen training manual."
-	var/datum/competency/comp = SSskills?.initialized ? GetCompetencyRef(competency_type) : null
-	var/datum/competency/comp_path = competency_type
-	var/comp_name = comp ? comp.name : initial(comp_path.name)
-	var/comp_desc = comp ? comp.desc : initial(comp_path.desc)
-	var/tier_name = comp ? comp.get_tier_name() : "Tier [initial(comp_path.tier)]"
+	var/list/prereq_names = comp.get_prerequisite_names()
 	var/list/lines = list(
 		"# [name]",
 		"",
-		"**Competency:** [comp_name]",
-		"**Tier:** [tier_name]",
+		"**Competency:** [comp.name]",
+		"**Tier:** [comp.get_tier_name()]",
+		"**Prerequisites:** [length(prereq_names) ? english_list(prereq_names) : "None"]",
 	)
-	if(comp && length(comp.prerequisites))
-		var/list/prereq_names = list()
-		for(var/prereq_type in comp.prerequisites)
-			var/datum/competency/prereq = GetCompetencyRef(prereq_type)
-			if(prereq)
-				prereq_names += prereq.name
-		if(length(prereq_names))
-			lines += "**Prerequisites:** [english_list(prereq_names)]"
-	else
-		lines += "**Prerequisites:** None"
-	if(comp_desc)
+	if(comp.desc)
 		lines += ""
-		lines += comp_desc
+		lines += comp.desc
 	return lines.Join("\n")
 
 /obj/item/book/competency/examine(mob/user)
@@ -51,14 +39,9 @@
 	if(!comp)
 		return
 	. += span_notice("Covers <b>[comp.name]</b> ([comp.get_tier_name()]).")
-	if(length(comp.prerequisites))
-		var/list/prereq_names = list()
-		for(var/prereq_type in comp.prerequisites)
-			var/datum/competency/prereq = GetCompetencyRef(prereq_type)
-			if(prereq)
-				prereq_names += prereq.name
-		if(length(prereq_names))
-			. += span_notice("Requires: [english_list(prereq_names)].")
+	var/list/prereq_names = comp.get_prerequisite_names()
+	if(length(prereq_names))
+		. += span_notice("Requires: [english_list(prereq_names)].")
 	. += span_notice("Use in-hand to study ([DisplayTimeText(comp.study_time)]), or bonk someone over the head while not in combat mode to teach them (requires Curator training or knowing the skill).")
 
 /obj/item/book/competency/gen_random_icon_state()
@@ -73,38 +56,10 @@
 	return HAS_MIND_TRAIT(teacher, TRAIT_UNIVERSAL_TEACHER) || teacher.has_competency(competency_type)
 
 /obj/item/book/competency/proc/check_study_eligibility(mob/living/student, mob/living/feedback_target, silent = FALSE)
-	if(CONFIG_GET(flag/disable_skill_competencies))
-		if(!silent && feedback_target)
-			balloon_alert(feedback_target, "skill competencies are disabled!")
-		return FALSE
-	var/datum/competency/comp = competency_type ? GetCompetencyRef(competency_type) : null
-	if(!comp)
-		return FALSE
-	if(carved)
-		if(!silent && feedback_target)
-			balloon_alert(feedback_target, "book is carved out!")
-		return FALSE
-	if(!isliving(student) || !student.mind)
-		if(!silent && feedback_target)
-			balloon_alert(feedback_target, "cannot learn from this!")
-		return FALSE
-	if(student.stat == DEAD)
-		if(!silent && feedback_target)
-			balloon_alert(feedback_target, "they are dead!")
-		return FALSE
-	if(student.mind.has_competency(competency_type))
-		if(!silent && feedback_target)
-			balloon_alert(feedback_target, student == feedback_target ? "you already know this!" : "already knows this!")
-		return FALSE
-	var/list/missing = student.mind.get_missing_competency_prerequisites(competency_type)
-	if(length(missing))
-		if(!silent && feedback_target)
-			var/list/missing_names = list()
-			for(var/datum/competency/prereq as anything in missing)
-				missing_names += prereq.name
-			balloon_alert(feedback_target, "requires [english_list(missing_names)] first!")
-		return FALSE
-	return TRUE
+	var/blocker = carved ? "book is carved out!" : get_competency_learning_blocker(student, competency_type, self = (student == feedback_target))
+	if(blocker && !silent && feedback_target)
+		balloon_alert(feedback_target, blocker)
+	return !blocker
 
 /obj/item/book/competency/proc/attempt_self_study(mob/living/user, skip_do_after = FALSE)
 	if(!isliving(user))

@@ -631,12 +631,7 @@
 	return TRUE
 
 /obj/item/gun/ballistic/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
-	if(competency_jammed)
-		if(user)
-			balloon_alert(user, "jammed!")
-		playsound(src, dry_fire_sound, dry_fire_sound_volume, TRUE)
-		return NONE
-	if(target != user && chambered?.loaded_projectile && roll_unskilled_jam(user))
+	if(competency_jammed || (target != user && chambered?.loaded_projectile && roll_unskilled_jam(user)))
 		if(user)
 			balloon_alert(user, "jammed!")
 		playsound(src, dry_fire_sound, dry_fire_sound_volume, TRUE)
@@ -725,12 +720,7 @@
 	return ..()
 
 /obj/item/gun/ballistic/attack_self(mob/living/user)
-	if(competency_jammed)
-		if(!unskilled_handling_check(user, "clearing jam..."))
-			return
-		competency_jammed = FALSE
-		balloon_alert(user, "jam cleared")
-		playsound(src, rack_sound, rack_sound_volume, rack_sound_vary)
+	if(try_clear_competency_jam(user))
 		return
 	if(!internal_magazine && magazine)
 		if(!magazine.ammo_count())
@@ -972,6 +962,19 @@ GLOBAL_LIST_INIT(gun_saw_types, typecacheof(list(
 	if(alert_text)
 		balloon_alert(user, alert_text)
 	return do_after(user, UNSKILLED_GUN_HANDLING_DELAY, target = src)
+
+/**
+ * Clears a jam left by an unskilled user. Returns TRUE if the gun was jammed, so the in-hand action is used up either way.
+ * Subtypes whose attack_self does not call the parent must call this first, or a jam could never be cleared.
+ */
+/obj/item/gun/ballistic/proc/try_clear_competency_jam(mob/living/user)
+	if(!competency_jammed)
+		return FALSE
+	if(unskilled_handling_check(user, "clearing jam..."))
+		competency_jammed = FALSE
+		balloon_alert(user, "jam cleared")
+		playsound(src, rack_sound, rack_sound_volume, rack_sound_vary)
+	return TRUE
 
 /// Rolls a jam for an unskilled `user`. Returns TRUE and jams the gun if it happened.
 /obj/item/gun/ballistic/proc/roll_unskilled_jam(mob/living/user, chance = UNSKILLED_JAM_CHANCE)

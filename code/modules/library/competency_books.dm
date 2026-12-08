@@ -93,7 +93,7 @@
 		return FALSE
 
 	var/datum/competency/comp = GetCompetencyRef(competency_type)
-	playsound(target_mob, SFX_PUNCH, 25, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
+	playsound(target_mob, /datum/sound_effect/punch, 25, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
 	target_mob.visible_message(
 		span_notice("[user] bonks [target_mob] over the head with [src] and starts drilling [comp.name] into [target_mob.p_their()] skull!"),
 		span_notice("[user] bonks you over the head with [src] and starts teaching you [comp.name]!"),

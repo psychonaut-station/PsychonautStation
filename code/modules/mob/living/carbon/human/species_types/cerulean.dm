@@ -171,7 +171,7 @@
 /obj/item/organ/tail/fish/cerulean/on_mob_remove(mob/living/carbon/owner, special)
 	. = ..()
 	UnregisterSignal(owner, list(COMSIG_CARBON_GAIN_ORGAN, COMSIG_CARBON_LOSE_ORGAN))
-	if(special)
+	if(special || QDELING(src))
 		return
 	var/limb_name = "\improper [bodypart_owner.name]"
 	var/tail_name = "\improper [name]"
@@ -229,7 +229,7 @@
 	)
 
 /datum/bodypart_overlay/mutant/tail/fish/cerulean/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
-	return (bodypart_owner && owner) ? TRUE : ..()
+	return (bodypart_owner && owner) || ..()
 
 // simpler than parent. we don't care about locked/natural_spawn. all the accessories in our pool are locked
 /datum/bodypart_overlay/mutant/tail/fish/cerulean/get_random_appearance()

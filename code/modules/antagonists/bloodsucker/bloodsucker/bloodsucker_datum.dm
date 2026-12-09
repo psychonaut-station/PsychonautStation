@@ -28,6 +28,8 @@
 	/// Raises the Frenzy threshold.
 	var/humanity_lost = 0
 	var/broke_masquerade = FALSE
+	/// Became a bloodsucker while Sol was already up, so we were never warned. Cleared when it sets.
+	var/spared_from_sol = FALSE
 	var/masquerade_infractions = 0
 	var/frenzied = FALSE
 	var/final_dead = FALSE
@@ -70,6 +72,7 @@
 
 /datum/antagonist/bloodsucker/on_gain()
 	SSsun.add_bloodsucker(src)
+	spared_from_sol = SSsun.sol_active
 	court = new
 	court.name = "Court of [owner.name]"
 	court.add_member(owner)
@@ -357,6 +360,7 @@
 			message_court(span_userdanger("Solar flares bombard the station with deadly UV light! Stay in cover for the next [SSsun.get_sol_time_remaining()] seconds or risk Final Death!"), span_userdanger("Solar flares bombard the station with UV light!"))
 			user.playsound_local(null, 'sound/ambience/misc/ambimystery.ogg', 75, TRUE)
 		if(SOL_STAGE_NIGHT)
+			spared_from_sol = FALSE
 			user.remove_status_effect(/datum/status_effect/bloodsucker_sol)
 			to_chat(user, span_announce("The solar flare has ended, and the daylight danger has passed... for now."))
 			user.playsound_local(null, 'sound/ambience/weather/ashstorm/outside/weak_end.ogg', 90, TRUE)

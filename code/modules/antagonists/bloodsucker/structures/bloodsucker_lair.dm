@@ -16,7 +16,7 @@
 	if(isobserver(user) && ghost_desc)
 		. += span_cult(ghost_desc)
 	if(IS_BLOODSUCKER(user))
-		. += span_cult(owner ? vamp_desc : "It is unsecured. Click on [src] while in your lair to secure it in place.")
+		. += span_cult((owner ? vamp_desc : "It is unsecured. Click on [src] while in your lair to secure it in place."))
 	if(IS_VASSAL(user) && vassal_desc)
 		. += span_cult(vassal_desc)
 

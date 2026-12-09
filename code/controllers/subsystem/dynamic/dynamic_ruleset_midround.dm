@@ -1322,3 +1322,27 @@
 		source = candidate.current,
 		header = "Love Can Bloom",
 	)
+
+/datum/dynamic_ruleset/midround/from_living/bloodsucker
+	name = "Bloodsucker Breakout"
+	config_tag = "Midround Bloodsucker"
+	preview_antag_datum = /datum/antagonist/bloodsucker
+	midround_type = HEAVY_MIDROUND
+	pref_flag = ROLE_BLOODSUCKER_BREAKOUT
+	jobban_flag = ROLE_BLOODSUCKER
+	weight = alist(
+		DYNAMIC_TIER_LOW = 0,
+		DYNAMIC_TIER_LOWMEDIUM = 1,
+		DYNAMIC_TIER_MEDIUMHIGH = 3,
+		DYNAMIC_TIER_HIGH = 3,
+	)
+	min_pop = 20
+	repeatable = FALSE
+	track = EVENT_TRACK_MODERATE
+	tags = list(TAG_COMBAT, TAG_CREW_ANTAG)
+
+/datum/dynamic_ruleset/midround/from_living/bloodsucker/assign_role(datum/mind/candidate)
+	var/datum/antagonist/bloodsucker/bloodsuckerdatum = new()
+	bloodsuckerdatum.apply_time_scaled_ranks()
+	if(candidate.add_antag_datum(bloodsuckerdatum))
+		bloodsuckerdatum.update_hud()

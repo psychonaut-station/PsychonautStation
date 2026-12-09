@@ -348,3 +348,7 @@
 
 /// Trait from a MODsuit theme
 #define MOD_THEME_TRAIT "mod_theme_trait"
+
+//---- Bloodsucker Trait Sources
+/// Source trait for Bloodsuckers-related traits
+#define BLOODSUCKER_TRAIT "bloodsucker_trait"

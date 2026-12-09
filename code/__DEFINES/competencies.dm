@@ -9,9 +9,6 @@
 /// Base delay given to normally-instant actions when the user is unskilled, before UNSKILLED_TIME_MULTIPLIER is applied.
 #define UNSKILLED_INSTANT_ACTION_DELAY (1 SECONDS)
 
-/// How many chips of each competency a head of staff's competency chip box holds.
-#define CHIPS_PER_COMPETENCY 3
-
 /// Time someone without Robotics needs to open a mech's maintenance panel or a cyborg's chassis cover.
 #define UNSKILLED_ROBOTICS_PANEL_DELAY (5 SECONDS)
 

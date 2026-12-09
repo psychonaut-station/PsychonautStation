@@ -22,6 +22,13 @@
 		if(!length(comp.prerequisites) && get_competency_practice_threshold(comp_type) > 0)
 			return comp
 
+/// Returns the skillchip type that grants `competency_type`.
+/datum/unit_test/competencies/proc/find_competency_skillchip(competency_type)
+	for(var/obj/item/skillchip/competency/chip_type as anything in subtypesof(/obj/item/skillchip/competency))
+		if(initial(chip_type.competency_type) == competency_type)
+			return chip_type
+	TEST_FAIL("No skillchip grants [competency_type].")
+
 /datum/unit_test/competencies/proc/has_prerequisite_cycle(comp_type, list/visit_state)
 	if(visit_state[comp_type] == 2)
 		return FALSE
@@ -77,7 +84,7 @@
 	unskilled.mind.add_competency_practice(practicable.type)
 	TEST_ASSERT(unskilled.has_competency(practicable.type), "Reaching the practice threshold should teach the competency.")
 
-/// Books, teaching, chips and the library printer.
+/// Books, teaching, skillchips and the library printer.
 /datum/unit_test/competencies/learning
 
 /datum/unit_test/competencies/learning/Run()
@@ -99,11 +106,20 @@
 	TEST_ASSERT(basic_book.attempt_teach(pupil, teacher, skip_do_after = TRUE), "TRAIT_UNIVERSAL_TEACHER should allow teaching any skill.")
 
 	var/mob/living/carbon/human/consistent/chip_user = allocate_learner()
-	var/obj/item/skill_injector/chip/advanced_chip = allocate(/obj/item/skill_injector/chip, null, advanced.type)
-	TEST_ASSERT(!advanced_chip.inject_target(chip_user, chip_user, skip_do_after = TRUE), "Chips must enforce prerequisites.")
-	var/obj/item/skill_injector/chip/basic_chip = allocate(/obj/item/skill_injector/chip, null, basic.type)
-	TEST_ASSERT(basic_chip.inject_target(chip_user, chip_user, skip_do_after = TRUE), "Chips should teach their competency.")
-	TEST_ASSERT(!basic_chip.inject_target(pupil, chip_user, skip_do_after = TRUE), "Chips are single use.")
+	var/obj/item/skillchip/competency/advanced_chip = allocate(find_competency_skillchip(advanced.type))
+	chip_user.implant_skillchip(advanced_chip, force = TRUE)
+	TEST_ASSERT(advanced_chip.try_activate_skillchip(silent = TRUE), "Skillchips must enforce prerequisites.")
+	var/obj/item/skillchip/competency/basic_chip = allocate(find_competency_skillchip(basic.type))
+	chip_user.implant_skillchip(basic_chip, force = TRUE)
+	basic_chip.try_activate_skillchip(silent = TRUE)
+	TEST_ASSERT(chip_user.has_competency(basic.type), "An active skillchip should grant its competency.")
+	chip_user.remove_skillchip(basic_chip, silent = TRUE)
+	TEST_ASSERT(!chip_user.has_competency(basic.type), "Removing a skillchip should take its competency back.")
+	chip_user.mind.add_competency(basic.type, silent = TRUE)
+	chip_user.implant_skillchip(basic_chip, force = TRUE)
+	basic_chip.try_activate_skillchip(silent = TRUE, force = TRUE)
+	chip_user.remove_skillchip(basic_chip, silent = TRUE)
+	TEST_ASSERT(chip_user.has_competency(basic.type), "Removing a skillchip must not take away a competency learned some other way.")
 
 	var/obj/machinery/computer/libraryconsole/bookmanagement/console = allocate(/obj/machinery/computer/libraryconsole/bookmanagement)
 	SSskills.skeleton_crew_override = FALSE

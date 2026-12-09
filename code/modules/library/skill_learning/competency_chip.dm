@@ -1,91 +1,163 @@
-/// Single-use training chip that teaches one competency. Heads of staff keep a box of them for their department in their lockers.
-/// Works like the neural skill injector, and prerequisites still apply, so a chip for an advanced skill is useless without the basics.
-/obj/item/skill_injector/chip
-	name = "competency chip"
-	desc = "A Nanotrasen training chip loaded with compressed competency engrams."
-	icon = 'icons/obj/devices/circuitry_n_data.dmi'
-	icon_state = "skillchip"
-	inhand_icon_state = null
-	worn_icon_state = null
-	lefthand_file = null
-	righthand_file = null
-	w_class = WEIGHT_CLASS_TINY
+/**
+ * Skillchip that grants one competency while it is active, the same way job skillchips grant their traits.
+ * Implanted and removed at a Skillsoft station. Prerequisites still apply, so a chip for an advanced skill will not activate without the basics.
+ * Removing the chip only takes back what the chip gave: competencies the user had already learned are kept.
+ */
+/obj/item/skillchip/competency
+	name = "competency skillchip"
+	abstract_type = /obj/item/skillchip/competency
+	skill_icon = "graduation-cap"
+	/// [/datum/skill/competency] typepath granted while this chip is active.
+	var/competency_type
+	/// The mind this chip granted its competency to, so deactivating only takes back what the chip gave.
+	var/datum/weakref/granted_mind_ref
 
-/obj/item/skill_injector/chip/sync_competency_metadata()
+/obj/item/skillchip/competency/Initialize(mapload, is_removable = TRUE)
 	. = ..()
 	var/datum/skill/competency/comp = GetSkillRef(competency_type)
-	if(!comp)
+	name = "[comp.name] skillchip"
+	desc = "A Nanotrasen training skillchip. While active, it lets the user work as if they had been trained in [comp.name]."
+	skill_name = comp.name
+	skill_description = comp.desc
+	activate_message = span_notice("[comp.name] training floods your mind.")
+	deactivate_message = span_notice("Your [comp.name] training fades from your mind.")
+
+/obj/item/skillchip/competency/has_activate_incompatibility(obj/item/organ/brain/brain)
+	. = ..()
+	if(.)
 		return
-	base_desc = "A single-use Nanotrasen training chip loaded with [comp.name] engrams. Use it in-hand to learn the skill, or on someone else to teach it to them. Prerequisites still apply."
+	var/datum/mind/mind = brain.owner?.mind
+	if(!mind)
+		return "No mind detected."
+	var/datum/skill/competency/comp = GetSkillRef(competency_type)
+	var/list/missing = comp.get_prerequisite_names(mind)
+	if(length(missing))
+		return "Requires [english_list(missing)] training first."
 
-/obj/item/skill_injector/chip/update_icon_state()
+/obj/item/skillchip/competency/on_activate(mob/living/carbon/user, silent = FALSE)
 	. = ..()
-	// The parent swaps to an "empty injector" sprite, which chips do not have
-	icon_state = initial(icon_state)
-	inhand_icon_state = initial(inhand_icon_state)
+	// Forced activations, such as a changeling copying chips, skip the prerequisite check like every other skillchip check
+	if(user.mind?.add_competency(competency_type, bypass_prereqs = TRUE, silent = TRUE))
+		granted_mind_ref = WEAKREF(user.mind)
 
-/// Box of competency chips for a head of staff, with CHIPS_PER_COMPETENCY chips for each of their department's competencies.
+/obj/item/skillchip/competency/on_deactivate(mob/living/carbon/user, silent = FALSE)
+	var/datum/mind/granted_mind = granted_mind_ref?.resolve()
+	granted_mind?.remove_competency(competency_type, silent = TRUE)
+	granted_mind_ref = null
+	return ..()
+
+/obj/item/skillchip/competency/laser
+	competency_type = /datum/skill/competency/combat/laser
+
+/obj/item/skillchip/competency/firearms
+	competency_type = /datum/skill/competency/combat/firearms
+
+/obj/item/skillchip/competency/heavy
+	competency_type = /datum/skill/competency/combat/heavy
+
+/obj/item/skillchip/competency/basic_medicine
+	competency_type = /datum/skill/competency/medical/basic
+
+/obj/item/skillchip/competency/surgery
+	competency_type = /datum/skill/competency/medical/surgery
+
+/obj/item/skillchip/competency/pharmacology
+	competency_type = /datum/skill/competency/chemistry/pharmacology
+
+/obj/item/skillchip/competency/basic_construction
+	competency_type = /datum/skill/competency/engineering/basic
+
+/obj/item/skillchip/competency/machinery
+	competency_type = /datum/skill/competency/engineering/machinery
+
+/obj/item/skillchip/competency/atmospherics
+	competency_type = /datum/skill/competency/engineering/atmospherics
+
+/obj/item/skillchip/competency/robotics
+	competency_type = /datum/skill/competency/science/robotics
+
+/obj/item/skillchip/competency/botany
+	competency_type = /datum/skill/competency/service/botany
+
+/obj/item/skillchip/competency/mixology
+	competency_type = /datum/skill/competency/service/mixology
+
+/obj/item/skillchip/competency/cooking
+	competency_type = /datum/skill/competency/service/cooking
+
+/// Spawns a skillchip for a random basic or intermediate competency. Sold by cargo and found in maintenance.
+/obj/effect/spawner/random/competency_skillchip
+	name = "random competency skillchip"
+	icon = 'icons/obj/devices/circuitry_n_data.dmi'
+	icon_state = "skillchip"
+
+/obj/effect/spawner/random/competency_skillchip/Initialize(mapload)
+	var/static/list/chip_types
+	if(isnull(chip_types))
+		chip_types = list()
+		for(var/obj/item/skillchip/competency/chip_type as anything in subtypesof(/obj/item/skillchip/competency))
+			var/datum/skill/competency/comp = GetSkillRef(initial(chip_type.competency_type))
+			if(comp.tier != COMPETENCY_TIER_ADVANCED)
+				chip_types += chip_type
+	loot = chip_types.Copy()
+	return ..()
+
+/// Box of competency skillchips for a head of staff, with one chip for each of their department's competencies.
 /obj/item/storage/box/competency_chips
-	name = "box of competency chips"
-	desc = "Spare Nanotrasen training chips for cross-training department staff."
+	name = "box of competency skillchips"
+	desc = "Spare Nanotrasen training skillchips for cross-training department staff. Implant them at a Skillsoft station."
 	illustration = "disk_kit"
-	/// [/datum/skill/competency] typepaths to put chips of in this box.
-	var/list/competency_types = list()
-
-/obj/item/storage/box/competency_chips/create_storage(max_slots, max_specific_storage, max_total_storage, list/canhold, list/canthold, storage_type)
-	. = ..()
-	atom_storage.max_slots = max(atom_storage.max_slots, length(competency_types) * CHIPS_PER_COMPETENCY)
-	atom_storage.max_total_storage = max(atom_storage.max_total_storage, atom_storage.max_slots * WEIGHT_CLASS_TINY)
+	/// [/obj/item/skillchip/competency] typepaths to put in this box.
+	var/list/chip_types = list()
 
 /obj/item/storage/box/competency_chips/PopulateContents()
-	for(var/comp_type in competency_types)
-		for(var/i in 1 to CHIPS_PER_COMPETENCY)
-			new /obj/item/skill_injector/chip(src, comp_type)
+	for(var/chip_type in chip_types)
+		new chip_type(src)
 
 /obj/item/storage/box/competency_chips/engineering
-	name = "box of engineering competency chips"
-	competency_types = list(
-		/datum/skill/competency/engineering/basic,
-		/datum/skill/competency/engineering/machinery,
-		/datum/skill/competency/engineering/atmospherics,
+	name = "box of engineering competency skillchips"
+	chip_types = list(
+		/obj/item/skillchip/competency/basic_construction,
+		/obj/item/skillchip/competency/machinery,
+		/obj/item/skillchip/competency/atmospherics,
 	)
 
 /obj/item/storage/box/competency_chips/medical
-	name = "box of medical competency chips"
-	competency_types = list(
-		/datum/skill/competency/medical/basic,
-		/datum/skill/competency/medical/surgery,
-		/datum/skill/competency/chemistry/pharmacology,
+	name = "box of medical competency skillchips"
+	chip_types = list(
+		/obj/item/skillchip/competency/basic_medicine,
+		/obj/item/skillchip/competency/surgery,
+		/obj/item/skillchip/competency/pharmacology,
 	)
 
 /obj/item/storage/box/competency_chips/science
-	name = "box of science competency chips"
-	competency_types = list(
-		/datum/skill/competency/engineering/basic,
-		/datum/skill/competency/engineering/machinery,
-		/datum/skill/competency/science/robotics,
+	name = "box of science competency skillchips"
+	chip_types = list(
+		/obj/item/skillchip/competency/basic_construction,
+		/obj/item/skillchip/competency/machinery,
+		/obj/item/skillchip/competency/robotics,
 	)
 
 /obj/item/storage/box/competency_chips/security
-	name = "box of security competency chips"
-	competency_types = list(
-		/datum/skill/competency/combat/laser,
-		/datum/skill/competency/combat/firearms,
-		/datum/skill/competency/combat/heavy,
+	name = "box of security competency skillchips"
+	chip_types = list(
+		/obj/item/skillchip/competency/laser,
+		/obj/item/skillchip/competency/firearms,
+		/obj/item/skillchip/competency/heavy,
 	)
 
 /obj/item/storage/box/competency_chips/service
-	name = "box of service competency chips"
-	competency_types = list(
-		/datum/skill/competency/service/botany,
-		/datum/skill/competency/service/mixology,
-		/datum/skill/competency/service/cooking,
+	name = "box of service competency skillchips"
+	chip_types = list(
+		/obj/item/skillchip/competency/botany,
+		/obj/item/skillchip/competency/mixology,
+		/obj/item/skillchip/competency/cooking,
 	)
 
 /obj/item/storage/box/competency_chips/cargo
-	name = "box of cargo competency chips"
-	competency_types = list(
-		/datum/skill/competency/engineering/basic,
-		/datum/skill/competency/medical/basic,
-		/datum/skill/competency/combat/laser,
+	name = "box of cargo competency skillchips"
+	chip_types = list(
+		/obj/item/skillchip/competency/basic_construction,
+		/obj/item/skillchip/competency/basic_medicine,
+		/obj/item/skillchip/competency/laser,
 	)

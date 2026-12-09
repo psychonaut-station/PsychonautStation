@@ -16,7 +16,7 @@
 	return missing
 
 /**
- * Returns why `student` can't learn `competency_type` from a book, chip or injector right now, as a balloon alert, or null if they can.
+ * Returns why `student` can't learn `competency_type` from a book or a teacher right now, as a balloon alert, or null if they can.
  * `self` words the "already known" reason for when the student is the one being told.
  */
 /proc/get_competency_learning_blocker(mob/living/student, competency_type, self = TRUE)

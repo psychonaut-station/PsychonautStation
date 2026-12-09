@@ -26,7 +26,7 @@ SUBSYSTEM_DEF(skills)
 		/datum/skill/competency/engineering/machinery,
 	)
 
-// Skills (including competencies) are set up before anything initializes, so mapped books and injectors can always look them up.
+// Skills (including competencies) are set up before anything initializes, so mapped books and skillchips can always look them up.
 /datum/controller/subsystem/skills/PreInit()
 	if(!length(all_skills))
 		InitializeSkills()

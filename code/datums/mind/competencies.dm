@@ -2,15 +2,15 @@
 /datum/mind/proc/has_competency(competency_type)
 	return !!(competency_type && (competency_type in SSskills.competency_skills) && (competency_type in known_skills) && get_skill_level(competency_type) >= SKILL_LEVEL_NOVICE)
 
-/// Returns a list of missing prerequisite [/datum/skill/competency] refs for `competency_type`.
+/// Returns a list of missing prerequisite [/datum/skill] refs for `competency_type`.
 /datum/mind/proc/get_missing_competency_prerequisites(competency_type)
 	var/list/missing = list()
-	var/datum/skill/competency/comp = GetSkillRef(competency_type)
-	if(!istype(comp))
+	var/datum/skill/comp = GetSkillRef(competency_type)
+	if(!comp?.is_competency())
 		return missing
 	for(var/prereq_type in comp.prerequisites)
 		if(!has_competency(prereq_type))
-			var/datum/skill/competency/prereq = GetSkillRef(prereq_type)
+			var/datum/skill/prereq = GetSkillRef(prereq_type)
 			if(prereq)
 				missing += prereq
 	return missing
@@ -22,8 +22,8 @@
 /proc/get_competency_learning_blocker(mob/living/student, competency_type, self = TRUE)
 	if(CONFIG_GET(flag/disable_skill_competencies))
 		return "skill competencies are disabled!"
-	var/datum/skill/competency/comp = GetSkillRef(competency_type)
-	if(!istype(comp))
+	var/datum/skill/comp = GetSkillRef(competency_type)
+	if(!comp?.is_competency())
 		return "nothing to learn!"
 	if(!isliving(student) || !student.mind)
 		return "cannot learn this!"
@@ -63,7 +63,7 @@
 /// Grants all registered competencies to this mind idempotently.
 /datum/mind/proc/grant_all_competencies(silent = TRUE)
 	for(var/competency_type in SSskills.competency_skills)
-		var/datum/skill/competency/comp = SSskills.competency_skills[competency_type]
+		var/datum/skill/comp = SSskills.competency_skills[competency_type]
 		var/max_level = comp.get_max_level()
 		if(get_skill_level(competency_type) < max_level)
 			set_level(competency_type, max_level, silent)
@@ -72,7 +72,7 @@
 /datum/mind/proc/forget_all_competencies()
 	var/list/forgotten = list()
 	for(var/competency_type in SSskills.competency_skills)
-		var/datum/skill/competency/comp = SSskills.competency_skills[competency_type]
+		var/datum/skill/comp = SSskills.competency_skills[competency_type]
 		var/lvl = get_skill_level(competency_type)
 		if(lvl > SKILL_LEVEL_NONE)
 			forgotten += comp.name

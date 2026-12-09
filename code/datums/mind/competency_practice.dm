@@ -2,8 +2,8 @@
 
 /// Returns how many practice points `competency_type` needs to be learned by doing, or 0 if it can only be learned from books and chips.
 /proc/get_competency_practice_threshold(competency_type)
-	var/datum/skill/competency/comp = GetSkillRef(competency_type)
-	return istype(comp) ? comp.get_practice_threshold() : 0
+	var/datum/skill/comp = GetSkillRef(competency_type)
+	return comp?.is_competency() ? comp.get_practice_threshold() : 0
 
 /// Returns TRUE if learning by doing is switched on.
 /proc/learning_by_doing_enabled()
@@ -28,7 +28,7 @@
 		return FALSE
 	if(length(get_missing_competency_prerequisites(competency_type)))
 		return FALSE
-	var/datum/skill/competency/comp = GetSkillRef(competency_type)
+	var/datum/skill/comp = GetSkillRef(competency_type)
 	var/old_points = get_competency_practice(competency_type)
 	var/new_points = min(old_points + points, threshold)
 	set_experience(competency_type, new_points, silent = TRUE)
@@ -58,4 +58,4 @@
 /proc/practice_cooking_by_ref(mind_ref)
 	var/datum/mind/cook = locate(mind_ref)
 	if(istype(cook))
-		cook.current?.practice_competency(/datum/skill/competency/service/cooking)
+		cook.current?.practice_competency(/datum/skill/service/cooking)

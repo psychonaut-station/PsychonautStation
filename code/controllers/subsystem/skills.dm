@@ -9,7 +9,7 @@ SUBSYSTEM_DEF(skills)
 	var/list/all_skills = list()
 	///List of level names with index corresponding to skill level
 	var/list/level_names = list("None", "Novice", "Apprentice", "Journeyman", "Expert", "Master", "Legendary") //List of skill level names. Note that indexes can be accessed like so: level_names[SKILL_LEVEL_NOVICE]
-	/// Dictionary of competency.type -> [/datum/skill/competency] singleton.
+	/// Dictionary of competency.type -> [/datum/skill] singleton, for every skill with a [/datum/skill/var/tier].
 	var/list/competency_skills = list()
 	/// Dictionary of skill string id -> [/datum/skill] singleton.
 	var/list/skills_by_id = list()
@@ -22,8 +22,8 @@ SUBSYSTEM_DEF(skills)
 	COOLDOWN_DECLARE(skeleton_crew_recheck)
 	/// Competencies handed to latejoiners who arrive at a depowered arrivals, in prerequisite order.
 	var/list/power_crisis_competencies = list(
-		/datum/skill/competency/engineering/basic,
-		/datum/skill/competency/engineering/machinery,
+		/datum/skill/engineering/basic,
+		/datum/skill/engineering/machinery,
 	)
 
 // Skills (including competencies) are set up before anything initializes, so mapped books and skillchips can always look them up.
@@ -41,7 +41,7 @@ SUBSYSTEM_DEF(skills)
 		all_skills[type] = ref
 		if(ref.id)
 			skills_by_id[ref.id] = ref
-		if(istype(ref, /datum/skill/competency))
+		if(ref.is_competency())
 			if(!ref.id)
 				stack_trace("Competency [type] has no id set.")
 				continue
@@ -72,7 +72,7 @@ SUBSYSTEM_DEF(skills)
 		if(spawned.mind.has_competency(comp_type))
 			continue
 		if(spawned.mind.add_competency(comp_type, silent = TRUE))
-			var/datum/skill/competency/comp = GetSkillRef(comp_type)
+			var/datum/skill/comp = GetSkillRef(comp_type)
 			learned += comp.name
 	if(!length(learned))
 		return FALSE

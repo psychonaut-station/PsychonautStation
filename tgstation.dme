@@ -2248,7 +2248,6 @@
 #include "code\datums\skills\fishing.dm"
 #include "code\datums\skills\gaming.dm"
 #include "code\datums\skills\mining.dm"
-#include "code\datums\skills\competencies\_competency.dm"
 #include "code\datums\skills\competencies\chemistry.dm"
 #include "code\datums\skills\competencies\combat.dm"
 #include "code\datums\skills\competencies\engineering.dm"

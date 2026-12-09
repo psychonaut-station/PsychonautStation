@@ -64,7 +64,7 @@
 	/// Traits added to the mind of the mob assigned this job
 	var/list/mind_traits
 
-	/// List of [/datum/skill/competency] typepaths granted to this job on spawn or assignment.
+	/// List of [/datum/skill] typepaths granted to this job on spawn or assignment.
 	var/list/starting_competencies
 
 	/// If TRUE, this job grants all registered skill competencies.

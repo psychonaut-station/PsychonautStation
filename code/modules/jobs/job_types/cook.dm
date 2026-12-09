@@ -19,7 +19,7 @@
 	liver_traits = list(TRAIT_CULINARY_METABOLISM)
 
 	starting_competencies = list(
-		/datum/skill/competency/service/cooking,
+		/datum/skill/service/cooking,
 	)
 
 	display_order = JOB_DISPLAY_ORDER_COOK

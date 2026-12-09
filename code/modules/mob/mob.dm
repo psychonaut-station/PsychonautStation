@@ -1738,8 +1738,8 @@ GAME_VERB_NATIVE(/mob, DisDblClick, ".dblclick", null, argu = null as anything, 
 /// Returns TRUE if `cook` knows how to cook, going through their body when they have one so bypasses (silicons, admins, disabled config) apply.
 /proc/knows_cooking(datum/mind/cook)
 	if(cook.current)
-		return cook.current.has_competency(/datum/skill/competency/service/cooking)
-	return CONFIG_GET(flag/disable_skill_competencies) || cook.has_competency(/datum/skill/competency/service/cooking)
+		return cook.current.has_competency(/datum/skill/service/cooking)
+	return CONFIG_GET(flag/disable_skill_competencies) || cook.has_competency(/datum/skill/service/cooking)
 
 /// Returns TRUE if this mob knows `reagent` by name when it sees it, for example through science goggles.
 /mob/proc/can_identify_reagent(datum/reagent/reagent)
@@ -1747,7 +1747,7 @@ GAME_VERB_NATIVE(/mob, DisDblClick, ".dblclick", null, argu = null as anything, 
 
 /// Returns TRUE if this mob can tell which components a machine frame or circuit board needs.
 /mob/proc/can_see_machine_requirements()
-	return isobserver(src) || has_competency(/datum/skill/competency/engineering/machinery)
+	return isobserver(src) || has_competency(/datum/skill/engineering/machinery)
 
 /// Opens this mob's private skill competency sheet UI.
 /mob/proc/open_competency_sheet()

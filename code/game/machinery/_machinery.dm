@@ -1102,9 +1102,9 @@
 	if(!part_list.len)
 		return FALSE
 
-	if(user && !user.has_competency(/datum/skill/competency/engineering/machinery))
+	if(user && !user.has_competency(/datum/skill/engineering/machinery))
 		balloon_alert(user, "swapping parts carefully...")
-		if(!do_after(user, user.get_competency_delay(/datum/skill/competency/engineering/machinery), target = src))
+		if(!do_after(user, user.get_competency_delay(/datum/skill/engineering/machinery), target = src))
 			return FALSE
 		if(QDELETED(replacer_tool) || !component_parts || (!panel_open && !works_from_distance))
 			return FALSE

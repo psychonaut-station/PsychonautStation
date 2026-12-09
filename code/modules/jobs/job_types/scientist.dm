@@ -17,10 +17,10 @@
 	paycheck_department = ACCOUNT_SCI
 
 	starting_competencies = list(
-		/datum/skill/competency/engineering/basic,
-		/datum/skill/competency/engineering/machinery,
-		/datum/skill/competency/chemistry/pharmacology,
-		/datum/skill/competency/engineering/atmospherics,
+		/datum/skill/engineering/basic,
+		/datum/skill/engineering/machinery,
+		/datum/skill/chemistry/pharmacology,
+		/datum/skill/engineering/atmospherics,
 	)
 	liver_traits = list(TRAIT_SCIENTIST_LIVER)
 

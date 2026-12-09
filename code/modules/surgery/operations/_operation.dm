@@ -787,7 +787,7 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 		basemod *= 1 + round((drunkness ** 1.5) / 90, 0.1)
 
 	// Without Surgery the step takes longer, and anything past SURGERY_MODIFIER_FAILURE_THRESHOLD becomes failure chance
-	basemod *= surgeon.get_competency_time_multiplier(/datum/skill/competency/medical/surgery)
+	basemod *= surgeon.get_competency_time_multiplier(/datum/skill/medical/surgery)
 
 	return basemod
 
@@ -856,7 +856,7 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 	if(!start_operation(operating_on, surgeon, tool, operation_args))
 		return ITEM_INTERACT_BLOCKING
 
-	if(!surgeon.has_competency(/datum/skill/competency/medical/surgery))
+	if(!surgeon.has_competency(/datum/skill/medical/surgery))
 		var/tool_name = isatom(tool) ? "[tool]" : "[surgeon.p_their()] hands"
 		var/self_tool_name = isatom(tool) ? "[tool]" : "your hands"
 		surgeon.visible_message(
@@ -1172,7 +1172,7 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 	// Only operating on someone else who is alive teaches surgery
 	var/mob/living/practice_patient = get_patient(operating_on)
 	if(practice_patient && practice_patient != surgeon && practice_patient.stat != DEAD)
-		surgeon.practice_competency(/datum/skill/competency/medical/surgery)
+		surgeon.practice_competency(/datum/skill/medical/surgery)
 	on_success(operating_on, surgeon, tool, operation_args)
 
 /**

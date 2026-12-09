@@ -17,7 +17,7 @@
 /// How many food quality levels are lost when someone without Cooking made the food. Never goes below edible.
 #define UNSKILLED_COOKING_QUALITY_PENALTY 2
 
-// Weapon handling penalties for users lacking the gun's required_competency. Spread and recoil are set on each /datum/skill/competency/combat.
+// Weapon handling penalties for users lacking the gun's required_competency. Spread and recoil are set on each /datum/skill/combat.
 /// Recoil floor for unskilled users, so recoil-less guns still kick.
 #define UNSKILLED_MIN_RECOIL 1
 /// Extra time unskilled users need to load a magazine, load rounds, rack or clear a jam.

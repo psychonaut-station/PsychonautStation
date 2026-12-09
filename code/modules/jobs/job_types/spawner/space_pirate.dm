@@ -2,7 +2,7 @@
 	title = ROLE_SPACE_PIRATE
 	policy_index = ROLE_SPACE_PIRATE
 	starting_competencies = list(
-		/datum/skill/competency/combat/laser,
-		/datum/skill/competency/combat/firearms,
-		/datum/skill/competency/engineering/basic,
+		/datum/skill/combat/laser,
+		/datum/skill/combat/firearms,
+		/datum/skill/engineering/basic,
 	)

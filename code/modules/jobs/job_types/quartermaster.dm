@@ -21,8 +21,8 @@
 
 	mind_traits = list(HEAD_OF_STAFF_MIND_TRAITS)
 	starting_competencies = list(
-		/datum/skill/competency/engineering/basic,
-		/datum/skill/competency/combat/laser,
+		/datum/skill/engineering/basic,
+		/datum/skill/combat/laser,
 	)
 	liver_traits = list(TRAIT_ROYAL_METABOLISM) // finally upgraded
 

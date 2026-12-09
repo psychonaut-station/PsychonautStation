@@ -467,7 +467,7 @@
 		new_machine.set_anchored(anchored)
 		//Inform machine that its finished & cleanup
 		new_machine.on_construction(user)
-		user?.practice_competency(/datum/skill/competency/engineering/machinery)
+		user?.practice_competency(/datum/skill/engineering/machinery)
 		components = null
 	qdel(src)
 	return TRUE

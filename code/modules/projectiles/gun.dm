@@ -63,7 +63,7 @@
 	/// firing cooldown, true if this gun shouldn't be allowed to manually fire
 	var/fire_cd = 0
 	var/weapon_weight = WEAPON_LIGHT
-	/// [/datum/skill/competency] typepath needed to handle this gun well. Users without it get spread, recoil and handling penalties. Null means anyone can use it.
+	/// [/datum/skill] typepath needed to handle this gun well. Users without it get spread, recoil and handling penalties. Null means anyone can use it.
 	var/required_competency = null
 	///Can we hold up our target with this? Default to yes
 	var/can_hold_up = TRUE
@@ -771,19 +771,19 @@
 /obj/item/gun/proc/get_unskilled_spread(mob/living/user)
 	if(!is_unskilled_user(user))
 		return 0
-	var/datum/skill/competency/combat/needed = GetSkillRef(required_competency)
+	var/datum/skill/combat/needed = GetSkillRef(required_competency)
 	return needed.unskilled_spread
 
 /// Returns the recoil multiplier `user` gets with this gun for lacking its required_competency.
 /obj/item/gun/proc/get_unskilled_recoil_mult(mob/living/user)
 	if(!is_unskilled_user(user))
 		return 1
-	var/datum/skill/competency/combat/needed = GetSkillRef(required_competency)
+	var/datum/skill/combat/needed = GetSkillRef(required_competency)
 	return needed.unskilled_recoil_mult
 
 /// Heavy weapons can knock unskilled users back a tile or slip out of their hands after a shot.
 /obj/item/gun/proc/handle_unskilled_heavy_recoil(mob/living/user)
-	if(!isliving(user) || required_competency != /datum/skill/competency/combat/heavy || !is_unskilled_user(user))
+	if(!isliving(user) || required_competency != /datum/skill/combat/heavy || !is_unskilled_user(user))
 		return
 	if(prob(UNSKILLED_HEAVY_DROP_CHANCE) && user.is_holding(src) && user.dropItemToGround(src))
 		user.visible_message(

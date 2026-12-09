@@ -6,7 +6,7 @@
 	sortTim(competency_datums, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
 
 	var/list/competencies_data = list()
-	for(var/datum/skill/competency/comp as anything in competency_datums)
+	for(var/datum/skill/comp as anything in competency_datums)
 		competencies_data += list(list(
 			"id" = comp.id,
 			"name" = comp.name,

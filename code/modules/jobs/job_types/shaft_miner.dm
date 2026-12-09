@@ -17,9 +17,9 @@
 
 	mind_traits = list(TRAIT_DETECT_STORM)
 	starting_competencies = list(
-		/datum/skill/competency/engineering/basic,
-		/datum/skill/competency/medical/basic,
-		/datum/skill/competency/combat/laser,
+		/datum/skill/engineering/basic,
+		/datum/skill/medical/basic,
+		/datum/skill/combat/laser,
 	)
 
 	display_order = JOB_DISPLAY_ORDER_SHAFT_MINER

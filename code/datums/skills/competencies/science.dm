@@ -1,11 +1,12 @@
-/datum/skill/competency/science
-	abstract_type = /datum/skill/competency/science
+/datum/skill/science
+	abstract_type = /datum/skill/science
+	affected_by_exp_multiplier = FALSE
 	department_color = COMPETENCY_COLOR_SCIENCE
 
-/datum/skill/competency/science/robotics
+/datum/skill/science/robotics
 	id = "robotics"
 	name = "Robotics"
 	desc = "Running the exosuit fabricator, opening mech maintenance panels and cyborg chassis covers."
 	tier = COMPETENCY_TIER_INTERMEDIATE
-	prerequisites = list(/datum/skill/competency/engineering/basic)
+	prerequisites = list(/datum/skill/engineering/basic)
 	can_practice = TRUE

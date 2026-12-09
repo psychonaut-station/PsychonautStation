@@ -1,12 +1,12 @@
 /datum/job/nuclear_operative
 	title = ROLE_OPERATIVE
 	starting_competencies = list(
-		/datum/skill/competency/combat/laser,
-		/datum/skill/competency/combat/firearms,
-		/datum/skill/competency/combat/heavy,
-		/datum/skill/competency/medical/basic,
-		/datum/skill/competency/engineering/basic,
-		/datum/skill/competency/engineering/machinery,
+		/datum/skill/combat/laser,
+		/datum/skill/combat/firearms,
+		/datum/skill/combat/heavy,
+		/datum/skill/medical/basic,
+		/datum/skill/engineering/basic,
+		/datum/skill/engineering/machinery,
 	)
 
 /datum/job/nuclear_operative/get_roundstart_spawn_point()

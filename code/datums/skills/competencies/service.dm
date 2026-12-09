@@ -1,15 +1,16 @@
-/datum/skill/competency/service
-	abstract_type = /datum/skill/competency/service
+/datum/skill/service
+	abstract_type = /datum/skill/service
+	affected_by_exp_multiplier = FALSE
 	department_color = COMPETENCY_COLOR_SERVICE
 
-/datum/skill/competency/service/mixology
+/datum/skill/service/mixology
 	id = "mixology"
 	name = "Mixology"
 	desc = "Mixing cocktails, pouring drinks, and running a bar."
 	tier = COMPETENCY_TIER_BASIC
 	prerequisites = list()
 
-/datum/skill/competency/service/botany
+/datum/skill/service/botany
 	id = "botany"
 	name = "Botany"
 	desc = "Reading plant analyzers to judge a plant's genetics, traits and growth."
@@ -17,7 +18,7 @@
 	prerequisites = list()
 	can_practice = TRUE
 
-/datum/skill/competency/service/cooking
+/datum/skill/service/cooking
 	id = "cooking"
 	name = "Cooking"
 	desc = "Preparing ingredients, following recipes, and running a kitchen."

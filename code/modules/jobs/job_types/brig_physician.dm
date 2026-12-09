@@ -23,10 +23,10 @@
 
 	desensitized_base = DESENSITIZED_THRESHOLD
 	starting_competencies = list(
-		/datum/skill/competency/medical/basic,
-		/datum/skill/competency/medical/surgery,
-		/datum/skill/competency/chemistry/pharmacology,
-		/datum/skill/competency/combat/laser,
+		/datum/skill/medical/basic,
+		/datum/skill/medical/surgery,
+		/datum/skill/chemistry/pharmacology,
+		/datum/skill/combat/laser,
 	)
 	liver_traits = list(TRAIT_MEDICAL_METABOLISM)
 

@@ -18,8 +18,8 @@
 	paycheck_department = ACCOUNT_MED
 
 	starting_competencies = list(
-		/datum/skill/competency/medical/basic,
-		/datum/skill/competency/chemistry/pharmacology,
+		/datum/skill/medical/basic,
+		/datum/skill/chemistry/pharmacology,
 	)
 	liver_traits = list(TRAIT_MEDICAL_METABOLISM)
 

@@ -75,8 +75,8 @@
 	return known_skills[skill][SKILL_EXP]
 
 /datum/mind/proc/get_skill_level_name(skill)
-	var/level = get_skill_level(skill)
-	return SSskills.level_names[level]
+	var/datum/skill/S = GetSkillRef(skill)
+	return S.get_level_name(get_skill_level(skill))
 
 /datum/mind/proc/print_levels(user)
 	var/list/shown_skills = list()

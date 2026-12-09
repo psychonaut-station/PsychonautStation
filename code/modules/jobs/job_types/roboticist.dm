@@ -21,11 +21,11 @@
 	paycheck_department = ACCOUNT_SCI
 
 	starting_competencies = list(
-		/datum/skill/competency/engineering/basic,
-		/datum/skill/competency/engineering/machinery,
-		/datum/skill/competency/medical/basic,
-		/datum/skill/competency/medical/surgery,
-		/datum/skill/competency/science/robotics,
+		/datum/skill/engineering/basic,
+		/datum/skill/engineering/machinery,
+		/datum/skill/medical/basic,
+		/datum/skill/medical/surgery,
+		/datum/skill/science/robotics,
 	)
 
 	display_order = JOB_DISPLAY_ORDER_ROBOTICIST

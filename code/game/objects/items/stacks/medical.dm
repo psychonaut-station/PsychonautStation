@@ -139,7 +139,7 @@
  */
 /// Returns how long `user` needs to apply this item, given its normal `base_delay`. Users without Basic Medicine are slower.
 /obj/item/stack/medical/proc/get_treatment_delay(mob/user, base_delay)
-	return user.get_competency_delay(/datum/skill/competency/medical/basic, base_delay)
+	return user.get_competency_delay(/datum/skill/medical/basic, base_delay)
 
 /obj/item/stack/medical/proc/try_heal(mob/living/patient, mob/living/user, healed_zone, silent = FALSE, auto_change_zone = TRUE, continuous = FALSE)
 	var/self_time = get_treatment_delay(user, self_delay)
@@ -200,7 +200,7 @@
 			return
 	else
 		CRASH("Stack medical item healing a non-carbon, non-animal mob [patient] ([patient.type])")
-	user.practice_competency(/datum/skill/competency/medical/basic)
+	user.practice_competency(/datum/skill/medical/basic)
 	if(!use(1) || !repeating || amount <= 0)
 		var/atom/alert_loc = QDELETED(src) ? user : src
 		alert_loc.balloon_alert(user, repeating ? "all used up!" : "treated [parse_zone(healed_zone)]")

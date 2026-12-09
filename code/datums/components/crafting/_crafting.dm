@@ -280,9 +280,9 @@
 		if(ismob(crafter))
 			var/mob/crafting_mob = crafter
 			if(istype(recipe, /datum/crafting_recipe/food))
-				recipe_time *= crafting_mob.get_competency_time_multiplier(/datum/skill/competency/service/cooking, UNSKILLED_COOKING_TIME_MULTIPLIER)
+				recipe_time *= crafting_mob.get_competency_time_multiplier(/datum/skill/service/cooking, UNSKILLED_COOKING_TIME_MULTIPLIER)
 			else
-				recipe_time = crafting_mob.get_competency_delay(/datum/skill/competency/engineering/basic, recipe_time)
+				recipe_time = crafting_mob.get_competency_delay(/datum/skill/engineering/basic, recipe_time)
 
 		if(!do_after(crafter, round(recipe_time, 0.1 SECONDS), target = crafter))
 			return "."
@@ -341,7 +341,7 @@
 		SSblackbox.record_feedback("tally", "object_crafted", 1, result.type)
 	if(ismob(crafter))
 		var/mob/crafting_mob = crafter
-		crafting_mob.practice_competency(istype(recipe, /datum/crafting_recipe/food) ? /datum/skill/competency/service/cooking : /datum/skill/competency/engineering/basic)
+		crafting_mob.practice_competency(istype(recipe, /datum/crafting_recipe/food) ? /datum/skill/service/cooking : /datum/skill/engineering/basic)
 	return result //Send the item back to whatever called this proc so it can handle whatever it wants to do with the new item
 
 ///This proc performs all the necessary conditional control statement to ensure that the object is allowed to be crafted by the crafter.

@@ -20,7 +20,7 @@
 	icon = 'icons/obj/service/competency_books.dmi'
 	icon_state = "book_basic_construction"
 	unique = TRUE
-	/// Typepath of the [/datum/skill/competency] taught by this manual.
+	/// Typepath of the [/datum/skill] taught by this manual.
 	var/competency_type
 	/// Three lines shown in order, one per chapter, while someone studies this manual.
 	var/list/study_remarks
@@ -32,7 +32,7 @@
 	return ..()
 
 /obj/item/book/competency/proc/build_starting_content()
-	var/datum/skill/competency/comp = GetSkillRef(competency_type)
+	var/datum/skill/comp = GetSkillRef(competency_type)
 	if(!comp)
 		return "Standardized Nanotrasen training manual."
 	var/list/prereq_names = comp.get_prerequisite_names()
@@ -52,7 +52,7 @@
 	. = ..()
 	if(CONFIG_GET(flag/disable_skill_competencies) || !competency_type)
 		return
-	var/datum/skill/competency/comp = GetSkillRef(competency_type)
+	var/datum/skill/comp = GetSkillRef(competency_type)
 	if(!comp)
 		return
 	. += span_notice("Covers <b>[comp.name]</b> ([comp.get_tier_name()]).")
@@ -86,7 +86,7 @@
 	if(!check_study_eligibility(user, user))
 		return FALSE
 
-	var/datum/skill/competency/comp = GetSkillRef(competency_type)
+	var/datum/skill/comp = GetSkillRef(competency_type)
 	playsound(user, 'sound/items/handling/paper_pickup.ogg', 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
 	balloon_alert(user, "studying [comp.name]...")
 	user.visible_message(span_notice("[user] opens [src] and begins studying [comp.name]."))
@@ -110,7 +110,7 @@
 	if(!check_study_eligibility(target_mob, user))
 		return FALSE
 
-	var/datum/skill/competency/comp = GetSkillRef(competency_type)
+	var/datum/skill/comp = GetSkillRef(competency_type)
 	playsound(target_mob, /datum/sound_effect/punch, 25, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
 	target_mob.visible_message(
 		span_notice("[user] bonks [target_mob] over the head with [src] and starts drilling [comp.name] into [target_mob.p_their()] skull!"),
@@ -148,7 +148,7 @@
 /obj/item/book/competency/laser
 	name = "Energy Weapons Primer"
 	icon_state = "book_laser"
-	competency_type = /datum/skill/competency/combat/laser
+	competency_type = /datum/skill/combat/laser
 	study_remarks = list(
 		"The glowy end goes towards the enemy.",
 		"Shouting \"pew pew\" is not part of the official firing procedure.",
@@ -158,7 +158,7 @@
 /obj/item/book/competency/firearms
 	name = "Ballistic Firearms Manual"
 	icon_state = "book_firearms"
-	competency_type = /datum/skill/competency/combat/firearms
+	competency_type = /datum/skill/combat/firearms
 	study_remarks = list(
 		"Find out which end the bullets come out of. Underline it twice.",
 		"Magazines, and mostly how not to drop them.",
@@ -168,7 +168,7 @@
 /obj/item/book/competency/heavy
 	name = "Heavy Ordnance Field Guide"
 	icon_state = "book_heavy"
-	competency_type = /datum/skill/competency/combat/heavy
+	competency_type = /datum/skill/combat/heavy
 	study_remarks = list(
 		"The whole chapter just says \"BRACE.\" in very large letters.",
 		"Recoil, described here as \"a learning experience\".",
@@ -178,7 +178,7 @@
 /obj/item/book/competency/basic_medicine
 	name = "First Aid & Field Triage"
 	icon_state = "book_basic_medicine"
-	competency_type = /datum/skill/competency/medical/basic
+	competency_type = /datum/skill/medical/basic
 	study_remarks = list(
 		"Bandages go on the outside.",
 		"Rubbing it better does not count as treatment.",
@@ -188,7 +188,7 @@
 /obj/item/book/competency/surgery
 	name = "Principles of Modern Surgery"
 	icon_state = "book_surgery"
-	competency_type = /datum/skill/competency/medical/surgery
+	competency_type = /datum/skill/medical/surgery
 	study_remarks = list(
 		"Wash your hands, and do not lose the scalpel inside the patient.",
 		"Count the organs. There should be the same number afterwards.",
@@ -198,7 +198,7 @@
 /obj/item/book/competency/pharmacology
 	name = "Applied Pharmacology"
 	icon_state = "book_pharmacology"
-	competency_type = /datum/skill/competency/chemistry/pharmacology
+	competency_type = /datum/skill/chemistry/pharmacology
 	study_remarks = list(
 		"Hexagons. Page after page of hexagons. They're starting to stare back.",
 		"\"Just mix everything together\" is called an explosion, not medicine.",
@@ -208,7 +208,7 @@
 /obj/item/book/competency/basic_construction
 	name = "Station Construction Basics"
 	icon_state = "book_basic_construction"
-	competency_type = /datum/skill/competency/engineering/basic
+	competency_type = /datum/skill/engineering/basic
 	study_remarks = list(
 		"Floors. They go under you.",
 		"How not to weld yourself into a room. It's longer than you'd hope.",
@@ -218,7 +218,7 @@
 /obj/item/book/competency/machinery
 	name = "Industrial Machinery Assembly"
 	icon_state = "book_machinery"
-	competency_type = /datum/skill/competency/engineering/machinery
+	competency_type = /datum/skill/engineering/machinery
 	study_remarks = list(
 		"Every diagram contains one very important capacitor.",
 		"Someone has scribbled \"JUST USE THE RPED\" across every page.",
@@ -228,7 +228,7 @@
 /obj/item/book/competency/atmospherics
 	name = "Atmospherics & Gas Handling"
 	icon_state = "book_atmospherics"
-	competency_type = /datum/skill/competency/engineering/atmospherics
+	competency_type = /datum/skill/engineering/atmospherics
 	study_remarks = list(
 		"Do not breathe the plasma.",
 		"Do not breathe the plasma. Again, in bold.",
@@ -238,7 +238,7 @@
 /obj/item/book/competency/robotics
 	name = "Cybernetics & Exosuit Engineering"
 	icon_state = "book_robotics"
-	competency_type = /datum/skill/competency/science/robotics
+	competency_type = /datum/skill/science/robotics
 	study_remarks = list(
 		"How not to get your hand stuck in a mech.",
 		"Cyborg laws, followed by an appendix on how they get broken anyway.",
@@ -248,7 +248,7 @@
 /obj/item/book/competency/botany
 	name = "Hydroponics Field Manual"
 	icon_state = "book_botany"
-	competency_type = /datum/skill/competency/service/botany
+	competency_type = /datum/skill/service/botany
 	study_remarks = list(
 		"Plants need water.",
 		"More water.",
@@ -258,7 +258,7 @@
 /obj/item/book/competency/mixology
 	name = "The Bartender's Companion"
 	icon_state = "book_mixology"
-	competency_type = /datum/skill/competency/service/mixology
+	competency_type = /datum/skill/service/mixology
 	study_remarks = list(
 		"Ice. You feel insulted, but read on.",
 		"There's a sticky stain here. It might be a recipe of its own.",
@@ -268,7 +268,7 @@
 /obj/item/book/competency/cooking
 	name = "Galley Cookery Handbook"
 	icon_state = "book_cooking"
-	competency_type = /datum/skill/competency/service/cooking
+	competency_type = /datum/skill/service/cooking
 	study_remarks = list(
 		"Turn the oven on. Do not climb into it.",
 		"The burger recipe calls for \"meat\" and politely doesn't say whose.",
@@ -323,7 +323,7 @@
 	for(var/comp_type in SSskills.competency_skills)
 		if(user.mind.has_competency(comp_type))
 			continue
-		var/datum/skill/competency/comp = GetSkillRef(comp_type)
+		var/datum/skill/comp = GetSkillRef(comp_type)
 		learned += comp.name
 	if(!length(learned))
 		balloon_alert(user, "you already know it all!")

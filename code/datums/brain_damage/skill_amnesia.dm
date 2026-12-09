@@ -6,7 +6,7 @@
 	symptoms = "Forgets how to do part of their job; the knowledge returns once the trauma is cured."
 	gain_text = span_warning("You feel like you've forgotten something important...")
 	lose_text = span_notice("Your memories come flooding back!")
-	/// Typepath of the [/datum/skill/competency] this trauma made the patient forget, returned when it is cured.
+	/// Typepath of the [/datum/skill] this trauma made the patient forget, returned when it is cured.
 	var/forgotten_competency
 	/// The mind that forgot it, so the skill goes back to the same person even if the brain changes hands.
 	var/datum/weakref/forgetful_mind
@@ -27,13 +27,13 @@
 		forgotten_competency = null
 		return
 	forgetful_mind = WEAKREF(mind)
-	var/datum/skill/competency/comp = GetSkillRef(forgotten_competency)
+	var/datum/skill/comp = GetSkillRef(forgotten_competency)
 	to_chat(owner, span_warning("You can't remember anything about [comp.name]!"))
 
 /datum/brain_trauma/mild/skill_amnesia/on_lose(silent)
 	var/datum/mind/mind = forgetful_mind?.resolve()
 	if(forgotten_competency && mind?.add_competency(forgotten_competency, bypass_prereqs = TRUE, silent = TRUE) && !silent && mind.current)
-		var/datum/skill/competency/comp = GetSkillRef(forgotten_competency)
+		var/datum/skill/comp = GetSkillRef(forgotten_competency)
 		to_chat(mind.current, span_notice("You remember everything about [comp.name] again."))
 	forgotten_competency = null
 	forgetful_mind = null

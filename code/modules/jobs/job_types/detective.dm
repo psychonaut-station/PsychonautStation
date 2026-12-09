@@ -24,9 +24,9 @@
 
 	desensitized_base = DESENSITIZED_THRESHOLD
 	starting_competencies = list(
-		/datum/skill/competency/combat/laser,
-		/datum/skill/competency/combat/firearms,
-		/datum/skill/competency/medical/basic,
+		/datum/skill/combat/laser,
+		/datum/skill/combat/firearms,
+		/datum/skill/medical/basic,
 	)
 	liver_traits = list(TRAIT_LAW_ENFORCEMENT_METABOLISM)
 

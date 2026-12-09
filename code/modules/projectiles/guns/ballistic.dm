@@ -6,7 +6,7 @@
 	icon_state = "debug"
 	abstract_type = /obj/item/gun/ballistic
 	w_class = WEIGHT_CLASS_NORMAL
-	required_competency = /datum/skill/competency/combat/firearms
+	required_competency = /datum/skill/combat/firearms
 	pickup_sound = 'sound/items/handling/gun/gun_pick_up.ogg'
 	drop_sound = 'sound/items/handling/gun/gun_drop.ogg'
 	sound_vary = TRUE

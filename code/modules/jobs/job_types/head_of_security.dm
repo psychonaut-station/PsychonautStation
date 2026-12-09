@@ -25,10 +25,10 @@
 
 	mind_traits = list(HEAD_OF_STAFF_MIND_TRAITS)
 	starting_competencies = list(
-		/datum/skill/competency/combat/laser,
-		/datum/skill/competency/combat/firearms,
-		/datum/skill/competency/combat/heavy,
-		/datum/skill/competency/medical/basic,
+		/datum/skill/combat/laser,
+		/datum/skill/combat/firearms,
+		/datum/skill/combat/heavy,
+		/datum/skill/medical/basic,
 	)
 	desensitized_base = DESENSITIZED_THRESHOLD
 	liver_traits = list(TRAIT_LAW_ENFORCEMENT_METABOLISM, TRAIT_ROYAL_METABOLISM)

@@ -389,7 +389,7 @@
 		balloon_alert(user, "panel blocked")
 		return
 
-	if(!(mecha_flags & PANEL_OPEN) && !user.has_competency(/datum/skill/competency/science/robotics))
+	if(!(mecha_flags & PANEL_OPEN) && !user.has_competency(/datum/skill/science/robotics))
 		balloon_alert(user, "looking for the panel screws...")
 		if(!do_after(user, UNSKILLED_ROBOTICS_PANEL_DELAY, target = src))
 			return

@@ -93,7 +93,7 @@
 		if(!victim_mind.has_competency(comp_type) || owner.mind.has_competency(comp_type))
 			continue
 		if(owner.mind.add_competency(comp_type, bypass_prereqs = TRUE, silent = TRUE))
-			var/datum/skill/competency/comp = SSskills.competency_skills[comp_type]
+			var/datum/skill/comp = SSskills.competency_skills[comp_type]
 			learned += comp.name
 	if(length(learned))
 		to_chat(owner, span_changeling("We take [target]'s training as our own: [english_list(learned)]."))

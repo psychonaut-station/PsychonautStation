@@ -25,10 +25,62 @@ GLOBAL_LIST_INIT(skill_types, build_concrete_skill_types())
 	var/list/levelUpMessages = list()
 	///List associating different messages that appear on level up with different levels
 	var/list/levelDownMessages = list()
+	/// Competency tier (COMPETENCY_TIER_*). Skills with a tier are competencies: binary skills learned from books, teachers and skillchips instead of levelled up for a reward. Null for levelled skills.
+	var/tier
+	/// Hex color used in competency UI badges for the owning department.
+	var/department_color = "#ffffff"
+	/// Competency typepaths that must be learned before this one.
+	var/list/prerequisites = list()
+	/// Base duration required to study or teach this competency.
+	var/study_time = 20 SECONDS
+	/// Whether this competency can be learned through practice (learning by doing).
+	var/can_practice = FALSE
+
+/// Returns TRUE if this skill is a competency, see [/datum/skill/var/tier].
+/datum/skill/proc/is_competency()
+	return !isnull(tier)
 
 /// Returns the ordered list of experience thresholds for each level of this skill.
 /datum/skill/proc/get_exp_thresholds()
-	return SKILL_EXP_LIST
+	if(!is_competency())
+		return SKILL_EXP_LIST
+	// Competencies have two levels, untrained and trained. Practice points are their experience.
+	var/threshold = get_practice_threshold()
+	return list(0, threshold > 0 ? threshold : 1)
+
+/// Returns the name of `level` for this skill.
+/datum/skill/proc/get_level_name(level)
+	if(is_competency())
+		return level > SKILL_LEVEL_NONE ? "Trained" : "Untrained"
+	return SSskills.level_names[level]
+
+/// Returns the practice point threshold for learning this competency by doing, or 0 if it can't be learned by practice.
+/datum/skill/proc/get_practice_threshold()
+	if(!can_practice)
+		return 0
+	switch(tier)
+		if(COMPETENCY_TIER_BASIC)
+			return CONFIG_GET(number/practice_threshold_basic)
+		if(COMPETENCY_TIER_INTERMEDIATE)
+			return CONFIG_GET(number/practice_threshold_intermediate)
+	return 0
+
+/// Returns the human-readable tier label for this competency.
+/datum/skill/proc/get_tier_name()
+	return tier ? SSskills.competency_tier_names[tier] : null
+
+/// Returns the names of this competency's prerequisites. Given a mind, only lists the ones it has not learned yet.
+/datum/skill/proc/get_prerequisite_names(datum/mind/missing_for)
+	var/list/names = list()
+	for(var/prereq_type in prerequisites)
+		var/datum/skill/prereq = GetSkillRef(prereq_type)
+		if(prereq && !missing_for?.has_competency(prereq_type))
+			names += prereq.name
+	return names
+
+/// Comparator sorting competencies by ascending tier, then alphabetically by name.
+/proc/cmp_competency_tier_name_asc(datum/skill/a, datum/skill/b)
+	return cmp_numeric_asc(a.tier, b.tier) || cmp_text_asc(a.name, b.name)
 
 /// Returns the highest level index supported by this skill.
 /datum/skill/proc/get_max_level()
@@ -60,6 +112,9 @@ GLOBAL_LIST_INIT(skill_types, build_concrete_skill_types())
 	span_nicegreen("I'm losing my [name] expertise ...."),
 	span_nicegreen("I feel like I'm losing my mastery of [name]."),
 	span_nicegreen("I feel as though my legendary [name] skills have deteriorated. I'll need more intense training to recover my lost skills.") )
+	if(is_competency())
+		levelUpMessages[SKILL_LEVEL_NOVICE] = span_notice("You have learned [name].")
+		levelDownMessages[SKILL_LEVEL_NOVICE] = span_notice("You have forgotten [name].")
 
 /**
  * level_gained: Gives skill levelup messages to the user
@@ -72,14 +127,14 @@ GLOBAL_LIST_INIT(skill_types, build_concrete_skill_types())
  * * silent - Silences the announcement if TRUE
  */
 /datum/skill/proc/level_gained(datum/mind/mind, new_level, old_level, silent)
-	if(silent)
+	if(silent || !mind?.current)
 		return
 	to_chat(mind.current, levelUpMessages[new_level]) //new_level will be a value from 1 to 6, so we get appropriate message from the 6-element levelUpMessages list
 /**
  * level_lost: See level_gained, same idea but fires on skill level-down
  */
 /datum/skill/proc/level_lost(datum/mind/mind, new_level, old_level, silent)
-	if(silent)
+	if(silent || !mind?.current)
 		return
 	to_chat(mind.current, levelDownMessages[old_level]) //old_level will be a value from 1 to 6, so we get appropriate message from the 6-element levelUpMessages list
 

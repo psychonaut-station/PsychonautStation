@@ -20,8 +20,8 @@
 	paycheck_department = ACCOUNT_SCI
 
 	starting_competencies = list(
-		/datum/skill/competency/medical/basic,
-		/datum/skill/competency/chemistry/pharmacology,
+		/datum/skill/medical/basic,
+		/datum/skill/chemistry/pharmacology,
 	)
 
 	display_order = JOB_DISPLAY_ORDER_GENETICIST

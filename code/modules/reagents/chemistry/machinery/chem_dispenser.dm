@@ -22,10 +22,10 @@
 	var/dispensed_temperature = DEFAULT_REAGENT_TEMPERATURE
 	/// If the UI has the pH meter shown
 	var/show_ph = TRUE
-	/// [/datum/skill/competency] needed to read this dispenser's labels. Null means anyone can.
-	var/required_competency = /datum/skill/competency/chemistry/pharmacology
-	/// [/datum/skill/competency] needed to record and replay recipes and look up reactions. Null means anyone can.
-	var/advanced_competency = /datum/skill/competency/chemistry/pharmacology
+	/// [/datum/skill] needed to read this dispenser's labels. Null means anyone can.
+	var/required_competency = /datum/skill/chemistry/pharmacology
+	/// [/datum/skill] needed to record and replay recipes and look up reactions. Null means anyone can.
+	var/advanced_competency = /datum/skill/chemistry/pharmacology
 	/// The overlay used to display the beaker on the machine
 	VAR_PRIVATE/mutable_appearance/beaker_overlay
 	/// Icon to display when the machine is powered
@@ -615,7 +615,7 @@
 	return info
 
 /obj/machinery/chem_dispenser/drinks
-	required_competency = /datum/skill/competency/service/mixology
+	required_competency = /datum/skill/service/mixology
 	advanced_competency = null
 	name = "soda dispenser"
 	desc = "Contains a large reservoir of soft drinks."

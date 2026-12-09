@@ -1,5 +1,5 @@
 /obj/item/gun/grenadelauncher
-	required_competency = /datum/skill/competency/combat/heavy
+	required_competency = /datum/skill/combat/heavy
 	name = "pneumatic grenade launcher"
 	desc = "A terrible, terrible thing. It's really awful!"
 	icon = 'icons/obj/weapons/guns/ballistic.dmi'

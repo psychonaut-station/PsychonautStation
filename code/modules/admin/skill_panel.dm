@@ -28,7 +28,7 @@
 	if(user?.mind)
 		for(var/type in GLOB.skill_types)
 			var/datum/skill/S = GetSkillRef(type)
-			if(istype(S, /datum/skill/competency))
+			if(S.is_competency())
 				continue
 			var/list/thresholds = S.get_exp_thresholds()
 			var/lvl_num = targetmind.get_skill_level(type)
@@ -46,7 +46,7 @@
 		competency_datums += SSskills.competency_skills[comp_type]
 	sortTim(competency_datums, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
 	var/list/competencies_data = list()
-	for(var/datum/skill/competency/comp as anything in competency_datums)
+	for(var/datum/skill/comp as anything in competency_datums)
 		competencies_data += list(list(
 			"path" = comp.type,
 			"id" = comp.id,

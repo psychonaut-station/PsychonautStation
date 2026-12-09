@@ -699,9 +699,9 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(
 
 /// Lays a cable by hand. Unskilled users have to wait first; automatic layers like the RWD call place_turf() directly.
 /obj/item/stack/cable_coil/proc/manual_place_turf(turf/target_turf, mob/user)
-	if(!user.has_competency(/datum/skill/competency/engineering/basic))
+	if(!user.has_competency(/datum/skill/engineering/basic))
 		user.balloon_alert(user, "laying cable...")
-		if(!do_after(user, user.get_competency_delay(/datum/skill/competency/engineering/basic), target_turf))
+		if(!do_after(user, user.get_competency_delay(/datum/skill/engineering/basic), target_turf))
 			return
 	return place_turf(target_turf, user)
 
@@ -738,7 +738,7 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(
 	new_cable.mergeConnectedNetworksOnTurf() //merge the powernet with on turf powernets
 
 	use(1)
-	user?.practice_competency(/datum/skill/competency/engineering/basic)
+	user?.practice_competency(/datum/skill/engineering/basic)
 
 	if(new_cable.powernet.avail && new_cable.shock(user, 50) && prob(50))
 		new_cable.deconstruct()

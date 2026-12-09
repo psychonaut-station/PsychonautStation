@@ -7,14 +7,14 @@
 	name = "competency skillchip"
 	abstract_type = /obj/item/skillchip/competency
 	skill_icon = "graduation-cap"
-	/// [/datum/skill/competency] typepath granted while this chip is active.
+	/// [/datum/skill] typepath granted while this chip is active.
 	var/competency_type
 	/// The mind this chip granted its competency to, so deactivating only takes back what the chip gave.
 	var/datum/weakref/granted_mind_ref
 
 /obj/item/skillchip/competency/Initialize(mapload, is_removable = TRUE)
 	. = ..()
-	var/datum/skill/competency/comp = GetSkillRef(competency_type)
+	var/datum/skill/comp = GetSkillRef(competency_type)
 	name = "[comp.name] skillchip"
 	desc = "A Nanotrasen training skillchip. While active, it lets the user work as if they had been trained in [comp.name]."
 	skill_name = comp.name
@@ -29,7 +29,7 @@
 	var/datum/mind/mind = brain.owner?.mind
 	if(!mind)
 		return "No mind detected."
-	var/datum/skill/competency/comp = GetSkillRef(competency_type)
+	var/datum/skill/comp = GetSkillRef(competency_type)
 	var/list/missing = comp.get_prerequisite_names(mind)
 	if(length(missing))
 		return "Requires [english_list(missing)] training first."
@@ -47,43 +47,43 @@
 	return ..()
 
 /obj/item/skillchip/competency/laser
-	competency_type = /datum/skill/competency/combat/laser
+	competency_type = /datum/skill/combat/laser
 
 /obj/item/skillchip/competency/firearms
-	competency_type = /datum/skill/competency/combat/firearms
+	competency_type = /datum/skill/combat/firearms
 
 /obj/item/skillchip/competency/heavy
-	competency_type = /datum/skill/competency/combat/heavy
+	competency_type = /datum/skill/combat/heavy
 
 /obj/item/skillchip/competency/basic_medicine
-	competency_type = /datum/skill/competency/medical/basic
+	competency_type = /datum/skill/medical/basic
 
 /obj/item/skillchip/competency/surgery
-	competency_type = /datum/skill/competency/medical/surgery
+	competency_type = /datum/skill/medical/surgery
 
 /obj/item/skillchip/competency/pharmacology
-	competency_type = /datum/skill/competency/chemistry/pharmacology
+	competency_type = /datum/skill/chemistry/pharmacology
 
 /obj/item/skillchip/competency/basic_construction
-	competency_type = /datum/skill/competency/engineering/basic
+	competency_type = /datum/skill/engineering/basic
 
 /obj/item/skillchip/competency/machinery
-	competency_type = /datum/skill/competency/engineering/machinery
+	competency_type = /datum/skill/engineering/machinery
 
 /obj/item/skillchip/competency/atmospherics
-	competency_type = /datum/skill/competency/engineering/atmospherics
+	competency_type = /datum/skill/engineering/atmospherics
 
 /obj/item/skillchip/competency/robotics
-	competency_type = /datum/skill/competency/science/robotics
+	competency_type = /datum/skill/science/robotics
 
 /obj/item/skillchip/competency/botany
-	competency_type = /datum/skill/competency/service/botany
+	competency_type = /datum/skill/service/botany
 
 /obj/item/skillchip/competency/mixology
-	competency_type = /datum/skill/competency/service/mixology
+	competency_type = /datum/skill/service/mixology
 
 /obj/item/skillchip/competency/cooking
-	competency_type = /datum/skill/competency/service/cooking
+	competency_type = /datum/skill/service/cooking
 
 /// Spawns a skillchip for a random basic or intermediate competency. Sold by cargo and found in maintenance.
 /obj/effect/spawner/random/competency_skillchip
@@ -96,7 +96,7 @@
 	if(isnull(chip_types))
 		chip_types = list()
 		for(var/obj/item/skillchip/competency/chip_type as anything in subtypesof(/obj/item/skillchip/competency))
-			var/datum/skill/competency/comp = GetSkillRef(initial(chip_type.competency_type))
+			var/datum/skill/comp = GetSkillRef(initial(chip_type.competency_type))
 			if(comp.tier != COMPETENCY_TIER_ADVANCED)
 				chip_types += chip_type
 	loot = chip_types.Copy()

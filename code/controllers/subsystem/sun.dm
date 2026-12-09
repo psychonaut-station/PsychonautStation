@@ -33,15 +33,13 @@ SUBSYSTEM_DEF(sun)
 		complete_movement()
 
 // Sol: the bloodsucker day/night cycle, driven by azimuth.
-/// Degrees of sun rotation per full Sol cycle (4 cycles per 360 degree orbit).
-#define SOL_CYCLE_ARC 90
-/// Width of each pre-day/day stage in degrees (>= max step of 12 degrees so no stage is skipped).
-#define SOL_DAY_ARC 12
-#define SOL_FINAL_WARNING_ARC 12
-#define SOL_WARNING_ARC 12
-#define SOL_DAY_START (SOL_CYCLE_ARC - SOL_DAY_ARC)
-#define SOL_FINAL_WARNING_START (SOL_DAY_START - SOL_FINAL_WARNING_ARC)
-#define SOL_WARNING_START (SOL_FINAL_WARNING_START - SOL_WARNING_ARC)
+// Stages are measured in sun moves (one per fire, so one per minute): 10 of night, 1 of day.
+#define SOL_CYCLE_STEPS 11
+#define SOL_DAY_STEPS 1
+#define SOL_FINAL_WARNING_STEPS 2
+#define SOL_WARNING_STEPS 4
+/// Azimuth is kept on a 0.01 grid, so stage edges are too. Half a grid unit keeps float noise off them.
+#define SOL_PHASE_OFFSET 0.005
 
 /datum/controller/subsystem/sun
 	/// Bloodsuckers notified about Sol.
@@ -50,6 +48,8 @@ SUBSYSTEM_DEF(sun)
 	var/sol_stage = SOL_STAGE_NIGHT
 	/// Whether it is currently day and bloodsuckers are burning.
 	var/sol_active = FALSE
+	/// Degrees of rotation per Sol cycle, see update_sol_cycle_arc().
+	var/sol_cycle_arc = 360
 
 /datum/controller/subsystem/sun/proc/add_bloodsucker(datum/antagonist/bloodsucker/vamp)
 	bloodsuckers |= vamp
@@ -57,34 +57,52 @@ SUBSYSTEM_DEF(sun)
 /datum/controller/subsystem/sun/proc/remove_bloodsucker(datum/antagonist/bloodsucker/vamp)
 	bloodsuckers -= vamp
 
-/// Progress in [0, SOL_CYCLE_ARC) along the sun's direction of travel.
+/// Degrees the sun moves every fire.
+/datum/controller/subsystem/sun/proc/get_sol_step()
+	return abs(azimuth_mod * base_rotation)
+
+/// Picks the divisor of 360 closest to SOL_CYCLE_STEPS sun moves, so every cycle fits a whole orbit.
+/datum/controller/subsystem/sun/proc/update_sol_cycle_arc()
+	var/wanted = SOL_CYCLE_STEPS * get_sol_step()
+	sol_cycle_arc = 360
+	for(var/cycles in 2 to 360)
+		if(360 % cycles)
+			continue
+		if(abs(360 / cycles - wanted) < abs(sol_cycle_arc - wanted))
+			sol_cycle_arc = 360 / cycles
+
+/// Progress in [0, sol_cycle_arc) along the sun's direction of travel.
 /datum/controller/subsystem/sun/proc/get_sol_phase()
-	var/normalized = ((azimuth % 360) + 360) % 360
+	var/normalized = MODULUS(azimuth, 360)
 	var/oriented = azimuth_mod < 0 ? (360 - normalized) : normalized
-	return oriented % SOL_CYCLE_ARC
+	return MODULUS(oriented + SOL_PHASE_OFFSET, sol_cycle_arc)
+
+/// Degrees into the cycle where the given stage begins.
+/datum/controller/subsystem/sun/proc/get_sol_stage_start(steps_before_end)
+	return sol_cycle_arc - steps_before_end * get_sol_step()
 
 /datum/controller/subsystem/sun/proc/get_sol_stage()
 	var/phase = get_sol_phase()
-	if(phase >= SOL_DAY_START)
+	if(phase >= get_sol_stage_start(SOL_DAY_STEPS))
 		return SOL_STAGE_DAY
-	if(phase >= SOL_FINAL_WARNING_START)
+	if(phase >= get_sol_stage_start(SOL_FINAL_WARNING_STEPS))
 		return SOL_STAGE_FINAL_WARNING
-	if(phase >= SOL_WARNING_START)
+	if(phase >= get_sol_stage_start(SOL_WARNING_STEPS))
 		return SOL_STAGE_WARNING
 	return SOL_STAGE_NIGHT
 
 /// Seconds until the next day starts, or until the current day ends.
 /datum/controller/subsystem/sun/proc/get_sol_time_remaining()
-	var/step = abs(azimuth_mod * base_rotation)
+	var/step = get_sol_step()
 	if(step <= 0)
 		return 0
-	var/phase = get_sol_phase()
-	var/degrees_left = sol_active ? (SOL_CYCLE_ARC - phase) : (SOL_DAY_START - phase)
+	var/degrees_left = (sol_active ? sol_cycle_arc : get_sol_stage_start(SOL_DAY_STEPS)) - get_sol_phase()
 	var/ticks_left = ROUND_UP(degrees_left / step)
 	var/time_to_next_tick = state == SS_RUNNING ? wait : max(0, next_fire - world.time)
 	return max(0, round((time_to_next_tick + max(0, ticks_left - 1) * wait) / (1 SECONDS)))
 
 /datum/controller/subsystem/sun/proc/update_sol(silent = FALSE)
+	update_sol_cycle_arc()
 	var/new_stage = get_sol_stage()
 	sol_active = (new_stage == SOL_STAGE_DAY)
 	if(new_stage == sol_stage)
@@ -97,10 +115,8 @@ SUBSYSTEM_DEF(sun)
 	for(var/datum/antagonist/bloodsucker/vamp as anything in bloodsuckers)
 		vamp.on_sol_stage(sol_stage)
 
-#undef SOL_CYCLE_ARC
-#undef SOL_DAY_ARC
-#undef SOL_FINAL_WARNING_ARC
-#undef SOL_WARNING_ARC
-#undef SOL_DAY_START
-#undef SOL_FINAL_WARNING_START
-#undef SOL_WARNING_START
+#undef SOL_CYCLE_STEPS
+#undef SOL_DAY_STEPS
+#undef SOL_FINAL_WARNING_STEPS
+#undef SOL_WARNING_STEPS
+#undef SOL_PHASE_OFFSET

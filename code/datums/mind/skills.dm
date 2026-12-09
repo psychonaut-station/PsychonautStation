@@ -61,53 +61,6 @@
 		return i - 1 //Return level based on the last exp requirement that we were greater than
 	return i //If we had greater EXP than even the last exp threshold, we return the last level
 
-/// Wipes every skill matching `category_mask`. Returns the names of skills that had a learned level.
-/datum/mind/proc/forget_skills(category_mask = SKILL_CATEGORY_COMPETENCY)
-	var/list/forgotten = list()
-	for(var/skill_type in SSskills.all_skills)
-		var/datum/skill/S = SSskills.all_skills[skill_type]
-		if(!(S.skill_category & category_mask))
-			continue
-		var/lvl = get_skill_level(skill_type)
-		if(lvl > SKILL_LEVEL_NONE)
-			forgotten += S.name
-		if(lvl > SKILL_LEVEL_NONE || get_skill_exp(skill_type) > 0)
-			set_level(skill_type, SKILL_LEVEL_NONE, silent = TRUE)
-	return forgotten
-
-/// Copies skills matching `category_mask` from this mind onto `target_mind`.
-/datum/mind/proc/copy_skills_to(datum/mind/target_mind, category_mask = SKILL_CATEGORY_COMPETENCY, copy_exp = FALSE)
-	if(!target_mind)
-		return
-	for(var/skill_type in SSskills.all_skills)
-		var/datum/skill/S = SSskills.all_skills[skill_type]
-		if(!(S.skill_category & category_mask))
-			continue
-		if(copy_exp)
-			target_mind.set_experience(skill_type, get_skill_exp(skill_type), silent = TRUE)
-		else if(get_skill_level(skill_type) > SKILL_LEVEL_NONE)
-			target_mind.set_level(skill_type, get_skill_level(skill_type), silent = TRUE)
-
-/// Grants all skills matching `category_mask` up to their max level idempotently.
-/datum/mind/proc/grant_all_skills(category_mask = SKILL_CATEGORY_COMPETENCY, silent = TRUE)
-	for(var/skill_type in SSskills.all_skills)
-		var/datum/skill/S = SSskills.all_skills[skill_type]
-		if(!(S.skill_category & category_mask))
-			continue
-		var/max_level = S.get_max_level()
-		if(get_skill_level(skill_type) >= max_level)
-			continue
-		set_level(skill_type, max_level, silent)
-
-/// Clears partial XP/practice on unlearned skills matching `category_mask`.
-/datum/mind/proc/clear_skill_practice(category_mask = SKILL_CATEGORY_COMPETENCY)
-	for(var/skill_type in SSskills.all_skills)
-		var/datum/skill/S = SSskills.all_skills[skill_type]
-		if(!(S.skill_category & category_mask))
-			continue
-		if(get_skill_level(skill_type) == SKILL_LEVEL_NONE && get_skill_exp(skill_type) > 0)
-			set_experience(skill_type, 0, silent = TRUE)
-
 ///Gets the skill's singleton and returns the result of its get_skill_modifier
 /datum/mind/proc/get_skill_modifier(skill, modifier)
 	var/datum/skill/S = GetSkillRef(skill)

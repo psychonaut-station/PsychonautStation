@@ -62,12 +62,29 @@
 
 /// Grants all registered competencies to this mind idempotently.
 /datum/mind/proc/grant_all_competencies(silent = TRUE)
-	grant_all_skills(SKILL_CATEGORY_COMPETENCY, silent)
+	for(var/competency_type in SSskills.competency_skills)
+		var/datum/skill/competency/comp = SSskills.competency_skills[competency_type]
+		var/max_level = comp.get_max_level()
+		if(get_skill_level(competency_type) < max_level)
+			set_level(competency_type, max_level, silent)
 
-/// Wipes every competency from this mind, for example after a lobotomy. Returns the names of the forgotten competencies.
+/// Wipes every competency and its practice from this mind, for example after a lobotomy. Returns the names of the forgotten competencies.
 /datum/mind/proc/forget_all_competencies()
-	return forget_skills(SKILL_CATEGORY_COMPETENCY)
+	var/list/forgotten = list()
+	for(var/competency_type in SSskills.competency_skills)
+		var/datum/skill/competency/comp = SSskills.competency_skills[competency_type]
+		var/lvl = get_skill_level(competency_type)
+		if(lvl > SKILL_LEVEL_NONE)
+			forgotten += comp.name
+		if(lvl > SKILL_LEVEL_NONE || get_skill_exp(competency_type) > 0)
+			set_level(competency_type, SKILL_LEVEL_NONE, silent = TRUE)
+	return forgotten
 
-/// Copies all competencies from this mind onto `target_mind`.
+/// Copies all learned competencies from this mind onto `target_mind`.
 /datum/mind/proc/copy_competencies_to(datum/mind/target_mind)
-	copy_skills_to(target_mind, SKILL_CATEGORY_COMPETENCY)
+	if(!target_mind)
+		return
+	for(var/competency_type in SSskills.competency_skills)
+		var/lvl = get_skill_level(competency_type)
+		if(lvl > SKILL_LEVEL_NONE)
+			target_mind.set_level(competency_type, lvl, silent = TRUE)

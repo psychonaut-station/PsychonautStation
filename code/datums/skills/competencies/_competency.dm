@@ -1,7 +1,6 @@
 /// Base datum for discrete, binary skill competencies stored on a [/datum/mind].
 /datum/skill/competency
 	abstract_type = /datum/skill/competency
-	skill_category = SKILL_CATEGORY_COMPETENCY
 	affected_by_exp_multiplier = FALSE
 	name = "Competency"
 	desc = ""

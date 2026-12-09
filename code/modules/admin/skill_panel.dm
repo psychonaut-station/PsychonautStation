@@ -28,7 +28,7 @@
 	if(user?.mind)
 		for(var/type in GLOB.skill_types)
 			var/datum/skill/S = GetSkillRef(type)
-			if(S.skill_category != SKILL_CATEGORY_EXPERIENCE)
+			if(istype(S, /datum/skill/competency))
 				continue
 			var/list/thresholds = S.get_exp_thresholds()
 			var/lvl_num = targetmind.get_skill_level(type)

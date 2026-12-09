@@ -12,8 +12,6 @@ GLOBAL_LIST_INIT(skill_types, build_concrete_skill_types())
 	abstract_type = /datum/skill
 	/// Optional string identifier for lookup by ID.
 	var/id
-	/// Skill category bitflag (SKILL_CATEGORY_EXPERIENCE or SKILL_CATEGORY_COMPETENCY).
-	var/skill_category = SKILL_CATEGORY_EXPERIENCE
 	/// Whether mind.experience_multiplier affects adjust_experience for this skill.
 	var/affected_by_exp_multiplier = TRUE
 	var/name = "Skilling"

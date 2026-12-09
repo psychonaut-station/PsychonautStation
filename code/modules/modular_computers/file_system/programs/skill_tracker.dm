@@ -19,7 +19,7 @@
 	if(targetmind)
 		for(var/type in GLOB.skill_types)
 			var/datum/skill/skill = GetSkillRef(type)
-			if(skill.skill_category != SKILL_CATEGORY_EXPERIENCE)
+			if(istype(skill, /datum/skill/competency))
 				continue
 			var/list/thresholds = skill.get_exp_thresholds()
 			var/lvl_num = targetmind.get_skill_level(type)
@@ -54,7 +54,7 @@
 /datum/computer_file/program/skill_tracker/proc/find_skilltype(name)
 	for(var/type in GLOB.skill_types)
 		var/datum/skill/skill = GetSkillRef(type)
-		if(skill.skill_category == SKILL_CATEGORY_EXPERIENCE && skill.name == name)
+		if(!istype(skill, /datum/skill/competency) && skill.name == name)
 			return type
 
 	return null

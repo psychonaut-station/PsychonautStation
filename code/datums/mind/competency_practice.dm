@@ -42,7 +42,9 @@
 
 /// Clears all practice progress, for example after a lobotomy or by admins.
 /datum/mind/proc/clear_competency_practice()
-	clear_skill_practice(SKILL_CATEGORY_COMPETENCY)
+	for(var/competency_type in SSskills.competency_skills)
+		if(get_skill_level(competency_type) == SKILL_LEVEL_NONE && get_skill_exp(competency_type) > 0)
+			set_experience(competency_type, 0, silent = TRUE)
 
 /// Credits this mob with having successfully done work covered by `competency_type`. Returns TRUE if it counted as practice.
 /mob/proc/practice_competency(competency_type, points = 1)

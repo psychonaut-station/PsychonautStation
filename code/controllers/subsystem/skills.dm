@@ -41,7 +41,7 @@ SUBSYSTEM_DEF(skills)
 		all_skills[type] = ref
 		if(ref.id)
 			skills_by_id[ref.id] = ref
-		if(ref.skill_category == SKILL_CATEGORY_COMPETENCY)
+		if(istype(ref, /datum/skill/competency))
 			if(!ref.id)
 				stack_trace("Competency [type] has no id set.")
 				continue

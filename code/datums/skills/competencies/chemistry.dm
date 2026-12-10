@@ -9,3 +9,4 @@
 	desc = "Operating chemical dispensers, understanding standard reagents, recording recipes, and looking up chemical reactions."
 	tier = COMPETENCY_TIER_INTERMEDIATE
 	prerequisites = list()
+	can_practice = TRUE

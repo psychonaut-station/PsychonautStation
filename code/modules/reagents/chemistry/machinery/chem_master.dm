@@ -597,6 +597,9 @@
 	else
 		is_printing = FALSE
 		update_appearance(UPDATE_OVERLAYS)
+		// A finished print job of actual medicine counts as practice once
+		if(required_competency && volume_in_each > 0)
+			user?.practice_competency(required_competency)
 
 /obj/machinery/chem_master/condimaster
 	name = "CondiMaster 3000"

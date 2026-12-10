@@ -13,6 +13,7 @@
 	desc = "Basic handling and aiming of laser and energy weapons."
 	tier = COMPETENCY_TIER_BASIC
 	prerequisites = list()
+	can_practice = TRUE
 	unskilled_spread = 18
 	unskilled_recoil_mult = 1.75
 
@@ -22,6 +23,7 @@
 	desc = "Intermediate handling, recoil control, and reloading of ballistic firearms."
 	tier = COMPETENCY_TIER_INTERMEDIATE
 	prerequisites = list(/datum/skill/combat/laser)
+	can_practice = TRUE
 	unskilled_spread = 25
 	unskilled_recoil_mult = 2
 

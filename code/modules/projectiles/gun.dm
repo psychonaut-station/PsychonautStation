@@ -65,6 +65,8 @@
 	var/weapon_weight = WEAPON_LIGHT
 	/// [/datum/skill] typepath needed to handle this gun well. Users without it get spread, recoil and handling penalties. Null means anyone can use it.
 	var/required_competency = null
+	/// [/datum/skill] typepath that hitting a living mob or a shooting target with this gun counts as practice for. Null means required_competency.
+	var/trains_competency = null
 	///Can we hold up our target with this? Default to yes
 	var/can_hold_up = TRUE
 	/// If TRUE, and we aim at ourselves, it will initiate a do after to fire at ourselves.
@@ -760,6 +762,10 @@
 
 #undef FIRING_PIN_REMOVAL_DELAY
 #undef DUALWIELD_PENALTY_EXTRA_MULTIPLIER
+
+/// Returns the competency that landing hits with this gun counts as practice for, or null.
+/obj/item/gun/proc/get_trained_competency()
+	return trains_competency || required_competency
 
 /// Returns TRUE if `user` lacks this gun's required_competency. Mindless mobs (NPCs, AI monkeys, mimics) are never penalized.
 /obj/item/gun/proc/is_unskilled_user(mob/living/user)

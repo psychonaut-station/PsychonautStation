@@ -17,6 +17,7 @@
 	desc = "Reading gas analyzers precisely and understanding gas mixtures."
 	tier = COMPETENCY_TIER_BASIC
 	prerequisites = list()
+	can_practice = TRUE
 
 /datum/skill/engineering/machinery
 	id = "machine_construction"

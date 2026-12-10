@@ -927,7 +927,7 @@ GLOBAL_LIST_INIT(gun_saw_types, typecacheof(list(
 	var/suppression = SUPPRESSED_QUIET
 
 /**
- * Makes users without this gun's required_competency spend UNSKILLED_GUN_HANDLING_DELAY on a handling action.
+ * Makes users without this gun's required_competency spend UNSKILLED_GUN_HANDLING_DELAY on a handling action, which counts as practice.
  * Returns TRUE if the action may go ahead.
  */
 /obj/item/gun/ballistic/proc/unskilled_handling_check(mob/living/user, alert_text)
@@ -935,7 +935,10 @@ GLOBAL_LIST_INIT(gun_saw_types, typecacheof(list(
 		return TRUE
 	if(alert_text)
 		balloon_alert(user, alert_text)
-	return do_after(user, UNSKILLED_GUN_HANDLING_DELAY, target = src)
+	if(!do_after(user, UNSKILLED_GUN_HANDLING_DELAY, target = src))
+		return FALSE
+	user.practice_competency(required_competency)
+	return TRUE
 
 /**
  * Clears a jam left by an unskilled user. Returns TRUE if the gun was jammed, so the in-hand action is used up either way.

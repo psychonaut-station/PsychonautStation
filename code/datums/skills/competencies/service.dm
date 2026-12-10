@@ -9,6 +9,7 @@
 	desc = "Mixing cocktails, pouring drinks, and running a bar."
 	tier = COMPETENCY_TIER_BASIC
 	prerequisites = list()
+	can_practice = TRUE
 
 /datum/skill/service/botany
 	id = "botany"

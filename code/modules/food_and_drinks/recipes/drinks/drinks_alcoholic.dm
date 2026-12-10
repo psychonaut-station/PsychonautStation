@@ -8,17 +8,7 @@
 	rate_up_lim = 60
 	purity_min = 0
 	reaction_tags = REACTION_TAG_DRINK | REACTION_TAG_EASY
-
-/// Mixing a drink counts as Mixology practice for whoever last handled the container, if they are still next to it.
-/datum/chemical_reaction/drink/on_reaction(datum/reagents/holder, datum/equilibrium/reaction, created_volume)
-	. = ..()
-	var/atom/container = holder?.my_atom
-	if(!container?.fingerprintslast)
-		return
-	var/mob/living/mixer = get_mob_by_ckey(container.fingerprintslast)
-	if(!istype(mixer) || get_dist(get_turf(mixer), get_turf(container)) > 1)
-		return
-	mixer.practice_competency(/datum/skill/service/mixology)
+	trains_competency = /datum/skill/service/mixology
 
 // Cocktails
 

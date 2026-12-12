@@ -421,6 +421,8 @@
 		if("build")
 			if(!rmat.can_use_resource(user_data = ID_DATA(usr)))
 				return
+			if(!fumble_with_controls(ui.user))
+				return
 
 			var/list/designs = params["designs"]
 			if(!islist(designs))
@@ -466,6 +468,8 @@
 			// Build everything in queue
 			if(process_queue)
 				return
+			if(!fumble_with_controls(ui.user))
+				return
 
 			process_queue = TRUE
 			if(!being_built)
@@ -483,6 +487,13 @@
 			// SAFETY: eject_sheets checks for valid mats
 			rmat.eject_sheets(material, amount, user_data = ID_DATA(usr))
 			return TRUE
+
+/// People without Robotics need a while to work out the fabricator's controls. Returns TRUE if they managed it.
+/obj/machinery/mecha_part_fabricator/proc/fumble_with_controls(mob/user)
+	if(user.has_competency(/datum/skill/science/robotics))
+		return TRUE
+	balloon_alert(user, "working out the controls...")
+	return do_after(user, user.get_competency_delay(/datum/skill/science/robotics), target = src)
 
 /obj/machinery/mecha_part_fabricator/proc/AfterMaterialInsert(item_inserted, id_inserted, amount_inserted)
 	var/datum/material/M = id_inserted

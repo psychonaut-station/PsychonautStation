@@ -345,6 +345,23 @@
  * * Returns [BULLET_ACT_BLOCK] if we were hit but sustained no effects (blocked it). Note, Being "blocked" =/= "blocked is 100".
  * * Returns [BULLET_ACT_FORCE_PIERCE] to have the projectile keep going instead of "hitting", as if we were not hit at all.
  */
+/// Counts hitting a living mob or a shooting target as practice for the competency the firing gun trains.
+/obj/projectile/proc/credit_firer_practice(atom/target)
+	var/obj/item/gun/gun = fired_from
+	if(!istype(gun) || !isliving(firer) || target == firer)
+		return
+	var/competency_type = gun.get_trained_competency()
+	if(!competency_type)
+		return
+	if(isliving(target))
+		var/mob/living/victim = target
+		if(victim.stat == DEAD)
+			return
+	else if(!istype(target, /obj/item/target))
+		return
+	var/mob/living/shooter = firer
+	shooter.practice_competency(competency_type)
+
 /obj/projectile/proc/on_hit(atom/target, blocked = 0, pierce_hit)
 	SHOULD_CALL_PARENT(TRUE)
 
@@ -361,6 +378,8 @@
 
 	if(QDELETED(src) || deletion_queued) // in case one of the above signals deleted the projectile for whatever reason
 		return BULLET_ACT_BLOCK
+
+	credit_firer_practice(target)
 
 	var/turf/target_turf = get_turf(target)
 	if(target == original)

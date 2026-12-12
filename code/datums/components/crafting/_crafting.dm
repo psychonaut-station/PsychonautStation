@@ -276,6 +276,14 @@
 			for(var/behavior in recipe.tool_behaviors)
 				recipe_time += dynamic_recipe_time * found_behaviors[behavior]
 
+		// Cooking is not construction work, so food recipes use Cooking instead of Basic Construction
+		if(ismob(crafter))
+			var/mob/crafting_mob = crafter
+			if(istype(recipe, /datum/crafting_recipe/food))
+				recipe_time *= crafting_mob.get_competency_time_multiplier(/datum/skill/service/cooking, UNSKILLED_COOKING_TIME_MULTIPLIER)
+			else
+				recipe_time = crafting_mob.get_competency_delay(/datum/skill/engineering/basic, recipe_time)
+
 		if(!do_after(crafter, round(recipe_time, 0.1 SECONDS), target = crafter))
 			return "."
 		contents = get_surroundings(crafter, recipe.blacklist)
@@ -331,6 +339,9 @@
 			qdel(component)
 	if(!PERFORM_ALL_TESTS(crafting))
 		SSblackbox.record_feedback("tally", "object_crafted", 1, result.type)
+	if(ismob(crafter))
+		var/mob/crafting_mob = crafter
+		crafting_mob.practice_competency(istype(recipe, /datum/crafting_recipe/food) ? /datum/skill/service/cooking : /datum/skill/engineering/basic)
 	return result //Send the item back to whatever called this proc so it can handle whatever it wants to do with the new item
 
 ///This proc performs all the necessary conditional control statement to ensure that the object is allowed to be crafted by the crafter.

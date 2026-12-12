@@ -262,6 +262,8 @@
 	if(product_count >= 1)
 		SSblackbox.record_feedback("tally", "food_harvested", product_count, product_name)
 	parent.update_tray(user, product_count)
+	if(length(result))
+		user?.practice_competency(/datum/skill/service/botany)
 
 	return result
 

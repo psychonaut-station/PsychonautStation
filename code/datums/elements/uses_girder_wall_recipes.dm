@@ -84,7 +84,8 @@
 
 	// Save refernce to the materials for the case when we place last tile in the stack
 	var/list/saved_mats_per_unit = stack.mats_per_unit
-	if (!stack.use_tool(structure, user, recipe.make_delay, recipe.stack_amount, extra_checks = CALLBACK(src, PROC_REF(check_recipe), structure, user, recipe)))
+	var/make_delay = user.get_competency_delay(/datum/skill/engineering/basic, recipe.make_delay)
+	if (!stack.use_tool(structure, user, make_delay, recipe.stack_amount, extra_checks = CALLBACK(src, PROC_REF(check_recipe), structure, user, recipe)))
 		return
 
 	var/atom/wall
@@ -103,6 +104,7 @@
 		var/obj/structure/falsewall/griderholder = wall
 		griderholder.girder_type = structure.type
 
+	user.practice_competency(/datum/skill/engineering/basic)
 	user.visible_message(
 		message = span_notice("\The [user] finish[user.p_es()] building \a [wall] on \the [structure]."),
 		self_message = span_notice("You finish building \a [wall] on \the [structure]."),

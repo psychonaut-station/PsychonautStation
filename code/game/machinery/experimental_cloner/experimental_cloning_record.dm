@@ -14,6 +14,8 @@
 	var/physique
 	/// The athletics level of the cloned subject
 	var/athletics_level
+	/// The learned skill competencies of the cloned subject
+	var/list/competencies = list()
 	/// The TTS voice of the cloned subject
 	var/voice
 	/// The TTS voice filter of the cloned subject
@@ -30,7 +32,13 @@
 	subject.dna.copy_dna(dna)
 	age = subject.age
 	physique = subject.physique
-	athletics_level = subject.mind?.get_skill_level(/datum/skill/athletics) || SKILL_LEVEL_NONE
+	var/datum/mind/source_mind = subject.mind || subject.last_mind
+	athletics_level = source_mind?.get_skill_level(/datum/skill/athletics) || SKILL_LEVEL_NONE
+	competencies = list()
+	if(source_mind)
+		for(var/comp_type in SSskills.competency_skills)
+			if(source_mind.has_competency(comp_type))
+				competencies += comp_type
 	height = subject.mob_height
 
 	quirks = list()
@@ -54,6 +62,7 @@
 	new_record.age = age
 	new_record.physique = physique
 	new_record.athletics_level = athletics_level
+	new_record.competencies = competencies.Copy()
 	new_record.quirks = quirks.Copy()
 	new_record.brain_traumas = brain_traumas.Copy()
 	new_record.voice = voice
@@ -67,7 +76,7 @@
 	subject.real_name = name
 	subject.age = age
 	subject.physique = physique
-	subject.mind?.set_level(/datum/skill/athletics, athletics_level, silent = TRUE)
+	apply_mind_profile(subject)
 	subject.voice = voice
 	subject.voice_filter = voice_filter
 	subject.pitch = voice_pitch
@@ -86,3 +95,11 @@
 	subject.updateappearance(mutcolor_update = TRUE)
 	subject.domutcheck()
 	subject.regenerate_icons()
+
+/// Apply mind-backed record data once the clone has an initialized mind
+/datum/experimental_cloning_record/proc/apply_mind_profile(mob/living/carbon/human/subject)
+	if(!subject.mind)
+		return
+	subject.mind.set_level(/datum/skill/athletics, athletics_level, silent = TRUE)
+	for(var/comp_type in competencies)
+		subject.mind.add_competency(comp_type, bypass_prereqs = TRUE, silent = TRUE)

@@ -18,7 +18,7 @@
 	))
 	src.granted_wisdom = granted_wisdom
 	if(!granted_wisdom)
-		src.granted_wisdom = pick(GLOB.skill_types)
+		src.granted_wisdom = pick(get_levelled_skill_types())
 	src.granted_experience = granted_experience
 	if(granted_experience < 0)
 		name = "unwise cow"

@@ -23,6 +23,11 @@
 	paycheck_department = ACCOUNT_SEC
 
 	desensitized_base = DESENSITIZED_THRESHOLD
+	starting_competencies = list(
+		/datum/skill/combat/laser,
+		/datum/skill/combat/firearms,
+		/datum/skill/medical/basic,
+	)
 	liver_traits = list(TRAIT_LAW_ENFORCEMENT_METABOLISM)
 
 	display_order = JOB_DISPLAY_ORDER_DETECTIVE

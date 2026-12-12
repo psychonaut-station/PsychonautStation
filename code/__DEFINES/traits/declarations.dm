@@ -1164,6 +1164,11 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 /// this is used to bypass tongue language restrictions but not tongue disabilities
 #define TRAIT_TOWER_OF_BABEL "tower_of_babel"
 
+/// Mobs or minds with this trait count as having every skill competency
+#define TRAIT_OMNICOMPETENT "omnicompetent"
+/// Mobs or minds with this trait can teach any skill competency without possessing it
+#define TRAIT_UNIVERSAL_TEACHER "universal_teacher"
+
 /// This target has recently been shot by a marksman coin and is very briefly immune to being hit by one again to prevent recursion
 #define TRAIT_RECENTLY_COINED "recently_coined"
 

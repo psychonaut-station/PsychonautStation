@@ -160,6 +160,9 @@ micro-manipulator, console screen, beaker, Microlaser, matter bin, power cells.
 
 /obj/item/circuitboard/machine/examine(mob/user)
 	. = ..()
+	if(!user.can_see_machine_requirements())
+		. += span_warning("You can't make sense of which components it needs.")
+		return
 	if(!LAZYLEN(req_components))
 		. += span_info("It requires no components.")
 		return

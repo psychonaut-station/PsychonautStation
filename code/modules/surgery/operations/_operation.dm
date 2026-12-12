@@ -786,6 +786,9 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 	else
 		basemod *= 1 + round((drunkness ** 1.5) / 90, 0.1)
 
+	// Without Surgery the step takes longer, and anything past SURGERY_MODIFIER_FAILURE_THRESHOLD becomes failure chance
+	basemod *= surgeon.get_competency_time_multiplier(/datum/skill/medical/surgery)
+
 	return basemod
 
 /// Gets the surgery speed modifier for a given mob, based off what sort of table/bed/whatever is on their turf.
@@ -852,6 +855,14 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 
 	if(!start_operation(operating_on, surgeon, tool, operation_args))
 		return ITEM_INTERACT_BLOCKING
+
+	if(!surgeon.has_competency(/datum/skill/medical/surgery))
+		var/tool_name = isatom(tool) ? "[tool]" : "[surgeon.p_their()] hands"
+		var/self_tool_name = isatom(tool) ? "[tool]" : "your hands"
+		surgeon.visible_message(
+			span_warning("[surgeon] fumbles around with [tool_name]."),
+			span_warning("You fumble around with [self_tool_name]."),
+		)
 
 	var/was_sleeping = FALSE
 	var/result = NONE
@@ -1158,6 +1169,10 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 
 	SEND_SIGNAL(surgeon, COMSIG_ATOM_SURGERY_SUCCESS, src, operating_on, tool)
 	play_operation_sound(operating_on, surgeon, tool, success_sound)
+	// Only operating on someone else who is alive teaches surgery
+	var/mob/living/practice_patient = get_patient(operating_on)
+	if(practice_patient && practice_patient != surgeon && practice_patient.stat != DEAD)
+		surgeon.practice_competency(/datum/skill/medical/surgery)
 	on_success(operating_on, surgeon, tool, operation_args)
 
 /**

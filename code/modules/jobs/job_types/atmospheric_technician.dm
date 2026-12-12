@@ -16,6 +16,11 @@
 	paycheck = PAYCHECK_CREW
 	paycheck_department = ACCOUNT_ENG
 
+	starting_competencies = list(
+		/datum/skill/engineering/basic,
+		/datum/skill/engineering/machinery,
+		/datum/skill/engineering/atmospherics,
+	)
 	liver_traits = list(TRAIT_ENGINEER_METABOLISM)
 
 	display_order = JOB_DISPLAY_ORDER_ATMOSPHERIC_TECHNICIAN

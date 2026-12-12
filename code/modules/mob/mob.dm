@@ -46,6 +46,7 @@
 			observe.reset_perspective(null)
 
 	qdel(hud_used)
+	QDEL_NULL(competency_sheet)
 	QDEL_LIST(client_colours)
 	ghostize(can_reenter_corpse = FALSE) //False, since we're deleting it currently
 	if(mind?.current == src) //Let's just be safe yeah? This will occasionally be cleared, but not always. Can't do it with ghostize without changing behavior
@@ -1700,3 +1701,56 @@ GAME_VERB_NATIVE(/mob, DisDblClick, ".dblclick", null, argu = null as anything, 
  */
 /mob/proc/get_access() as /list
 	return list()
+
+/// Returns TRUE if this mob possesses `competency_type` or bypasses competency checks.
+/mob/proc/has_competency(competency_type)
+	if(!competency_type)
+		return TRUE
+	if(CONFIG_GET(flag/disable_skill_competencies))
+		return TRUE
+	if(issilicon(src) || HAS_TRAIT(src, TRAIT_OMNICOMPETENT) || HAS_MIND_TRAIT(src, TRAIT_OMNICOMPETENT))
+		return TRUE
+	return mind?.has_competency(competency_type) || FALSE
+
+/// Returns 1 if this mob has `competency_type`, otherwise `unskilled_multiplier`.
+/mob/proc/get_competency_time_multiplier(competency_type, unskilled_multiplier = UNSKILLED_TIME_MULTIPLIER)
+	return has_competency(competency_type) ? 1 : unskilled_multiplier
+
+/**
+ * Returns the delay this mob needs for an action gated by `competency_type`.
+ *
+ * Skilled mobs get `base_time` unchanged (an instant action stays instant).
+ * Unskilled mobs get `base_time` multiplied by UNSKILLED_TIME_MULTIPLIER, with
+ * instant actions treated as taking UNSKILLED_INSTANT_ACTION_DELAY first.
+ */
+/mob/proc/get_competency_delay(competency_type, base_time = 0)
+	if(has_competency(competency_type))
+		return base_time
+	return max(base_time, UNSKILLED_INSTANT_ACTION_DELAY) * UNSKILLED_TIME_MULTIPLIER
+
+/// Returns the cooking speed (1 = normal) for the mind behind `mind_ref`, a REF() as stored by TRAIT_HANDMADE. Unknown sources cook normally.
+/proc/get_cooking_speed(mind_ref)
+	var/datum/mind/cook = locate(mind_ref)
+	if(!istype(cook) || knows_cooking(cook))
+		return 1
+	return 1 / UNSKILLED_COOKING_TIME_MULTIPLIER
+
+/// Returns TRUE if `cook` knows how to cook, going through their body when they have one so bypasses (silicons, admins, disabled config) apply.
+/proc/knows_cooking(datum/mind/cook)
+	if(cook.current)
+		return cook.current.has_competency(/datum/skill/service/cooking)
+	return CONFIG_GET(flag/disable_skill_competencies) || cook.has_competency(/datum/skill/service/cooking)
+
+/// Returns TRUE if this mob knows `reagent` by name when it sees it, for example through science goggles.
+/mob/proc/can_identify_reagent(datum/reagent/reagent)
+	return isobserver(src) || has_competency(reagent.get_identifying_competency())
+
+/// Returns TRUE if this mob can tell which components a machine frame or circuit board needs.
+/mob/proc/can_see_machine_requirements()
+	return isobserver(src) || has_competency(/datum/skill/engineering/machinery)
+
+/// Opens this mob's private skill competency sheet UI.
+/mob/proc/open_competency_sheet()
+	if(!competency_sheet)
+		competency_sheet = new(src)
+	competency_sheet.ui_interact(src)

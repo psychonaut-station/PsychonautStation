@@ -462,8 +462,8 @@
 /obj/item/gun/ballistic/rifle/enchanted/proc/discard_gun(mob/living/user)
 	user.throw_item(pick(oview(7,get_turf(user))))
 
-/obj/item/gun/ballistic/rifle/enchanted/attack_self()
-	return
+/obj/item/gun/ballistic/rifle/enchanted/attack_self(mob/living/user)
+	try_clear_competency_jam(user)
 
 /obj/item/gun/ballistic/rifle/enchanted/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
 	. = ..()
@@ -481,6 +481,7 @@
 // SNIPER //
 
 /obj/item/gun/ballistic/rifle/sniper_rifle
+	required_competency = /datum/skill/combat/heavy
 	name = "anti-materiel sniper rifle"
 	desc = "A surprisingly compact bolt-action anti-materiel rifle, utilizing .50 BMG cartridges. \
 		While technically outdated in modern arms markets, it still works exceptionally well \

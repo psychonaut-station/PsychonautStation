@@ -264,8 +264,9 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 #define LIBRARY_UPLOAD 4
 #define LIBRARY_PRINT 5
 #define LIBRARY_TOP_SNEAKY 6
+#define LIBRARY_SKILL_BOOKS 7
 #define MIN_LIBRARY LIBRARY_INVENTORY
-#define MAX_LIBRARY LIBRARY_TOP_SNEAKY
+#define MAX_LIBRARY LIBRARY_SKILL_BOOKS
 
 /*
  * Library Computer
@@ -346,6 +347,8 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 	data["screen_state"] = screen_state
 	data["show_dropdown"] = show_dropdown
 	data["display_lore"] = (obj_flags & EMAGGED && can_spawn_lore)
+	var/skill_books_disabled = CONFIG_GET(flag/disable_skill_competencies)
+	data["skill_books_disabled"] = skill_books_disabled
 	if(dynamic_inv_load) //Time to load those area books in
 		dynamic_inv_load = FALSE
 		load_nearby_books()
@@ -405,6 +408,29 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			data["posters"] = list()
 			for(var/poster_name in SSlibrary.printable_posters)
 				data["posters"] += poster_name
+
+		if(LIBRARY_SKILL_BOOKS)
+			data["can_print_skill_books"] = can_print_skill_books(user)
+			data["skeleton_crew"] = !skill_books_disabled && SSskills.is_skeleton_crew()
+			var/list/skill_books_data = list()
+			if(!skill_books_disabled)
+				var/list/datum/skill/sorted_comps = list()
+				for(var/comp_id in SSlibrary.printable_skill_books)
+					var/datum/skill/comp = SSskills.skills_by_id[comp_id]
+					if(comp)
+						sorted_comps += comp
+				sortTim(sorted_comps, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
+				for(var/datum/skill/comp as anything in sorted_comps)
+					var/obj/item/book/competency/book_type = SSlibrary.printable_skill_books[comp.id]
+					skill_books_data += list(list(
+						"id" = comp.id,
+						"name" = comp.name,
+						"tier" = comp.tier,
+						"tier_name" = comp.get_tier_name(),
+						"color" = comp.department_color,
+						"book_title" = initial(book_type.name),
+					))
+			data["skill_books"] = skill_books_data
 
 	return data
 
@@ -536,6 +562,15 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			var/poster_name = params["poster_name"]
 			attempt_print(CALLBACK(src, PROC_REF(print_poster), poster_name))
 			return TRUE
+		if("print_skill_book")
+			if(!can_print_skill_books(ui.user))
+				say("Library authorization required to print skill manuals.")
+				return TRUE
+			var/comp_id = params["competency_id"]
+			if(!(comp_id in SSlibrary.printable_skill_books))
+				return TRUE
+			attempt_print(CALLBACK(src, PROC_REF(print_skill_book), comp_id))
+			return TRUE
 		if("lore_spawn")
 			if(obj_flags & EMAGGED && can_spawn_lore)
 				print_forbidden_lore(usr)
@@ -653,6 +688,22 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 	if(!poster_type)
 		return
 	new /obj/item/poster(loc, new poster_type)
+
+/obj/machinery/computer/libraryconsole/bookmanagement/proc/can_print_skill_books(mob/user)
+	if(CONFIG_GET(flag/disable_skill_competencies) || !user)
+		return FALSE
+	if((obj_flags & EMAGGED) || HAS_MIND_TRAIT(user, TRAIT_UNIVERSAL_TEACHER) || issilicon(user))
+		return TRUE
+	// With barely anyone aboard there may be no Curator, so everyone gets to teach themselves
+	if(SSskills.is_skeleton_crew())
+		return TRUE
+	return (ACCESS_LIBRARY in user.get_access())
+
+/obj/machinery/computer/libraryconsole/bookmanagement/proc/print_skill_book(competency_id)
+	var/book_type = SSlibrary.printable_skill_books[competency_id]
+	if(!book_type)
+		return
+	return new book_type(loc)
 
 /obj/machinery/computer/libraryconsole/bookmanagement/proc/print_book(id)
 	if (!SSdbcore.Connect())
@@ -860,6 +911,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 #undef LIBRARY_INVENTORY
 #undef LIBRARY_NEWSFEED
 #undef LIBRARY_PRINT
+#undef LIBRARY_SKILL_BOOKS
 #undef LIBRARY_TOP_SNEAKY
 #undef LIBRARY_UPLOAD
 #undef MAX_LIBRARY

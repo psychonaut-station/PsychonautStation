@@ -22,6 +22,12 @@
 	paycheck_department = ACCOUNT_SEC
 
 	desensitized_base = DESENSITIZED_THRESHOLD
+	starting_competencies = list(
+		/datum/skill/medical/basic,
+		/datum/skill/medical/surgery,
+		/datum/skill/chemistry/pharmacology,
+		/datum/skill/combat/laser,
+	)
 	liver_traits = list(TRAIT_MEDICAL_METABOLISM)
 
 	display_order = JOB_DISPLAY_ORDER_BRIG_PHYSICIAN

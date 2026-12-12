@@ -73,17 +73,20 @@
 /obj/machinery/plumbing/reaction_chamber/ui_data(mob/user)
 	. = list()
 
+	var/list/knowledge = get_reagent_knowledge(user)
 	var/list/reagents_data = list()
 	for(var/datum/reagent/required_reagent as anything in required_reagents) //make a list where the key is text, because that looks alot better in the ui than a typepath
 		var/list/reagent_data = list()
-		reagent_data["name"] = initial(required_reagent.name)
+		reagent_data["name"] = get_reagent_label_for(user, required_reagent, knowledge)
+		reagent_data["id"] = initial(required_reagent.name)
 		reagent_data["volume"] = required_reagents[required_reagent]
 		reagents_data += list(reagent_data)
 
 	var/list/catalyst_data = list()
 	for(var/datum/reagent/required_catalyst as anything in catalysts)
 		var/list/reagent_data = list()
-		reagent_data["name"] = initial(required_catalyst.name)
+		reagent_data["name"] = get_reagent_label_for(user, required_catalyst, knowledge)
+		reagent_data["id"] = initial(required_catalyst.name)
 		reagent_data["volume"] = catalysts[required_catalyst]
 		catalyst_data += list(reagent_data)
 
@@ -101,13 +104,14 @@
 
 	switch(action)
 		if("add")
-			var/selected_reagent = tgui_input_list(ui.user, "Select reagent", "Reagent", GLOB.name2reagent)
+			var/list/choices = get_reagent_selection_list(ui.user)
+			var/selected_reagent = tgui_input_list(ui.user, "Select reagent", "Reagent", choices)
 			if(!selected_reagent)
 				return FALSE
 			if(QDELETED(ui) || ui.status != UI_INTERACTIVE)
 				return FALSE
 
-			var/datum/reagent/input_reagent = GLOB.name2reagent[selected_reagent]
+			var/datum/reagent/input_reagent = choices[selected_reagent]
 			if(!input_reagent)
 				return FALSE
 

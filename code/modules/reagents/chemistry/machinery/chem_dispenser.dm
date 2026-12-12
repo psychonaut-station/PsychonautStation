@@ -22,6 +22,10 @@
 	var/dispensed_temperature = DEFAULT_REAGENT_TEMPERATURE
 	/// If the UI has the pH meter shown
 	var/show_ph = TRUE
+	/// [/datum/skill] needed to read this dispenser's labels. Null means anyone can.
+	var/required_competency = /datum/skill/chemistry/pharmacology
+	/// [/datum/skill] needed to record and replay recipes and look up reactions. Null means anyone can.
+	var/advanced_competency = /datum/skill/chemistry/pharmacology
 	/// The overlay used to display the beaker on the machine
 	VAR_PRIVATE/mutable_appearance/beaker_overlay
 	/// Icon to display when the machine is powered
@@ -219,11 +223,16 @@
 	.["maxEnergy"] = cell.maxcharge
 	.["displayedUnits"] = cell.charge ? (cell.charge / power_cost) : 0
 	.["displayedMaxUnits"] = cell.maxcharge / power_cost
-	.["showpH"] = isnull(recording_recipe) ? show_ph : FALSE //virtual beakers have no ph to compute & display
+	var/labels_readable = can_read_labels(user)
+	var/recipes_usable = can_use_recipes(user)
+	.["canReadLabels"] = labels_readable
+	.["canUseRecipes"] = recipes_usable
+	.["showpH"] = (isnull(recording_recipe) && labels_readable) ? show_ph : FALSE //virtual beakers have no ph to compute & display
 	var/obj/item/held_item = user.get_active_held_item()
 	.["hasBeakerInHand"] = held_item?.is_chem_container() || FALSE
 
 	var/list/chemicals = list()
+	var/list/knowledge = get_reagent_knowledge(user) // Checked once rather than for every reagent
 	var/is_hallucinating = FALSE
 	if(isliving(user))
 		var/mob/living/living_user = user
@@ -234,16 +243,23 @@
 		if(temp)
 			var/chemname = temp.name
 			var/chemcolor = temp.color
+			if(!labels_readable)
+				// The id stays real so dispensing works; the user only sees an obvious property or a formula
+				chemicals += list(list("title" = temp.get_label_for(user, knowledge), "id" = temp.name, "pH" = 7, "color" = "#808080", "pHCol" = convert_ph_to_readable_color(7)))
+				continue
+			chemname = temp.get_label_for(user, knowledge)
 			if(is_hallucinating && prob(5))
 				chemname = "[pick_list_replacements("hallucination.json", "chemicals")]"
 				chemcolor = random_colour()
 			chemicals += list(list("title" = chemname, "id" = temp.name, "pH" = temp.ph, "color" = chemcolor, "pHCol" = convert_ph_to_readable_color(temp.ph)))
+	if(!labels_readable)
+		chemicals = sortTim(chemicals, GLOBAL_PROC_REF(cmp_dispenser_chemical_title))
 	.["chemicals"] = chemicals
-	.["recipes"] = saved_recipes
+	.["recipes"] = recipes_usable ? saved_recipes : list()
 
 	.["recordingRecipe"] = recording_recipe
 	.["recipeReagents"] = list()
-	if(beaker?.reagents.ui_reaction_id)
+	if(recipes_usable && beaker?.reagents.ui_reaction_id)
 		var/datum/chemical_reaction/reaction = GLOB.chemical_reactions_list[beaker.reagents.ui_reaction_id]
 		for(var/datum/reagent/reagent as anything in reaction.required_reagents)
 			.["recipeReagents"] += reagent::name
@@ -258,14 +274,16 @@
 		var/list/beakerContents = list()
 		if(length(beaker.reagents.reagent_list))
 			for(var/datum/reagent/reagent as anything in beaker.reagents.reagent_list)
-				beakerContents += list(list("name" = reagent.name, "volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING))) // list in a list because Byond merges the first list...
+				// Unskilled users see the same label here as on the dispense button
+				var/display_name = reagent.get_label_for(user, knowledge)
+				beakerContents += list(list("name" = display_name, "volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING))) // list in a list because Byond merges the first list...
 		beaker_data["contents"] = beakerContents
 	.["beaker"] = beaker_data
 
 /obj/machinery/chem_dispenser/ui_static_data(mob/user)
 	var/list/data = list()
 
-	data["reaction_list"] = get_reaction_list()
+	data["reaction_list"] = can_use_recipes(user) ? get_reaction_list() : list()
 	data["all_bitflags"] = list()
 	for(var/readable_flag, real_flag in REACTION_TAG_READABLE)
 		if((real_flag & hidden_reaction_tags) || !(real_flag & shown_reaction_tags))
@@ -335,6 +353,9 @@
 		if("dispense_recipe")
 			if(!is_operational || QDELETED(cell))
 				return
+			if(!can_use_recipes(ui.user))
+				balloon_alert(ui.user, "don't know how!")
+				return
 
 			var/list/chemicals_to_dispense = saved_recipes[params["recipe"]]
 			if(!LAZYLEN(chemicals_to_dispense))
@@ -367,12 +388,18 @@
 				return TRUE
 
 		if("record_recipe")
+			if(!can_use_recipes(ui.user))
+				balloon_alert(ui.user, "don't know how!")
+				return
 			if(is_operational)
 				recording_recipe = list()
 				return TRUE
 
 		if("save_recording")
 			if(!is_operational)
+				return
+			if(!can_use_recipes(ui.user))
+				balloon_alert(ui.user, "don't know how!")
 				return
 			var/name = tgui_input_text(ui.user, "What do you want to name this recipe?", "Recipe Name", max_length = MAX_NAME_LEN, encode = FALSE)
 			if(!ui.user.can_perform_action(src, ALLOW_SILICON_REACH))
@@ -397,6 +424,9 @@
 				return TRUE
 
 		if("reaction_lookup")
+			if(!can_use_recipes(ui.user))
+				balloon_alert(ui.user, "don't know how!")
+				return
 			if(beaker)
 				beaker.reagents.ui_interact(ui.user)
 
@@ -404,6 +434,18 @@
 	if(isnull(result))
 		result = FALSE
 	return result
+
+/// Returns TRUE if `user` can read this dispenser's labels.
+/obj/machinery/chem_dispenser/proc/can_read_labels(mob/user)
+	return isobserver(user) || user.has_competency(required_competency)
+
+/// Returns TRUE if `user` can record and replay recipes and look up reactions on this dispenser.
+/obj/machinery/chem_dispenser/proc/can_use_recipes(mob/user)
+	return isobserver(user) || user.has_competency(advanced_competency)
+
+/// Sorts dispenser chemical UI entries by their displayed title.
+/proc/cmp_dispenser_chemical_title(list/first, list/second)
+	return sorttext(second["title"], first["title"])
 
 /// Same as ui_act() but to be used by subtypes exclusively
 /obj/machinery/chem_dispenser/proc/handle_ui_act(action, params, datum/tgui/ui, datum/ui_state/state)
@@ -573,6 +615,8 @@
 	return info
 
 /obj/machinery/chem_dispenser/drinks
+	required_competency = /datum/skill/service/mixology
+	advanced_competency = null
 	name = "soda dispenser"
 	desc = "Contains a large reservoir of soft drinks."
 	icon = 'icons/obj/medical/chemical.dmi'
@@ -729,6 +773,8 @@
 	dispensable_reagents |= emagged_reagents //adds emagged reagents
 
 /obj/machinery/chem_dispenser/mutagen
+	required_competency = null
+	advanced_competency = null
 	name = "mutagen dispenser"
 	desc = "Creates and dispenses mutagen."
 	/// The default list of reagents dispensable by mutagen chem dispenser
@@ -743,6 +789,8 @@
 	. = ..()
 
 /obj/machinery/chem_dispenser/mutagensaltpeter
+	required_competency = null
+	advanced_competency = null
 	name = "botanical chemical dispenser"
 	desc = "Creates and dispenses chemicals useful for botany."
 	circuit = /obj/item/circuitboard/machine/chem_dispenser/mutagensaltpeter
@@ -784,6 +832,8 @@
 	dispensable_reagents |= emagged_reagents //adds emagged reagents
 
 /obj/machinery/chem_dispenser/abductor
+	required_competency = null
+	advanced_competency = null
 	name = "reagent synthesizer"
 	desc = "Synthesizes a variety of reagents using proto-matter."
 	icon = 'icons/obj/antags/abductor.dmi'

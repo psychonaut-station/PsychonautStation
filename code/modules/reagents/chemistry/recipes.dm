@@ -57,6 +57,8 @@
 	///Tagging vars
 	///A bitflag var for tagging reagents for the reagent loopup functon
 	var/reaction_tags = NONE
+	/// Competency that starting this reaction counts as practice for; null means none
+	var/trains_competency = /datum/skill/chemistry/pharmacology
 
 ///REACTION PROCS
 
@@ -82,6 +84,21 @@
 /datum/chemical_reaction/proc/on_reaction(datum/reagents/holder, datum/equilibrium/reaction, created_volume)
 	return
 	//I recommend you set the result amount to the total volume of all components.
+
+/**
+ * Credits whoever last handled the container with practice towards trains_competency, if they are still next to it.
+ * Called once when the reaction starts, for both instant and timed reactions.
+ */
+/datum/chemical_reaction/proc/credit_mixer_practice(datum/reagents/holder)
+	if(!trains_competency)
+		return
+	var/atom/container = holder?.my_atom
+	if(!isobj(container) || !container.fingerprintslast)
+		return
+	var/mob/living/mixer = get_mob_by_ckey(container.fingerprintslast)
+	if(!istype(mixer) || get_dist(get_turf(mixer), get_turf(container)) > 1)
+		return
+	mixer.practice_competency(trains_competency)
 
 /**
  * Stuff that occurs in the middle of a reaction

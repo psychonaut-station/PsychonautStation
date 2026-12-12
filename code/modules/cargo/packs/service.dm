@@ -345,3 +345,10 @@
 		/obj/item/music_tape = 1,
 	)
 	crate_name = "boombox crate"
+
+/datum/supply_pack/service/skill_training
+	name = "Crew Training Skillchips Crate"
+	desc = "Accelerate crew cross-training with two randomized Nanotrasen competency skillchips. Implant them at a Skillsoft station."
+	cost = CARGO_CRATE_VALUE * 3
+	contains = list(/obj/effect/spawner/random/competency_skillchip = 2)
+	crate_name = "crew training crate"

@@ -393,6 +393,12 @@
 		if(!istype(light_object, light_type))
 			to_chat(user, span_warning("This type of light requires a [fitting]!"))
 			return ITEM_INTERACT_BLOCKING
+		if(!user.has_competency(/datum/skill/engineering/basic))
+			balloon_alert(user, "fitting [fitting]...")
+			if(!do_after(user, user.get_competency_delay(/datum/skill/engineering/basic), target = src))
+				return ITEM_INTERACT_BLOCKING
+			if(status == LIGHT_OK || QDELETED(light_object) || !user.is_holding(light_object))
+				return ITEM_INTERACT_BLOCKING
 		if(!user.temporarilyRemoveItemFromInventory(light_object))
 			return ITEM_INTERACT_BLOCKING
 
@@ -410,6 +416,7 @@
 		brightness = light_object.brightness
 		on = has_power()
 		update()
+		user.practice_competency(/datum/skill/engineering/basic)
 
 		qdel(light_object)
 

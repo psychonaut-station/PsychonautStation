@@ -165,6 +165,8 @@
 
 	/// Whether this offers a temporary body or not. Essentially, you'll be able to reenter your body after using this spawner.
 	var/temp_body = FALSE
+	/// Ghost roles have no way to reach the station library, so by default they spawn knowing every skill competency.
+	var/grant_all_competencies = TRUE
 
 
 /obj/effect/mob_spawn/ghost_role/Initialize(mapload)
@@ -302,6 +304,8 @@
 	if(spawned_mind)
 		spawned_mob.mind.set_assigned_role_with_greeting(SSjob.get_job_type(spawner_job_path))
 		spawned_mind.name = spawned_mob.real_name
+		if(grant_all_competencies)
+			spawned_mind.grant_all_competencies(silent = TRUE)
 	if(show_flavor)
 		var/output_message = span_infoplain("<span class='big bold'>[you_are_text]</span>")
 		if(flavour_text != "")

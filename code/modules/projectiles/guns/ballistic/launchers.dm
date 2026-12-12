@@ -71,6 +71,7 @@
 	casing_ejector = FALSE
 
 /obj/item/gun/ballistic/rocketlauncher
+	required_competency = /datum/skill/combat/heavy
 	name = "\improper Dardo-RE Rocket Launcher"
 	desc = "A reusable rocket propelled grenade launcher. An arrow pointing toward the front of the launcher \
 		alongside the words \"Front Toward Enemy\" are printed on the tube. Someone seems to have crossed out \

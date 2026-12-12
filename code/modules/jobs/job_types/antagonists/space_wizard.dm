@@ -2,6 +2,8 @@
 	title = ROLE_WIZARD
 	faction = ROLE_WIZARD
 	tgui_icon = FA_ICON_MAGIC
+	// Wizards have studied everything there is to know
+	grant_all_competencies = TRUE
 
 /datum/job/space_wizard/get_roundstart_spawn_point()
 	return pick(GLOB.wizardstart)

@@ -15,6 +15,7 @@ import { Window } from '../layouts';
 
 export type Reagent = {
   name: string;
+  id: string;
   volume: number;
 };
 
@@ -136,7 +137,7 @@ export const ChemMixingChamber = (props) => {
                 <Stack.Item>
                   <Stack vertical>
                     {reagents.map((reagent) => (
-                      <Stack.Item key={reagent.name}>
+                      <Stack.Item key={reagent.id}>
                         <Stack fill>
                           <Stack.Item mt={0.25} textColor="label">
                             {`${reagent.name}:`}
@@ -150,7 +151,7 @@ export const ChemMixingChamber = (props) => {
                               color="bad"
                               onClick={() =>
                                 act('remove', {
-                                  chem: reagent.name,
+                                  chem: reagent.id,
                                 })
                               }
                             />

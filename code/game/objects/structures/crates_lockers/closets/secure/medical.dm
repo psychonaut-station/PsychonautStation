@@ -90,6 +90,7 @@
 	new /obj/item/pet_carrier(src)
 	new /obj/item/circuitboard/machine/techfab/department/medical(src)
 	new /obj/item/storage/lockbox/medal/med(src)
+	new /obj/item/storage/box/competency_chips/medical(src)
 
 /obj/structure/closet/secure_closet/chief_medical/populate_contents_immediate()
 	. = ..()

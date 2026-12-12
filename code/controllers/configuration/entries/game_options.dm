@@ -552,3 +552,24 @@
 /datum/config_entry/number/minimum_ascension_time
 	default = 0 // 1 minute
 	min_val = 0
+
+/// Disables skill competency requirements so all mobs act as competent.
+/datum/config_entry/flag/disable_skill_competencies
+
+/// Disables learning by doing: people can then only learn competencies from books, chips and their job.
+/datum/config_entry/flag/disable_learn_by_doing
+
+/// Practice points (one per successful job) needed to learn a Basic competency by doing. 0 disables it for Basic.
+/datum/config_entry/number/practice_threshold_basic
+	default = 25
+	min_val = 0
+
+/// Practice points needed to learn an Intermediate competency by doing. 0 disables it for Intermediate. Advanced competencies are never learned by doing.
+/datum/config_entry/number/practice_threshold_intermediate
+	default = 50
+	min_val = 0
+
+/// At or below this many active crew, anyone can print skill books from the library console. 0 disables the exception.
+/datum/config_entry/number/skeleton_crew_threshold
+	default = 15
+	min_val = 0

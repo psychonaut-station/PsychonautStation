@@ -281,3 +281,12 @@
 	desc = "High-tech rope, a refined hook structure, the peak of climbing technology. Only useful for climbing up holes, provided the operation site has any."
 	item = /obj/item/climbing_hook/syndicate
 	cost = 1
+
+/datum/uplink_item/device_tools/syndicate_training
+	name = "Syndicate Accelerated Training Manual"
+	desc = "A fireproof training manual that teaches a Syndicate agent every skill there is in a few seconds of reading. It will not burn, and it is useless to anyone who does not work for us."
+	item = /obj/item/book/syndicate_training
+	cost = 0
+	limited_stock = 1
+	surplus = 0
+	cant_discount = TRUE

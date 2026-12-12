@@ -68,6 +68,8 @@ type ReagentReaction = {
 
 type Data = {
   showpH: BooleanLike;
+  canReadLabels: BooleanLike;
+  canUseRecipes: BooleanLike;
   amount: number;
   energy: number;
   maxEnergy: number;
@@ -103,7 +105,11 @@ export const ChemDispenser = (props) => {
     reaction_list,
     all_bitflags,
     chemicals,
+    canUseRecipes,
   } = data;
+  const recipeTooltip = canUseRecipes
+    ? undefined
+    : 'You do not know enough pharmacology for this.';
   const [showPhCol, setShowPhCol] = useSharedState('showbaseph', false);
   const [showReactionList, setShowReactionList] = useSharedState(
     'showreactions',
@@ -190,11 +196,12 @@ export const ChemDispenser = (props) => {
                       />
                       <Button
                         icon="book"
-                        disabled={!beaker}
+                        disabled={!beaker || !canUseRecipes}
                         tooltip={
-                          beaker
+                          recipeTooltip ||
+                          (beaker
                             ? 'Look up recipes and reagents!'
-                            : 'Please insert a beaker!'
+                            : 'Please insert a beaker!')
                         }
                         tooltipPosition="bottom-start"
                         onClick={() => act('reaction_lookup')}
@@ -203,6 +210,8 @@ export const ChemDispenser = (props) => {
                       </Button>
                       <Button
                         icon={showReactionList ? 'arrow-left' : 'arrow-right'}
+                        disabled={!canUseRecipes}
+                        tooltip={recipeTooltip}
                         tooltipPosition="bottom-start"
                         onClick={() => setShowReactionList(!showReactionList)}
                       >
@@ -241,7 +250,8 @@ export const ChemDispenser = (props) => {
                       {!recording && (
                         <Button
                           icon="circle"
-                          disabled={!beaker}
+                          disabled={!beaker || !canUseRecipes}
+                          tooltip={recipeTooltip}
                           onClick={() => act('record_recipe')}
                         >
                           Record
@@ -370,7 +380,7 @@ export const ChemDispenser = (props) => {
               </Stack.Item>
             </Stack>
           </Stack.Item>
-          {showReactionList && (
+          {showReactionList && !!canUseRecipes && (
             <Stack.Item width={reactionWidth}>
               <Section title="Recipes" fill>
                 <Stack vertical fill>
@@ -471,7 +481,7 @@ type ReagentDispenseButtonProps = {
 const ReagentDispenseButton = (props: ReagentDispenseButtonProps) => {
   const { chemical, showPhCol, mainscreen, prefix } = props;
   const { act, data } = useBackend<Data>();
-  const { recipeReagents = [] } = data;
+  const { recipeReagents = [], canReadLabels } = data;
 
   return (
     <Button
@@ -480,7 +490,9 @@ const ReagentDispenseButton = (props: ReagentDispenseButtonProps) => {
       fluid
       textColor={showPhCol ? chemical.pHCol : chemical.color}
       lineHeight={1.75}
-      tooltip={mainscreen ? `pH: ${chemical.pH}` : undefined}
+      tooltip={
+        mainscreen ? `pH: ${canReadLabels ? chemical.pH : '???'}` : undefined
+      }
       style={{
         textShadow: '1px 1px 0 black',
         textOverflow: 'ellipsis',

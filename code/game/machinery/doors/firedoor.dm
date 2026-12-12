@@ -23,6 +23,7 @@
 	interaction_flags_machine = INTERACT_MACHINE_WIRES_IF_OPEN | INTERACT_MACHINE_ALLOW_SILICON | INTERACT_MACHINE_OPEN_SILICON | INTERACT_MACHINE_REQUIRES_SILICON | INTERACT_MACHINE_OPEN
 	impact_sound = /datum/sound_effect/bullet_impact_metal
 	can_open_with_hands = FALSE
+	obj_flags = parent_type::obj_flags & ~MINIMAP_ALT_DRAW_TARGET
 	COOLDOWN_DECLARE(activation_cooldown)
 
 	///X offset for the overlay lights, so that they line up with the thin border firelocks

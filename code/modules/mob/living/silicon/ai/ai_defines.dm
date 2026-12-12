@@ -3,6 +3,7 @@
 	real_name = "AI"
 	icon = 'icons/mob/silicon/ai.dmi'
 	icon_state = "ai-core"
+	death_sound = null
 	move_resist = MOVE_FORCE_OVERPOWERING
 	density = TRUE
 	status_flags = CANSTUN|CANPUSH
@@ -43,6 +44,14 @@
 	/// AI core icon_state selected by the AI through [verb/pick_icon]
 	var/display_icon_override
 	var/display_icon_icon_override
+	/// Selected Goon core casing state for decentralized data cores.
+	var/goon_core_skin = "default"
+	/// Selected Goon screen background state for decentralized data cores.
+	var/goon_core_background = "ai_blue"
+	/// Selected Goon core light mode for decentralized data cores.
+	var/goon_core_light_mode = "auto"
+	/// Selected Goon face state for decentralized data cores.
+	var/goon_core_face = "ai_happy-dol"
 
 
 	/* ROBOTS */
@@ -83,6 +92,20 @@
 	VAR_FINAL/datum/trackable/ai_tracking_tool
 	/// The current movement speed of the camera, it's definition being the base speed. Moves 1 more tile for every 10 sprint.
 	var/sprint = 10
+	/// The maximum camera sprint value AI acceleration can build up to.
+	var/max_camera_sprint = 50
+	/// Whether consoles are allowed to download this AI.
+	var/can_download = TRUE
+	/// Modifier applied to decentralized AI download rate.
+	var/downloadSpeedModifier = 1
+	/// If TRUE, the AI can examine humans through camera interaction.
+	var/canExamineHumans = FALSE
+	/// If TRUE, the AI can set a camera-memory target through shift-click.
+	var/canCameraMemoryTrack = FALSE
+	/// Name of the currently selected camera-memory target.
+	var/cameraMemoryTarget
+	/// Tick counter for the camera-memory tracker.
+	var/cameraMemoryTickCount = 0
 	/// Time since the AI [proc/AIMove][last moved their camera eye], uses world.timeofday
 	VAR_FINAL/last_moved = 0
 	/// If the camera eye [proc/AIMove][moves progressively faster] when looking around
@@ -170,6 +193,8 @@
 	VAR_FINAL/datum/ai_status_display_picker/status_display_picker
 	/// UI for AI core display picker
 	VAR_FINAL/datum/ai_core_display_picker/core_display_picker
+	/// UI for Goon core configuration
+	VAR_FINAL/datum/ai_goon_core_customizer/goon_core_customizer
 
 	/* I'M DUMB AND CAN'T SORT */
 	/// Used as a fake multitool in tcomms machinery

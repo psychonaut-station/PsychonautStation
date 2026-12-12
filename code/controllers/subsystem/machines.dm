@@ -28,6 +28,8 @@ SUBSYSTEM_DEF(machines)
 		)
 	///List of all powernets on the server.
 	var/list/datum/powernet/powernets = list()
+	/// List of all decentralized AI networks on the server.
+	var/list/datum/ai_network/ainets = list()
 
 /datum/controller/subsystem/machines/Initialize()
 	makepowernets()
@@ -41,8 +43,11 @@ SUBSYSTEM_DEF(machines)
 
 /// Removes a machine from the machine subsystem; should only be called by the machine itself inside Destroy.
 /datum/controller/subsystem/machines/proc/unregister_machine(obj/machinery/machine)
+	if(!machine || !islist(machines_by_type) || !islist(all_machines))
+		return
 	var/list/existing = machines_by_type[machine.type]
-	existing -= machine
+	if(existing)
+		existing -= machine
 	if(!length(existing))
 		machines_by_type -= machine.type
 	all_machines -= machine
@@ -86,7 +91,7 @@ SUBSYSTEM_DEF(machines)
 			propagate_network(power_cable, power_cable.powernet)
 
 /datum/controller/subsystem/machines/stat_entry(msg)
-	msg = "\n  M:[length(all_machines)]|MT:[length(machines_by_type)]|PM:[length(processing)]|PN:[length(powernets)]"
+	msg = "\n  M:[length(all_machines)]|MT:[length(machines_by_type)]|PM:[length(processing)]|PN:[length(powernets)]|AN:[length(ainets)]"
 	return ..()
 
 /datum/controller/subsystem/machines/fire(resumed = FALSE)
@@ -167,6 +172,16 @@ SUBSYSTEM_DEF(machines)
 			if (MC_TICK_CHECK)
 				return
 
+		var/list/current_ainets = ainets.Copy()
+		while(current_ainets.len)
+			var/datum/ai_network/ai_network = current_ainets[current_ainets.len]
+			current_ainets.len--
+			if(QDELETED(ai_network))
+				continue
+			ai_network.process_local_activities(wait * 0.1)
+			if(MC_TICK_CHECK)
+				return
+
 /datum/controller/subsystem/machines/proc/setup_template_powernets(list/cables)
 	var/obj/structure/cable/PC
 	for(var/A in 1 to cables.len)
@@ -181,6 +196,8 @@ SUBSYSTEM_DEF(machines)
 		processing = SSmachines.processing
 	if(islist(SSmachines.powernets))
 		powernets = SSmachines.powernets
+	if(islist(SSmachines.ainets))
+		ainets = SSmachines.ainets
 	if(islist(SSmachines.all_machines))
 		all_machines = SSmachines.all_machines
 	if(islist(SSmachines.machines_by_type))

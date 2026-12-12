@@ -553,7 +553,9 @@
 	var/mob/living/spawn_instance
 	if(ispath(spawn_type, /mob/living/silicon/ai))
 		// This is unfortunately necessary because of snowflake AI init code. To be refactored.
-		spawn_instance = new spawn_type(get_turf(spawn_point), player_client.mob, null, null, TRUE)
+		// Decentralized AI: roundstart AIs live inside their data core instead of on a turf.
+		var/atom/ai_spawn_loc = istype(spawn_point, /obj/machinery/ai/data_core) ? spawn_point : get_turf(spawn_point)
+		spawn_instance = new spawn_type(ai_spawn_loc, player_client.mob, null, null, TRUE)
 	else
 		spawn_instance = spawn_point.JoinPlayerHere(spawn_type, TRUE)
 	spawn_instance.apply_prefs_job(player_client, src)

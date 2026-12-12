@@ -1,0 +1,700 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/closed/wall/r_wall,
+/area/station/ai/satellite/interior)
+"ab" = (
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/locked,
+/obj/machinery/door/airlock/highsecurity{
+	name = "MiniSat Chamber"
+	},
+/obj/machinery/door/poddoor/shutters/preopen{
+	id = "aicoredoor";
+	name = "AI Core Access"
+	},
+/obj/machinery/flasher/directional/west{
+	id = "AI"
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/stripes/line,
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/all/command/ai_upload,
+/obj/structure/cable/layer3,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/structure/plasticflaps/kitchen,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/interior)
+"ac" = (
+/obj/structure/plaque/kiddie/developer,
+/turf/closed/wall/r_wall,
+/area/station/ai/satellite/interior)
+"ad" = (
+/turf/closed/wall/r_wall,
+/area/station/ai/satellite/chamber)
+"ae" = (
+/obj/machinery/porta_turret/ai,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"af" = (
+/turf/open/floor/glass/reinforced,
+/area/station/ai/satellite/chamber)
+"ag" = (
+/obj/machinery/firealarm/directional/south,
+/turf/open/floor/glass/reinforced,
+/area/station/ai/satellite/chamber)
+"ah" = (
+/obj/machinery/camera/motion/directional/south{
+	c_tag = "AI Chamber - Aft";
+	name = "motion-sensitive ai camera";
+	network = list("aichamber")
+	},
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"ai" = (
+/obj/machinery/holopad/secure,
+/obj/structure/cable/layer3,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"aj" = (
+/obj/item/radio/intercom/directional/south{
+	broadcasting = 1;
+	frequency = 1447;
+	listening = 0;
+	name = "Private Channel"
+	},
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"ak" = (
+/obj/machinery/light/small/directional/south,
+/obj/machinery/ai/server_cabinet,
+/turf/open/floor/glass/reinforced,
+/area/station/ai/satellite/chamber)
+"al" = (
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"am" = (
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"an" = (
+/obj/machinery/ai_slipper{
+	uses = 10
+	},
+/obj/structure/cable/layer3,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"ao" = (
+/obj/structure/cable/layer3,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"ap" = (
+/obj/structure/cable/layer3,
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"aq" = (
+/obj/machinery/requests_console/directional/west{
+	department = "AI Chamber";
+	name = "AI Chamber Requests Console"
+	},
+/obj/machinery/ai/server_cabinet,
+/turf/open/floor/glass/reinforced,
+/area/station/ai/satellite/chamber)
+"ar" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"as" = (
+/obj/machinery/flasher/directional/north{
+	id = "AI"
+	},
+/obj/machinery/porta_turret/ai,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"at" = (
+/obj/machinery/airalarm/directional/north,
+/obj/effect/mapping_helpers/airalarm/tlv_ai_server,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"au" = (
+/obj/machinery/newscaster/directional/east,
+/obj/machinery/ai/server_cabinet,
+/turf/open/floor/glass/reinforced,
+/area/station/ai/satellite/chamber)
+"av" = (
+/obj/machinery/ai/server_cabinet/prefilled,
+/turf/open/floor/glass/reinforced,
+/area/station/ai/satellite/chamber)
+"aw" = (
+/obj/effect/turf_decal/tile/dark_green/fourcorners,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"ax" = (
+/obj/machinery/ai/server_cabinet,
+/turf/open/floor/glass/reinforced,
+/area/station/ai/satellite/chamber)
+"ay" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{
+	dir = 8
+	},
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"az" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/dark_green/fourcorners,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"aA" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	dir = 9
+	},
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"aB" = (
+/obj/machinery/ai/data_core/primary,
+/obj/effect/landmark/atmospheric_sanity/ignore_area,
+/obj/item/radio/intercom/directional/west{
+	freerange = 1;
+	listening = 0;
+	name = "Common Channel";
+	pixel_y = -8
+	},
+/obj/item/radio/intercom/directional/south{
+	freerange = 1;
+	frequency = 1447;
+	listening = 0;
+	name = "Private Channel"
+	},
+/obj/item/radio/intercom/directional/east{
+	freerange = 1;
+	listening = 0;
+	name = "Custom Channel";
+	pixel_y = -8
+	},
+/obj/machinery/button/door/directional/south{
+	id = "aicoredoor";
+	name = "AI Chamber Access Control";
+	pixel_x = -24;
+	req_access = list("ai_upload")
+	},
+/obj/machinery/button/door/directional/south{
+	id = "aicorewindow";
+	name = "AI Core Shutters";
+	pixel_x = 24;
+	req_access = list("ai_upload")
+	},
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"aC" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	dir = 5
+	},
+/obj/structure/cable/layer3,
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"aD" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	dir = 4
+	},
+/obj/structure/cable/layer3,
+/obj/effect/turf_decal/tile/dark_green/fourcorners,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"aE" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{
+	dir = 4
+	},
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"aF" = (
+/obj/item/radio/intercom/directional/north{
+	freerange = 1;
+	listening = 0;
+	name = "Custom Channel"
+	},
+/obj/item/radio/intercom/directional/west{
+	freerange = 1;
+	listening = 0;
+	name = "Common Channel"
+	},
+/obj/item/radio/intercom/directional/south{
+	freerange = 1;
+	frequency = 1447;
+	listening = 0;
+	name = "Private Channel"
+	},
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"aG" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
+/obj/machinery/holopad/secure,
+/obj/effect/turf_decal/tile/dark_green/anticorner{
+	dir = 8
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"aH" = (
+/obj/machinery/ai_slipper{
+	uses = 10
+	},
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/dark_green/half{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/dark_green{
+	dir = 8
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"aI" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
+/obj/structure/cable,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"aJ" = (
+/obj/machinery/turretid{
+	name = "AI Chamber turret control";
+	pixel_x = 3;
+	pixel_y = -23
+	},
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/directional/north,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"aK" = (
+/obj/machinery/ai_slipper{
+	uses = 10
+	},
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"aL" = (
+/obj/machinery/light/small/directional/south,
+/obj/machinery/flasher/directional/south{
+	id = "AI"
+	},
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"aM" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"aN" = (
+/obj/machinery/ai_slipper{
+	uses = 10
+	},
+/obj/structure/cable/layer3,
+/obj/effect/turf_decal/tile/dark_green/half{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/dark_green,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"aO" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
+/obj/machinery/holopad/secure,
+/obj/effect/turf_decal/tile/dark_green/anticorner,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"aP" = (
+/obj/item/radio/intercom/directional/north{
+	freerange = 1;
+	listening = 0;
+	name = "Custom Channel"
+	},
+/obj/item/radio/intercom/directional/east{
+	freerange = 1;
+	listening = 0;
+	name = "Common Channel"
+	},
+/obj/item/radio/intercom/directional/south{
+	freerange = 1;
+	frequency = 1447;
+	listening = 0;
+	name = "Private Channel"
+	},
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"aQ" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
+/obj/effect/turf_decal/tile/dark_green/half{
+	dir = 8
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"aR" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/dark_green/half{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"aS" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/machinery/door/poddoor/shutters/preopen{
+	dir = 1;
+	id = "aicorewindow";
+	name = "AI Core Shutters"
+	},
+/obj/structure/cable,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"aT" = (
+/obj/structure/cable/layer3,
+/obj/effect/turf_decal/tile/dark_green/half{
+	dir = 8
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"aU" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
+/obj/effect/turf_decal/tile/dark_green/half{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"aV" = (
+/obj/machinery/status_display/evac/directional/west,
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"aW" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
+/obj/effect/turf_decal/tile/dark_green/anticorner/contrasted{
+	dir = 1
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"aX" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/dark_green/half{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/dark_green{
+	dir = 1
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"aY" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	dir = 6
+	},
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"aZ" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	dir = 9
+	},
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"ba" = (
+/obj/structure/cable,
+/obj/machinery/ai/networking{
+	label = "REMOTE-A"
+	},
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"bb" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	dir = 5
+	},
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"bc" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	dir = 10
+	},
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"bd" = (
+/obj/structure/cable/layer3,
+/obj/effect/turf_decal/tile/dark_green/half{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/dark_green{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"be" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2,
+/obj/effect/turf_decal/tile/dark_green/anticorner/contrasted{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"bf" = (
+/obj/machinery/status_display/evac/directional/east,
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"bg" = (
+/obj/machinery/light/small/directional/north,
+/obj/machinery/status_display/ai/directional/north,
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"bh" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/dark_green,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"bi" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/dark_green/anticorner/contrasted,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"bj" = (
+/obj/machinery/ai_slipper{
+	uses = 10
+	},
+/obj/structure/cable,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"bk" = (
+/obj/structure/cable/layer3,
+/obj/effect/turf_decal/tile/dark_green/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"bl" = (
+/obj/structure/cable/layer3,
+/obj/effect/turf_decal/tile/dark_green{
+	dir = 8
+	},
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"bm" = (
+/obj/machinery/status_display/ai/directional/north,
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"bn" = (
+/obj/machinery/porta_turret/ai,
+/turf/open/floor/circuit/green,
+/area/station/ai/satellite/chamber)
+"bo" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/junction/layer2,
+/obj/structure/cable,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"bp" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/junction/layer2,
+/obj/structure/cable/multilayer/connected,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/station/ai/satellite/chamber)
+"bq" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/stripes/line,
+/obj/machinery/atmospherics/components/unary/thermomachine/freezer/on/ai_cooling,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"br" = (
+/obj/machinery/power/smes/super/full,
+/obj/structure/sign/warning/electric_shock/directional/north,
+/obj/machinery/camera/directional/north{
+	c_tag = "AI Chamber - Fore";
+	name = "motion-sensitive ai camera";
+	network = list("aichamber")
+	},
+/obj/structure/cable,
+/obj/effect/turf_decal/stripes/line,
+/obj/machinery/light/small/directional/north,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"bs" = (
+/obj/structure/sign/warning/no_smoking/directional/north,
+/obj/effect/turf_decal/stripes/line,
+/obj/machinery/power/terminal{
+	dir = 8
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/components/unary/thermomachine/freezer/on/ai_cooling,
+/turf/open/floor/iron/dark,
+/area/station/ai/satellite/chamber)
+"bt" = (
+/turf/open/space/basic,
+/area/space)
+"bu" = (
+/obj/structure/lattice,
+/turf/open/space/basic,
+/area/space/nearstation)
+
+(1,1,1) = {"
+bt
+ad
+ad
+ad
+bg
+aV
+ad
+aF
+ad
+av
+aq
+ak
+ad
+aa
+"}
+(2,1,1) = {"
+bu
+ad
+ad
+bn
+al
+aW
+aQ
+aG
+ay
+ar
+ar
+af
+ae
+aa
+"}
+(3,1,1) = {"
+bt
+ad
+ad
+bm
+bh
+aX
+aR
+aH
+az
+aw
+al
+af
+af
+aa
+"}
+(4,1,1) = {"
+ad
+ad
+ad
+al
+bi
+aY
+aM
+aI
+aA
+al
+al
+al
+ag
+aa
+"}
+(5,1,1) = {"
+ad
+ad
+bq
+bo
+aI
+aZ
+ad
+aJ
+ad
+ad
+am
+am
+ah
+aa
+"}
+(6,1,1) = {"
+ad
+ad
+br
+am
+bj
+ba
+aS
+aK
+aB
+ad
+as
+an
+ai
+ab
+"}
+(7,1,1) = {"
+ad
+ad
+bs
+bp
+aM
+bb
+ad
+aL
+ad
+ad
+at
+ao
+aj
+aa
+"}
+(8,1,1) = {"
+ad
+ad
+ad
+ap
+bk
+bc
+aM
+aM
+aC
+ap
+ap
+ap
+af
+ac
+"}
+(9,1,1) = {"
+bt
+ad
+ad
+bm
+bl
+bd
+aT
+aN
+aD
+aw
+al
+af
+af
+aa
+"}
+(10,1,1) = {"
+bu
+ad
+ad
+bn
+al
+be
+aU
+aO
+aE
+ar
+ar
+af
+ae
+aa
+"}
+(11,1,1) = {"
+bt
+ad
+ad
+ad
+bm
+bf
+ad
+aP
+ad
+ax
+au
+ak
+ad
+aa
+"}

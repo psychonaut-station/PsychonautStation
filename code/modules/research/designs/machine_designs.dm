@@ -443,6 +443,60 @@
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SCIENCE
 
+/datum/design/board/server_cabinet
+	name = "Server Cabinet Board"
+	desc = "The circuit board for a decentralized AI server cabinet."
+	build_path = /obj/item/circuitboard/machine/server_cabinet
+	category = list(
+		RND_CATEGORY_MACHINE + RND_SUBCATEGORY_MACHINE_RESEARCH
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SCIENCE
+
+/datum/design/board/networking_machine
+	name = "Networking Machine Board"
+	desc = "The circuit board for a remote AI networking machine."
+	build_path = /obj/item/circuitboard/machine/networking_machine
+	category = list(
+		RND_CATEGORY_MACHINE + RND_SUBCATEGORY_MACHINE_RESEARCH
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SCIENCE
+
+/datum/design/board/subcontroller
+	name = "Subcontroller Board"
+	desc = "The circuit board for a decentralized AI subcontroller mainframe."
+	build_path = /obj/item/circuitboard/machine/subcontroller
+	category = list(
+		RND_CATEGORY_MACHINE + RND_SUBCATEGORY_MACHINE_RESEARCH
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SCIENCE
+
+/datum/design/board/ai_data_core
+	name = "AI Data Core Board"
+	desc = "The circuit board for a decentralized AI data core."
+	build_path = /obj/item/circuitboard/machine/ai_data_core
+	category = list(
+		RND_CATEGORY_MACHINE + RND_SUBCATEGORY_MACHINE_RESEARCH
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SCIENCE
+
+/datum/design/board/ai_core_display
+	name = "AI Core Display Board"
+	desc = "The circuit board for a decentralized AI core display."
+	build_path = /obj/item/circuitboard/machine/ai_core_display
+	category = list(
+		RND_CATEGORY_MACHINE + RND_SUBCATEGORY_MACHINE_RESEARCH
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SCIENCE
+
+/datum/design/board/rack_creator
+	name = "Rack Creator Board"
+	desc = "The circuit board for a rack creator."
+	build_path = /obj/item/circuitboard/machine/rack_creator
+	category = list(
+		RND_CATEGORY_MACHINE + RND_SUBCATEGORY_MACHINE_RESEARCH
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SCIENCE
+
 /datum/design/board/mechfab
 	name = "Exosuit Fabricator Board"
 	desc = "Used to build an exosuit fabricator."

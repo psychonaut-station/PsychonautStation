@@ -758,8 +758,20 @@ GAME_VERB_HIDDEN(/mob/dead/observer, add_view_range, "Add View Range")
 
 //this is called when a ghost is drag clicked to something.
 /mob/dead/observer/mouse_drop_dragged(atom/over, mob/user)
-	if (isobserver(user) && user.client.holder && (isliving(over) || iseyemob(over)))
-		user.client.holder.cmd_ghost_drag(src, over)
+	if(!isobserver(user) || !user.client.holder)
+		return
+
+	var/mob/drag_target
+	if(isliving(over) || iseyemob(over))
+		drag_target = over
+	else if(istype(over, /obj/machinery/ai/data_core))
+		drag_target = locate(/mob/living/silicon/ai) in over.contents
+	else if(istype(over, /obj/item/aicard))
+		var/obj/item/aicard/card = over
+		drag_target = card.AI
+
+	if(drag_target)
+		user.client.holder.cmd_ghost_drag(src, drag_target)
 
 /mob/dead/observer/Topic(href, href_list)
 	..()

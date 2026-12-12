@@ -89,10 +89,10 @@
 	. = ..()
 
 	// Detect and scream about double stacked lights
-	if(PERFORM_ALL_TESTS(maptest_log_mapping))
+	if(PERFORM_ALL_TESTS(maptest_log_mapping) && !(src in SSmapping.machines_delete_after))
 		var/turf/our_location = get_turf(src)
 		for(var/obj/machinery/light/on_turf in our_location)
-			if(on_turf == src)
+			if(on_turf == src || (on_turf in SSmapping.machines_delete_after))
 				continue
 			if(on_turf.dir != dir)
 				continue

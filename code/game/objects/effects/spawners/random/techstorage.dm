@@ -121,7 +121,7 @@
 		/obj/item/circuitboard/machine/ai_law_rack/core,
 		/obj/item/circuitboard/machine/ai_law_rack/broadcaster,
 		/obj/item/circuitboard/machine/ai_law_rack/broadcaster,
-		/obj/item/circuitboard/aicore,
+		/obj/item/circuitboard/machine/ai_data_core,
 	)
 
 /obj/effect/spawner/random/techstorage/command_all

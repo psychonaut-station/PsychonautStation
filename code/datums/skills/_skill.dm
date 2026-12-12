@@ -8,6 +8,10 @@
 
 GLOBAL_LIST_INIT(skill_types, build_concrete_skill_types())
 
+/// Returns the levelled skill types, leaving out competencies. For things that hand out raw experience, like wisdom cows.
+/proc/get_levelled_skill_types()
+	return GLOB.skill_types - SSskills.competency_skills
+
 /datum/skill
 	abstract_type = /datum/skill
 	/// Optional string identifier for lookup by ID.

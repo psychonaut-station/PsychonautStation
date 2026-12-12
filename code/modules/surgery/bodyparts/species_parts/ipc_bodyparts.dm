@@ -45,7 +45,7 @@
 	UnregisterSignal(old_owner, COMSIG_ATOM_EMAG_ACT)
 	QDEL_NULL(change_monitor)
 
-/obj/item/bodypart/head/ipc/receive_damage(brute = 0, burn = 0, blocked = 0, updating_health = TRUE, forced = FALSE, required_bodytype = null, wound_bonus = 0, exposed_wound_bonus = 0, sharpness = NONE, attack_direction = null, damage_source, wound_clothing = TRUE)
+/obj/item/bodypart/receive_damage(brute = 0, burn = 0, blocked = 0, updating_health = TRUE, forced = FALSE, required_bodytype = null, wound_bonus = 0, exposed_wound_bonus = 0, sharpness = NONE, attack_direction = null, damage_source, damage_flags = NONE)
 	. = ..()
 	if(owner)
 		var/mob/living/carbon/oldowner = owner

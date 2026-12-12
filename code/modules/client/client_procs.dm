@@ -547,13 +547,9 @@ GLOBAL_LIST_INIT(unrecommended_builds, list(
 				"[key_name(src)] (IP: [address], ID: [computer_id]) is a new BYOND account [account_age] day[(account_age == 1?"":"s")] old, created on [account_join_date].[new_player_alert_role ? " <@&[new_player_alert_role]>" : ""]"
 			)
 	scream_about_watchlists(src)
-<<<<<<< HEAD
 	check_centcom_db(new_account)
-	validate_key_in_db()
-=======
 	if(length(player_row))
 		validate_key_in_db(player_row[6])
->>>>>>> 2118c24327f1863794f137e12288607011c44eeb
 	// If we aren't already generating a ban cache, fire off a build request
 	// This way hopefully any users of request_ban_cache will never need to yield
 	if(!ban_cache_start && SSban_cache?.query_started)

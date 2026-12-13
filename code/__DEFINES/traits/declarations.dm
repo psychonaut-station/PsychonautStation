@@ -1786,5 +1786,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 /// A bloodsucker passing as a mortal: vampiric healing and traits are suppressed, see the Masquerade power
 #define TRAIT_MASQUERADE "masquerade"
+/// Gets additional adrenaline (determination) when sustaining wounds
+#define TRAIT_MORE_ADRENALINE "more_adrenaline"
 
 // END TRAIT DEFINES

@@ -138,7 +138,7 @@
 	if(prevent_running && user.move_intent == MOVE_INTENT_RUN)
 		user.toggle_move_intent()
 		user.balloon_alert(user, "you attempt to run, crushing yourself!")
-		user.apply_damage(rand(5, 15), BRUTE, spread_damage = TRUE)
+		user.apply_damage(rand(5, 15), BRUTE, damage_flags = DAMAGE_SPREAD)
 	if(user.stat != STABLE || !constant_bloodcost)
 		return TRUE
 	user.adjust_blood_volume(-get_blood_cost(constant_bloodcost) * seconds_per_tick)

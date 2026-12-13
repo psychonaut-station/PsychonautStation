@@ -67,10 +67,10 @@
 	tags = list(TAG_COMBAT, TAG_CREW_ANTAG)
 
 /datum/dynamic_ruleset/latejoin/bloodsucker/assign_role(datum/mind/candidate)
-	var/datum/antagonist/bloodsucker/bloodsuckerdatum = new()
-	bloodsuckerdatum.apply_time_scaled_ranks()
-	if(candidate.add_antag_datum(bloodsuckerdatum))
-		bloodsuckerdatum.update_hud()
+	var/datum/antagonist/bloodsucker/bloodsucker = new
+	bloodsucker.apply_time_scaled_ranks()
+	if(candidate.add_antag_datum(bloodsucker))
+		bloodsucker.update_hud()
 
 /datum/dynamic_ruleset/latejoin/revolution
 	name = "Revolution"

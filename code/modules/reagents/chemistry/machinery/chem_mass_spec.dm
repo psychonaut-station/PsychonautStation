@@ -292,6 +292,7 @@
 	.["peakHeight"] = 0
 	var/obj/item/held_item = user.get_active_held_item()
 	.["hasBeakerInHand"] = held_item?.is_chem_container() || FALSE
+	var/list/knowledge = get_reagent_knowledge(user) // People without the training see labels instead of names
 
 	//input reagents
 	var/list/beaker1Data = null
@@ -317,7 +318,7 @@
 					log = "Cannot purify above [round(initial_purity * 100)]%"
 
 			beakerContents += list(list(
-				"name" = target.name,
+				"name" = target.get_label_for(user, knowledge),
 				"volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING),
 				"mass" = target.mass,
 				"purity" = round(purity * 100),
@@ -341,7 +342,7 @@
 		var/list/beakerContents = list()
 		for(var/datum/reagent/reagent as anything in beaker_2_reagents.reagent_list)
 			beakerContents += list(list(
-				"name" = reagent.name,
+				"name" = reagent.get_label_for(user, knowledge),
 				"volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING),
 				"mass" = reagent.mass,
 				"purity" = round(reagent.purity * 100),

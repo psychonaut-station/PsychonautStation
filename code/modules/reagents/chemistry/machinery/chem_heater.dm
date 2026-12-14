@@ -210,6 +210,7 @@
 	.["upgradeLevel"] = heater_coefficient * 10
 	var/obj/item/held_item = user.get_active_held_item()
 	.["hasBeakerInHand"] = held_item?.is_chem_container() || FALSE
+	var/list/knowledge = get_reagent_knowledge(user) // People without the training see labels instead of names
 
 	var/list/beaker_data = null
 	var/chem_temp = 0
@@ -221,7 +222,7 @@
 		var/list/beakerContents = list()
 		if(length(beaker.reagents.reagent_list))
 			for(var/datum/reagent/reagent in beaker.reagents.reagent_list)
-				beakerContents += list(list("name" = reagent.name, "volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING))) // list in a list because Byond merges the first list...
+				beakerContents += list(list("name" = reagent.get_label_for(user, knowledge), "volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING))) // list in a list because Byond merges the first list...
 		beaker_data["contents"] = beakerContents
 		chem_temp = beaker.reagents.chem_temp
 	.["beaker"] = beaker_data
@@ -258,7 +259,7 @@
 
 		//create ui data
 		active_reactions += list(list(
-			"name" = reagent.name,
+			"name" = reagent.get_label_for(user, knowledge),
 			"danger" = danger,
 			"overheat" = overheat,
 			"purityAlert" = purity_alert,

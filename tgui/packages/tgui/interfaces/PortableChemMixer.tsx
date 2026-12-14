@@ -1,5 +1,6 @@
 import { sortBy } from 'es-toolkit';
 import { Box, Button, Section } from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -9,7 +10,7 @@ type DispensableReagent = {
   title: string;
   id: string;
   volume: number;
-  pH: number;
+  pH: number | null;
 };
 
 type TransferableBeaker = Beaker & {
@@ -20,14 +21,16 @@ type Data = {
   amount: number;
   chemicals: DispensableReagent[];
   beaker: TransferableBeaker;
+  canReadLabels: BooleanLike;
 };
 
 export const PortableChemMixer = (props) => {
   const { act, data } = useBackend<Data>();
-  const { beaker } = data;
+  const { beaker, canReadLabels } = data;
   const beakerTransferAmounts = beaker ? beaker.transferAmounts : [];
+  // Sorted by what the user sees, so the order does not give away real names
   const chemicals = sortBy(data.chemicals, [
-    (chem: DispensableReagent) => chem.id,
+    (chem: DispensableReagent) => chem.title,
   ]);
   return (
     <Window width={500} height={500}>
@@ -56,7 +59,7 @@ export const PortableChemMixer = (props) => {
                 icon="tint"
                 fluid
                 lineHeight={1.75}
-                tooltip={`pH: ${chemical.pH}`}
+                tooltip={`pH: ${canReadLabels ? chemical.pH : '???'}`}
                 onClick={() =>
                   act('dispense', {
                     reagent: chemical.id,
@@ -80,7 +83,7 @@ export const PortableChemMixer = (props) => {
             </Button>
           ))}
         >
-          <BeakerDisplay beaker={beaker} showpH />
+          <BeakerDisplay beaker={beaker} showpH={!!canReadLabels} />
         </Section>
       </Window.Content>
     </Window>

@@ -90,7 +90,7 @@
 		return
 	var/list/learned = list()
 	for(var/comp_type in SSskills.competency_skills)
-		if(!victim_mind.has_competency(comp_type) || owner.mind.has_competency(comp_type))
+		if(!victim_mind.has_learned_competency(comp_type) || owner.mind.has_learned_competency(comp_type))
 			continue
 		if(owner.mind.add_competency(comp_type, bypass_prereqs = TRUE, silent = TRUE))
 			var/datum/skill/comp = SSskills.competency_skills[comp_type]

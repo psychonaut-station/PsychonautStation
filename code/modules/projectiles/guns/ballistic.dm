@@ -104,6 +104,8 @@
 	var/tac_reloads = TRUE //Snowflake mechanic no more.
 	/// If TRUE, an unskilled user jammed this gun and it must be cleared with attack_self before it fires again.
 	var/competency_jammed = FALSE
+	/// Stops full-auto from repeating the jam alert on every shot attempt.
+	COOLDOWN_DECLARE(jam_alert_cooldown)
 	///Whether we need to hold the gun in our off-hand to load it. FALSE means we can load it literally anywhere. Important for weapons like bows.
 	var/must_hold_to_load = FALSE
 	///Whether the gun can be sawn off by sawing tools
@@ -617,9 +619,11 @@
 
 /obj/item/gun/ballistic/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
 	if(competency_jammed || (target != user && chambered?.loaded_projectile && roll_unskilled_jam(user)))
-		if(user)
-			balloon_alert(user, "jammed!")
-		playsound(src, dry_fire_sound, dry_fire_sound_volume, TRUE)
+		if(COOLDOWN_FINISHED(src, jam_alert_cooldown))
+			COOLDOWN_START(src, jam_alert_cooldown, 1 SECONDS)
+			if(user)
+				balloon_alert(user, "jammed!")
+			playsound(src, dry_fire_sound, dry_fire_sound_volume, TRUE)
 		return NONE
 
 	// If our ammo is overpressurized, we misfire

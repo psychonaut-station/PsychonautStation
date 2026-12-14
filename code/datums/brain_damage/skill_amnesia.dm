@@ -18,7 +18,7 @@
 		return
 	var/list/learned_competencies = list()
 	for(var/comp_type in SSskills.competency_skills)
-		if(mind.has_competency(comp_type))
+		if(mind.has_learned_competency(comp_type))
 			learned_competencies += comp_type
 	if(!length(learned_competencies))
 		return

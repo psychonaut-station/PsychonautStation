@@ -37,7 +37,7 @@
 	competencies = list()
 	if(source_mind)
 		for(var/comp_type in SSskills.competency_skills)
-			if(source_mind.has_competency(comp_type))
+			if(source_mind.has_learned_competency(comp_type))
 				competencies += comp_type
 	height = subject.mob_height
 

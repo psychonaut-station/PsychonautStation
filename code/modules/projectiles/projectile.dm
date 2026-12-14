@@ -329,22 +329,6 @@
 	SEND_SIGNAL(src, COMSIG_PROJECTILE_RANGE_OUT)
 	qdel(src)
 
-/**
- * Called when the projectile hits something
- *
- * By default parent call will always return [BULLET_ACT_HIT] (unless qdeleted)
- * so it is save to assume a successful hit in children (though not necessarily successfully damaged - it could've been blocked)
- *
- * Arguments
- * * target - thing hit
- * * blocked - percentage of hit blocked (0 to 100)
- * * pierce_hit - boolean, are we piercing through or regular hitting
- *
- * Returns
- * * Returns [BULLET_ACT_HIT] if we hit something. Default return value.
- * * Returns [BULLET_ACT_BLOCK] if we were hit but sustained no effects (blocked it). Note, Being "blocked" =/= "blocked is 100".
- * * Returns [BULLET_ACT_FORCE_PIERCE] to have the projectile keep going instead of "hitting", as if we were not hit at all.
- */
 /// Counts hitting a living mob or a shooting target as practice for the competency the firing gun trains.
 /obj/projectile/proc/credit_firer_practice(atom/target)
 	var/obj/item/gun/gun = fired_from
@@ -362,6 +346,22 @@
 	var/mob/living/shooter = firer
 	shooter.practice_competency(competency_type)
 
+/**
+ * Called when the projectile hits something
+ *
+ * By default parent call will always return [BULLET_ACT_HIT] (unless qdeleted)
+ * so it is save to assume a successful hit in children (though not necessarily successfully damaged - it could've been blocked)
+ *
+ * Arguments
+ * * target - thing hit
+ * * blocked - percentage of hit blocked (0 to 100)
+ * * pierce_hit - boolean, are we piercing through or regular hitting
+ *
+ * Returns
+ * * Returns [BULLET_ACT_HIT] if we hit something. Default return value.
+ * * Returns [BULLET_ACT_BLOCK] if we were hit but sustained no effects (blocked it). Note, Being "blocked" =/= "blocked is 100".
+ * * Returns [BULLET_ACT_FORCE_PIERCE] to have the projectile keep going instead of "hitting", as if we were not hit at all.
+ */
 /obj/projectile/proc/on_hit(atom/target, blocked = 0, pierce_hit)
 	SHOULD_CALL_PARENT(TRUE)
 

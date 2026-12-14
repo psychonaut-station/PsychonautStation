@@ -1,3 +1,7 @@
+/datum/mind
+	/// Competencies this mind only has because an active skillchip grants them. They are not really learned, so they are never copied, forgotten or restored.
+	var/list/chip_granted_competencies
+
 /// Returns TRUE if this mind has learned `competency_type`.
 /datum/mind/proc/has_competency(competency_type)
 	return !!(competency_type && (competency_type in SSskills.competency_skills) && (competency_type in known_skills) && get_skill_level(competency_type) >= SKILL_LEVEL_NOVICE)
@@ -46,8 +50,16 @@
 		return FALSE
 	return TRUE
 
+/// Returns TRUE if this mind knows `competency_type` for real, not just from an active skillchip.
+/datum/mind/proc/has_learned_competency(competency_type)
+	return has_competency(competency_type) && !LAZYFIND(chip_granted_competencies, competency_type)
+
 /// Grants `competency_type` to this mind if eligible. Returns TRUE on success.
 /datum/mind/proc/add_competency(competency_type, bypass_prereqs = FALSE, silent = FALSE)
+	if(LAZYFIND(chip_granted_competencies, competency_type))
+		// Known only from a skillchip so far; learning it for real keeps it once the chip comes out
+		LAZYREMOVE(chip_granted_competencies, competency_type)
+		return TRUE
 	if(!can_learn_competency(competency_type, bypass_prereqs))
 		return FALSE
 	set_level(competency_type, SKILL_LEVEL_NOVICE, silent)
@@ -57,21 +69,38 @@
 /datum/mind/proc/remove_competency(competency_type, silent = FALSE)
 	if(!has_competency(competency_type))
 		return FALSE
+	LAZYREMOVE(chip_granted_competencies, competency_type)
 	set_level(competency_type, SKILL_LEVEL_NONE, silent)
 	return TRUE
+
+/// Grants `competency_type` while a skillchip stays active. Returns TRUE if the chip taught something the mind did not know.
+/datum/mind/proc/add_chip_competency(competency_type)
+	if(has_competency(competency_type) || !add_competency(competency_type, bypass_prereqs = TRUE, silent = TRUE))
+		return FALSE
+	LAZYADD(chip_granted_competencies, competency_type)
+	return TRUE
+
+/// Takes back a competency a skillchip granted, unless it has since been learned for real.
+/datum/mind/proc/remove_chip_competency(competency_type)
+	if(!LAZYFIND(chip_granted_competencies, competency_type))
+		return FALSE
+	return remove_competency(competency_type, silent = TRUE)
 
 /// Grants all registered competencies to this mind idempotently.
 /datum/mind/proc/grant_all_competencies(silent = TRUE)
 	for(var/competency_type in SSskills.competency_skills)
 		var/datum/skill/comp = SSskills.competency_skills[competency_type]
 		var/max_level = comp.get_max_level()
+		LAZYREMOVE(chip_granted_competencies, competency_type)
 		if(get_skill_level(competency_type) < max_level)
 			set_level(competency_type, max_level, silent)
 
-/// Wipes every competency and its practice from this mind, for example after a lobotomy. Returns the names of the forgotten competencies.
+/// Wipes every learned competency and its practice from this mind, for example after a lobotomy. Active skillchips keep granting theirs. Returns the names of the forgotten competencies.
 /datum/mind/proc/forget_all_competencies()
 	var/list/forgotten = list()
 	for(var/competency_type in SSskills.competency_skills)
+		if(LAZYFIND(chip_granted_competencies, competency_type))
+			continue
 		var/datum/skill/comp = SSskills.competency_skills[competency_type]
 		var/lvl = get_skill_level(competency_type)
 		if(lvl > SKILL_LEVEL_NONE)
@@ -85,6 +114,8 @@
 	if(!target_mind)
 		return
 	for(var/competency_type in SSskills.competency_skills)
+		if(!has_learned_competency(competency_type))
+			continue
 		var/lvl = get_skill_level(competency_type)
 		if(lvl > SKILL_LEVEL_NONE)
 			target_mind.set_level(competency_type, lvl, silent = TRUE)

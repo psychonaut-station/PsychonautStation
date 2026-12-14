@@ -37,12 +37,12 @@
 /obj/item/skillchip/competency/on_activate(mob/living/carbon/user, silent = FALSE)
 	. = ..()
 	// Forced activations, such as a changeling copying chips, skip the prerequisite check like every other skillchip check
-	if(user.mind?.add_competency(competency_type, bypass_prereqs = TRUE, silent = TRUE))
+	if(user.mind?.add_chip_competency(competency_type))
 		granted_mind_ref = WEAKREF(user.mind)
 
 /obj/item/skillchip/competency/on_deactivate(mob/living/carbon/user, silent = FALSE)
 	var/datum/mind/granted_mind = granted_mind_ref?.resolve()
-	granted_mind?.remove_competency(competency_type, silent = TRUE)
+	granted_mind?.remove_chip_competency(competency_type)
 	granted_mind_ref = null
 	return ..()
 

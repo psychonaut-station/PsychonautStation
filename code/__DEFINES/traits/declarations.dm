@@ -928,6 +928,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_FOOD_SILVER "food_silver"
 /// This object (mainly items) has been made by a player (cooked, crafted etc...) instead of being map-spawned or admin-spawned, printed with a lathe, ordered etc...
 #define TRAIT_HANDMADE "food_made_by_chef"
+/// This food was made by someone who did not know how to cook at the time. Sources are the REF()s of those cooks' minds.
+#define TRAIT_AMATEUR_COOKED "amateur_cooked"
 /// This atom has a quality_food_ingredient element attached
 #define TRAIT_QUALITY_FOOD_INGREDIENT "quality_food_ingredient"
 /// This (edible) atom won't inherit the item of the item it was processed from in the form "a slice of [name]"

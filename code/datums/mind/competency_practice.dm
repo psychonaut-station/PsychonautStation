@@ -42,6 +42,8 @@
 
 /// Clears all practice progress, for example after a lobotomy or by admins.
 /datum/mind/proc/clear_competency_practice()
+	for(var/competency_type in chip_granted_competencies)
+		chip_granted_competencies[competency_type] = 0
 	for(var/competency_type in SSskills.competency_skills)
 		if(get_skill_level(competency_type) == SKILL_LEVEL_NONE && get_skill_exp(competency_type) > 0)
 			set_experience(competency_type, 0, silent = TRUE)

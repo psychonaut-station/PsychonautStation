@@ -36,15 +36,36 @@
 
 /obj/item/skillchip/competency/on_activate(mob/living/carbon/user, silent = FALSE)
 	. = ..()
-	// Forced activations, such as a changeling copying chips, skip the prerequisite check like every other skillchip check
-	if(user.mind?.add_chip_competency(competency_type))
-		granted_mind_ref = WEAKREF(user.mind)
+	// The chip sits in the brain, so whoever controls this body gets its training, even after a mind swap
+	RegisterSignal(user, COMSIG_MOB_MIND_TRANSFERRED_INTO, PROC_REF(on_mind_entered))
+	RegisterSignal(user, COMSIG_MOB_MIND_TRANSFERRED_OUT_OF, PROC_REF(on_mind_left))
+	grant_to(user.mind)
 
 /obj/item/skillchip/competency/on_deactivate(mob/living/carbon/user, silent = FALSE)
+	UnregisterSignal(user, list(COMSIG_MOB_MIND_TRANSFERRED_INTO, COMSIG_MOB_MIND_TRANSFERRED_OUT_OF))
+	take_back()
+	return ..()
+
+/// Grants this chip's competency to `mind`. Forced activations, such as a changeling copying chips, skip the prerequisite check like every other skillchip check.
+/obj/item/skillchip/competency/proc/grant_to(datum/mind/mind)
+	if(mind?.add_chip_competency(competency_type))
+		granted_mind_ref = WEAKREF(mind)
+
+/// Takes back whatever this chip granted.
+/obj/item/skillchip/competency/proc/take_back()
 	var/datum/mind/granted_mind = granted_mind_ref?.resolve()
 	granted_mind?.remove_chip_competency(competency_type)
 	granted_mind_ref = null
-	return ..()
+
+/obj/item/skillchip/competency/proc/on_mind_entered(mob/living/source, mob/old_current, datum/mind/mind)
+	SIGNAL_HANDLER
+	take_back()
+	grant_to(mind)
+
+/obj/item/skillchip/competency/proc/on_mind_left(mob/living/source, mob/new_current, datum/mind/mind)
+	SIGNAL_HANDLER
+	if(granted_mind_ref?.resolve() == mind)
+		take_back()
 
 /obj/item/skillchip/competency/laser
 	competency_type = /datum/skill/combat/laser

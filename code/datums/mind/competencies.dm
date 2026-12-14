@@ -1,5 +1,6 @@
 /datum/mind
-	/// Competencies this mind only has because an active skillchip grants them. They are not really learned, so they are never copied, forgotten or restored.
+	/// Competencies this mind only has because an active skillchip grants them, each with the practice points it had before the chip, restored when the chip comes out.
+	/// They are not really learned, so they are never copied, forgotten or restored.
 	var/list/chip_granted_competencies
 
 /// Returns TRUE if this mind has learned `competency_type`.
@@ -33,7 +34,7 @@
 		return "cannot learn this!"
 	if(student.stat == DEAD)
 		return "they are dead!"
-	if(student.mind.has_competency(competency_type))
+	if(student.mind.has_learned_competency(competency_type)) // Knowing it only from a skillchip does not stop learning it for good
 		return self ? "you already know this!" : "already knows this!"
 	var/list/missing = comp.get_prerequisite_names(student.mind)
 	if(length(missing))
@@ -59,6 +60,9 @@
 	if(LAZYFIND(chip_granted_competencies, competency_type))
 		// Known only from a skillchip so far; learning it for real keeps it once the chip comes out
 		LAZYREMOVE(chip_granted_competencies, competency_type)
+		if(!silent && current)
+			var/datum/skill/comp = GetSkillRef(competency_type)
+			to_chat(current, span_notice("You have learned [comp.name]."))
 		return TRUE
 	if(!can_learn_competency(competency_type, bypass_prereqs))
 		return FALSE
@@ -75,16 +79,24 @@
 
 /// Grants `competency_type` while a skillchip stays active. Returns TRUE if the chip taught something the mind did not know.
 /datum/mind/proc/add_chip_competency(competency_type)
-	if(has_competency(competency_type) || !add_competency(competency_type, bypass_prereqs = TRUE, silent = TRUE))
+	if(has_competency(competency_type))
 		return FALSE
-	LAZYADD(chip_granted_competencies, competency_type)
+	var/practice = get_competency_practice(competency_type)
+	if(!add_competency(competency_type, bypass_prereqs = TRUE, silent = TRUE))
+		return FALSE
+	LAZYSET(chip_granted_competencies, competency_type, practice)
 	return TRUE
 
-/// Takes back a competency a skillchip granted, unless it has since been learned for real.
+/// Takes back a competency a skillchip granted, unless it has since been learned for real, and gives back the practice it had before.
 /datum/mind/proc/remove_chip_competency(competency_type)
 	if(!LAZYFIND(chip_granted_competencies, competency_type))
 		return FALSE
-	return remove_competency(competency_type, silent = TRUE)
+	var/practice = chip_granted_competencies[competency_type]
+	if(!remove_competency(competency_type, silent = TRUE))
+		return FALSE
+	if(practice > 0)
+		set_experience(competency_type, practice, silent = TRUE)
+	return TRUE
 
 /// Grants all registered competencies to this mind idempotently.
 /datum/mind/proc/grant_all_competencies(silent = TRUE)
@@ -100,6 +112,7 @@
 	var/list/forgotten = list()
 	for(var/competency_type in SSskills.competency_skills)
 		if(LAZYFIND(chip_granted_competencies, competency_type))
+			chip_granted_competencies[competency_type] = 0 // Practice goes too, even if the chip keeps the competency
 			continue
 		var/datum/skill/comp = SSskills.competency_skills[competency_type]
 		var/lvl = get_skill_level(competency_type)

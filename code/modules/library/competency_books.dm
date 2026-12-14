@@ -321,7 +321,7 @@
 		return
 	var/list/learned = list()
 	for(var/comp_type in SSskills.competency_skills)
-		if(user.mind.has_competency(comp_type))
+		if(user.mind.has_learned_competency(comp_type))
 			continue
 		var/datum/skill/comp = GetSkillRef(comp_type)
 		learned += comp.name

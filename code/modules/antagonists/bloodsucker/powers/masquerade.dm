@@ -50,10 +50,10 @@
 	var/mob/living/carbon/user = owner
 	user.remove_blood_volume_modifier(REF(src))
 	user.remove_status_effect(/datum/status_effect/masquerade)
-	for(var/datum/mutation/mutation as anything in user.dna?.mutations.Copy())
+	for(var/datum/mutation/mutation as anything in user.dna?.mutations?.Copy())
 		if(!(mutation.type in old_mutations))
 			user.dna.remove_mutation(mutation, GLOB.standard_mutation_sources)
-	for(var/datum/disease/disease as anything in user.diseases.Copy())
+	for(var/datum/disease/disease as anything in user.diseases?.Copy())
 		if(!(disease.GetDiseaseID() in old_disease_ids))
 			disease.cure()
 	old_mutations = null

@@ -146,8 +146,8 @@
 	else
 		user.balloon_alert_to_viewers("smears blood...", "painting bloody marks...")
 		if(do_after(user, 5 SECONDS, victim) && (victim in buckled_mobs) && user.get_blood_volume() >= TORTURE_CONVERSION_COST)
-			user.adjust_blood_volume(-TORTURE_CONVERSION_COST)
 			if(vamp.make_vassal(victim))
+				user.adjust_blood_volume(-TORTURE_CONVERSION_COST)
 				user.playsound_local(null, 'sound/effects/explosion/explosion_distant.ogg', 40, TRUE)
 				victim.playsound_local(null, 'sound/effects/singlebeat.ogg', 40, TRUE)
 				victim.set_jitter_if_lower(15 SECONDS)

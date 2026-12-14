@@ -97,6 +97,9 @@
 	user?.remove_status_effect(/datum/status_effect/torpor)
 	user?.remove_status_effect(/datum/status_effect/bloodsucker_sol)
 	QDEL_LIST(powers)
+	// We kept our heart stopped, a mortal body needs it beating again.
+	var/obj/item/organ/heart/heart = user?.get_organ_slot(ORGAN_SLOT_HEART)
+	heart?.Restart()
 	free_all_vassals()
 	QDEL_NULL(court)
 	return ..()
@@ -349,6 +352,8 @@
 
 /datum/antagonist/bloodsucker/proc/on_sol_stage(stage)
 	var/mob/living/user = owner.current
+	if(!user)
+		return
 	switch(stage)
 		if(SOL_STAGE_WARNING)
 			to_chat(user, span_danger("Solar flares will bombard the station with dangerous UV radiation in [round(SSsun.get_sol_time_remaining() / 60, 0.1)] minutes. <b>Prepare to seek cover in a coffin or closet.</b>"))

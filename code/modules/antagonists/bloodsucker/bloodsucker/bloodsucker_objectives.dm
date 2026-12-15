@@ -25,9 +25,10 @@
 	name = "bloodsucker survive"
 	explanation_text = "Survive the entire shift without succumbing to Final Death."
 
+/// Torpor is not death, only Final Death is.
 /datum/objective/survive/bloodsucker/check_completion()
 	var/datum/antagonist/bloodsucker/vamp = owner.has_antag_datum(/datum/antagonist/bloodsucker)
-	return !vamp?.final_dead && ..()
+	return vamp && !vamp.final_dead && !QDELETED(owner.current)
 
 /datum/objective/bloodsucker/conversion/command
 	name = "vassalize command"

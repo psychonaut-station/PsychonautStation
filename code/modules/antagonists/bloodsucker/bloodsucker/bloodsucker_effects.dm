@@ -16,12 +16,13 @@
 	if(!vamp)
 		return FALSE
 	to_chat(owner, span_notice("You enter the horrible slumber of deathless Torpor. You will heal until you are renewed."))
+	// Powers go first, dropping Masquerade hands back our traits and we are not in Torpor yet to strip them.
+	vamp.disable_all_powers()
 	REMOVE_TRAIT(owner, TRAIT_SLEEPIMMUNE, BLOODSUCKER_TRAIT)
 	owner.add_traits(torpor_traits, TRAIT_STATUS_EFFECT(id))
 	owner.remove_status_effect(/datum/status_effect/jitter)
 	// A frenzy would keep burning our corpse with no way to ever feed our way out of it.
 	owner.remove_status_effect(/datum/status_effect/frenzy)
-	vamp.disable_all_powers()
 	return TRUE
 
 /datum/status_effect/torpor/on_remove()

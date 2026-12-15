@@ -20,7 +20,8 @@
 		owner.balloon_alert(owner, "temporarily shut [victim] down")
 		return ..()
 	owner.balloon_alert(owner, "gazing into [victim]'s eyes...")
-	if(!do_after(owner, 4 SECONDS, victim, extra_checks = CALLBACK(src, PROC_REF(can_mesmerize), victim)))
+	// Aiming stays on during the gaze, the key stops a second click from starting another one.
+	if(!do_after(owner, 4 SECONDS, victim, extra_checks = CALLBACK(src, PROC_REF(can_mesmerize), victim), interaction_key = REF(src)))
 		return FALSE
 	var/duration = 9 SECONDS + level_current * 1.5 SECONDS
 	victim.Stun(duration, ignore_canstun = TRUE)

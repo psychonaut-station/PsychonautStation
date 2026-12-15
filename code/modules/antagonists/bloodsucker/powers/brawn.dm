@@ -29,7 +29,7 @@
 		punch(target)
 	else if(istype(target, /obj/structure/closet) && level_current >= 3)
 		user.balloon_alert(user, "bashing [target] open...")
-		if(!do_after(user, 2.5 SECONDS, target))
+		if(!do_after(user, 2.5 SECONDS, target, interaction_key = REF(src)))
 			return FALSE
 		var/obj/structure/closet/closet = target
 		closet.visible_message(span_danger("[closet] breaks open as [user] bashes it!"))
@@ -38,7 +38,7 @@
 	else if(istype(target, /obj/machinery/door) && level_current >= 4)
 		user.balloon_alert(user, "tearing [target] open...")
 		playsound(user, 'sound/machines/airlock/airlock_alien_prying.ogg', 40, TRUE, -1)
-		if(!do_after(user, 2.5 SECONDS, target))
+		if(!do_after(user, 2.5 SECONDS, target, interaction_key = REF(src)))
 			return FALSE
 		var/obj/machinery/door/door = target
 		user.do_attack_animation(door, ATTACK_EFFECT_SMASH)

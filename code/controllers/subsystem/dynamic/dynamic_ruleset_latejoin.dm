@@ -66,6 +66,9 @@
 	track = EVENT_TRACK_MODERATE
 	tags = list(TAG_COMBAT, TAG_CREW_ANTAG)
 
+/datum/dynamic_ruleset/latejoin/bloodsucker/is_valid_candidate(mob/living/candidate, client/candidate_client)
+	return ..() && CAN_HAVE_BLOOD(candidate)
+
 /datum/dynamic_ruleset/latejoin/bloodsucker/assign_role(datum/mind/candidate)
 	var/datum/antagonist/bloodsucker/bloodsucker = new
 	bloodsucker.apply_time_scaled_ranks()

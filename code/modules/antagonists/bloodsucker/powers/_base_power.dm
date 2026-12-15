@@ -98,6 +98,12 @@
 		return TRUE
 	return ..()
 
+/// Aimed powers have nothing to do to ourselves, so clicking ourselves falls through to a normal click.
+/datum/action/cooldown/bloodsucker/PreActivate(atom/target)
+	if(click_to_activate && target == owner)
+		return FALSE
+	return ..()
+
 /// Targeted powers call this once their effect went off.
 /datum/action/cooldown/bloodsucker/Activate(atom/target)
 	var/mob/living/user = owner

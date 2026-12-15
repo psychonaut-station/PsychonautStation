@@ -139,7 +139,9 @@
 	user.remove_all_languages(LANGUAGE_BLOODSUCKER)
 	apply_punch_bonus(user, -punch_bonus)
 	handle_clown_mutation(user, removing = FALSE)
-	user.hud_used?.remove_screen_object(HUD_MOB_BLOOD_LEVEL)
+	// Blood drinking species, like vampires, keep the blood counter of their own.
+	if(!HAS_TRAIT(user, TRAIT_DRINKS_BLOOD))
+		user.hud_used?.remove_screen_object(HUD_MOB_BLOOD_LEVEL)
 	user.hud_used?.remove_screen_object(HUD_BLOODSUCKER_RANK)
 	user.hud_used?.remove_screen_object(HUD_BLOODSUCKER_SUNLIGHT)
 

@@ -51,6 +51,9 @@
 		master.court?.remove_member(owner)
 		var/datum/component/mind_linker/blood_bond = master.owner.current?.GetComponent(/datum/component/mind_linker)
 		blood_bond?.unlink_mob(owner.current)
+		// No one left to talk to.
+		if(!length(master.vassals))
+			qdel(blood_bond)
 	owner.enslaved_to = null
 	QDEL_LIST(powers)
 	return ..()

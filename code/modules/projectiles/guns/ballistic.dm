@@ -545,14 +545,17 @@
 
 	if (!internal_magazine && istype(tool, /obj/item/ammo_box/magazine))
 		if (!magazine || tac_reloads)
-			if (!unskilled_handling_check(user, "fumbling with [magazine_wording]...") || !user.is_holding(tool))
+			if (!unskilled_handling_check(user, "fumbling with [magazine_wording]...", practice = FALSE) || !user.is_holding(tool))
 				return ITEM_INTERACT_BLOCKING
 		if (!magazine)
-			insert_magazine(user, tool)
+			if (insert_magazine(user, tool))
+				user.practice_competency(required_competency)
 			return ITEM_INTERACT_SUCCESS
 
 		if (tac_reloads)
 			eject_magazine(user, FALSE, tool)
+			if (magazine == tool)
+				user.practice_competency(required_competency)
 			return ITEM_INTERACT_SUCCESS
 
 		balloon_alert(user, "already loaded!")
@@ -563,9 +566,10 @@
 			return NONE
 
 		if (bolt_type == BOLT_TYPE_NO_BOLT || internal_magazine)
-			if (!unskilled_handling_check(user, "fumbling with [cartridge_wording]s...") || !user.is_holding(tool))
+			if (!unskilled_handling_check(user, "fumbling with [cartridge_wording]s...", practice = FALSE) || !user.is_holding(tool))
 				return ITEM_INTERACT_BLOCKING
 			if (load_gun(tool, user))
+				user.practice_competency(required_competency)
 				return ITEM_INTERACT_SUCCESS
 			return ITEM_INTERACT_FAILURE
 
@@ -618,7 +622,8 @@
 	return TRUE
 
 /obj/item/gun/ballistic/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
-	if(competency_jammed || (target != user && chambered?.loaded_projectile && roll_unskilled_jam(user)))
+	// Clicks while the gun is still cooling down would not fire anyway, so they must not roll for a jam either
+	if(competency_jammed || (!fire_cd && target != user && chambered?.loaded_projectile && roll_unskilled_jam(user)))
 		if(COOLDOWN_FINISHED(src, jam_alert_cooldown))
 			COOLDOWN_START(src, jam_alert_cooldown, 1 SECONDS)
 			if(user)
@@ -931,17 +936,19 @@ GLOBAL_LIST_INIT(gun_saw_types, typecacheof(list(
 	var/suppression = SUPPRESSED_QUIET
 
 /**
- * Makes users without this gun's required_competency spend UNSKILLED_GUN_HANDLING_DELAY on a handling action, which counts as practice.
+ * Makes users without this gun's required_competency spend UNSKILLED_GUN_HANDLING_DELAY on a handling action.
+ * If `practice` is TRUE the action counts as practice right away; callers whose action can still fail afterwards pass FALSE and credit it themselves on success.
  * Returns TRUE if the action may go ahead.
  */
-/obj/item/gun/ballistic/proc/unskilled_handling_check(mob/living/user, alert_text)
+/obj/item/gun/ballistic/proc/unskilled_handling_check(mob/living/user, alert_text, practice = TRUE)
 	if(!is_unskilled_user(user))
 		return TRUE
 	if(alert_text)
 		balloon_alert(user, alert_text)
 	if(!do_after(user, UNSKILLED_GUN_HANDLING_DELAY, target = src))
 		return FALSE
-	user.practice_competency(required_competency)
+	if(practice)
+		user.practice_competency(required_competency)
 	return TRUE
 
 /**

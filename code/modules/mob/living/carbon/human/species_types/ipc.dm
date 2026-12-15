@@ -20,6 +20,7 @@
 		TRAIT_VIRUSIMMUNE,
 		TRAIT_LIGHTBULB_REMOVER,
 		TRAIT_MUTANT_COLORS,
+		TRAIT_ALWAYS_ALLOW_DECAPITATION
 	)
 	meat = null
 	exotic_bloodtype = /datum/blood_type/oil

@@ -106,7 +106,8 @@
 
 /// Blood is all we run on, a body that cannot hold any would starve forever.
 /datum/antagonist/bloodsucker/can_be_owned(datum/mind/new_owner)
-	var/mob/living/body = (new_owner || owner).current
+	var/datum/mind/tested = new_owner || owner
+	var/mob/living/body = tested.current
 	return ..() && isliving(body) && CAN_HAVE_BLOOD(body)
 
 /datum/antagonist/bloodsucker/get_team()

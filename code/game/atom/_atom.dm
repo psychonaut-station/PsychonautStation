@@ -680,13 +680,15 @@
 
 /atom/proc/StartProcessingAtom(mob/living/user, obj/item/process_item, list/chosen_option)
 	var/processing_time = chosen_option[TOOL_PROCESSING_TIME]
+	var/action_flags = NONE
 	if(IS_EDIBLE(src))
 		processing_time *= user.get_competency_time_multiplier(/datum/skill/service/cooking, UNSKILLED_COOKING_TIME_MULTIPLIER)
+		action_flags = user.get_competency_action_flags(/datum/skill/service/cooking)
 	var/sound_to_play = chosen_option[TOOL_PROCESSING_SOUND]
 	to_chat(user, span_notice("You start working on [src]."))
 	if(sound_to_play)
 		playsound(src, sound_to_play, 50, TRUE)
-	if(!process_item.use_tool(src, user, processing_time, volume=50))
+	if(!process_item.use_tool(src, user, processing_time, volume=50, timed_action_flags=action_flags))
 		return
 	var/atom/atom_to_create = chosen_option[TOOL_PROCESSING_RESULT]
 	var/list/atom/created_atoms = list()

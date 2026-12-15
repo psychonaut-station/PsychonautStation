@@ -47,7 +47,8 @@
 			on_reading_stopped()
 			reading = FALSE
 			return
-	if(do_after(user, reading_time, src))
+	// The reader comes first so the progress bar floats over their head instead of over the hand slot on the HUD; the book stays a target so dropping it still interrupts
+	if(do_after(user, reading_time, list(user, src), timed_action_flags = READING_ACTION))
 		uses--
 		on_reading_finished(user)
 	reading = FALSE
@@ -71,7 +72,7 @@
 /obj/item/book/granter/proc/turn_page(mob/living/user)
 	playsound(user, pick(book_sounds), 30, TRUE)
 
-	if(!do_after(user, reading_time, src))
+	if(!do_after(user, reading_time, list(user, src), timed_action_flags = READING_ACTION))
 		return FALSE
 
 	to_chat(user, span_notice("[length(remarks) ? pick(remarks) : "You keep reading..."]"))

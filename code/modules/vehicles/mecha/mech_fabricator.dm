@@ -493,7 +493,7 @@
 	if(user.has_competency(/datum/skill/science/robotics))
 		return TRUE
 	balloon_alert(user, "working out the controls...")
-	return do_after(user, user.get_competency_delay(/datum/skill/science/robotics), target = src)
+	return do_after(user, user.get_competency_delay(/datum/skill/science/robotics), target = src, timed_action_flags = UNSKILLED_ACTION)
 
 /obj/machinery/mecha_part_fabricator/proc/AfterMaterialInsert(item_inserted, id_inserted, amount_inserted)
 	var/datum/material/M = id_inserted

@@ -445,7 +445,7 @@
 		else
 			adjusted_time = recipe.time
 		adjusted_time = builder.get_competency_delay(/datum/skill/engineering/basic, adjusted_time)
-		if(!do_after(builder, adjusted_time, target = builder))
+		if(!do_after(builder, adjusted_time, target = builder, timed_action_flags = builder.get_competency_action_flags(/datum/skill/engineering/basic)))
 			builder.balloon_alert(builder, "interrupted!")
 			return
 		if(!building_checks(builder, recipe, multiplier))

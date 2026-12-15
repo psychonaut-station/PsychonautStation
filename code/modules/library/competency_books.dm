@@ -4,11 +4,11 @@
  */
 /proc/staged_study(mob/living/reader, obj/item/book, total_time, list/remarks)
 	if(!length(remarks))
-		return do_after(reader, total_time, target = reader)
+		return do_after(reader, total_time, target = reader, timed_action_flags = READING_ACTION)
 	var/chapter_time = total_time / length(remarks)
 	for(var/chapter in 1 to length(remarks))
 		playsound(book, /datum/sound_effect/page_turn, 30, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
-		if(!do_after(reader, chapter_time, target = reader))
+		if(!do_after(reader, chapter_time, target = reader, timed_action_flags = READING_ACTION))
 			return FALSE
 		to_chat(reader, span_notice("Chapter [chapter]: [remarks[chapter]]"))
 	return TRUE

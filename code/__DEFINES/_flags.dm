@@ -335,6 +335,10 @@ GLOBAL_LIST_INIT(bitflags, list(1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 204
 #define DO_AFTER_CHECK_NEXT_MOVE (1<<5)
 /// interaction is stealthy/hidden (hide stuff like the cog icon)
 #define HIDE_INTERACTION (1<<6)
+/// The user lacks the competency this action needs; their progress bar shows a red question mark
+#define UNSKILLED_ACTION (1<<7)
+/// The user is reading; their progress bar shows a book turning its pages
+#define READING_ACTION (1<<8)
 
 // Flags for flora structures
 #define FLORA_HERBAL (1 << 0)

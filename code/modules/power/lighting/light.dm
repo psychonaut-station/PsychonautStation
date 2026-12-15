@@ -395,7 +395,7 @@
 			return ITEM_INTERACT_BLOCKING
 		if(!user.has_competency(/datum/skill/engineering/basic))
 			balloon_alert(user, "fitting [fitting]...")
-			if(!do_after(user, user.get_competency_delay(/datum/skill/engineering/basic), target = src))
+			if(!do_after(user, user.get_competency_delay(/datum/skill/engineering/basic), target = src, timed_action_flags = UNSKILLED_ACTION))
 				return ITEM_INTERACT_BLOCKING
 			if(status == LIGHT_OK || QDELETED(light_object) || !user.is_holding(light_object))
 				return ITEM_INTERACT_BLOCKING

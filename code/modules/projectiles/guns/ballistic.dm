@@ -945,7 +945,7 @@ GLOBAL_LIST_INIT(gun_saw_types, typecacheof(list(
 		return TRUE
 	if(alert_text)
 		balloon_alert(user, alert_text)
-	if(!do_after(user, UNSKILLED_GUN_HANDLING_DELAY, target = src))
+	if(!do_after(user, UNSKILLED_GUN_HANDLING_DELAY, target = src, timed_action_flags = UNSKILLED_ACTION))
 		return FALSE
 	if(practice)
 		user.practice_competency(required_competency)

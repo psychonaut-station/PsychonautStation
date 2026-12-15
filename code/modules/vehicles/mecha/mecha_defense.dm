@@ -391,7 +391,7 @@
 
 	if(!(mecha_flags & PANEL_OPEN) && !user.has_competency(/datum/skill/science/robotics))
 		balloon_alert(user, "looking for the panel screws...")
-		if(!do_after(user, UNSKILLED_ROBOTICS_PANEL_DELAY, target = src))
+		if(!do_after(user, UNSKILLED_ROBOTICS_PANEL_DELAY, target = src, timed_action_flags = UNSKILLED_ACTION))
 			return
 		if(LAZYLEN(occupants) || (mecha_flags & PANEL_OPEN))
 			return

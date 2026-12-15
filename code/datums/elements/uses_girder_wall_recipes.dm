@@ -85,7 +85,7 @@
 	// Save refernce to the materials for the case when we place last tile in the stack
 	var/list/saved_mats_per_unit = stack.mats_per_unit
 	var/make_delay = user.get_competency_delay(/datum/skill/engineering/basic, recipe.make_delay)
-	if (!stack.use_tool(structure, user, make_delay, recipe.stack_amount, extra_checks = CALLBACK(src, PROC_REF(check_recipe), structure, user, recipe)))
+	if (!stack.use_tool(structure, user, make_delay, recipe.stack_amount, extra_checks = CALLBACK(src, PROC_REF(check_recipe), structure, user, recipe), timed_action_flags = user.get_competency_action_flags(/datum/skill/engineering/basic)))
 		return
 
 	var/atom/wall

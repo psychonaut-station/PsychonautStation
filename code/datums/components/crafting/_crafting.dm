@@ -277,14 +277,17 @@
 				recipe_time += dynamic_recipe_time * found_behaviors[behavior]
 
 		// Cooking is not construction work, so food recipes use Cooking instead of Basic Construction
+		var/action_flags = NONE
 		if(ismob(crafter))
 			var/mob/crafting_mob = crafter
 			if(istype(recipe, /datum/crafting_recipe/food))
 				recipe_time *= crafting_mob.get_competency_time_multiplier(/datum/skill/service/cooking, UNSKILLED_COOKING_TIME_MULTIPLIER)
+				action_flags = crafting_mob.get_competency_action_flags(/datum/skill/service/cooking)
 			else
 				recipe_time = crafting_mob.get_competency_delay(/datum/skill/engineering/basic, recipe_time)
+				action_flags = crafting_mob.get_competency_action_flags(/datum/skill/engineering/basic)
 
-		if(!do_after(crafter, round(recipe_time, 0.1 SECONDS), target = crafter))
+		if(!do_after(crafter, round(recipe_time, 0.1 SECONDS), target = crafter, timed_action_flags = action_flags))
 			return "."
 		contents = get_surroundings(crafter, recipe.blacklist)
 		fail_message = perform_all_checks(crafter, recipe, contents, check_tools_last = TRUE)

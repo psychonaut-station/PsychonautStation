@@ -1728,6 +1728,10 @@ GAME_VERB_NATIVE(/mob, DisDblClick, ".dblclick", null, argu = null as anything, 
 		return base_time
 	return max(base_time, UNSKILLED_INSTANT_ACTION_DELAY) * UNSKILLED_TIME_MULTIPLIER
 
+/// Returns the do_after flag marking an action as unskilled if this mob lacks `competency_type`, so their progress bar shows it.
+/mob/proc/get_competency_action_flags(competency_type)
+	return has_competency(competency_type) ? NONE : UNSKILLED_ACTION
+
 /// Returns the cooking speed (1 = normal) for the mind behind `mind_ref`, a REF() as stored by TRAIT_HANDMADE. Unknown sources cook normally.
 /proc/get_cooking_speed(mind_ref)
 	var/datum/mind/cook = locate(mind_ref)

@@ -701,7 +701,7 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(
 /obj/item/stack/cable_coil/proc/manual_place_turf(turf/target_turf, mob/user)
 	if(!user.has_competency(/datum/skill/engineering/basic))
 		user.balloon_alert(user, "laying cable...")
-		if(!do_after(user, user.get_competency_delay(/datum/skill/engineering/basic), target_turf))
+		if(!do_after(user, user.get_competency_delay(/datum/skill/engineering/basic), target_turf, timed_action_flags = UNSKILLED_ACTION))
 			return
 	return place_turf(target_turf, user)
 

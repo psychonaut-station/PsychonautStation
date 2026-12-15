@@ -157,6 +157,7 @@
 			user,
 			self_time * (auto_change_zone ? 1 : 0.9),
 			patient,
+			timed_action_flags = user.get_competency_action_flags(/datum/skill/medical/basic),
 			extra_checks = CALLBACK(src, PROC_REF(can_heal), patient, user, healed_zone),
 		))
 			return
@@ -176,6 +177,7 @@
 			user,
 			other_time * (auto_change_zone ? 1 : 0.9),
 			patient,
+			timed_action_flags = user.get_competency_action_flags(/datum/skill/medical/basic),
 			extra_checks = CALLBACK(src, PROC_REF(can_heal), patient, user, healed_zone),
 		))
 			return

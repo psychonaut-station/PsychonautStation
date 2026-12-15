@@ -335,7 +335,7 @@ GLOBAL_LIST_INIT(blacklisted_borg_hats, typecacheof(list( //Hats that don't real
 			return ITEM_INTERACT_SUCCESS
 		if(!user.has_competency(/datum/skill/science/robotics))
 			balloon_alert(user, "prying at the cover...")
-			if(!do_after(user, UNSKILLED_ROBOTICS_PANEL_DELAY, target = src))
+			if(!do_after(user, UNSKILLED_ROBOTICS_PANEL_DELAY, target = src, timed_action_flags = UNSKILLED_ACTION))
 				return ITEM_INTERACT_BLOCKING
 			if(opened || locked)
 				return ITEM_INTERACT_BLOCKING

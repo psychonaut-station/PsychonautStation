@@ -880,6 +880,7 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 			// Actual delay is capped - think of the excess time as being added to failure chance instead
 			delay = time * min(operation_args[OPERATION_SPEED], SURGERY_MODIFIER_FAILURE_THRESHOLD),
 			target = patient || operating_on,
+			timed_action_flags = surgeon.get_competency_action_flags(/datum/skill/medical/surgery),
 			extra_checks = CALLBACK(src, PROC_REF(operate_check), patient, operating_on, surgeon, tool, operation_args),
 			// You can only operate on one mob at a time without a hippocratic oath
 			interaction_key = HAS_TRAIT(surgeon, TRAIT_HIPPOCRATIC_OATH) ? (patient || operating_on) : DOAFTER_SOURCE_SURGERY,

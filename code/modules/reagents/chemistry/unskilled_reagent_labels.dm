@@ -259,11 +259,12 @@ GLOBAL_LIST_INIT(unskilled_drink_labels, list(
 	return count == 1 ? symbol : "[symbol][count]"
 
 /// Returns which kinds of reagents `user` recognises by name: identifying competency -> TRUE/FALSE. Pass it to get_label_for() when labelling many reagents.
-/proc/get_reagent_knowledge(mob/user)
-	var/observer = isobserver(user)
+/// `knows_all` makes every name readable, for machines that label their reagents for anyone.
+/proc/get_reagent_knowledge(mob/user, knows_all = FALSE)
+	var/knows_everything = knows_all || isobserver(user)
 	return list(
-		/datum/skill/chemistry/pharmacology = observer || !!user?.has_competency(/datum/skill/chemistry/pharmacology),
-		/datum/skill/service/mixology = observer || !!user?.has_competency(/datum/skill/service/mixology),
+		/datum/skill/chemistry/pharmacology = knows_everything || !!user?.has_competency(/datum/skill/chemistry/pharmacology),
+		/datum/skill/service/mixology = knows_everything || !!user?.has_competency(/datum/skill/service/mixology),
 	)
 
 /// Returns what `user` sees for the reagent `reagent_type`: its name if they know it, otherwise its unskilled label.

@@ -288,7 +288,7 @@
 	.["customTransferAmount"] = custom_transfer_amount
 	var/labels_readable = can_read_labels(user)
 	.["canReadLabels"] = labels_readable
-	var/list/knowledge = get_reagent_knowledge(user) // Checked once rather than for every reagent
+	var/list/knowledge = get_label_knowledge(user) // Checked once rather than for every reagent
 
 	//contents of source beaker
 	var/list/beaker_data = null
@@ -345,6 +345,10 @@
 /// Returns TRUE if `user` can read reagent names and analysis results on this machine.
 /obj/machinery/chem_master/proc/can_read_labels(mob/user)
 	return isnull(required_competency) || isobserver(user) || user.has_competency(required_competency)
+
+/// Returns which kinds of reagents `user` recognises on this machine. Machines that need no training, like the CondiMaster, name everything for anyone.
+/obj/machinery/chem_master/proc/get_label_knowledge(mob/user)
+	return get_reagent_knowledge(user, knows_all = isnull(required_competency))
 
 /// Builds the UI entry for one reagent. Users who cannot read labels get an obvious property or formula instead of the name, and no analysis data.
 /obj/machinery/chem_master/proc/get_reagent_ui_entry(datum/reagent/reagent, mob/user, labels_readable, list/knowledge)
@@ -531,7 +535,7 @@
 			// Generate item name
 			var/item_name_default = initial(selected_container.name)
 			var/datum/reagent/master_reagent = reagents.get_master_reagent()
-			var/master_name = master_reagent.get_label_for(ui.user)
+			var/master_name = master_reagent.get_label_for(ui.user, get_label_knowledge(ui.user))
 			if(selected_container == default_container) // Tubes and bottles gain reagent name
 				item_name_default = "[master_name] [item_name_default]"
 			if(!(initial(selected_container.initial_reagent_flags) & OPENCONTAINER)) // Closed containers get both reagent name and units in the name

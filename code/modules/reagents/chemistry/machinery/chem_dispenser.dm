@@ -232,7 +232,8 @@
 	.["hasBeakerInHand"] = held_item?.is_chem_container() || FALSE
 
 	var/list/chemicals = list()
-	var/list/knowledge = get_reagent_knowledge(user) // Checked once rather than for every reagent
+	// Checked once rather than for every reagent. Dispensers that need no training label everything for anyone.
+	var/list/knowledge = get_reagent_knowledge(user, knows_all = isnull(required_competency))
 	var/is_hallucinating = FALSE
 	if(isliving(user))
 		var/mob/living/living_user = user

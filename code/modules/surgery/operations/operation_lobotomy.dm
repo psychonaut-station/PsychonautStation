@@ -52,7 +52,7 @@
 	patient_mind?.remove_antag_datum(/datum/antagonist/brainwashed)
 	// Cutting out that much of the brain takes everything they ever learned with it
 	if(patient_mind && !CONFIG_GET(flag/disable_skill_competencies))
-		var/list/forgotten = patient_mind.forget_all_competencies()
+		var/list/forgotten = patient_mind.forget_all_competencies(organ)
 		if(length(forgotten) && patient_mind.current)
 			to_chat(patient_mind.current, span_userdanger("Everything you ever learned is gone. You no longer know [english_list(forgotten)]."))
 

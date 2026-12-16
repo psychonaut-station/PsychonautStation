@@ -70,28 +70,25 @@
 		ui = new(user, src, "ChemMixingChamber", name)
 		ui.open()
 
+/obj/machinery/plumbing/reaction_chamber/proc/get_reagent_ui_entries(list/reagent_map, mob/user, list/knowledge)
+	var/list/entries = list()
+	for(var/datum/reagent/reagent_type as anything in reagent_map)
+		var/datum/reagent/reagent_datum = GLOB.chemical_reagents_list[reagent_type]
+		var/comp = reagent_datum?.get_identifying_competency()
+		var/known = !reagent_datum || !comp || knowledge[comp]
+		entries += list(list(
+			"name" = get_reagent_label_for(user, reagent_type, knowledge),
+			"id" = known ? initial(reagent_type.name) : get_reagent_opaque_id(reagent_type),
+			"volume" = reagent_map[reagent_type],
+		))
+	return entries
+
 /obj/machinery/plumbing/reaction_chamber/ui_data(mob/user)
 	. = list()
 
 	var/list/knowledge = get_reagent_knowledge(user)
-	var/list/reagents_data = list()
-	for(var/datum/reagent/required_reagent as anything in required_reagents) //make a list where the key is text, because that looks alot better in the ui than a typepath
-		var/list/reagent_data = list()
-		reagent_data["name"] = get_reagent_label_for(user, required_reagent, knowledge)
-		reagent_data["id"] = initial(required_reagent.name)
-		reagent_data["volume"] = required_reagents[required_reagent]
-		reagents_data += list(reagent_data)
-
-	var/list/catalyst_data = list()
-	for(var/datum/reagent/required_catalyst as anything in catalysts)
-		var/list/reagent_data = list()
-		reagent_data["name"] = get_reagent_label_for(user, required_catalyst, knowledge)
-		reagent_data["id"] = initial(required_catalyst.name)
-		reagent_data["volume"] = catalysts[required_catalyst]
-		catalyst_data += list(reagent_data)
-
-	.["reagents"] = reagents_data
-	.["catalysts"] = catalyst_data
+	.["reagents"] = get_reagent_ui_entries(required_reagents, user, knowledge)
+	.["catalysts"] = get_reagent_ui_entries(catalysts, user, knowledge)
 	.["emptying"] = emptying
 	.["temperature"] = round(reagents.chem_temp, 0.1)
 	.["targetTemp"] = target_temperature
@@ -128,7 +125,7 @@
 				return TRUE
 
 		if("remove")
-			var/reagent = get_chem_id(params["chem"])
+			var/reagent = resolve_reagent_ui_id(params["chem"]) || get_chem_id(params["chem"])
 			if(reagent)
 				required_reagents.Remove(reagent)
 				return TRUE
@@ -140,17 +137,17 @@
 				return TRUE
 
 		if("catalyst")
-			var/reagent = get_chem_id(params["chem"])
+			var/reagent = resolve_reagent_ui_id(params["chem"]) || get_chem_id(params["chem"])
 			if(!reagent)
 				return FALSE
 
-			if(!catalysts[reagent])
+			if(!catalysts[reagent] && required_reagents[reagent])
 				catalysts[reagent] = required_reagents[reagent]
 				required_reagents -= reagent
 				return TRUE
 
 		if("catremove")
-			var/reagent = get_chem_id(params["chem"])
+			var/reagent = resolve_reagent_ui_id(params["chem"]) || get_chem_id(params["chem"])
 			if(!reagent)
 				return FALSE
 

@@ -354,7 +354,7 @@
 /obj/machinery/chem_master/proc/get_reagent_ui_entry(datum/reagent/reagent, mob/user, labels_readable, list/knowledge)
 	if(!labels_readable)
 		return list(
-			"ref" = "[reagent.type]",
+			"ref" = get_reagent_opaque_id(reagent.type),
 			"name" = reagent.get_label_for(user, knowledge),
 			"volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING),
 			"pH" = null,
@@ -395,7 +395,7 @@
 	if(isnull(amount) || amount <= 0)
 		return FALSE
 	//sanity checks for reagent path
-	var/datum/reagent/reagent = text2path(path)
+	var/datum/reagent/reagent = resolve_reagent_ui_id(path)
 	if (!reagent)
 		return FALSE
 
@@ -610,6 +610,13 @@
 	desc = "Used to create condiments and other cooking supplies."
 	icon_state = "condimaster"
 	required_competency = null
+
+/// Cooks and bartenders know their ingredients by name, so only they read every label here; anyone else sees the same rough labels as at a ChemMaster.
+/obj/machinery/chem_master/condimaster/can_read_labels(mob/user)
+	return isobserver(user) || user.has_competency(/datum/skill/service/cooking) || user.has_competency(/datum/skill/service/mixology)
+
+/obj/machinery/chem_master/condimaster/get_label_knowledge(mob/user)
+	return get_reagent_knowledge(user, knows_all = can_read_labels(user))
 
 /obj/machinery/chem_master/condimaster/load_printable_containers()
 	var/static/list/containers

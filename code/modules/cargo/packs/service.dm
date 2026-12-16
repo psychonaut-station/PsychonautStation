@@ -352,3 +352,8 @@
 	cost = CARGO_CRATE_VALUE * 3
 	contains = list(/obj/effect/spawner/random/competency_skillchip = 2)
 	crate_name = "crew training crate"
+
+/datum/supply_pack/service/skill_training/New()
+	. = ..()
+	if(CONFIG_GET(flag/disable_skill_competencies))
+		order_flags |= ORDER_INVISIBLE

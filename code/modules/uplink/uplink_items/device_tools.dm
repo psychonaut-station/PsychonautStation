@@ -290,3 +290,8 @@
 	limited_stock = 1
 	surplus = 0
 	cant_discount = TRUE
+
+/datum/uplink_item/device_tools/syndicate_training/can_be_bought(datum/uplink_handler/source)
+	if(CONFIG_GET(flag/disable_skill_competencies))
+		return FALSE
+	return ..()

@@ -1,4 +1,5 @@
-import { Section, Stack } from 'tgui-core/components';
+import { NoticeBox, Section, Stack } from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -11,28 +12,38 @@ import { GasmixParser } from './common/GasmixParser';
 
 export type GasAnalyzerData = {
   gasmixes: Gasmix[] | null;
+  roughReadings?: BooleanLike;
 };
 
 export const GasAnalyzerContent = () => {
   const { data } = useBackend<GasAnalyzerData>();
-  const { gasmixes } = data;
+  const { gasmixes, roughReadings } = data;
   const [setActiveGasId, setActiveReactionId] = atmosHandbookHooks();
   return (
     <Stack vertical fill>
+      {!!roughReadings && (
+        <Stack.Item>
+          <NoticeBox>
+            You can only make rough sense of these readings.
+          </NoticeBox>
+        </Stack.Item>
+      )}
       <Stack.Item>
         {gasmixes?.map((gasmix) => (
           <Section title={gasmix.name} key={gasmix.reference}>
             <GasmixParser
               gasmix={gasmix}
-              gasesOnClick={setActiveGasId}
-              reactionOnClick={setActiveReactionId}
+              gasesOnClick={roughReadings ? undefined : setActiveGasId}
+              reactionOnClick={roughReadings ? undefined : setActiveReactionId}
             />
           </Section>
         ))}
       </Stack.Item>
-      <Stack.Item grow>
-        <AtmosHandbookContent />
-      </Stack.Item>
+      {!roughReadings && (
+        <Stack.Item grow>
+          <AtmosHandbookContent />
+        </Stack.Item>
+      )}
     </Stack>
   );
 };

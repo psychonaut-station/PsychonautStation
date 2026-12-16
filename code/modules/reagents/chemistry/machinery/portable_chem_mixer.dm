@@ -180,7 +180,8 @@
 				total_ph = rs.ph
 			if(is_hallucinating && prob(5))
 				chemname = "[pick_list_replacements("hallucination.json", "chemicals")]"
-			.["chemicals"] += list(list("title" = chemname, "id" = temp.name, "volume" = total_volume, "pH" = labels_readable ? total_ph : null))
+			var/chem_id = labels_readable ? temp.name : get_reagent_opaque_id(temp.type)
+			.["chemicals"] += list(list("title" = chemname, "id" = chem_id, "volume" = total_volume, "pH" = labels_readable ? total_ph : null))
 
 	var/list/beaker_data = null
 	if(!QDELETED(beaker))
@@ -215,8 +216,8 @@
 			return TRUE
 
 		if("dispense")
-			var/datum/reagent/reagent = GLOB.name2reagent[params["reagent"]]
-			if(isnull(reagent))
+			var/datum/reagent/reagent = resolve_reagent_ui_id(params["reagent"])
+			if(isnull(reagent) || !dispensable_reagents[reagent])
 				return
 
 			if(!QDELETED(beaker))

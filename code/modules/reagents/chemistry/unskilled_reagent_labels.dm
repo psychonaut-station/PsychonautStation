@@ -298,3 +298,36 @@ GLOBAL_LIST_INIT(unskilled_drink_labels, list(
 		sorted_choices[label] = choices[label]
 	selection_cache[cache_key] = sorted_choices
 	return sorted_choices
+
+GLOBAL_LIST_EMPTY(reagent_opaque_ids)
+GLOBAL_LIST_EMPTY(opaque_id_to_reagent)
+
+/// Returns a per-round opaque token for `reagent_type` so untrained TGUI payloads do not expose real names or paths.
+/proc/get_reagent_opaque_id(datum/reagent/reagent_type)
+	if(isdatum(reagent_type))
+		reagent_type = reagent_type.type
+	if(!ispath(reagent_type, /datum/reagent))
+		return null
+	var/token = GLOB.reagent_opaque_ids[reagent_type]
+	if(!token)
+		do
+			token = "r_[rand(100000, 999999)]"
+		while(GLOB.opaque_id_to_reagent[token])
+		GLOB.reagent_opaque_ids[reagent_type] = token
+		GLOB.opaque_id_to_reagent[token] = reagent_type
+	return token
+
+/// Resolves an opaque UI token, reagent display name, or reagent typepath string back to a `/datum/reagent` typepath.
+/proc/resolve_reagent_ui_id(id_or_name)
+	if(ispath(id_or_name, /datum/reagent))
+		return id_or_name
+	if(!istext(id_or_name) || !id_or_name)
+		return null
+	var/datum/reagent/resolved = GLOB.opaque_id_to_reagent[id_or_name]
+	if(resolved)
+		return resolved
+	resolved = GLOB.name2reagent[id_or_name]
+	if(resolved)
+		return resolved
+	var/path = text2path(id_or_name)
+	return ispath(path, /datum/reagent) ? path : null

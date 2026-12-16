@@ -58,6 +58,8 @@
 /// Grants `competency_type` to this mind if eligible. Returns TRUE on success.
 /datum/mind/proc/add_competency(competency_type, bypass_prereqs = FALSE, silent = FALSE)
 	if(LAZYFIND(chip_granted_competencies, competency_type))
+		if(!bypass_prereqs && length(get_missing_competency_prerequisites(competency_type)))
+			return FALSE
 		// Known only from a skillchip so far; learning it for real keeps it once the chip comes out
 		LAZYREMOVE(chip_granted_competencies, competency_type)
 		if(!silent && current)
@@ -108,9 +110,24 @@
 			set_level(competency_type, max_level, silent)
 
 /// Wipes every learned competency and its practice from this mind, for example after a lobotomy. Active skillchips keep granting theirs. Returns the names of the forgotten competencies.
-/datum/mind/proc/forget_all_competencies()
+/datum/mind/proc/forget_all_competencies(obj/item/organ/brain/brain)
+	if(!brain && iscarbon(current))
+		var/mob/living/carbon/carbon_body = current
+		brain = carbon_body.get_organ_slot(ORGAN_SLOT_BRAIN)
+	var/list/active_chips = list()
+	if(brain)
+		for(var/obj/item/skillchip/competency/chip in brain.skillchips)
+			if(chip.active && chip.competency_type)
+				active_chips[chip.competency_type] = chip
 	var/list/forgotten = list()
 	for(var/competency_type in SSskills.competency_skills)
+		if(active_chips[competency_type])
+			LAZYSET(chip_granted_competencies, competency_type, 0)
+			var/obj/item/skillchip/competency/chip = active_chips[competency_type]
+			chip.granted_mind_ref = WEAKREF(src)
+			if(get_skill_level(competency_type) < SKILL_LEVEL_NOVICE)
+				set_level(competency_type, SKILL_LEVEL_NOVICE, silent = TRUE)
+			continue
 		if(LAZYFIND(chip_granted_competencies, competency_type))
 			chip_granted_competencies[competency_type] = 0 // Practice goes too, even if the chip keeps the competency
 			continue
@@ -131,4 +148,4 @@
 			continue
 		var/lvl = get_skill_level(competency_type)
 		if(lvl > SKILL_LEVEL_NONE)
-			target_mind.set_level(competency_type, lvl, silent = TRUE)
+			target_mind.add_competency(competency_type, bypass_prereqs = TRUE, silent = TRUE)

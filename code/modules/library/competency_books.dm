@@ -3,12 +3,16 @@
  * Returns FALSE if the reader stopped early.
  */
 /proc/staged_study(mob/living/reader, obj/item/book, total_time, list/remarks)
+	if(QDELETED(book))
+		return FALSE
 	if(!length(remarks))
-		return do_after(reader, total_time, target = reader, timed_action_flags = READING_ACTION)
+		return do_after(reader, total_time, target = list(reader, book), timed_action_flags = READING_ACTION)
 	var/chapter_time = total_time / length(remarks)
 	for(var/chapter in 1 to length(remarks))
+		if(QDELETED(book))
+			return FALSE
 		playsound(book, /datum/sound_effect/page_turn, 30, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
-		if(!do_after(reader, chapter_time, target = reader, timed_action_flags = READING_ACTION))
+		if(!do_after(reader, chapter_time, target = list(reader, book), timed_action_flags = READING_ACTION))
 			return FALSE
 		to_chat(reader, span_notice("Chapter [chapter]: [remarks[chapter]]"))
 	return TRUE
@@ -305,26 +309,39 @@
 /obj/item/book/syndicate_training/proc/is_syndicate_agent(mob/living/user)
 	return IS_TRAITOR(user) || IS_NUKE_OP(user) || user.has_faction(ROLE_SYNDICATE)
 
+/// Returns the names of registered competencies that `mind` has not permanently learned yet.
+/obj/item/book/syndicate_training/proc/get_unlearned_competency_names(datum/mind/mind)
+	var/list/learned = list()
+	for(var/comp_type in SSskills.competency_skills)
+		if(mind.has_learned_competency(comp_type))
+			continue
+		var/datum/skill/comp = GetSkillRef(comp_type)
+		learned += comp.name
+	return learned
+
 /obj/item/book/syndicate_training/attack_self(mob/living/user)
 	if(!isliving(user) || !user.mind)
 		return
 	if(CONFIG_GET(flag/disable_skill_competencies))
 		balloon_alert(user, "nothing to learn!")
 		return
+	if(carved)
+		balloon_alert(user, "book is carved out!")
+		return
 	if(!can_read_book(user))
 		return
 	if(!is_syndicate_agent(user))
 		balloon_alert(user, "it's all coded gibberish!")
 		return
+	if(!length(get_unlearned_competency_names(user.mind)))
+		balloon_alert(user, "you already know it all!")
+		return
 	balloon_alert(user, "studying...")
 	if(!staged_study(user, src, study_time, study_remarks))
 		return
-	var/list/learned = list()
-	for(var/comp_type in SSskills.competency_skills)
-		if(user.mind.has_learned_competency(comp_type))
-			continue
-		var/datum/skill/comp = GetSkillRef(comp_type)
-		learned += comp.name
+	if(QDELETED(src) || QDELETED(user) || carved || !user.mind || CONFIG_GET(flag/disable_skill_competencies) || !is_syndicate_agent(user))
+		return
+	var/list/learned = get_unlearned_competency_names(user.mind)
 	if(!length(learned))
 		balloon_alert(user, "you already know it all!")
 		return

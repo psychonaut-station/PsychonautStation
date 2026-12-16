@@ -15,6 +15,8 @@
 /obj/item/skillchip/competency/Initialize(mapload, is_removable = TRUE)
 	. = ..()
 	var/datum/skill/comp = GetSkillRef(competency_type)
+	if(!comp)
+		return
 	name = "[comp.name] skillchip"
 	desc = "A Nanotrasen training skillchip. While active, it lets the user work as if they had been trained in [comp.name]."
 	skill_name = comp.name
@@ -22,10 +24,20 @@
 	activate_message = span_notice("[comp.name] training floods your mind.")
 	deactivate_message = span_notice("Your [comp.name] training fades from your mind.")
 
+/obj/item/skillchip/competency/Destroy()
+	take_back()
+	if(holding_brain && !QDELING(holding_brain))
+		LAZYREMOVE(holding_brain.skillchips, src)
+	holding_brain = null
+	active = FALSE
+	return ..()
+
 /obj/item/skillchip/competency/has_activate_incompatibility(obj/item/organ/brain/brain)
 	. = ..()
 	if(.)
 		return
+	if(CONFIG_GET(flag/disable_skill_competencies))
+		return "Skill competencies are disabled."
 	var/datum/mind/mind = brain.owner?.mind
 	if(!mind)
 		return "No mind detected."
@@ -60,6 +72,12 @@
 /obj/item/skillchip/competency/proc/on_mind_entered(mob/living/source, mob/old_current, datum/mind/mind)
 	SIGNAL_HANDLER
 	take_back()
+	if(!mind)
+		return
+	var/datum/skill/comp = GetSkillRef(competency_type)
+	if(comp && length(comp.get_prerequisite_names(mind)))
+		try_deactivate_skillchip(silent = TRUE, force = TRUE)
+		return
 	grant_to(mind)
 
 /obj/item/skillchip/competency/proc/on_mind_left(mob/living/source, mob/new_current, datum/mind/mind)
@@ -113,6 +131,9 @@
 	icon_state = "skillchip"
 
 /obj/effect/spawner/random/competency_skillchip/Initialize(mapload)
+	if(CONFIG_GET(flag/disable_skill_competencies))
+		loot = list(/obj/effect/spawner/random/maintenance)
+		return ..()
 	var/static/list/chip_types
 	if(isnull(chip_types))
 		chip_types = list()
@@ -131,7 +152,14 @@
 	/// [/obj/item/skillchip/competency] typepaths to put in this box.
 	var/list/chip_types = list()
 
+/obj/item/storage/box/competency_chips/Initialize(mapload)
+	. = ..()
+	if(CONFIG_GET(flag/disable_skill_competencies))
+		return INITIALIZE_HINT_QDEL
+
 /obj/item/storage/box/competency_chips/PopulateContents()
+	if(CONFIG_GET(flag/disable_skill_competencies))
+		return
 	for(var/chip_type in chip_types)
 		new chip_type(src)
 

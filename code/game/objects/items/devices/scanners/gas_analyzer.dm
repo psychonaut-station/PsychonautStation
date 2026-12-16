@@ -216,6 +216,8 @@
 	return TRUE
 
 /obj/item/analyzer/ui_status(mob/user)
+	if(!isobserver(user) && !user.has_competency(/datum/skill/engineering/atmospherics))
+		return UI_CLOSE
 	return can_use(user) ? ..() : UI_CLOSE
 
 /obj/item/analyzer/attack_self(mob/user, modifiers)
@@ -331,6 +333,49 @@
 	to_chat(user, boxed_message(jointext(message, "\n")), type = MESSAGE_TYPE_INFO)
 	return TRUE
 
+/// Rounds a gas percentage to the nearest 10% for people without Atmospherics. Anything under 5% comes back as 0, shown as traces.
+/proc/round_unskilled_gas_percent(percent)
+	if(percent < 5)
+		return 0
+	return round(percent, 10)
+
+/// Returns a rough, non-mutating copy of a gas_mixture_parser() assoc list for viewers without Atmospherics.
+/proc/obfuscate_gasmix_data(list/gasmix_data)
+	if(!gasmix_data)
+		return null
+	var/total_moles = gasmix_data["total_moles"]
+	var/list/obfuscated = list(
+		"name" = gasmix_data["name"],
+		"reference" = gasmix_data["reference"],
+		"rough" = TRUE,
+		"reactions" = list(),
+		"volume" = null,
+	)
+	if(!total_moles || total_moles <= 0)
+		obfuscated["total_moles"] = 0
+		obfuscated["gases"] = list()
+		obfuscated["temperature"] = null
+		obfuscated["pressure"] = null
+		return obfuscated
+	var/list/obfuscated_gases = list()
+	for(var/list/gas_entry as anything in gasmix_data["gases"])
+		var/pct = round_unskilled_gas_percent((gas_entry[3] / total_moles) * 100)
+		obfuscated_gases += list(list(gas_entry[1], gas_entry[2], pct))
+	obfuscated["total_moles"] = 100
+	obfuscated["gases"] = obfuscated_gases
+	obfuscated["temperature"] = round(gasmix_data["temperature"] - T0C, 10) + T0C
+	obfuscated["pressure"] = round(gasmix_data["pressure"], 10)
+	return obfuscated
+
+/// Maps a list of gas_mixture_parser() assoc lists through obfuscate_gasmix_data().
+/proc/obfuscate_gasmix_list(list/gasmixes)
+	if(!gasmixes)
+		return null
+	var/list/obfuscated = list()
+	for(var/list/gasmix_data as anything in gasmixes)
+		obfuscated += list(obfuscate_gasmix_data(gasmix_data))
+	return obfuscated
+
 /// Rough gas analyzer readings for people without Atmospherics: approximate pressure and temperature, and which gases are present without exact amounts.
 /proc/get_rough_atmos_readings(datum/gas_mixture/air, atom/target, multiple_nodes)
 	var/list/message = list()
@@ -341,10 +386,8 @@
 	var/list/cached_gas_name = GAS_META[META_GAS_NAME]
 	for(var/id, amount in air.moles)
 		var/percent = amount / total_moles * 100
-		if(percent < 5)
-			message += span_notice("[cached_gas_name[id]]: traces")
-		else
-			message += span_notice("[cached_gas_name[id]]: about [round(percent, 10)] %")
+		var/rough_percent = round_unskilled_gas_percent(percent)
+		message += span_notice("[cached_gas_name[id]]: [rough_percent ? "about [rough_percent] %" : "traces"]")
 	message += span_notice("Temperature: about [round(air.return_temperature() - T0C, 10)] &deg;C")
 	message += span_notice("Pressure: about [round(air.return_pressure(), 10)] kPa")
 	return message

@@ -244,15 +244,15 @@
 		if(temp)
 			var/chemname = temp.name
 			var/chemcolor = temp.color
+			var/chem_id = (!labels_readable && !recipes_usable) ? get_reagent_opaque_id(temp.type) : temp.name
 			if(!labels_readable)
-				// The id stays real so dispensing works; the user only sees an obvious property or a formula
-				chemicals += list(list("title" = temp.get_label_for(user, knowledge), "id" = temp.name, "pH" = 7, "color" = "#808080", "pHCol" = convert_ph_to_readable_color(7)))
+				chemicals += list(list("title" = temp.get_label_for(user, knowledge), "id" = chem_id, "pH" = 7, "color" = "#808080", "pHCol" = convert_ph_to_readable_color(7)))
 				continue
 			chemname = temp.get_label_for(user, knowledge)
 			if(is_hallucinating && prob(5))
 				chemname = "[pick_list_replacements("hallucination.json", "chemicals")]"
 				chemcolor = random_colour()
-			chemicals += list(list("title" = chemname, "id" = temp.name, "pH" = temp.ph, "color" = chemcolor, "pHCol" = convert_ph_to_readable_color(temp.ph)))
+			chemicals += list(list("title" = chemname, "id" = chem_id, "pH" = temp.ph, "color" = chemcolor, "pHCol" = convert_ph_to_readable_color(temp.ph)))
 	if(!labels_readable)
 		chemicals = sortTim(chemicals, GLOBAL_PROC_REF(cmp_dispenser_chemical_title))
 	.["chemicals"] = chemicals
@@ -311,9 +311,10 @@
 		if("dispense")
 			if(!is_operational || QDELETED(cell))
 				return
-			var/reagent_name = params["reagent"]
+			var/datum/reagent/reagent = resolve_reagent_ui_id(params["reagent"])
+			if(!reagent)
+				return
 			if(!recording_recipe)
-				var/reagent = GLOB.name2reagent[reagent_name]
 				if(beaker && dispensable_reagents.Find(reagent))
 					var/datum/reagents/holder = beaker.reagents
 					var/to_dispense = max(0, min(amount, holder.maximum_volume - holder.total_volume))
@@ -328,7 +329,10 @@
 
 					work_animation()
 			else
-				recording_recipe[reagent_name] += amount
+				if(!can_use_recipes(ui.user))
+					balloon_alert(ui.user, "don't know how!")
+					return
+				recording_recipe[initial(reagent.name)] += amount
 			return TRUE
 
 		if("remove")
@@ -384,6 +388,9 @@
 			return TRUE
 
 		if("clear_recipes")
+			if(!can_use_recipes(ui.user))
+				balloon_alert(ui.user, "don't know how!")
+				return
 			if(is_operational && tgui_alert(ui.user, "Clear all recipes?", "Clear?", list("Yes", "No")) == "Yes")
 				saved_recipes = list()
 				return TRUE
@@ -420,6 +427,9 @@
 				return TRUE
 
 		if("cancel_recording")
+			if(!can_use_recipes(ui.user))
+				balloon_alert(ui.user, "don't know how!")
+				return
 			if(is_operational)
 				recording_recipe = null
 				return TRUE

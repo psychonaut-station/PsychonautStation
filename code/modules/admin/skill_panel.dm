@@ -91,6 +91,7 @@
 				return TRUE
 			if(targetmind.has_competency(comp_type))
 				targetmind.remove_competency(comp_type)
+				deactivate_competency_chip(comp_type)
 			else
 				targetmind.add_competency(comp_type, bypass_prereqs = TRUE)
 			return TRUE
@@ -105,4 +106,16 @@
 				for(var/comp_type in SSskills.competency_skills)
 					if(targetmind.has_competency(comp_type))
 						targetmind.remove_competency(comp_type, silent = TRUE)
+						deactivate_competency_chip(comp_type)
 			return TRUE
+
+/datum/skill_panel/proc/deactivate_competency_chip(comp_type)
+	if(!iscarbon(targetmind?.current))
+		return
+	var/mob/living/carbon/carbon = targetmind.current
+	var/obj/item/organ/brain/brain = carbon.get_organ_slot(ORGAN_SLOT_BRAIN)
+	if(!brain)
+		return
+	for(var/obj/item/skillchip/competency/chip in brain.skillchips)
+		if(chip.active && chip.competency_type == comp_type)
+			chip.try_deactivate_skillchip(silent = TRUE, force = TRUE)

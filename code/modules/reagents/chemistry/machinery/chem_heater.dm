@@ -210,6 +210,8 @@
 	.["upgradeLevel"] = heater_coefficient * 10
 	var/obj/item/held_item = user.get_active_held_item()
 	.["hasBeakerInHand"] = held_item?.is_chem_container() || FALSE
+	var/can_read_labels = isobserver(user) || user.has_competency(/datum/skill/chemistry/pharmacology)
+	.["canReadLabels"] = can_read_labels
 	var/list/knowledge = get_reagent_knowledge(user) // People without the training see labels instead of names
 
 	var/list/beaker_data = null
@@ -217,7 +219,7 @@
 	if(!QDELETED(beaker))
 		beaker_data = list()
 		beaker_data["maxVolume"] = beaker.volume
-		beaker_data["pH"] = round(beaker.reagents.ph, 0.01)
+		beaker_data["pH"] = can_read_labels ? round(beaker.reagents.ph, 0.01) : null
 		beaker_data["currentVolume"] = beaker.reagents.total_volume
 		var/list/beakerContents = list()
 		if(length(beaker.reagents.reagent_list))
@@ -257,9 +259,11 @@
 				danger = TRUE
 				overheat = TRUE
 
+		var/shown_name = reagent.get_label_for(user, knowledge)
+
 		//create ui data
 		active_reactions += list(list(
-			"name" = reagent.get_label_for(user, knowledge),
+			"name" = shown_name,
 			"danger" = danger,
 			"overheat" = overheat,
 			"purityAlert" = purity_alert,
@@ -274,7 +278,7 @@
 		//additional data for competitive reactions
 		if(equilibrium.reaction.reaction_flags & REACTION_COMPETITIVE) //We have a compeitive reaction - concatenate the results for the different reactions
 			for(var/entry in active_reactions)
-				if(entry["name"] == reagent.name) //If we have multiple reaction methods for the same result - combine them
+				if(entry["name"] == shown_name) //If we have multiple reaction methods for the same result - combine them
 					entry["reactedVol"] = equilibrium.reacted_vol
 					entry["targetVol"] = round(equilibrium.target_vol, 1)//Use the first result reagent to name the reaction detected
 					entry["quality"] = (entry["quality"] + equilibrium.reaction_quality) /2

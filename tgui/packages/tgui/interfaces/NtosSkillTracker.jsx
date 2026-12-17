@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   AnimatedNumber,
   BlockQuote,
@@ -6,61 +5,17 @@ import {
   ProgressBar,
   Section,
   Table,
-  Tabs,
 } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
-import { CompetencySection } from './SkillSheet';
-
-const SkillTrackerTabs = (props) => {
-  const { tab, setTab } = props;
-  return (
-    <Tabs>
-      <Tabs.Tab
-        selected={tab === 'competencies'}
-        onClick={() => setTab('competencies')}
-      >
-        Competencies
-      </Tabs.Tab>
-      <Tabs.Tab selected={tab === 'skills'} onClick={() => setTab('skills')}>
-        Experience Skills
-      </Tabs.Tab>
-    </Tabs>
-  );
-};
 
 export const NtosSkillTracker = (props) => {
   const { act, data } = useBackend();
-  const {
-    skills = {},
-    competencies = [],
-    competencies_disabled,
-    is_teacher,
-    is_omnicompetent,
-  } = data;
-  const [tab, setTab] = useState('competencies');
-  const tabs = !competencies_disabled && (
-    <SkillTrackerTabs tab={tab} setTab={setTab} />
-  );
-  if (!competencies_disabled && tab === 'competencies') {
-    return (
-      <NtosWindow width={500} height={600}>
-        <NtosWindow.Content scrollable>
-          {tabs}
-          <CompetencySection
-            competencies={Array.isArray(competencies) ? competencies : []}
-            isTeacher={is_teacher}
-            isOmnicompetent={is_omnicompetent}
-          />
-        </NtosWindow.Content>
-      </NtosWindow>
-    );
-  }
+  const { skills = {} } = data;
   return (
     <NtosWindow width={500} height={600}>
       <NtosWindow.Content scrollable>
-        {tabs}
         <Section title="Skill Tracker">
           {skills.map((skill, idx) => (
             <Section key={idx} level={2} title={skill.name}>

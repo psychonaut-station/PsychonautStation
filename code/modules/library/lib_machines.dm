@@ -415,15 +415,13 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			var/list/skill_books_data = list()
 			if(!skill_books_disabled)
 				var/list/datum/skill/sorted_comps = list()
-				for(var/comp_id in SSlibrary.printable_skill_books)
-					var/datum/skill/comp = SSskills.skills_by_id[comp_id]
-					if(comp)
-						sorted_comps += comp
+				for(var/comp_type in SSlibrary.printable_skill_books)
+					sorted_comps += GetSkillRef(comp_type)
 				sortTim(sorted_comps, GLOBAL_PROC_REF(cmp_competency_tier_name_asc))
 				for(var/datum/skill/comp as anything in sorted_comps)
-					var/obj/item/book/competency/book_type = SSlibrary.printable_skill_books[comp.id]
+					var/obj/item/book/competency/book_type = SSlibrary.printable_skill_books[comp.type]
 					skill_books_data += list(list(
-						"id" = comp.id,
+						"id" = "[comp.type]",
 						"name" = comp.name,
 						"tier" = comp.tier,
 						"tier_name" = comp.get_tier_name(),
@@ -566,10 +564,10 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			if(!can_print_skill_books(ui.user))
 				say("Library authorization required to print skill manuals.")
 				return TRUE
-			var/comp_id = params["competency_id"]
-			if(!(comp_id in SSlibrary.printable_skill_books))
+			var/comp_type = text2path(params["competency_id"])
+			if(!(comp_type in SSlibrary.printable_skill_books))
 				return TRUE
-			attempt_print(CALLBACK(src, PROC_REF(print_skill_book), comp_id))
+			attempt_print(CALLBACK(src, PROC_REF(print_skill_book), comp_type))
 			return TRUE
 		if("lore_spawn")
 			if(obj_flags & EMAGGED && can_spawn_lore)
@@ -699,8 +697,8 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 		return TRUE
 	return (ACCESS_LIBRARY in user.get_access())
 
-/obj/machinery/computer/libraryconsole/bookmanagement/proc/print_skill_book(competency_id)
-	var/book_type = SSlibrary.printable_skill_books[competency_id]
+/obj/machinery/computer/libraryconsole/bookmanagement/proc/print_skill_book(competency_type)
+	var/book_type = SSlibrary.printable_skill_books[competency_type]
 	if(!book_type)
 		return
 	return new book_type(loc)

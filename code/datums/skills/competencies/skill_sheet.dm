@@ -1,5 +1,5 @@
-/// Builds the TGUI competency overview payload for `target` without exposing data to other mobs.
-/proc/build_competency_ui_data(mob/target)
+/// Builds the UI entry of every competency, sorted by tier, with what `mind` has learned and practiced. Shared by the skill sheet and the admin skill panel.
+/proc/build_competency_list(datum/mind/mind)
 	var/list/competency_datums = list()
 	for(var/comp_type in SSskills.competency_skills)
 		competency_datums += SSskills.competency_skills[comp_type]
@@ -8,23 +8,26 @@
 	var/list/competencies_data = list()
 	for(var/datum/skill/comp as anything in competency_datums)
 		competencies_data += list(list(
-			"id" = comp.id,
+			"id" = "[comp.type]",
 			"name" = comp.name,
 			"desc" = comp.desc,
 			"tier" = comp.tier,
 			"tier_name" = comp.get_tier_name(),
 			"color" = comp.department_color,
-			"owned" = target?.mind?.has_competency(comp.type) || FALSE,
+			"owned" = mind?.has_competency(comp.type) || FALSE,
 			"prerequisites" = comp.get_prerequisite_names(),
-			"practice" = target?.mind?.get_competency_practice(comp.type) || 0,
+			"practice" = mind?.get_competency_practice(comp.type) || 0,
 			"practice_needed" = learning_by_doing_enabled() ? comp.get_practice_threshold() : 0,
 		))
+	return competencies_data
 
+/// Builds the TGUI competency overview payload for `target` without exposing data to other mobs.
+/proc/build_competency_ui_data(mob/target)
 	return list(
 		"disabled" = CONFIG_GET(flag/disable_skill_competencies),
 		"is_teacher" = target ? HAS_MIND_TRAIT(target, TRAIT_UNIVERSAL_TEACHER) : FALSE,
 		"is_omnicompetent" = target ? (HAS_TRAIT(target, TRAIT_OMNICOMPETENT) || HAS_MIND_TRAIT(target, TRAIT_OMNICOMPETENT) || issilicon(target)) : FALSE,
-		"competencies" = competencies_data,
+		"competencies" = build_competency_list(target?.mind),
 	)
 
 GLOBAL_DATUM_INIT(competency_sheet_state, /datum/ui_state/competency_sheet, new)

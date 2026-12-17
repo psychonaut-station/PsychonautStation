@@ -1,13 +1,17 @@
-/// Consumables that count as chemistry rather than food or drink: Pharmacology names them, and people without it see a formula.
+/// Reagents that count as chemistry even though they are food or can be served in a drinking glass: Pharmacology names them, and people without it see a formula.
 /// Keyed by exact type, so subtypes (every alcoholic drink is a kind of ethanol) still count as drinks.
-GLOBAL_LIST_INIT(chemistry_consumables, list(
+GLOBAL_LIST_INIT(chemistry_reagents, list(
 	/datum/reagent/consumable/ethanol = TRUE,
 	/datum/reagent/consumable/sugar = TRUE,
+	/datum/reagent/fuel = TRUE,
+	/datum/reagent/hydrogen_peroxide = TRUE,
+	/datum/reagent/water = TRUE,
+	/datum/reagent/water/salt = TRUE,
 ))
 
 /// Returns TRUE if this reagent is a drink, which Mixology teaches rather than Pharmacology.
 /datum/reagent/proc/is_drink()
-	if(GLOB.chemistry_consumables[type]) // Pure ethanol and sugar are chemistry
+	if(GLOB.chemistry_reagents[type]) // Water, fuel, pure ethanol and the like are chemistry
 		return FALSE
 	if(istype(src, /datum/reagent/consumable/ethanol))
 		return TRUE
@@ -16,7 +20,7 @@ GLOBAL_LIST_INIT(chemistry_consumables, list(
 
 /// Returns TRUE if this reagent is food that anyone recognises without training.
 /datum/reagent/proc/is_plain_food()
-	return istype(src, /datum/reagent/consumable) && !GLOB.chemistry_consumables[type] && !is_drink()
+	return istype(src, /datum/reagent/consumable) && !GLOB.chemistry_reagents[type] && !is_drink()
 
 /// Returns the [/datum/skill] needed to recognise this reagent by name, or null if anyone can.
 /datum/reagent/proc/get_identifying_competency()

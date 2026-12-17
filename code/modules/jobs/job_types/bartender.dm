@@ -15,7 +15,6 @@
 	paycheck_department = ACCOUNT_SRV
 
 	starting_competencies = list(
-		/datum/skill/combat/laser,
 		/datum/skill/combat/firearms,
 		/datum/skill/service/mixology,
 	)

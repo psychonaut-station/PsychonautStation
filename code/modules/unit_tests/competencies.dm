@@ -46,7 +46,6 @@
 	var/list/visit_state = list()
 	for(var/comp_type in SSskills.competency_skills)
 		var/datum/skill/comp = SSskills.competency_skills[comp_type]
-		TEST_ASSERT_EQUAL(SSskills.skills_by_id[comp.id], comp, "[comp_type] has a duplicate or missing ID.")
 		for(var/prereq in comp.prerequisites)
 			TEST_ASSERT(prereq in SSskills.competency_skills, "[comp_type] requires unregistered competency [prereq].")
 		TEST_ASSERT(!has_prerequisite_cycle(comp_type, visit_state), "Prerequisite cycle involving [comp_type].")
@@ -97,7 +96,7 @@
 	var/datum/skill/basic = find_practicable_competency()
 	var/mob/living/carbon/human/consistent/student = allocate_learner()
 
-	var/obj/item/book/competency/book = allocate(SSlibrary.printable_skill_books[advanced.id])
+	var/obj/item/book/competency/book = allocate(SSlibrary.printable_skill_books[advanced.type])
 	TEST_ASSERT(!book.attempt_self_study(student, skip_do_after = TRUE), "Books must enforce prerequisites.")
 	for(var/prereq in advanced.prerequisites)
 		student.mind.add_competency(prereq, bypass_prereqs = TRUE, silent = TRUE)
@@ -105,7 +104,7 @@
 
 	var/mob/living/carbon/human/consistent/pupil = allocate_learner()
 	var/mob/living/carbon/human/consistent/teacher = allocate_learner()
-	var/obj/item/book/competency/basic_book = allocate(SSlibrary.printable_skill_books[basic.id])
+	var/obj/item/book/competency/basic_book = allocate(SSlibrary.printable_skill_books[basic.type])
 	TEST_ASSERT(!basic_book.can_teach(teacher), "Someone who does not know a skill must not teach it.")
 	ADD_TRAIT(teacher.mind, TRAIT_UNIVERSAL_TEACHER, TRAIT_SOURCE_UNIT_TESTS)
 	TEST_ASSERT(basic_book.attempt_teach(pupil, teacher, skip_do_after = TRUE), "TRAIT_UNIVERSAL_TEACHER should allow teaching any skill.")
@@ -193,14 +192,15 @@
 		for(var/comp_type in job.starting_competencies)
 			var/datum/skill/comp = GetSkillRef(comp_type)
 			TEST_ASSERT(comp?.is_competency(), "[job_type] grants unregistered competency [comp_type].")
-			for(var/prereq in comp.prerequisites)
-				TEST_ASSERT(prereq in job.starting_competencies, "[job_type] grants [comp_type] without its prerequisite [prereq].")
 
 	var/mob/living/carbon/human/consistent/engineer = allocate_learner()
 	var/datum/job/engineer_job = SSjob.get_job_type(/datum/job/station_engineer)
 	engineer_job.after_spawn(engineer)
 	for(var/comp_type in engineer_job.starting_competencies)
 		TEST_ASSERT(engineer.has_competency(comp_type), "Spawning into a job should grant [comp_type].")
+		var/datum/skill/comp = GetSkillRef(comp_type)
+		for(var/prereq in comp.prerequisites)
+			TEST_ASSERT(engineer.has_competency(prereq), "Spawning into a job should also grant [comp_type]'s prerequisite [prereq].")
 
 	var/mob/living/carbon/human/consistent/latejoiner = allocate_learner()
 	TEST_ASSERT(SSskills.grant_power_crisis_training(latejoiner), "Latejoiners should get power crisis training.")

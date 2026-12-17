@@ -66,7 +66,7 @@ export const SkillPanel = (props) => {
                     content={comp.owned ? 'Trained' : 'Grant'}
                     onClick={() =>
                       act('toggle_competency', {
-                        competency: comp.path,
+                        competency: comp.id,
                       })
                     }
                   />

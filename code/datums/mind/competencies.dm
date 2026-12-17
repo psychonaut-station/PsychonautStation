@@ -71,6 +71,13 @@
 	set_level(competency_type, SKILL_LEVEL_NOVICE, silent)
 	return TRUE
 
+/// Grants `competency_type` together with every prerequisite it needs, for starting kits like jobs.
+/datum/mind/proc/add_competency_with_prerequisites(competency_type)
+	var/datum/skill/comp = GetSkillRef(competency_type)
+	for(var/prereq_type in comp?.prerequisites)
+		add_competency_with_prerequisites(prereq_type)
+	add_competency(competency_type, silent = TRUE)
+
 /// Removes `competency_type` from this mind if present. Returns TRUE if removed.
 /datum/mind/proc/remove_competency(competency_type, silent = FALSE)
 	if(!has_competency(competency_type))

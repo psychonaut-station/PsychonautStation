@@ -20,7 +20,7 @@ SUBSYSTEM_DEF(library)
 
 	/// List of poster typepaths we're ok with being printable
 	var/list/printable_posters = list()
-	/// Assoc list of competency id -> [/obj/item/book/competency] typepath printable at library consoles.
+	/// Assoc list of [/datum/skill] typepath -> [/obj/item/book/competency] typepath printable at library consoles.
 	var/list/printable_skill_books = list()
 	/// List of areas that count as "a library", modified by map config
 	var/list/library_areas = list()
@@ -59,12 +59,12 @@ SUBSYSTEM_DEF(library)
 			library_shelves -= shelf
 	if(!length(library_shelves))
 		return
-	for(var/comp_id in printable_skill_books)
-		var/datum/skill/comp = SSskills.skills_by_id[comp_id]
-		if(comp?.tier != COMPETENCY_TIER_BASIC)
+	for(var/comp_type in printable_skill_books)
+		var/datum/skill/comp = GetSkillRef(comp_type)
+		if(comp.tier != COMPETENCY_TIER_BASIC)
 			continue
 		var/obj/structure/bookcase/shelf = pick(library_shelves)
-		var/book_type = printable_skill_books[comp_id]
+		var/book_type = printable_skill_books[comp_type]
 		var/obj/item/book/competency/manual = new book_type(shelf)
 		var/area/shelf_area = get_area(shelf)
 		if(shelf_area && manual.book_data)
@@ -95,12 +95,8 @@ SUBSYSTEM_DEF(library)
 	printable_skill_books = list()
 	for(var/obj/item/book/competency/book_type as anything in subtypesof(/obj/item/book/competency))
 		var/comp_type = initial(book_type.competency_type)
-		if(!comp_type)
-			continue
-		var/datum/skill/comp = GetSkillRef(comp_type)
-		if(!comp?.id)
-			continue
-		printable_skill_books[comp.id] = book_type
+		if(comp_type in SSskills.competency_skills)
+			printable_skill_books[comp_type] = book_type
 
 /datum/controller/subsystem/library/proc/prepare_library_areas()
 	library_areas = typesof(/area/station/service/library) - /area/station/service/library/abandoned

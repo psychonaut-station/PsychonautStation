@@ -8,7 +8,6 @@
 	var/unskilled_recoil_mult = 1
 
 /datum/skill/combat/laser
-	id = "laser_weapons"
 	name = "Laser Weapons"
 	desc = "Basic handling and aiming of laser and energy weapons."
 	tier = COMPETENCY_TIER_BASIC
@@ -18,7 +17,6 @@
 	unskilled_recoil_mult = 1.75
 
 /datum/skill/combat/firearms
-	id = "firearms"
 	name = "Firearms"
 	desc = "Intermediate handling, recoil control, and reloading of ballistic firearms."
 	tier = COMPETENCY_TIER_INTERMEDIATE
@@ -28,7 +26,6 @@
 	unskilled_recoil_mult = 2
 
 /datum/skill/combat/heavy
-	id = "heavy_ordnance"
 	name = "Heavy Ordnance"
 	desc = "Advanced control of heavy weapons and high-recoil ordnance."
 	tier = COMPETENCY_TIER_ADVANCED

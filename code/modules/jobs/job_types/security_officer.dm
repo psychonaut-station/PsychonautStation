@@ -21,7 +21,6 @@
 
 	desensitized_base = DESENSITIZED_THRESHOLD
 	starting_competencies = list(
-		/datum/skill/combat/laser,
 		/datum/skill/combat/firearms,
 		/datum/skill/medical/basic,
 	)

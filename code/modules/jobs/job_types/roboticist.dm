@@ -21,9 +21,7 @@
 	paycheck_department = ACCOUNT_SCI
 
 	starting_competencies = list(
-		/datum/skill/engineering/basic,
 		/datum/skill/engineering/machinery,
-		/datum/skill/medical/basic,
 		/datum/skill/medical/surgery,
 		/datum/skill/science/robotics,
 	)

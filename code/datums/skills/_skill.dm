@@ -14,8 +14,6 @@ GLOBAL_LIST_INIT(skill_types, build_concrete_skill_types())
 
 /datum/skill
 	abstract_type = /datum/skill
-	/// Optional string identifier for lookup by ID.
-	var/id
 	/// Whether mind.experience_multiplier affects adjust_experience for this skill.
 	var/affected_by_exp_multiplier = TRUE
 	var/name = "Skilling"

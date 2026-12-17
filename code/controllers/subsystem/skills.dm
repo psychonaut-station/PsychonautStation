@@ -11,8 +11,6 @@ SUBSYSTEM_DEF(skills)
 	var/list/level_names = list("None", "Novice", "Apprentice", "Journeyman", "Expert", "Master", "Legendary") //List of skill level names. Note that indexes can be accessed like so: level_names[SKILL_LEVEL_NOVICE]
 	/// Dictionary of competency.type -> [/datum/skill] singleton, for every skill with a [/datum/skill/var/tier].
 	var/list/competency_skills = list()
-	/// Dictionary of skill string id -> [/datum/skill] singleton.
-	var/list/skills_by_id = list()
 	/// List of competency tier names indexed by COMPETENCY_TIER_*.
 	var/list/competency_tier_names = list("Basic", "Intermediate", "Advanced")
 	/// If not null, forces [/datum/controller/subsystem/skills/proc/is_skeleton_crew] to return this. Used by admins and unit tests.
@@ -39,12 +37,7 @@ SUBSYSTEM_DEF(skills)
 	for(var/type in build_concrete_skill_types())
 		var/datum/skill/ref = new type
 		all_skills[type] = ref
-		if(ref.id)
-			skills_by_id[ref.id] = ref
 		if(ref.is_competency())
-			if(!ref.id)
-				stack_trace("Competency [type] has no id set.")
-				continue
 			competency_skills[type] = ref
 
 /// Returns TRUE if the station is running on a skeleton crew, so anyone may print skill books and teach themselves every skill.

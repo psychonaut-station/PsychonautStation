@@ -25,8 +25,6 @@
 
 	mind_traits = list(HEAD_OF_STAFF_MIND_TRAITS)
 	starting_competencies = list(
-		/datum/skill/combat/laser,
-		/datum/skill/combat/firearms,
 		/datum/skill/combat/heavy,
 		/datum/skill/medical/basic,
 	)

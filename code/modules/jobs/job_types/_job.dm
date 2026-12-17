@@ -64,7 +64,7 @@
 	/// Traits added to the mind of the mob assigned this job
 	var/list/mind_traits
 
-	/// List of [/datum/skill] typepaths granted to this job on spawn or assignment.
+	/// List of [/datum/skill] typepaths granted to this job on spawn or assignment. Prerequisites come along, so only list the highest ones.
 	var/list/starting_competencies
 
 	/// If TRUE, this job grants all registered skill competencies.
@@ -171,7 +171,7 @@
 		target_mind.grant_all_competencies(silent = TRUE)
 		return
 	for(var/comp_type in starting_competencies)
-		target_mind.add_competency(comp_type, bypass_prereqs = TRUE, silent = TRUE)
+		target_mind.add_competency_with_prerequisites(comp_type)
 
 /// Executes after the mob has been spawned in the map. Client might not be yet in the mob, and is thus a separate variable.
 /datum/job/proc/after_spawn(mob/living/spawned, client/player_client)

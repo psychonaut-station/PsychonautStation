@@ -1,13 +1,6 @@
 /datum/job/nuclear_operative
 	title = ROLE_OPERATIVE
-	starting_competencies = list(
-		/datum/skill/combat/laser,
-		/datum/skill/combat/firearms,
-		/datum/skill/combat/heavy,
-		/datum/skill/medical/basic,
-		/datum/skill/engineering/basic,
-		/datum/skill/engineering/machinery,
-	)
+	grant_all_competencies = TRUE
 
 /datum/job/nuclear_operative/get_roundstart_spawn_point()
 	return pick(GLOB.nukeop_elevator_start)

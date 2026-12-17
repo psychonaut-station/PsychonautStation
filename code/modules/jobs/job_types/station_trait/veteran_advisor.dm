@@ -21,7 +21,6 @@
 	paycheck_department = ACCOUNT_SEC
 
 	starting_competencies = list(
-		/datum/skill/combat/laser,
 		/datum/skill/combat/firearms,
 		/datum/skill/medical/basic,
 		/datum/skill/engineering/basic,

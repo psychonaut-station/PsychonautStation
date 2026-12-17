@@ -115,3 +115,9 @@
 	hazard_min = COLD_ROOM_TEMP - 40
 	warning_max = BODYTEMP_HEAT_WARNING_1-27
 	hazard_max = BODYTEMP_HEAT_WARNING_1
+
+/datum/tlv/ai_server_temperature
+	warning_min = TLV_VALUE_IGNORE
+	hazard_min = TLV_VALUE_IGNORE
+	warning_max = AI_TEMP_LIMIT - 20
+	hazard_max = AI_TEMP_LIMIT

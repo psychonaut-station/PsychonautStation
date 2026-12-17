@@ -48,6 +48,7 @@
 		var/list/area/default_starting_areas = list(
 			// These areas have their own air supply
 			/area/station/ai/satellite/chamber,
+			/area/station/ai/satellite/atmos,
 			/area/station/medical/virology,
 			/area/station/science/xenobiology,
 			// Otherwise, this should connect to the rest of the station

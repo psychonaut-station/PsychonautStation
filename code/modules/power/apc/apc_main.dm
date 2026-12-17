@@ -179,6 +179,9 @@
 		datum_flags |= DF_ISPROCESSING
 		SSmachines.processing_apcs += src
 
+	if(mapload && (src in SSmapping.machines_delete_after))
+		return
+
 	//Assign it to its area. If mappers already assigned an area string fast load the area from it else get the current area
 	var/area/our_area = get_area(loc)
 	if(areastring)

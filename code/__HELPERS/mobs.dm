@@ -394,7 +394,9 @@ GLOBAL_LIST_INIT(skin_tone_names, list(
 			continue
 		if(check_mind && !ai.mind)
 			continue
-		if(!isnull(z) && z != ai.z && (!is_station_level(z) || !is_station_level(ai.z))) //if a Z level was specified, AND the AI is not on the same level, AND either is off the station...
+		var/turf/ai_turf = get_turf(ai)
+		var/ai_z = ai_turf?.z || ai.z
+		if(!isnull(z) && z != ai_z && (!is_station_level(z) || !is_station_level(ai_z))) //if a Z level was specified, AND the AI is not on the same level, AND either is off the station...
 			continue
 		. += ai
 

@@ -58,12 +58,15 @@
 				charge -= power_cell.give(charge)
 		charge = 0
 
+	if(src in SSmapping.machines_delete_after)
+		return
+
 	//locate terminal
 	dir_loop:
 		for(var/direction in GLOB.cardinals)
 			var/turf/turf = get_step(src, direction)
 			for(var/obj/machinery/power/terminal/term in turf)
-				if(term && term.dir == REVERSE_DIR(direction))
+				if(term && !(term in SSmapping.machines_delete_after) && term.dir == REVERSE_DIR(direction))
 					terminal = term
 					break dir_loop
 	if(!terminal)

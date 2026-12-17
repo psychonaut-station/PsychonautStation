@@ -478,6 +478,8 @@
 
 ///Find airlocks and link up with them
 /obj/machinery/atmospherics/components/unary/airlock_pump/proc/set_links()
+	if(src in SSmapping.machines_delete_after)
+		return
 	var/perpendicular_dirs = NSCOMPONENT(dir) ? WEST|EAST : NORTH|SOUTH
 	var/turf/internal_airlocks_origin = find_density(get_turf(src), dir)
 	var/turf/external_airlocks_origin = find_density(get_turf(src), REVERSE_DIR(dir))
@@ -525,9 +527,9 @@
 	while(limit)
 		limit--
 		next_turf = get_step(next_turf, direction)
-		var/obj/machinery/door/airlock/found_airlock = locate() in next_turf
-		if(is_valid_airlock(found_airlock))
-			return found_airlock.loc
+		for(var/obj/machinery/door/airlock/found_airlock in next_turf)
+			if(is_valid_airlock(found_airlock))
+				return found_airlock.loc
 		if(!next_turf.can_atmos_pass)
 			return next_turf
 
@@ -536,9 +538,10 @@
 /obj/machinery/atmospherics/components/unary/airlock_pump/proc/get_adjacent_airlocks(origin_turf, directions)
 	var/list/airlocks = list()
 
-	var/obj/machinery/door/airlock/origin_airlock = locate() in origin_turf
-	if(is_valid_airlock(origin_airlock))
-		airlocks.Add(origin_airlock)
+	for(var/obj/machinery/door/airlock/origin_airlock in origin_turf)
+		if(is_valid_airlock(origin_airlock))
+			airlocks.Add(origin_airlock)
+			break
 
 	for(var/direction in GLOB.cardinals)
 		if(!(direction & directions))
@@ -548,10 +551,13 @@
 		while(limit)
 			limit--
 			next_turf = get_step(next_turf, direction)
-			var/obj/machinery/door/airlock/found_airlock = locate() in next_turf
-			if (is_valid_airlock(found_airlock))
-				airlocks.Add(found_airlock)
-			else
+			var/found_valid = FALSE
+			for(var/obj/machinery/door/airlock/found_airlock in next_turf)
+				if(is_valid_airlock(found_airlock))
+					airlocks.Add(found_airlock)
+					found_valid = TRUE
+					break
+			if(!found_valid)
 				limit = 0
 
 	return airlocks
@@ -559,7 +565,7 @@
 
 ///Whether the passed airlock can be linked with
 /obj/machinery/atmospherics/components/unary/airlock_pump/proc/is_valid_airlock(obj/machinery/door/airlock/airlock)
-	if(!airlock)
+	if(!airlock || QDELETED(airlock) || (airlock in SSmapping.machines_delete_after))
 		return FALSE
 	if(airlock.cycle_pump)
 		return FALSE // Already linked

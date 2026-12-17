@@ -19,11 +19,11 @@
 	///Can this console approve purchase requests?
 	var/can_approve_requests = FALSE
 	///What do we say when the shuttle moves with living beings on it.
-	var/safety_warning = "For safety and ethical reasons, the automated supply shuttle cannot transport live organisms, \
-		human remains, classified nuclear weaponry, mail, undelivered departmental order crates, syndicate bombs, \
-		homing beacons, unstable eigenstates, or machinery housing any form of artificial intelligence."
+	var/safety_warning = "Güvenlik ve etik nedenlerle otomatik tedarik mekiği canlı organizmaları, \
+		insan kalıntılarını, gizli nükleer silahları, postaları, teslim edilmemiş departman sipariş kasalarını, Sendika bombalarını, \
+		güdüm işaretçilerini, kararsız özdurumları ya da herhangi bir yapay zeka barındıran makineleri taşıyamaz."
 	///If you're being raided by pirates, what do you tell the crew?
-	var/blockade_warning = "Bluespace instability detected. Shuttle movement impossible."
+	var/blockade_warning = "Mavi uzay kararsızlığı tespit edildi. Mekik hareketi imkansız."
 	///The name of the shuttle template being used as the cargo shuttle. 'cargo' is default and contains critical code. Don't change this unless you know what you're doing.
 	var/cargo_shuttle = "cargo"
 	///The docking port called when returning to the station.
@@ -231,11 +231,11 @@
 				return
 			if(SSshuttle.supply.getDockedId() == docking_home)
 				SSshuttle.moveShuttle(cargo_shuttle, docking_away, TRUE)
-				computer.say("The supply shuttle is departing.")
+				computer.say("Tedarik mekiği kalkıyor.")
 				user.investigate_log("sent the supply shuttle away.", INVESTIGATE_CARGO)
 			else
 				user.investigate_log("called the supply shuttle.", INVESTIGATE_CARGO)
-				computer.say("The supply shuttle has been called and will arrive in [SSshuttle.supply.timeLeft(600)] minute\s.")
+				computer.say("Tedarik mekiği çağrıldı, [SSshuttle.supply.timeLeft(600)] dakika içinde varacak.")
 				SSshuttle.moveShuttle(cargo_shuttle, docking_home, TRUE)
 			. = TRUE
 		if("loan")
@@ -252,7 +252,7 @@
 				return
 			else
 				SSshuttle.shuttle_loan.loan_shuttle()
-				computer.say("The supply shuttle has been loaned to CentCom.")
+				computer.say("Tedarik mekiği Merkez Komutanlığına ödünç verildi.")
 				user.investigate_log("accepted a shuttle loan event.", INVESTIGATE_CARGO)
 				user.log_message("accepted a shuttle loan event.", LOG_GAME)
 				. = TRUE
@@ -285,15 +285,15 @@
 
 			if(self_paid)
 				if(!istype(id_card_customer))
-					computer.say("No ID card detected.")
+					computer.say("Kimlik kartı algılanmadı.")
 					return
 				if(IS_DEPARTMENTAL_CARD(id_card_customer))
-					computer.say("[id_card_customer] cannot be used to make purchases.")
+					computer.say("[id_card_customer] ile satın alma yapılamaz.")
 					return
 				account = id_card_customer.registered_account
 				name = id_card_customer.registered_account.account_holder
 				if(!istype(account))
-					computer.say("Invalid bank account.")
+					computer.say("Geçersiz banka hesabı.")
 					return
 
 			var/reason = ""
@@ -314,12 +314,12 @@
 
 			if((pack.order_flags & ORDER_GOODY) && !self_paid)
 				playsound(computer, 'sound/machines/buzz/buzz-sigh.ogg', 50, FALSE)
-				computer.say("ERROR: Small crates may only be purchased by private accounts.")
+				computer.say("HATA: Küçük kasalar yalnızca kişisel hesaplarla satın alınabilir.")
 				return
 
 			if(SSshuttle.supply.get_order_count(pack) == OVER_ORDER_LIMIT)
 				playsound(computer, 'sound/machines/buzz/buzz-sigh.ogg', 50, FALSE)
-				computer.say("ERROR: No more then [CARGO_MAX_ORDER] of any pack may be ordered at once")
+				computer.say("HATA: Bir paketten aynı anda en fazla [CARGO_MAX_ORDER] adet sipariş edilebilir")
 				return
 
 			if(!self_paid)
@@ -331,17 +331,17 @@
 				SO.generateRequisition(T)
 				computer.stored_paper -= 1
 				if(computer.stored_paper <= 4)
-					computer.say("Paper's storage has only [computer.stored_paper] papers. Refill please!")
+					computer.say("Kağıt deposunda yalnızca [computer.stored_paper] kağıt kaldı. Lütfen doldurun!")
 					if(computer.stored_paper <= 1)
-						computer.say("Only 1 paper has left, refill please!")
+						computer.say("Yalnızca 1 kağıt kaldı, lütfen doldurun!")
 			else
-				computer.say("Requisition cannot be printed, paper storage is empty. Please insert more paper!")
+				computer.say("Talep formu yazdırılamıyor, kağıt deposu boş. Lütfen kağıt ekleyin!")
 			if((requestonly && !self_paid) || !(computer.stored_id?.GetID()))
 				SSshuttle.request_list += SO
 			else
 				SSshuttle.shopping_list += SO
 				if(self_paid)
-					computer.say("Order processed. The price will be charged to [account.account_holder]'s bank account on delivery.")
+					computer.say("Sipariş işlendi. Ücret, teslimat sırasında [account.account_holder] adlı kişinin banka hesabından tahsil edilecek.")
 			playsound(computer, 'sound/effects/coin2.ogg', 40, TRUE)
 			. = TRUE
 		if("remove")

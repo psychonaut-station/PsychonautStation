@@ -53,6 +53,8 @@ SUBSYSTEM_DEF(tts)
 	var/tram_voice = null
 	/// Used as the Computer voice, to keep narration the same across computers.
 	var/computer_voice = null
+	/// Reads priority announcements, such as Central Command reports and shuttle calls.
+	var/announcer_voice = null
 
 /datum/controller/subsystem/tts/vv_edit_var(var_name, var_value)
 	// tts being enabled depends on whether it actually exists
@@ -97,6 +99,10 @@ SUBSYSTEM_DEF(tts)
 		computer_voice = CONFIG_GET(string/tts_computer_voice_override)
 	else
 		computer_voice = pick(available_speakers)
+	if(CONFIG_GET(string/tts_announcer_voice_override))
+		announcer_voice = CONFIG_GET(string/tts_announcer_voice_override)
+	else
+		announcer_voice = pick(available_speakers)
 	var/datum/http_request/request_pitch = new()
 	var/list/headers_pitch = list()
 	headers_pitch["Authorization"] = CONFIG_GET(string/tts_http_token)
@@ -125,6 +131,10 @@ SUBSYSTEM_DEF(tts)
 
 /datum/controller/subsystem/tts/proc/play_tts(datum/weakref/target, list/listeners, sound/audio, sound/audio_blips, datum/language/language, range = 7, volume_offset = 0, ignore_observers = FALSE, source_speaker = null, audio_length = 10 SECONDS, audio_length_blips = 10 SECONDS, volume_preference = /datum/preference/numeric/volume/sound_tts_volume, volume_signal = COMSIG_MOB_TTS_VOLUME_PREFERENCE_APPLIED)
 	var/atom/actual_target = target?.resolve()
+	// A non-atom target, such as an announcement, plays to every listener at once.
+	if(!isatom(actual_target))
+		actual_target = null
+
 	var/turf/turf_source
 	if(actual_target)
 		turf_source = get_turf(actual_target)
@@ -304,6 +314,15 @@ SUBSYSTEM_DEF(tts)
 		current_request.audio_file_radio = "tmp/tts/[identifier]_radio.ogg"
 		current_request.audio_file_blips_radio = "tmp/tts/[identifier]_blips_radio.ogg"
 		current_request.audio_file_radio_gibberish = "tmp/tts/[identifier]_radio_gibberish.ogg"
+		// Voices without blip samples fail the blip routes; fall back to speech instead of dropping the message.
+		if(blips_response.errored || blips_response.status_code != 200)
+			current_request.audio_file_blips = current_request.audio_file
+			current_request.audio_length_blips = current_request.audio_length
+
+		if(radio_blips_response.errored || radio_blips_response.status_code != 200)
+			current_request.audio_file_blips_radio = current_request.audio_file_radio
+			current_request.audio_length_blips_radio = current_request.audio_length_radio
+
 		// Don't need the request anymore so we can deallocate it
 		current_request.request = null
 		current_request.request_blips = null
@@ -442,7 +461,7 @@ SUBSYSTEM_DEF(tts)
 
 #undef TTS_ARBRITRARY_DELAY
 
-/datum/controller/subsystem/tts/proc/queue_tts_message(datum/target, message, datum/language/language, speaker, filter, list/listeners, local = FALSE, message_range = 7, volume_offset = 0, pitch = 0, special_filters = "", blip_base = "male", blip_number = "1", force_blips = FALSE, identifier = "invalid")
+/datum/controller/subsystem/tts/proc/queue_tts_message(datum/target, message, datum/language/language, speaker, filter, list/listeners, local = FALSE, message_range = 7, volume_offset = 0, pitch = 0, special_filters = "", blip_base = "male", blip_number = "1", force_blips = FALSE, identifier = "invalid", play_after = 0)
 	if(!tts_enabled)
 		return
 
@@ -450,7 +469,7 @@ SUBSYSTEM_DEF(tts)
 	if(!fexists("tmp/tts/init.txt"))
 		rustg_file_write("rustg HTTP requests can't write to folders that don't exist, so we need to make it exist.", "tmp/tts/init.txt")
 
-	var/static/regex/contains_alphanumeric = regex("\[a-zA-Z0-9]")
+	var/static/regex/contains_alphanumeric = regex("\[a-zA-Z0-9çğıöşüâîûÇĞİÖŞÜÂÎÛ]")
 	// If there is no alphanumeric char, the output will usually be static, so
 	// don't bother sending
 	if(contains_alphanumeric.Find(message) == 0)
@@ -481,6 +500,9 @@ SUBSYSTEM_DEF(tts)
 	request_blips_radio.prepare(RUSTG_HTTP_METHOD_GET, "[CONFIG_GET(string/tts_http_url)]/tts-blips-radio?voice=[speaker]&identifier=[identifier]&filter=[tts_filter_encode(filter, speaker, pitch, blips = TRUE)]&pitch=[pitch]&special_filters=[url_encode(special_filters)]&blip_base=[blip_base]&blip_number=[blip_number]", json_encode(list("text" = shell_scrubbed_input)), headers, file_name_blips_radio, timeout_seconds = CONFIG_GET(number/tts_http_timeout_seconds))
 	request_radio_gibberish.prepare(RUSTG_HTTP_METHOD_GET, "[CONFIG_GET(string/tts_http_url)]/tts-radio?voice=[speaker]&identifier=[identifier]&filter=[tts_filter_encode(filter, speaker, pitch)]&pitch=[pitch]&special_filters=[url_encode(special_filters)]", json_encode(list("raw_text" = shell_scrubbed_input, "gibberish_text" = shell_scrubbed_input)), headers, file_name_radio_gibberish, timeout_seconds = CONFIG_GET(number/tts_http_timeout_seconds))
 	var/datum/tts_request/current_request = new /datum/tts_request(identifier, request, request_blips, request_radio, request_blips_radio, request_radio_gibberish, shell_scrubbed_input, target, local, language, message_range, volume_offset, listener_weakrefs, pitch, force_blips)
+	if(play_after)
+		current_request.when_to_play = world.time + play_after
+
 	var/list/player_queued_tts_messages = queued_tts_messages[WEAKREF(target)]
 	if(!player_queued_tts_messages)
 		player_queued_tts_messages = list()
@@ -508,9 +530,9 @@ SUBSYSTEM_DEF(tts)
 		var/voice = pick(available_speakers)
 		if(gender != MALE && gender != FEMALE)
 			return voice
-		if(gender == MALE && findtext(voice, "Man"))
+		if(gender == MALE && findtext(voice, "Erkek"))
 			return voice
-		if(gender == FEMALE && findtext(voice, "Woman"))
+		if(gender == FEMALE && findtext(voice, "Kadın"))
 			return voice
 		sanity += 1
 
@@ -641,11 +663,9 @@ SUBSYSTEM_DEF(tts)
 		return response.errored
 	else
 		var/datum/http_response/response = request.into_response()
-		var/datum/http_response/response_blips = request_blips.into_response()
 		var/datum/http_response/response_radio = request_radio.into_response()
-		var/datum/http_response/response_blips_radio = request_blips_radio.into_response()
 		var/datum/http_response/response_radio_gibberish = request_radio_gibberish.into_response()
-		return response.errored || response_blips.errored || response_radio.errored || response_blips_radio.errored || response_radio_gibberish.errored
+		return response.errored || response_radio.errored || response_radio_gibberish.errored
 
 /datum/tts_request/proc/requests_completed()
 	if(local)

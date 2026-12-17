@@ -536,17 +536,17 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/security/telescreen/deep_sto
 	var/tv_show_name = "Thunderdome"
 	/// List of phrases the entertainment console may say when the show begins
 	var/list/tv_starters = list(
-		"Feats of bravery live now at the thunderdome!",
-		"Two enter, one leaves! Tune in now!",
-		"Violence like you've never seen it before!",
-		"Spears! Camera! Action! LIVE NOW!",
+		"Cesaret gösterileri şimdi Thunderdome'da canlı yayında!",
+		"İki kişi girer, biri çıkar! Hemen izlemeye başlayın!",
+		"Daha önce hiç görmediğiniz türden bir şiddet!",
+		"Mızraklar! Kamera! Motor! ŞİMDİ CANLI YAYINDA!",
 	)
 	/// List of phrases the entertainment console may say when the show ends
 	var/list/tv_enders = list(
-		"Thank you for tuning in to the slaughter!",
-		"What a show! And we guarantee next one will be bigger!",
-		"Celebrate the results with Thundermerch!",
-		"This show was brought to you by Nanotrasen.",
+		"Katliamı izlediğiniz için teşekkürler!",
+		"Ne gösteriydi ama! Bir sonrakinin daha da büyük olacağını garanti ediyoruz!",
+		"Sonuçları Thundermerch ürünleriyle kutlayın!",
+		"Bu gösteri size Nanotrasen tarafından sunuldu.",
 	)
 
 /obj/item/assembly/control/showtime/activate()

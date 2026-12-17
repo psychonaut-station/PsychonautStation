@@ -1,7 +1,7 @@
 /obj/machinery/vending/cigarette
 	name = "\improper ShadyCigs Deluxe"
 	desc = "If you want to get cancer, might as well do it in style."
-	product_slogans = "Space cigs taste good like a cigarette should.;I'd rather toolbox than switch.;Smoke!;Don't believe the reports - smoke today!"
+	product_slogans = "Uzay sigaraları, bir sigara nasıl olmalıysa öyle lezzetli.;Marka değiştirmektense alet çantası yemeyi yeğlerim.;Tüttür!;Raporlara inanma, bugün iç!"
 	product_ads = "Probably not bad for you!;Don't believe the scientists!;It's good for you!;Don't quit, buy more!;Smoke!;Nicotine heaven.;Best cigarettes since 2150.;Award-winning cigs."
 	icon_state = "cigs"
 	panel_type = "panel5"
@@ -39,7 +39,7 @@
 
 /obj/machinery/vending/cigarette/syndicate
 	name = "\improper Waffle Co Breakfast Cigarettes"
-	product_slogans = "Start your day the right way!;Breakfast of champions!;Smokes that mean business!;Omnizine, your uplink to smooth taste!"
+	product_slogans = "Güne doğru başla!;Şampiyonların kahvaltısı!;İş bitiren sigaralar!;Omnizine, yumuşak içime açılan kapın!"
 	product_ads = "Waffle Co's science advisory: omnizine may prevent most forms of smoking-related illness!*;New study: Rival corporations more trusting of men who smoke!;A Waffle Co cigarette makes yellow star feel like black orbit!"
 	products = list(
 		/obj/item/storage/fancy/cigarettes/cigpack_syndicate = 7,
@@ -65,7 +65,7 @@
 	name = "\improper ShadyCigs Ultra"
 	desc = "Now with extra premium products!"
 	product_ads = "Probably not bad for you!;Dope will get you through times of no money better than money will get you through times of no dope!;It's good for you!"
-	product_slogans = "Turn on, tune in, drop out!;Better living through chemistry!;Toke!;Don't forget to keep a smile on your lips and a song in your heart!"
+	product_slogans = "Kafanı aç, frekansı yakala, sistemden çık!;Kimya sayesinde daha iyi bir yaşam!;Bir nefes çek!;Dudağında bir gülümseme, yüreğinde bir şarkı eksik olmasın!"
 	products = list(
 		/obj/item/storage/fancy/cigarettes = 5,
 		/obj/item/storage/fancy/cigarettes/cigpack_uplift = 3,

@@ -840,7 +840,7 @@
 				return
 
 			if(length(mutation.sources) && get_mutation_class(mutation) == SCANNER_MUTATION_CLASS_OTHER)
-				say("ERROR: This mutation is anomalous, and cannot be printed.")
+				say("HATA: Bu mutasyon anormal, yazdırılamaz.")
 				return
 
 			// Create a new DNA Injector and add the appropriate mutations to it
@@ -919,7 +919,7 @@
 
 			// Saving temporary or unobtainable mutations leads to gratuitous abuse
 			if(length(mutation.sources) && get_mutation_class(mutation) == SCANNER_MUTATION_CLASS_OTHER)
-				say("ERROR: This mutation is anomalous, and cannot be saved.")
+				say("HATA: Bu mutasyon anormal, kaydedilemez.")
 				return
 
 			var/datum/mutation/stored = mutation.make_copy()
@@ -972,7 +972,7 @@
 				return
 
 			if(length(original.sources) && get_mutation_class(original) == SCANNER_MUTATION_CLASS_OTHER)
-				say("ERROR: This mutation is anomalous, and cannot be saved.")
+				say("HATA: Bu mutasyon anormal, kaydedilemez.")
 				return
 
 			diskette.mutations += original.make_copy()
@@ -1104,7 +1104,7 @@
 
 			var/datum/mutation/HM = GET_INITIALIZED_MUTATION(result_path)
 			stored_research.discovered_mutations += result_path
-			say("Successfully mutated [HM.name].")
+			say("Mutasyon başarıyla uygulandı: [HM.name].")
 			if(connected_scanner)
 				connected_scanner.use_energy(connected_scanner.active_power_usage)
 			else
@@ -1170,7 +1170,7 @@
 
 			var/datum/mutation/HM = GET_INITIALIZED_MUTATION(result_path)
 			stored_research.discovered_mutations += result_path
-			say("Successfully mutated [HM.name].")
+			say("Mutasyon başarıyla uygulandı: [HM.name].")
 			if(connected_scanner)
 				connected_scanner.use_energy(connected_scanner.active_power_usage)
 			else
@@ -2209,7 +2209,7 @@
 	if(stored_research && !(path in stored_research.discovered_mutations))
 		var/datum/mutation/HM = GET_INITIALIZED_MUTATION(path)
 		stored_research.discovered_mutations += path
-		say("Successfully discovered [HM.name].")
+		say("Yeni mutasyon keşfedildi: [HM.name].")
 		return TRUE
 
 	return FALSE

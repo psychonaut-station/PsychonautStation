@@ -110,48 +110,48 @@ Nothing else in the console has ID requirements.
 
 /obj/machinery/computer/rdconsole/proc/enqueue_node(id, mob/user)
 	if(!stored_research || !stored_research.available_nodes[id] || stored_research.researched_nodes[id])
-		say("Node enqueue failed: Either no techweb is found, node is already researched or is not available!")
+		say("Düğüm sıraya eklenemedi: Teknoloji ağı bulunamadı, düğüm zaten araştırılmış ya da kullanılamıyor!")
 		return FALSE
 	stored_research.enqueue_node(id, user)
 	return TRUE
 
 /obj/machinery/computer/rdconsole/proc/dequeue_node(id, mob/user)
 	if(!stored_research || !stored_research.available_nodes[id] || stored_research.researched_nodes[id])
-		say("Node dequeue failed: Either no techweb is found, node is already researched or is not available!")
+		say("Düğüm sıradan çıkarılamadı: Teknoloji ağı bulunamadı, düğüm zaten araştırılmış ya da kullanılamıyor!")
 		return FALSE
 	stored_research.dequeue_node(id, user)
 	return TRUE
 
 /obj/machinery/computer/rdconsole/proc/research_node(node_path, mob/user)
 	if(!stored_research)
-		say("Node unlock failed: No techweb found!")
+		say("Düğümün kilidi açılamadı: Teknoloji ağı bulunamadı!")
 		return FALSE
 	if(!stored_research.available_nodes[node_path])
-		say("Node unlock failed: Node is not available!")
+		say("Düğümün kilidi açılamadı: Düğüm kullanılamıyor!")
 		return FALSE
 	if(stored_research.researched_nodes[node_path])
-		say("Node unlock failed: Node is already researched!")
+		say("Düğümün kilidi açılamadı: Düğüm zaten araştırılmış!")
 		return FALSE
 
 	var/datum/techweb_node/unlocked_node = SSresearch.techweb_nodes[node_path]
 	if(!istype(unlocked_node))
-		say("Node unlock failed: Unknown error.")
+		say("Düğümün kilidi açılamadı: Bilinmeyen hata.")
 		return FALSE
 
 	var/list/price = unlocked_node.get_price(stored_research)
 	if(!stored_research.can_afford(price))
-		say("Not enough research points...")
+		say("Yeterli araştırma puanı yok...")
 		return FALSE
 
 	if(!stored_research.research_node(unlocked_node, research_source = src))
-		say("Failed to research node: Internal database error!")
+		say("Düğüm araştırılamadı: Dahili veritabanı hatası!")
 		return FALSE
 
 	user.investigate_log("researched [unlocked_node.display_name]([json_encode(price)]) on techweb id [stored_research.id].", INVESTIGATE_RESEARCH)
 	if(istype(stored_research, /datum/techweb/science))
 		SSblackbox.record_feedback("associative", "science_techweb_unlock", 1, list("path" = "[node_path]", "name" = unlocked_node.display_name, "price" = "[json_encode(price)]", "time" = ISOtime()))
 
-	say("Successfully researched [unlocked_node.display_name].")
+	say("[unlocked_node.display_name] başarıyla araştırıldı.")
 
 	var/logname = "Unknown"
 	if(HAS_AI_ACCESS(user))
@@ -275,7 +275,7 @@ Nothing else in the console has ID requirements.
 
 	// Check if the console is locked to block any actions occuring
 	if (board.locked && action != "toggleLock")
-		say("Console is locked, cannot perform further actions.")
+		say("Konsol kilitli, başka işlem yapılamaz.")
 		return TRUE
 
 	switch (action)
@@ -308,35 +308,35 @@ Nothing else in the console has ID requirements.
 		if ("uploadDisk")
 			if (params["type"] == RND_DESIGN_DISK)
 				if(QDELETED(d_disk))
-					say("No design disk inserted!")
+					say("Tasarım diski takılı değil!")
 					return TRUE
 				for(var/design_path in d_disk.blueprints)
 					stored_research.add_design(design_path, TRUE)
-				say("Uploading blueprints from disk.")
+				say("Diskteki tasarımlar yükleniyor.")
 				d_disk.on_upload(stored_research, src)
 				return TRUE
 			if (params["type"] == RND_TECH_DISK)
 				if(!COOLDOWN_FINISHED(src, cooldowncopy)) // prevents MC hang
-					say("Servers busy!")
+					say("Sunucular meşgul!")
 					return
 				if (QDELETED(t_disk))
-					say("No tech disk inserted!")
+					say("Teknoloji diski takılı değil!")
 					return TRUE
 				COOLDOWN_START(src, cooldowncopy, 5 SECONDS)
-				say("Uploading technology disk.")
+				say("Teknoloji diski yükleniyor.")
 				stored_research.absorb_techdisk(t_disk)
 			return TRUE
 
 		//Tech disk-only action.
 		if ("loadTech")
 			if(!COOLDOWN_FINISHED(src, cooldowncopy)) // prevents MC hang
-				say("Servers busy!")
+				say("Sunucular meşgul!")
 				return
 			if(QDELETED(t_disk))
-				say("No tech disk inserted!")
+				say("Teknoloji diski takılı değil!")
 				return
 			COOLDOWN_START(src, cooldowncopy, 5 SECONDS)
-			say("Downloading to technology disk.")
+			say("Teknoloji diskine indiriliyor.")
 			t_disk.stored_nodes |= stored_research.researched_nodes
 			return TRUE
 

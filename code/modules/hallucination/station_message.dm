@@ -54,23 +54,23 @@
 	/// Maybe if someone datumizes heretic paths or something this can be improved
 	var/static/list/ascension_bodies = list(
 		list(
-			"text" = "Fear the blaze, for the Ashlord, %FAKENAME% has ascended! The flames shall consume all!",
+			"text" = "Alevlerden korkun, çünkü Küllerin efendisi %FAKENAME% yükseldi! Alevler her şeyi tüketecek!",
 			"sound" = 'sound/music/antag/heretic/ascend_blade.ogg',
 		),
 		list(
-			"text" = "Master of blades, the Torn Champion's disciple, %FAKENAME% has ascended! Their steel is that which will cut reality in a maelstom of silver!",
+			"text" = "Kılıçların efendisi %FAKENAME% yükseldi! Onların çeliği, gerçekliği gümüşten bir heykelmişcesine kesecek!",
 			"sound" = 'sound/music/antag/heretic/ascend_blade.ogg',
 		),
 		list(
-			"text" = "Ever coiling vortex. Reality unfolded. ARMS OUTREACHED, THE LORD OF THE NIGHT, %FAKENAME% has ascended! Fear the ever twisting hand!",
+			"text" = "Sürekli kıvrılan bir girdap. Gerçeklik gözler önüne serildi. GECENİN EFENDİSİ, %FAKENAME% yükseldi! Durmadan bükülenden korkun!",
 			"sound" = 'sound/music/antag/heretic/ascend_flesh.ogg',
 		),
 		list(
-			"text" = "Fear the decay, for the Rustbringer, %FAKENAME% has ascended! None shall escape the corrosion!",
+			"text" = "Harap olmaktan korkun, %FAKENAME% yükseldi! Kimse aşınmadan kaçamayacak!",
 			"sound" = 'sound/music/antag/heretic/ascend_rust.ogg',
 		),
 		list(
-			"text" = "The nobleman of void %FAKENAME% has arrived, stepping along the Waltz that ends worlds!",
+			"text" = "Hiçliğin efendisi %FAKENAME% yükseldi, dünyaları sona erdiren Vals adımlarını atıyor!",
 			"sound" = 'sound/music/antag/heretic/ascend_void.ogg',
 		)
 	)

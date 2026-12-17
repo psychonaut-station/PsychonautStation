@@ -399,10 +399,10 @@ GLOBAL_LIST_INIT(strippable_parrot_items, create_strippable_list(list(
 /// Gets a static list of phrases we wish to pass to the element.
 /mob/living/basic/parrot/proc/get_static_list_of_phrases()
 	var/static/list/default_phrases = list(
-		"BAWWWWK george mellons griffing me!",
-		"Cracker?",
-		"Hello!",
-		"Hi!",
+		"BAAAAK george mellons bana saldırıyor!",
+		"Kraker?",
+		"Merhaba!",
+		"Selam!",
 	)
 
 	return default_phrases

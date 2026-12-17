@@ -341,7 +341,7 @@ ADMIN_VERB(secrets, R_ADMIN, "Secrets", "Abuse harder than you ever have before 
 				to_chat(usr, span_warning("Emergency shuttle not currently in transit!"), confidential = TRUE)
 				return
 			var/make_announcement = tgui_alert(usr, "Make a CentCom announcement?", "Emergency shuttle return", list("Yes", "Custom Text", "No")) || "No"
-			var/announcement_text = "Emergency shuttle trajectory overriden, rerouting course back to [station_name()]."
+			var/announcement_text = "Acil durum mekiğinin rotası geçersiz kılındı, rota [station_name()] istasyonuna geri yönlendiriliyor."
 			if (make_announcement == "Custom Text")
 				announcement_text = tgui_input_text(usr, "Custom CentCom announcement", "Emergency shuttle return", multiline = TRUE) || announcement_text
 			var/new_timer = tgui_input_number(usr, "How long should the shuttle remain in transit?", "When are we droppin' boys?", 180, 600)
@@ -352,9 +352,9 @@ ADMIN_VERB(secrets, R_ADMIN, "Secrets", "Abuse harder than you ever have before 
 			if (make_announcement != "No")
 				priority_announce(
 					text = announcement_text,
-					title = "Shuttle Trajectory Override",
+					title = "Mekik Rotası Geçersiz Kılındı",
 					sound =  'sound/announcer/announcement/announce_dig.ogg',
-					sender_override = "Emergency Shuttle Uplink Alert",
+					sender_override = "Acil Durum Mekiği Uyarısı",
 					color_override = "grey",
 				)
 			SSshuttle.emergency.timer = INFINITY
@@ -408,7 +408,7 @@ ADMIN_VERB(secrets, R_ADMIN, "Secrets", "Abuse harder than you ever have before 
 					"color" = list("desc" = "Portal color", "type" = "color", "value" = COLOR_VIBRANT_LIME),
 					"playlightning" = list("desc" = "Play lightning sounds on announcement", "type" = "boolean", "value" = "Yes"),
 					"announce_players" = list("desc" = "Make an announcement", "type" = "boolean", "value" = "Yes"),
-					"announcement" = list("desc" = "Announcement", "type" = "string", "value" = "Massive bluespace anomaly detected en route to %STATION%. Brace for impact."),
+					"announcement" = list("desc" = "Announcement", "type" = "string", "value" = "%STATION% istasyonuna doğru yaklaşan büyük bir bluespace anomalisi tespit edildi. Çarpışma için hazırlanın."),
 				)
 			)
 
@@ -762,10 +762,10 @@ ADMIN_VERB(secrets, R_ADMIN, "Secrets", "Abuse harder than you ever have before 
 		return
 	if (make_announcement != "No")
 		priority_announce(
-			text = "[SSshuttle.emergency] has returned to the station.",
-			title = "Emergency Shuttle Override",
+			text = "[SSshuttle.emergency] istasyona geri döndü.",
+			title = "Acil Durum Mekiği Geçersiz Kılındı",
 			sound = ANNOUNCER_SHUTTLEDOCK,
-			sender_override = "Emergency Shuttle Uplink Alert",
+			sender_override = "Acil Durum Mekiği Uyarısı",
 			color_override = "grey",
 		)
 	SSshuttle.emergency.mode = SHUTTLE_IDLE

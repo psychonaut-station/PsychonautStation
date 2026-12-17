@@ -1,4 +1,5 @@
 /obj/item/gun/energy/event_horizon
+	required_competency = /datum/skill/combat/heavy
 	name = "\improper Event Horizon anti-existential beam rifle"
 	desc = "The deranged minds of Nanotrasen, in their great hubris and spite, have birthed forth the definitive conclusion to the arms race. Weaponized black holes, and a platform to deliver them.\
 		To look upon this existential maleficence is to know that the pursuit of profit has consigned all life to this pathetic conclusion; the destruction of reality itself."

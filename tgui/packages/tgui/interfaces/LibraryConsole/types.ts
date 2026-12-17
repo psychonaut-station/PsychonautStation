@@ -23,6 +23,15 @@ type Page = {
   title: string;
 };
 
+export type SkillBookEntry = {
+  book_title: string;
+  color: string;
+  id: string;
+  name: string;
+  tier: number;
+  tier_name: string;
+};
+
 export type LibraryConsoleData = {
   active_newscaster_cooldown: BooleanLike;
   author: string;
@@ -34,6 +43,8 @@ export type LibraryConsoleData = {
   cache_title: string;
   can_connect: BooleanLike;
   can_db_request: BooleanLike;
+  can_print_skill_books?: BooleanLike;
+  skeleton_crew?: BooleanLike;
   category: string;
   checkout_page_count: number;
   checkout_page: number;
@@ -58,6 +69,8 @@ export type LibraryConsoleData = {
   screen_state: number;
   search_categories: string[];
   show_dropdown: BooleanLike;
+  skill_books?: SkillBookEntry[];
+  skill_books_disabled?: BooleanLike;
   title: string;
   upload_categories: string[];
 };

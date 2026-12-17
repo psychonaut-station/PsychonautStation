@@ -223,7 +223,7 @@ export const ChemReactionChamber = (props) => {
                 <Stack.Item>
                   <Stack vertical>
                     {reagents.map((reagent) => (
-                      <Stack.Item key={reagent.name}>
+                      <Stack.Item key={reagent.id}>
                         <Stack fill>
                           <Stack.Item mt={0.25} textColor="label">
                             {`${reagent.name}:`}
@@ -242,7 +242,7 @@ export const ChemReactionChamber = (props) => {
                               tooltipPosition="bottom-start"
                               onClick={() =>
                                 act('catalyst', {
-                                  chem: reagent.name,
+                                  chem: reagent.id,
                                 })
                               }
                             >
@@ -255,7 +255,7 @@ export const ChemReactionChamber = (props) => {
                               color="bad"
                               onClick={() =>
                                 act('remove', {
-                                  chem: reagent.name,
+                                  chem: reagent.id,
                                 })
                               }
                             />
@@ -273,7 +273,7 @@ export const ChemReactionChamber = (props) => {
               <Stack.Item>
                 <Stack vertical fill>
                   {catalysts.map((reagent) => (
-                    <Stack.Item key={reagent.name}>
+                    <Stack.Item key={reagent.id}>
                       <Stack fill>
                         <Stack.Item mt={0.25} textColor="label">
                           {`${reagent.name}:`}
@@ -286,7 +286,7 @@ export const ChemReactionChamber = (props) => {
                             color="bad"
                             onClick={() =>
                               act('catremove', {
-                                chem: reagent.name,
+                                chem: reagent.id,
                               })
                             }
                           >

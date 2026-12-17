@@ -444,7 +444,8 @@
 			adjusted_time = (recipe.time * recipe.trait_modifier)
 		else
 			adjusted_time = recipe.time
-		if(!do_after(builder, adjusted_time, target = builder))
+		adjusted_time = builder.get_competency_delay(/datum/skill/engineering/basic, adjusted_time)
+		if(!do_after(builder, adjusted_time, target = builder, timed_action_flags = builder.get_competency_action_flags(/datum/skill/engineering/basic)))
 			builder.balloon_alert(builder, "interrupted!")
 			return
 		if(!building_checks(builder, recipe, multiplier))
@@ -473,6 +474,7 @@
 	created.on_craft_completion(list(used_stack), null, builder)
 
 	builder.investigate_log("crafted [recipe.title]", INVESTIGATE_CRAFTING)
+	builder.practice_competency(/datum/skill/engineering/basic)
 
 	// Apply mat datums
 	if(LAZYLEN(used_stack.mats_per_unit) && !(recipe.crafting_flags & CRAFT_NO_MATERIALS))

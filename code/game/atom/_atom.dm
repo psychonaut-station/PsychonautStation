@@ -680,11 +680,15 @@
 
 /atom/proc/StartProcessingAtom(mob/living/user, obj/item/process_item, list/chosen_option)
 	var/processing_time = chosen_option[TOOL_PROCESSING_TIME]
+	var/action_flags = NONE
+	if(IS_EDIBLE(src))
+		processing_time *= user.get_competency_time_multiplier(/datum/skill/service/cooking, UNSKILLED_COOKING_TIME_MULTIPLIER)
+		action_flags = user.get_competency_action_flags(/datum/skill/service/cooking)
 	var/sound_to_play = chosen_option[TOOL_PROCESSING_SOUND]
 	to_chat(user, span_notice("You start working on [src]."))
 	if(sound_to_play)
 		playsound(src, sound_to_play, 50, TRUE)
-	if(!process_item.use_tool(src, user, processing_time, volume=50))
+	if(!process_item.use_tool(src, user, processing_time, volume=50, timed_action_flags=action_flags))
 		return
 	var/atom/atom_to_create = chosen_option[TOOL_PROCESSING_RESULT]
 	var/list/atom/created_atoms = list()
@@ -702,6 +706,8 @@
 		created_atoms.Add(created_atom)
 	to_chat(user, span_notice("You manage to create [amount_to_create] [initial(atom_to_create.gender) == PLURAL ? "[initial(atom_to_create.name)]" : "[PLURALIZE(initial(atom_to_create.name))]"] from [src]."))
 	SEND_SIGNAL(src, COMSIG_ATOM_PROCESSED, user, process_item, created_atoms)
+	if(IS_EDIBLE(src))
+		user.practice_competency(/datum/skill/service/cooking)
 	UsedforProcessing(user, process_item, chosen_option, created_atoms)
 
 /atom/proc/UsedforProcessing(mob/living/user, obj/item/used_item, list/chosen_option, list/created_atoms)

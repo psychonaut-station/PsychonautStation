@@ -2,6 +2,7 @@
 #define STANDARD_RECHARGE_TIME 16
 
 /obj/item/gun/energy/recharge/kinetic_accelerator
+	required_competency = null
 	name = "proto-kinetic accelerator"
 	desc = "A self recharging, ranged mining tool that does increased damage in low pressure."
 	icon_state = "kineticgun"

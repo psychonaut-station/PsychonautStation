@@ -19,6 +19,8 @@
 	if(targetmind)
 		for (var/type in GLOB.skill_types)
 			var/datum/skill/skill = GetSkillRef(type)
+			if(skill.is_competency()) // Competencies are shown on the skill sheet instead
+				continue
 			var/lvl_num = targetmind.get_skill_level(type)
 			var/lvl_name = uppertext(targetmind.get_skill_level_name(type))
 			var/exp = targetmind.get_skill_exp(type)
@@ -45,7 +47,7 @@
 /datum/computer_file/program/skill_tracker/proc/find_skilltype(name)
 	for(var/type in GLOB.skill_types)
 		var/datum/skill/skill = GetSkillRef(type)
-		if(skill.name == name)
+		if(!skill.is_competency() && skill.name == name)
 			return type
 
 	return null

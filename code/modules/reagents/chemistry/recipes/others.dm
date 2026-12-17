@@ -247,6 +247,7 @@
 	var/level_max = 2
 	reaction_flags = REACTION_INSTANT
 	reaction_tags = REACTION_TAG_ACTIVE
+	trains_competency = null
 
 /datum/chemical_reaction/mix_virus/on_reaction(datum/reagents/holder, datum/equilibrium/reaction, created_volume)
 	var/datum/reagent/blood/B = locate(/datum/reagent/blood) in holder.reagent_list

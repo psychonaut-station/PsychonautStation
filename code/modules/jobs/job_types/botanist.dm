@@ -18,6 +18,7 @@
 	departments_list = list(
 		/datum/job_department/service,
 		)
+	starting_competencies = list(/datum/skill/service/botany)
 
 	family_heirlooms = list(
 		/obj/item/cultivator,

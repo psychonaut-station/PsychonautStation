@@ -20,6 +20,12 @@
 	paycheck = PAYCHECK_CREW
 	paycheck_department = ACCOUNT_SCI
 
+	starting_competencies = list(
+		/datum/skill/engineering/machinery,
+		/datum/skill/medical/surgery,
+		/datum/skill/science/robotics,
+	)
+
 	display_order = JOB_DISPLAY_ORDER_ROBOTICIST
 
 	mail_goodies = list(

@@ -137,6 +137,11 @@
 	bar.icon_state = "prog_bar_[round(((progress / goal) * 100), 5)]"
 
 
+///Shows a small icon sitting on top of the bar, such as the red question mark for actions done without the competency they need.
+/datum/progressbar/proc/add_status_icon(icon_state)
+	bar.overlays += image('icons/effects/progressbar_status.dmi', icon_state)
+
+
 ///Called on progress end, be it successful or a failure. Wraps up things to delete the datum and bar.
 /datum/progressbar/proc/end_progress()
 	if(last_progress != goal)

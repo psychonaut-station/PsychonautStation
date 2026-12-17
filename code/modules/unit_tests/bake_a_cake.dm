@@ -29,7 +29,8 @@
 	var/egg_purity = sample_egg.reagents.get_average_purity()
 	TEST_ASSERT_EQUAL(egg_purity, CONSUMABLE_STANDARD_PURITY, "Incorrect egg reagents purity!")
 
-	human.mind = new /datum/mind(null) // Add brain for the food buff
+	human.mind_initialize() // Add brain for the food buff
+	human.mind.add_competency(/datum/skill/service/cooking, silent = TRUE) // Unskilled cooks make food too poor for a buff
 
 	// It's a piece of cake to bake a pretty cake
 	var/sanity = 0

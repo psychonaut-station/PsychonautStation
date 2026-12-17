@@ -42,6 +42,7 @@ type Data = {
   basicBufferVol: number;
   dispenseVolume: number;
   hasBeakerInHand: BooleanLike;
+  canReadLabels: BooleanLike;
 };
 
 type ReactionDisplayProps = {
@@ -50,6 +51,7 @@ type ReactionDisplayProps = {
   activeReactions: ActiveReaction[];
   highQualityDisplay: BooleanLike;
   highDangerDisplay: BooleanLike;
+  canReadLabels?: BooleanLike;
 };
 
 export const ReactionDisplay = (props: ReactionDisplayProps) => {
@@ -59,42 +61,45 @@ export const ReactionDisplay = (props: ReactionDisplayProps) => {
     activeReactions,
     highQualityDisplay,
     highDangerDisplay,
+    canReadLabels = true,
   } = props;
 
   return (
     <Section
       title="Reactions"
       buttons={
-        <Flex>
-          <Flex.Item color="label">
-            <AnimatedNumber
-              value={beaker.pH}
-              format={(value) => `pH: ${round(value, 3)}`}
-            />
-          </Flex.Item>
-          <Flex.Item>
-            <RoundGauge
-              size={1.6}
-              value={beaker.pH}
-              minValue={0}
-              maxValue={14}
-              alertAfter={isFlashing}
-              format={() => ''}
-              ranges={{
-                red: [-0.22, 1.5],
-                orange: [1.5, 3],
-                yellow: [3, 4.5],
-                olive: [4.5, 5],
-                good: [5, 6],
-                green: [6, 8.5],
-                teal: [8.5, 9.5],
-                blue: [9.5, 11],
-                purple: [11, 12.5],
-                violet: [12.5, 14],
-              }}
-            />
-          </Flex.Item>
-        </Flex>
+        canReadLabels && beaker.pH !== null && beaker.pH !== undefined ? (
+          <Flex>
+            <Flex.Item color="label">
+              <AnimatedNumber
+                value={beaker.pH}
+                format={(value) => `pH: ${round(value, 3)}`}
+              />
+            </Flex.Item>
+            <Flex.Item>
+              <RoundGauge
+                size={1.6}
+                value={beaker.pH}
+                minValue={0}
+                maxValue={14}
+                alertAfter={isFlashing}
+                format={() => ''}
+                ranges={{
+                  red: [-0.22, 1.5],
+                  orange: [1.5, 3],
+                  yellow: [3, 4.5],
+                  olive: [4.5, 5],
+                  good: [5, 6],
+                  green: [6, 8.5],
+                  teal: [8.5, 9.5],
+                  blue: [9.5, 11],
+                  purple: [11, 12.5],
+                  violet: [12.5, 14],
+                }}
+              />
+            </Flex.Item>
+          </Flex>
+        ) : undefined
       }
     >
       {(activeReactions.length === 0 && (
@@ -194,6 +199,7 @@ export const ChemHeater = (props) => {
     upgradeLevel,
     activeReactions = [],
     hasBeakerInHand,
+    canReadLabels,
   } = data;
   const isBeakerLoaded = beaker !== null;
 
@@ -355,6 +361,7 @@ export const ChemHeater = (props) => {
             activeReactions={activeReactions}
             highQualityDisplay={upgradeLevel >= 4}
             highDangerDisplay={upgradeLevel >= 2}
+            canReadLabels={canReadLabels}
           />
         )}
         <BeakerSectionDisplay

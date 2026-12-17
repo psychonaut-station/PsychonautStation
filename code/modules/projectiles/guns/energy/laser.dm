@@ -54,6 +54,8 @@
 		overlay_y = 30)
 
 /obj/item/gun/energy/laser/practice
+	required_competency = null
+	trains_competency = /datum/skill/combat/laser
 	name = "practice laser gun"
 	desc = "A modified version of the Type 5 laser gun. Fires entirely harmless bolts of directed energy. Safe AND entertaining to fire with abandon."
 	ammo_type = list(/obj/item/ammo_casing/energy/laser/practice)
@@ -298,6 +300,8 @@
 ////////Laser Tag////////////////////
 
 /obj/item/gun/energy/laser/bluetag
+	required_competency = null
+	trains_competency = /datum/skill/combat/laser
 	name = "laser tag gun"
 	icon_state = "bluetag"
 	desc = "A retro laser gun modified to fire harmless blue beams of light. Sound effects included!"
@@ -316,6 +320,8 @@
 	return
 
 /obj/item/gun/energy/laser/redtag
+	required_competency = null
+	trains_competency = /datum/skill/combat/laser
 	name = "laser tag gun"
 	icon_state = "redtag"
 	desc = "A retro laser gun modified to fire harmless beams red of light. Sound effects included!"

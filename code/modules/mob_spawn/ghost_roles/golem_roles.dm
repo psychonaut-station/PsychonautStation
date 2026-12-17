@@ -87,6 +87,7 @@
 	you_are_text = "You are a golem."
 	flavour_text = "You are highly resistant to heat and cold as well as blunt trauma. You must consume minerals to maintain motion. You are unable to wear clothes, but can still use most tools."
 	spawner_job_path = /datum/job/servant_golem
+	grant_all_competencies = FALSE
 	/// Weakref to the creator of this golem shell.
 	var/datum/weakref/owner_ref
 

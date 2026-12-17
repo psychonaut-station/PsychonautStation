@@ -101,6 +101,10 @@
 
 /mob/living/carbon/Topic(href, href_list)
 	..()
+	if(href_list["my_skills"])
+		if(usr == src && !CONFIG_GET(flag/disable_skill_competencies))
+			open_competency_sheet()
+		return
 	if(href_list["embedded_object"])
 		var/obj/item/bodypart/limb = locate(href_list["embedded_limb"]) in bodyparts
 		if(!limb)

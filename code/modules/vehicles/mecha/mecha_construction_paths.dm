@@ -74,6 +74,7 @@
 	if(.)
 		var/atom/parent_atom = parent
 		user.balloon_alert_to_viewers("connected [I]")
+		user.practice_competency(/datum/skill/science/robotics)
 		parent_atom.add_overlay(I.icon_state+"+o")
 		qdel(I)
 
@@ -339,6 +340,8 @@
 	if(!..())
 		return FALSE
 
+	if(diff == FORWARD)
+		user.practice_competency(/datum/skill/science/robotics)
 	if(diff == FORWARD && steps[index]["forward_message"])
 		user.balloon_alert_to_viewers(steps[index]["forward_message"])
 		var/list/next_step = index == steps.len ? null : steps[index + 1]

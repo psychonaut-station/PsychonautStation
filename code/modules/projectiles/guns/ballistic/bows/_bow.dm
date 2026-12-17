@@ -1,5 +1,6 @@
 
 /obj/item/gun/ballistic/bow
+	required_competency = null
 	icon = 'icons/obj/weapons/bows/bows.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/bows_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/bows_righthand.dmi'

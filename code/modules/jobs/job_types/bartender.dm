@@ -14,6 +14,10 @@
 	paycheck = PAYCHECK_CREW
 	paycheck_department = ACCOUNT_SRV
 
+	starting_competencies = list(
+		/datum/skill/combat/firearms,
+		/datum/skill/service/mixology,
+	)
 	liver_traits = list(TRAIT_BARTENDER_METABOLISM)
 
 	display_order = JOB_DISPLAY_ORDER_BARTENDER

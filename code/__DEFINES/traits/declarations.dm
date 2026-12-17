@@ -928,6 +928,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_FOOD_SILVER "food_silver"
 /// This object (mainly items) has been made by a player (cooked, crafted etc...) instead of being map-spawned or admin-spawned, printed with a lathe, ordered etc...
 #define TRAIT_HANDMADE "food_made_by_chef"
+/// This food was made by someone who did not know how to cook at the time. Sources are the REF()s of those cooks' minds.
+#define TRAIT_AMATEUR_COOKED "amateur_cooked"
 /// This atom has a quality_food_ingredient element attached
 #define TRAIT_QUALITY_FOOD_INGREDIENT "quality_food_ingredient"
 /// This (edible) atom won't inherit the item of the item it was processed from in the form "a slice of [name]"
@@ -1163,6 +1165,11 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 /// this is used to bypass tongue language restrictions but not tongue disabilities
 #define TRAIT_TOWER_OF_BABEL "tower_of_babel"
+
+/// Mobs or minds with this trait count as having every skill competency
+#define TRAIT_OMNICOMPETENT "omnicompetent"
+/// Mobs or minds with this trait can teach any skill competency without possessing it
+#define TRAIT_UNIVERSAL_TEACHER "universal_teacher"
 
 /// This target has recently been shot by a marksman coin and is very briefly immune to being hit by one again to prevent recursion
 #define TRAIT_RECENTLY_COINED "recently_coined"

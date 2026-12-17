@@ -173,8 +173,9 @@
 	tank_data["maxVolume"] = reagents.maximum_volume
 	tank_data["currentVolume"] = reagents.total_volume
 	var/list/tankContents = list()
+	var/list/knowledge = get_reagent_knowledge(user) // People without the training see labels instead of names
 	for(var/datum/reagent/reagent in reagents.reagent_list)
-		tankContents += list(list("name" = reagent.name, "volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING)))
+		tankContents += list(list("name" = reagent.get_label_for(user, knowledge), "volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING)))
 	tank_data["contents"] = tankContents
 	.["tank"] = tank_data
 

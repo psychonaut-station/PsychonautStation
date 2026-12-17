@@ -155,6 +155,8 @@
 	is_possessing_host = TRUE
 
 	if (host.mind)
+		// The worm keeps whatever training it finds in its hosts
+		host.mind.copy_competencies_to(mind)
 		backseat = new(host)
 		backseat.death(gibbed = TRUE) // Same thing that the corpse mob spawners do to stop deathgasps and such.
 

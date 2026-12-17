@@ -20,6 +20,10 @@
 	paycheck_department = ACCOUNT_CAR
 
 	mind_traits = list(HEAD_OF_STAFF_MIND_TRAITS)
+	starting_competencies = list(
+		/datum/skill/engineering/basic,
+		/datum/skill/combat/laser,
+	)
 	liver_traits = list(TRAIT_ROYAL_METABOLISM) // finally upgraded
 
 	display_order = JOB_DISPLAY_ORDER_QUARTERMASTER

@@ -28,6 +28,11 @@
 	bounty_types = CIV_JOB_RANDOM
 
 	mind_traits = list(HEAD_OF_STAFF_MIND_TRAITS)
+	starting_competencies = list(
+		/datum/skill/combat/laser,
+		/datum/skill/medical/basic,
+		/datum/skill/engineering/basic,
+	)
 	liver_traits = list(TRAIT_ROYAL_METABOLISM)
 
 	display_order = JOB_DISPLAY_ORDER_HEAD_OF_PERSONNEL

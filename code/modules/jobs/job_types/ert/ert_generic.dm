@@ -1,6 +1,8 @@
 /datum/job/ert
 	title = "ERT Generic"
 	tgui_icon = FA_ICON_PEN_ALT
+	// Response teams arrive from off-station and cannot reach the library
+	grant_all_competencies = TRUE
 
 /datum/job/ert/deatsquad
 	title = JOB_ERT_DEATHSQUAD

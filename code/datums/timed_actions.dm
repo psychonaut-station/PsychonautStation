@@ -46,6 +46,11 @@
 	if (show_progress)
 		if(astype(user, /mob)?.client || bar_override?.client)
 			progressbar = new(bar_override || user, delay, targets[1] || user)
+			if(!QDELETED(progressbar))
+				if(timed_action_flags & UNSKILLED_ACTION)
+					progressbar.add_status_icon("unskilled")
+				else if(timed_action_flags & READING_ACTION)
+					progressbar.add_status_icon("reading")
 
 		if(!(timed_action_flags & HIDE_INTERACTION) && base_delay >= 1 SECONDS)
 			cogbar = new(user, cog_icon, cog_iconstate)

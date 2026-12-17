@@ -185,6 +185,8 @@
 	desc = "I announce to you a great joy."
 
 /obj/item/gun/ballistic/revolver/chaplain/attack_self(mob/living/user)
+	if(try_clear_competency_jam(user))
+		return
 	pray_refill(user)
 
 /obj/item/gun/ballistic/revolver/chaplain/item_interaction(mob/living/user, obj/item/tool, list/modifiers)

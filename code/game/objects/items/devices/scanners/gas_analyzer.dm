@@ -339,43 +339,6 @@
 		return 0
 	return round(percent, 10)
 
-/// Returns a rough, non-mutating copy of a gas_mixture_parser() assoc list for viewers without Atmospherics.
-/proc/obfuscate_gasmix_data(list/gasmix_data)
-	if(!gasmix_data)
-		return null
-	var/total_moles = gasmix_data["total_moles"]
-	var/list/obfuscated = list(
-		"name" = gasmix_data["name"],
-		"reference" = gasmix_data["reference"],
-		"rough" = TRUE,
-		"reactions" = list(),
-		"volume" = null,
-	)
-	if(!total_moles || total_moles <= 0)
-		obfuscated["total_moles"] = 0
-		obfuscated["gases"] = list()
-		obfuscated["temperature"] = null
-		obfuscated["pressure"] = null
-		return obfuscated
-	var/list/obfuscated_gases = list()
-	for(var/list/gas_entry as anything in gasmix_data["gases"])
-		var/pct = round_unskilled_gas_percent((gas_entry[3] / total_moles) * 100)
-		obfuscated_gases += list(list(gas_entry[1], gas_entry[2], pct))
-	obfuscated["total_moles"] = 100
-	obfuscated["gases"] = obfuscated_gases
-	obfuscated["temperature"] = round(gasmix_data["temperature"] - T0C, 10) + T0C
-	obfuscated["pressure"] = round(gasmix_data["pressure"], 10)
-	return obfuscated
-
-/// Maps a list of gas_mixture_parser() assoc lists through obfuscate_gasmix_data().
-/proc/obfuscate_gasmix_list(list/gasmixes)
-	if(!gasmixes)
-		return null
-	var/list/obfuscated = list()
-	for(var/list/gasmix_data as anything in gasmixes)
-		obfuscated += list(obfuscate_gasmix_data(gasmix_data))
-	return obfuscated
-
 /// Rough gas analyzer readings for people without Atmospherics: approximate pressure and temperature, and which gases are present without exact amounts.
 /proc/get_rough_atmos_readings(datum/gas_mixture/air, atom/target, multiple_nodes)
 	var/list/message = list()

@@ -1,5 +1,4 @@
 import { Box, Button, LabeledList, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
 
 type GasEntry = [string, string, number]; // ID, name, and amount.
 
@@ -14,7 +13,6 @@ export type Gasmix = {
   total_moles: number;
   reactions: ReactionEntry[]; // ID, name, and amount.
   reference: string;
-  rough?: BooleanLike;
 };
 
 type GasmixParserProps = {
@@ -40,15 +38,8 @@ export const GasmixParser = (props: GasmixParserProps) => {
     ...rest
   } = props;
 
-  const {
-    gases,
-    temperature,
-    volume,
-    pressure,
-    total_moles,
-    reactions,
-    rough,
-  } = gasmix;
+  const { gases, temperature, volume, pressure, total_moles, reactions } =
+    gasmix;
 
   if (total_moles <= 0) {
     return (
@@ -66,7 +57,7 @@ export const GasmixParser = (props: GasmixParserProps) => {
             {gases.map((gas) => (
               <LabeledList.Item
                 label={
-                  !rough && gasesOnClick ? (
+                  gasesOnClick ? (
                     <Button fluid onClick={() => gasesOnClick(gas[0])}>
                       {gas[1]}
                     </Button>
@@ -76,11 +67,10 @@ export const GasmixParser = (props: GasmixParserProps) => {
                 }
                 key={gas[1]}
               >
-                {rough
-                  ? gas[2]
-                    ? `~${gas[2]} %`
-                    : 'traces'
-                  : `${gas[2].toFixed(2)} mol (${((gas[2] / total_moles) * 100).toFixed(2)} %)`}
+                {gas[2].toFixed(2) +
+                  ' mol (' +
+                  ((gas[2] / total_moles) * 100).toFixed(2) +
+                  ' %)'}
               </LabeledList.Item>
             ))}
           </Stack.Item>
@@ -88,7 +78,7 @@ export const GasmixParser = (props: GasmixParserProps) => {
             <LabeledList>
               <LabeledList.Item
                 label={
-                  !rough && temperatureOnClick ? (
+                  temperatureOnClick ? (
                     <Button
                       content={'Temperature'}
                       onClick={() => temperatureOnClick()}
@@ -98,31 +88,25 @@ export const GasmixParser = (props: GasmixParserProps) => {
                   )
                 }
               >
-                {rough
-                  ? total_moles > 0
-                    ? `~${Math.round(temperature - 273.15)} °C`
-                    : '-'
-                  : `${total_moles ? temperature.toFixed(2) : '-'} K`}
+                {`${total_moles ? temperature.toFixed(2) : '-'} K`}
               </LabeledList.Item>
-              {!rough && (
-                <LabeledList.Item
-                  label={
-                    volumeOnClick ? (
-                      <Button
-                        content={'Volume'}
-                        onClick={() => volumeOnClick()}
-                      />
-                    ) : (
-                      'Volume'
-                    )
-                  }
-                >
-                  {`${total_moles ? volume.toFixed(2) : '-'} L`}
-                </LabeledList.Item>
-              )}
               <LabeledList.Item
                 label={
-                  !rough && pressureOnClick ? (
+                  volumeOnClick ? (
+                    <Button
+                      content={'Volume'}
+                      onClick={() => volumeOnClick()}
+                    />
+                  ) : (
+                    'Volume'
+                  )
+                }
+              >
+                {`${total_moles ? volume.toFixed(2) : '-'} L`}
+              </LabeledList.Item>
+              <LabeledList.Item
+                label={
+                  pressureOnClick ? (
                     <Button
                       content={'Pressure'}
                       onClick={() => pressureOnClick()}
@@ -132,17 +116,13 @@ export const GasmixParser = (props: GasmixParserProps) => {
                   )
                 }
               >
-                {rough
-                  ? total_moles > 0
-                    ? `~${Math.round(pressure)} kPa`
-                    : '-'
-                  : `${total_moles ? pressure.toFixed(2) : '-'} kPa`}
+                {`${total_moles ? pressure.toFixed(2) : '-'} kPa`}
               </LabeledList.Item>
             </LabeledList>
           </Stack.Item>
         </Stack>
       </Stack.Item>
-      {!rough && !!reactions.length && (
+      {!!reactions.length && (
         <Stack.Item>
           <Stack vertical>
             <Stack.Item align="center" fontSize="1.2rem" color="label">

@@ -3,6 +3,11 @@
 #define COMPETENCY_TIER_INTERMEDIATE 2
 #define COMPETENCY_TIER_ADVANCED 3
 
+// License fees the library console charges to print a skill manual of each tier
+#define SKILL_BOOK_FEE_BASIC 200
+#define SKILL_BOOK_FEE_INTERMEDIATE 500
+#define SKILL_BOOK_FEE_ADVANCED 1000
+
 /// Default time multiplier applied when a mob lacks the required competency.
 #define UNSKILLED_TIME_MULTIPLIER 3
 

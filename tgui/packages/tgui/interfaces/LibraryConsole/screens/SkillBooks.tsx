@@ -31,8 +31,8 @@ export function SkillBooks(props) {
       {!!skeleton_crew && (
         <Stack.Item>
           <NoticeBox info>
-            Skeleton crew protocol: library authorization is waived so any crew
-            member can print and self-study skill manuals.
+            Skeleton crew protocol: library authorization and license fees are
+            waived so any crew member can print and self-study skill manuals.
           </NoticeBox>
         </Stack.Item>
       )}
@@ -59,7 +59,10 @@ export function SkillBooks(props) {
                       </Box>
                     </Stack.Item>
                     <Stack.Item>
-                      <Box color="label">{book.tier_name}</Box>
+                      <Box color="label">
+                        {book.tier_name} ·{' '}
+                        {book.fee ? `${book.fee} cr` : 'Free'}
+                      </Box>
                     </Stack.Item>
                   </Stack>
                 </Tabs.Tab>
@@ -80,7 +83,9 @@ export function SkillBooks(props) {
             act('print_skill_book', { competency_id: selectedBook?.id })
           }
         >
-          Print Skill Book
+          {selectedBook?.fee
+            ? `Print Skill Book (${selectedBook.fee} cr)`
+            : 'Print Skill Book'}
         </Button>
       </Stack.Item>
     </Stack>

@@ -427,6 +427,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 						"tier_name" = comp.get_tier_name(),
 						"color" = comp.department_color,
 						"book_title" = initial(book_type.name),
+						"fee" = get_skill_book_fee(comp.type),
 					))
 			data["skill_books"] = skill_books_data
 
@@ -567,7 +568,19 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			var/comp_type = text2path(params["competency_id"])
 			if(!(comp_type in SSlibrary.printable_skill_books))
 				return TRUE
-			attempt_print(CALLBACK(src, PROC_REF(print_skill_book), comp_type))
+			var/fee = get_skill_book_fee(comp_type)
+			var/datum/bank_account/payer
+			if(fee)
+				payer = get_skill_book_payer(ui.user, fee)
+				if(!payer)
+					return TRUE
+			if(!attempt_print(CALLBACK(src, PROC_REF(print_skill_book), comp_type)))
+				return TRUE
+			if(payer)
+				var/datum/skill/comp = GetSkillRef(comp_type)
+				payer.adjust_money(-fee, "Library: [comp.name] manual license")
+				payer.bank_card_talk("Charged [fee] [MONEY_SYMBOL] for a [comp.name] manual license.")
+				log_econ("[fee] [MONEY_NAME] were spent on [src] printing a [comp.name] manual by [payer.account_holder].")
 			return TRUE
 		if("lore_spawn")
 			if(obj_flags & EMAGGED && can_spawn_lore)
@@ -696,6 +709,32 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 	if(SSskills.is_skeleton_crew())
 		return TRUE
 	return (ACCESS_LIBRARY in user.get_access())
+
+/// Returns the license fee for printing a manual of `competency_type`. Emagged consoles and skeleton crews skip the licensing.
+/obj/machinery/computer/libraryconsole/bookmanagement/proc/get_skill_book_fee(competency_type)
+	if((obj_flags & EMAGGED) || SSskills.is_skeleton_crew())
+		return 0
+	var/datum/skill/comp = GetSkillRef(competency_type)
+	switch(comp?.tier)
+		if(COMPETENCY_TIER_BASIC)
+			return SKILL_BOOK_FEE_BASIC
+		if(COMPETENCY_TIER_INTERMEDIATE)
+			return SKILL_BOOK_FEE_INTERMEDIATE
+		if(COMPETENCY_TIER_ADVANCED)
+			return SKILL_BOOK_FEE_ADVANCED
+	return 0
+
+/// Returns the bank account on `user`'s ID that can cover `fee`, or null after telling them why it cannot.
+/obj/machinery/computer/libraryconsole/bookmanagement/proc/get_skill_book_payer(mob/living/user, fee)
+	var/obj/item/card/id/card = isliving(user) ? user.get_idcard(TRUE) : null
+	var/datum/bank_account/account = card?.registered_account
+	if(!account)
+		say("No bank account found. Present an ID to pay the [fee] [MONEY_SYMBOL] license fee.")
+		return null
+	if(!account.has_money(fee))
+		say("Insufficient funds. The license fee is [fee] [MONEY_SYMBOL].")
+		return null
+	return account
 
 /obj/machinery/computer/libraryconsole/bookmanagement/proc/print_skill_book(competency_type)
 	var/book_type = SSlibrary.printable_skill_books[competency_type]

@@ -26,6 +26,7 @@ type Page = {
 export type SkillBookEntry = {
   book_title: string;
   color: string;
+  fee: number;
   id: string;
   name: string;
   tier: number;

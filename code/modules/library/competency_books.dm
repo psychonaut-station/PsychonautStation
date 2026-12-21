@@ -32,6 +32,8 @@
 	var/max_reads = 3
 	/// How many times this manual has taught its competency so far.
 	var/times_read = 0
+	/// How many cracks are cut into the manual's sprite each time it is read.
+	var/cracks_per_read = 2
 
 /obj/item/book/competency/Initialize(mapload)
 	starting_title = name
@@ -83,6 +85,7 @@
 /obj/item/book/competency/proc/wear_down(mob/living/reader)
 	times_read++
 	if(times_read < max_reads)
+		add_wear_cracks(cracks_per_read)
 		if(max_reads - times_read == 1 && reader)
 			to_chat(reader, span_warning("[src]'s pages are coming loose. It won't survive another read."))
 		return
@@ -92,6 +95,19 @@
 		playsound(dust_turf, 'sound/items/handling/paper_pickup.ogg', 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
 		new /obj/effect/decal/cleanable/dirt/dust(dust_turf)
 	qdel(src)
+
+/// Cuts `count` randomly placed and rotated cracks out of the manual's sprite, the same way cracked tanks show damage.
+/obj/item/book/competency/proc/add_wear_cracks(count)
+	var/static/list/icon/crack_masks
+	if(!crack_masks)
+		crack_masks = list()
+		for(var/crack in 1 to 10)
+			for(var/angle in list(0, 90, 180, 270))
+				var/icon/mask = icon('icons/effects/cracks.dmi', "crack[crack]")
+				mask.Turn(angle)
+				crack_masks += mask
+	for(var/i in 1 to count)
+		add_filter("wear_crack_[times_read]_[i]", 1, alpha_mask_filter(x = rand(-6, 6), y = rand(-6, 6), icon = pick(crack_masks), flags = MASK_INVERSE))
 
 /obj/item/book/competency/get_attack_self_context(mob/living/user)
 	return "Study"

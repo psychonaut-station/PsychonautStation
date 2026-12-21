@@ -23,7 +23,8 @@
 	// Aiming stays on during the gaze, the key stops a second click from starting another one.
 	if(!do_after(owner, 4 SECONDS, victim, extra_checks = CALLBACK(src, PROC_REF(can_mesmerize), victim), interaction_key = REF(src)))
 		return FALSE
-	var/duration = 9 SECONDS + level_current * 1.5 SECONDS
+	// Has to stay shorter than the gaze plus the cooldown, or a single victim could be held forever.
+	var/duration = 6 SECONDS + level_current * 1 SECONDS
 	victim.Stun(duration, ignore_canstun = TRUE)
 	victim.adjust_silence(duration)
 	owner.balloon_alert(owner, "mesmerized [victim]")

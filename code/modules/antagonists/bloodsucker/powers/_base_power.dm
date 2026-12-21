@@ -110,6 +110,8 @@
 	var/datum/antagonist/bloodsucker/vamp = IS_BLOODSUCKER(user)
 	if(!vamp?.frenzied)
 		user.adjust_blood_volume(-get_blood_cost())
+	for(var/datum/action/cooldown/bloodsucker/cloak/cloak in user.actions)
+		cloak.deactivate_power()
 	user.log_message("used [src][bloodcost ? " for [get_blood_cost()] blood" : ""].", LOG_ATTACK, color = "red")
 	if(!toggled)
 		StartCooldown()

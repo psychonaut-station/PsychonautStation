@@ -5,7 +5,7 @@
 	power_explanation = "Predatory Rush:\n\
 		Brace your unholy sinews and surge forward in a terrifying high-speed charge toward your quarry.\n\
 		Colliding with a victim violently tackles them to the deck, inflicting heavy physical trauma and securing an aggressive hold over their body.\n\
-		Deepening mastery sharpens your predatory savagery: upon impact, you voraciously tear into the victim to gorge on their vital blood while inflicting escalating physical ruin, tearing open bleeding lacerations, wrenching limbs from their sockets, and ultimately shattering bones to dust."
+		Deepening mastery sharpens your predatory savagery: upon impact, you inflict escalating physical ruin, tearing open bleeding lacerations, wrenching limbs from their sockets, and ultimately breaking bones."
 	click_to_activate = TRUE
 	bloodcost = 10
 	sol_multiplier = 15
@@ -59,7 +59,7 @@
 			return
 	victim.visible_message(span_danger("[charger] ferociously charges into [victim]!"), span_userdanger("[charger] charges into you!"))
 	victim.apply_damage(15 + level * 3, BRUTE, wound_bonus = CANT_WOUND)
-	victim.Knockdown(2 SECONDS + level * 0.5 SECONDS)
+	victim.Knockdown(2 SECONDS)
 	playsound(victim, 'sound/effects/meteorimpact.ogg', 80, TRUE)
 	shake_camera(victim, 4, 3)
 	victim.grabbedby(charger, supress_message = TRUE)
@@ -68,13 +68,7 @@
 	if(!iscarbon(victim))
 		return
 	var/mob/living/carbon/carbon_victim = victim
-	var/tier = clamp(level, 1, 4)
-	var/stolen = -carbon_victim.adjust_blood_volume(-(10 + tier * 5))
-	if(stolen)
-		var/datum/antagonist/bloodsucker/vamp = IS_BLOODSUCKER(charger)
-		charger.adjust_blood_volume(stolen, maximum = vamp?.max_blood_volume || BLOOD_VOLUME_MAXIMUM)
-		playsound(victim, 'sound/items/weapons/bite.ogg', 60, TRUE)
 	var/obj/item/bodypart/limb = pick(carbon_victim.bodyparts)
-	carbon_victim.cause_wound_of_type_and_severity(WOUND_SLASH, limb, tier >= 4 ? WOUND_SEVERITY_CRITICAL : (tier >= 2 ? WOUND_SEVERITY_SEVERE : WOUND_SEVERITY_MODERATE), wound_source = "predatory rush")
-	if(tier >= 3 && prob(30))
-		carbon_victim.cause_wound_of_type_and_severity(WOUND_BLUNT, limb, tier >= 4 ? WOUND_SEVERITY_CRITICAL : WOUND_SEVERITY_MODERATE, wound_source = "predatory rush")
+	carbon_victim.cause_wound_of_type_and_severity(WOUND_SLASH, limb, level >= 2 ? WOUND_SEVERITY_SEVERE : WOUND_SEVERITY_MODERATE, wound_source = "predatory rush")
+	if(level >= 3 && prob(30))
+		carbon_victim.cause_wound_of_type_and_severity(WOUND_BLUNT, limb, level >= 4 ? WOUND_SEVERITY_SEVERE : WOUND_SEVERITY_MODERATE, wound_source = "predatory rush")

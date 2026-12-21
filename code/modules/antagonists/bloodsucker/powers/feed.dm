@@ -7,6 +7,7 @@
 		An aggressive hold soothes and lulls your quarry into slumber as you drink.\n\
 		Feeding before unsuspecting mortals risks the wrath of the Masquerade.\n\
 		In dire starvation, humble vermin may sustain you, though at great indignity and spiritual toll.\n\
+		The thin blood of monkeys and the dead offers but a third of the nourishment.\n\
 		As your ancient blood thickens with greater rank, feeding begins far swifter and demands less recovery between victims."
 	toggled = TRUE
 	default_power = TRUE
@@ -102,7 +103,7 @@
 /datum/action/cooldown/bloodsucker/feed/proc/drink_blood(datum/antagonist/bloodsucker/vamp, mob/living/feed_target, mult)
 	var/mob/living/user = owner
 	var/taken = -feed_target.adjust_blood_volume(-(15 + level_current * 2) * mult)
-	if(feed_target.stat == DEAD)
+	if(feed_target.stat == DEAD || ismonkey(feed_target))
 		taken /= 3
 	var/our_blood = user.get_blood_volume()
 	if(our_blood + taken > 0)

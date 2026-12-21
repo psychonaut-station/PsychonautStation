@@ -7,7 +7,7 @@
 	if(in_torpor)
 		check_end_torpor(source)
 	else if(source.stat == STABLE && !HAS_TRAIT(source, TRAIT_IMMOBILIZED))
-		source.adjust_blood_volume(-0.1)
+		source.adjust_blood_volume(-0.3) // Around an hour from a full stomach to Frenzy, without using any powers.
 	if(SSsun.sol_active && !spared_from_sol)
 		handle_sol(source)
 	handle_healing(source, in_torpor)

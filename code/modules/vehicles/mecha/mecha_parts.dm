@@ -388,14 +388,6 @@
 	icon_state = "savannah_ivanov_armor"
 	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 30, /datum/material/uranium = SHEET_MATERIAL_AMOUNT * 12.5, /datum/material/titanium = SHEET_MATERIAL_AMOUNT * 10)
 
-/////// Core
-/obj/item/mecha_parts/core
-	name = "mech power core"
-	icon = 'icons/psychonaut/obj/devices/mech_core.dmi'
-	icon_state = "mech_core"
-	desc = "A power core designed to fit into a mech chassis, providing the necessary energy to operate the exosuit."
-	w_class = WEIGHT_CLASS_SMALL
-
 ///////// Circuitboards
 
 /obj/item/circuitboard/mecha

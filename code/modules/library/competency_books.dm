@@ -11,11 +11,14 @@
 	for(var/chapter in 1 to length(remarks))
 		if(QDELETED(book))
 			return FALSE
-		playsound(book, /datum/sound_effect/page_turn, 30, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
 		if(!do_after(reader, chapter_time, target = list(reader, book), timed_action_flags = READING_ACTION))
 			return FALSE
 		to_chat(reader, span_notice("Chapter [chapter]: [remarks[chapter]]"))
 	return TRUE
+
+/// Called each time a page is turned while `reader` reads this book, in time with the animation over their head.
+/obj/item/book/proc/play_page_turn_sound(mob/living/reader)
+	playsound(src, /datum/sound_effect/page_turn, 30, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
 
 /// Base training manual for studying or teaching a discrete skill competency.
 /obj/item/book/competency

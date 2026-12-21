@@ -70,13 +70,14 @@
 
 /// The actual "turning over of the page" flavor bit that happens while someone is reading the granter.
 /obj/item/book/granter/proc/turn_page(mob/living/user)
-	playsound(user, pick(book_sounds), 30, TRUE)
-
 	if(!do_after(user, reading_time, list(user, src), timed_action_flags = READING_ACTION))
 		return FALSE
 
 	to_chat(user, span_notice("[length(remarks) ? pick(remarks) : "You keep reading..."]"))
 	return TRUE
+
+/obj/item/book/granter/play_page_turn_sound(mob/living/reader)
+	playsound(reader, pick(book_sounds), 30, TRUE)
 
 /// Effects that occur whenever the book is read when it has no uses left.
 /obj/item/book/granter/proc/recoil(mob/living/user)

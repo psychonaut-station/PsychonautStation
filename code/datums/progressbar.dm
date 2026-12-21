@@ -20,6 +20,8 @@
 	var/location_type
 	///Where to draw the progress bar above the icon
 	var/offset_y
+	///The open book sitting on top of the bar while reading. Its own object, so its pages can be turned on cue.
+	var/obj/effect/overlay/progressbar_book/book
 
 /datum/progressbar/New(mob/User, goal_number, atom/target, starting_amount)
 	. = ..()
@@ -83,6 +85,7 @@
 
 	bar_loc = null
 	bar = null
+	QDEL_NULL(book)
 
 	return ..()
 
@@ -142,6 +145,18 @@
 	bar.overlays += image('icons/effects/progressbar_status.dmi', icon_state)
 
 
+///Shows an open book sitting on top of the bar, for actions where the user is reading.
+/datum/progressbar/proc/add_book()
+	book = new()
+	bar.vis_contents += book
+
+
+///Plays the page turning animation of the book once.
+/datum/progressbar/proc/turn_book_page()
+	if(book)
+		flick("reading_turn", book)
+
+
 ///Called on progress end, be it successful or a failure. Wraps up things to delete the datum and bar.
 /datum/progressbar/proc/end_progress()
 	if(last_progress != goal)
@@ -158,6 +173,12 @@
 		return
 	harddel_deets_dumped = TRUE
 	return "Owner's type: [location_type]"
+
+/obj/effect/overlay/progressbar_book
+	icon = 'icons/effects/progressbar_status.dmi'
+	icon_state = "reading"
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	vis_flags = VIS_INHERIT_PLANE | VIS_INHERIT_LAYER
 
 #undef PROGRESSBAR_ANIMATION_TIME
 #undef PROGRESSBAR_HEIGHT

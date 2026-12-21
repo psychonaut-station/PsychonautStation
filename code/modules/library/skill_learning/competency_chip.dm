@@ -210,3 +210,40 @@
 		/obj/item/skillchip/competency/basic_medicine,
 		/obj/item/skillchip/competency/laser,
 	)
+
+// Every head of staff finds their department's box in their locker
+/obj/structure/closet/secure_closet/chief_medical/PopulateContents()
+	..()
+	new /obj/item/storage/box/competency_chips/medical(src)
+
+/obj/structure/closet/secure_closet/engineering_chief/PopulateContents()
+	..()
+	new /obj/item/storage/box/competency_chips/engineering(src)
+
+/obj/structure/closet/secure_closet/hop/PopulateContents()
+	..()
+	new /obj/item/storage/box/competency_chips/service(src)
+
+/obj/structure/closet/secure_closet/hos/PopulateContents()
+	..()
+	new /obj/item/storage/box/competency_chips/security(src)
+
+/obj/structure/closet/secure_closet/quartermaster/PopulateContents()
+	..()
+	new /obj/item/storage/box/competency_chips/cargo(src)
+
+/obj/structure/closet/secure_closet/research_director/PopulateContents()
+	..()
+	new /obj/item/storage/box/competency_chips/science(src)
+
+/datum/supply_pack/service/skill_training
+	name = "Crew Training Skillchips Crate"
+	desc = "Accelerate crew cross-training with two randomized Nanotrasen competency skillchips. Implant them at a Skillsoft station."
+	cost = CARGO_CRATE_VALUE * 3
+	contains = list(/obj/effect/spawner/random/competency_skillchip = 2)
+	crate_name = "crew training crate"
+
+/datum/supply_pack/service/skill_training/New()
+	. = ..()
+	if(CONFIG_GET(flag/disable_skill_competencies))
+		order_flags |= ORDER_INVISIBLE

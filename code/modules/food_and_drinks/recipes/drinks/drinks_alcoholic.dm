@@ -8,7 +8,6 @@
 	rate_up_lim = 60
 	purity_min = 0
 	reaction_tags = REACTION_TAG_DRINK | REACTION_TAG_EASY
-	trains_competency = /datum/skill/service/mixology
 
 // Cocktails
 

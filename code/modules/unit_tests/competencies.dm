@@ -189,14 +189,14 @@
 		if(job_type == initial(job_type.abstract_type))
 			continue
 		var/datum/job/job = SSjob.get_job_type(job_type) || allocate(job_type)
-		for(var/comp_type in job.starting_competencies)
+		for(var/comp_type in job.get_starting_competencies())
 			var/datum/skill/comp = GetSkillRef(comp_type)
 			TEST_ASSERT(comp?.is_competency(), "[job_type] grants unregistered competency [comp_type].")
 
 	var/mob/living/carbon/human/consistent/engineer = allocate_learner()
 	var/datum/job/engineer_job = SSjob.get_job_type(/datum/job/station_engineer)
 	engineer_job.after_spawn(engineer)
-	for(var/comp_type in engineer_job.starting_competencies)
+	for(var/comp_type in engineer_job.get_starting_competencies())
 		TEST_ASSERT(engineer.has_competency(comp_type), "Spawning into a job should grant [comp_type].")
 		var/datum/skill/comp = GetSkillRef(comp_type)
 		for(var/prereq in comp.prerequisites)

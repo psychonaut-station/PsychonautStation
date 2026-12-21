@@ -221,6 +221,3 @@
 	/// Sound tokens currently playing for this mob.
 	/// Managed by /datum/sound_token and the soundtoken subsystem
 	var/list/datum/sound_token/sound_tokens
-
-	/// Private competency sheet UI datum owned by this mob.
-	var/datum/competency_sheet/competency_sheet

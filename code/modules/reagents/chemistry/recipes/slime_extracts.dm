@@ -2,7 +2,6 @@
 /datum/chemical_reaction/slime
 	reaction_flags = REACTION_INSTANT
 	reaction_tags = REACTION_TAG_EASY | REACTION_TAG_SLIME
-	trains_competency = null
 	var/deletes_extract = TRUE
 
 /datum/chemical_reaction/slime/pre_reaction_other_checks(datum/reagents/holder)

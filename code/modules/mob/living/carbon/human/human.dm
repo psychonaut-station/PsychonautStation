@@ -98,6 +98,7 @@
 	return ..()
 
 /mob/living/carbon/human/Topic(href, href_list)
+
 	if(href_list["see_id"])
 		var/mob/viewer = usr
 		var/can_see_still = (viewer in viewers(src))

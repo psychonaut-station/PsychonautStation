@@ -2250,6 +2250,7 @@
 #include "code\datums\skills\competencies\chemistry.dm"
 #include "code\datums\skills\competencies\combat.dm"
 #include "code\datums\skills\competencies\engineering.dm"
+#include "code\datums\skills\competencies\job_training.dm"
 #include "code\datums\skills\competencies\medical.dm"
 #include "code\datums\skills\competencies\science.dm"
 #include "code\datums\skills\competencies\service.dm"

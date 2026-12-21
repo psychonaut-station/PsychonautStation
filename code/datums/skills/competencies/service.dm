@@ -23,3 +23,6 @@
 	tier = COMPETENCY_TIER_BASIC
 	prerequisites = list()
 	can_practice = TRUE
+
+/datum/chemical_reaction/drink
+	trains_competency = /datum/skill/service/mixology

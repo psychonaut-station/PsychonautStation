@@ -1,6 +1,5 @@
 /datum/job/nuclear_operative
 	title = ROLE_OPERATIVE
-	grant_all_competencies = TRUE
 
 /datum/job/nuclear_operative/get_roundstart_spawn_point()
 	return pick(GLOB.nukeop_elevator_start)

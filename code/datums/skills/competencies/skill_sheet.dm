@@ -40,6 +40,10 @@ GLOBAL_DATUM_INIT(competency_sheet_state, /datum/ui_state/competency_sheet, new)
 		return UI_INTERACTIVE
 	return UI_CLOSE
 
+/mob
+	/// Private competency sheet UI datum owned by this mob.
+	var/datum/competency_sheet/competency_sheet
+
 /// Private read-only TGUI wrapper displaying a mob's own skill competencies.
 /datum/competency_sheet
 	var/mob/owner

@@ -32,3 +32,92 @@
 	prerequisites = list(/datum/skill/combat/firearms)
 	unskilled_spread = 35
 	unskilled_recoil_mult = 3
+
+// Which competency each gun needs. Subtypes follow their parent, so only the exceptions are listed.
+
+/obj/item/gun/energy
+	required_competency = /datum/skill/combat/laser
+
+/obj/item/gun/ballistic
+	required_competency = /datum/skill/combat/firearms
+
+// Heavy weapons
+/obj/item/gun/ballistic/automatic/battle_rifle
+	required_competency = /datum/skill/combat/heavy
+
+/obj/item/gun/ballistic/automatic/l6_saw
+	required_competency = /datum/skill/combat/heavy
+
+/obj/item/gun/ballistic/rifle/sniper_rifle
+	required_competency = /datum/skill/combat/heavy
+
+/obj/item/gun/ballistic/rocketlauncher
+	required_competency = /datum/skill/combat/heavy
+
+/obj/item/gun/energy/event_horizon
+	required_competency = /datum/skill/combat/heavy
+
+/obj/item/gun/energy/minigun
+	required_competency = /datum/skill/combat/heavy
+
+/obj/item/gun/energy/photon
+	required_competency = /datum/skill/combat/heavy
+
+/obj/item/gun/energy/tesla_cannon
+	required_competency = /datum/skill/combat/heavy
+
+/obj/item/gun/grenadelauncher
+	required_competency = /datum/skill/combat/heavy
+
+// Bows are not firearms
+/obj/item/gun/ballistic/bow
+	required_competency = null
+
+// Toys
+/obj/item/gun/ballistic/automatic/c20r/toy
+	required_competency = null
+
+/obj/item/gun/ballistic/automatic/l6_saw/toy
+	required_competency = null
+
+/obj/item/gun/ballistic/automatic/pistol/toy
+	required_competency = null
+
+/obj/item/gun/ballistic/automatic/toy
+	required_competency = null
+
+/obj/item/gun/ballistic/shotgun/toy
+	required_competency = null
+
+// Tools and other things that are not really weapons
+/obj/item/gun/energy/floragun
+	required_competency = null
+
+/obj/item/gun/energy/gravity_gun
+	required_competency = null
+
+/obj/item/gun/energy/plasmacutter
+	required_competency = null
+
+/obj/item/gun/energy/recharge/kinetic_accelerator
+	required_competency = null
+
+/obj/item/gun/energy/wormhole_projector
+	required_competency = null
+
+// Fired by turrets, not people
+/obj/item/gun/energy/e_gun/turret
+	required_competency = null
+
+// Anyone can use these, and hitting things with them is how you practice
+/obj/item/gun/energy/laser/bluetag
+	required_competency = null
+	trains_competency = /datum/skill/combat/laser
+
+/obj/item/gun/energy/laser/practice
+	required_competency = null
+	trains_competency = /datum/skill/combat/laser
+
+/obj/item/gun/energy/laser/redtag
+	required_competency = null
+	trains_competency = /datum/skill/combat/laser

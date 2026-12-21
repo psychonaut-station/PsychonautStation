@@ -17,10 +17,6 @@
 	paycheck = PAYCHECK_CREW
 	paycheck_department = ACCOUNT_MED
 
-	starting_competencies = list(
-		/datum/skill/medical/basic,
-		/datum/skill/chemistry/pharmacology,
-	)
 	liver_traits = list(TRAIT_MEDICAL_METABOLISM)
 
 	display_order = JOB_DISPLAY_ORDER_CHEMIST

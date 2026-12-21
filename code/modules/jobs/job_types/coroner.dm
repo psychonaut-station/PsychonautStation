@@ -13,7 +13,6 @@
 	plasmaman_outfit = /datum/outfit/plasmaman/coroner
 
 	mind_traits = list(TRAIT_MORBID)
-	starting_competencies = list(/datum/skill/medical/surgery)
 	desensitized_base = DESENSITIZED_THRESHOLD
 	liver_traits = list(TRAIT_CORONER_METABOLISM)
 

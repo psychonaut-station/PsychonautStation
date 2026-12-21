@@ -50,6 +50,8 @@
 	RegisterSignal(parent, COMSIG_CARBON_GAIN_ORGAN, PROC_REF(check_added_organ))
 	RegisterSignal(parent, COMSIG_HEART_MANUAL_PULSE, PROC_REF(on_pump))
 	RegisterSignal(parent, COMSIG_LIVING_UPDATE_BLOOD_STATUS, PROC_REF(on_update_blood_status))
+	RegisterSignal(parent, COMSIG_LIVING_DEATH, PROC_REF(pause))
+	RegisterSignal(parent, COMSIG_LIVING_REVIVE, PROC_REF(restart))
 
 	pump_action.cooldown_time = pump_delay - (1 SECONDS) //you can pump up to a second early
 	pump_action.Grant(parent)
@@ -96,7 +98,9 @@
 
 	if(!CAN_HAVE_BLOOD(carbon_owner))
 		return
-	carbon_owner.adjust_blood_volume(blood_loss * 0.5)
+	// Bloodsuckers only get blood by drinking it, pumping just keeps them from losing what they have.
+	if(!IS_BLOODSUCKER(carbon_owner))
+		carbon_owner.adjust_blood_volume(blood_loss * 0.5)
 	carbon_owner.remove_client_colour(REF(src))
 	add_colour = TRUE
 	carbon_owner.adjust_brute_loss(-heal_brute)

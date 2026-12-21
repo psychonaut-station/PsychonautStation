@@ -20,7 +20,7 @@
 	if(!in_torpor && user.has_status_effect(/datum/status_effect/bloodsucker_sol))
 		return
 	var/regen = regen_rate + additional_regen
-	user.adjust_tox_loss(-regen * 4)
+	user.adjust_tox_loss(-regen * 4, forced = TRUE) // Forced, or toxin loving species would never heal.
 	user.adjust_organ_loss(ORGAN_SLOT_BRAIN, -regen * 4)
 	if(!iscarbon(user))
 		return
@@ -92,6 +92,10 @@
 
 /// Frenzy, hunger effects, and the regeneration bonus from a full stomach.
 /datum/antagonist/bloodsucker/proc/handle_starving(mob/living/user, in_torpor)
+	// Borged or turned into a bloodless species. There is no hunger to sate, so a Frenzy could never end.
+	if(!CAN_HAVE_BLOOD(user))
+		user.remove_status_effect(/datum/status_effect/frenzy)
+		return
 	var/blood = user.get_blood_volume()
 	if(frenzied && blood >= BLOODSUCKER_FRENZY_EXIT)
 		user.remove_status_effect(/datum/status_effect/frenzy)
@@ -166,7 +170,10 @@
 	var/burn = user.get_fire_loss()
 	if(burn >= 199)
 		return
-	if(brute + burn <= 10 || (!IN_COFFIN(user) && brute <= 10 && user.health > HEALTH_THRESHOLD_DEAD))
+	// Organ failure can kill us with toxins alone. Leaving Torpor before they heal would fail to revive us, for good.
+	if(user.health <= user.dead_threshold)
+		return
+	if(brute + burn <= 10 || (!IN_COFFIN(user) && brute <= 10))
 		user.remove_status_effect(/datum/status_effect/torpor)
 
 /// Gibs or dusts us for good and frees our vassals.

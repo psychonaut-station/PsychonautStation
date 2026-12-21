@@ -132,6 +132,9 @@
 	if(!ishuman(victim) || victim.stat > SOFT_CRIT || status == VASSALIZATION_BANNED)
 		balloon_alert(user, "can't be vassalized!")
 		return
+	if(!vamp.has_vassal_room())
+		balloon_alert(user, "too many vassals!")
+		return
 	torturing = TRUE
 	if(convert_progress > 0)
 		if(user.get_blood_volume() < TORTURE_BLOOD_COST)

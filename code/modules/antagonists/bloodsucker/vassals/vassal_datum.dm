@@ -184,6 +184,20 @@
 	var/players = length(GLOB.joined_player_list)
 	return players <= 20 ? 3 : (players <= 30 ? 5 : 8)
 
+/// Whether we can take another vassal, letting go of a dead one if we have to.
+/datum/antagonist/bloodsucker/proc/has_vassal_room()
+	return length(vassals) < get_max_vassals() || !isnull(get_dead_vassal())
+
+/// Returns a dead vassal that can make room for a new one. The Favorite is only picked if no one else is dead.
+/datum/antagonist/bloodsucker/proc/get_dead_vassal()
+	for(var/datum/antagonist/vassal/vassal as anything in vassals)
+		var/mob/living/body = vassal.owner.current
+		if(!QDELETED(body) && body.stat != DEAD)
+			continue
+		if(vassal != favorite_vassal)
+			return vassal
+		. = vassal
+
 /// Whether the target can be vassalized, and if they have to agree to it first.
 /datum/antagonist/bloodsucker/proc/get_vassalization_status(mob/living/target)
 	if(!target.mind || !target.client || is_vassal_banned(target.mind))
@@ -197,14 +211,19 @@
 
 /// Turns the target into our vassal, stealing them if their master broke the Masquerade.
 /datum/antagonist/bloodsucker/proc/make_vassal(mob/living/target)
-	if(length(vassals) >= get_max_vassals())
+	if(!has_vassal_room())
 		to_chat(owner.current, span_danger("You are already at your maximum amount of vassals!"))
 		return FALSE
+	var/datum/antagonist/vassal/replaced = length(vassals) >= get_max_vassals() ? get_dead_vassal() : null
 	target.mind.remove_antag_datum(/datum/antagonist/vassal)
 	var/datum/antagonist/vassal/vassal = new
 	vassal.master = src
 	if(!target.mind.add_antag_datum(vassal))
 		return FALSE
+	if(replaced)
+		to_chat(owner.current, span_warning("Your bond with the late [replaced.owner.name] fades to make room for another."))
+		replaced.silent = TRUE
+		replaced.owner.remove_antag_datum(replaced.type)
 	message_admins("[ADMIN_LOOKUPFLW(target)] has become a vassal of [ADMIN_LOOKUPFLW(owner.current)].")
 	log_admin("[key_name(target)] has become a vassal of [key_name(owner.current)].")
 	return TRUE

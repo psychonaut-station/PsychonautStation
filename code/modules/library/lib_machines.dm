@@ -412,6 +412,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 		if(LIBRARY_SKILL_BOOKS)
 			data["can_print_skill_books"] = can_print_skill_books(user)
 			data["skeleton_crew"] = !skill_books_disabled && SSskills.is_skeleton_crew()
+			data["war_declared"] = !skill_books_disabled && SSskills.is_war_declared()
 			var/list/skill_books_data = list()
 			if(!skill_books_disabled)
 				var/list/datum/skill/sorted_comps = list()
@@ -705,14 +706,14 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 		return FALSE
 	if((obj_flags & EMAGGED) || HAS_MIND_TRAIT(user, TRAIT_UNIVERSAL_TEACHER) || issilicon(user))
 		return TRUE
-	// With barely anyone aboard there may be no Curator, so everyone gets to teach themselves
-	if(SSskills.is_skeleton_crew())
+	// With barely anyone aboard there may be no Curator, and in wartime everyone has to be ready to fight
+	if(SSskills.are_skill_books_unrestricted())
 		return TRUE
 	return (ACCESS_LIBRARY in user.get_access())
 
-/// Returns the license fee for printing a manual of `competency_type`. Emagged consoles and skeleton crews skip the licensing.
+/// Returns the license fee for printing a manual of `competency_type`. Emagged consoles, skeleton crews and stations at war skip the licensing.
 /obj/machinery/computer/libraryconsole/bookmanagement/proc/get_skill_book_fee(competency_type)
-	if((obj_flags & EMAGGED) || SSskills.is_skeleton_crew())
+	if((obj_flags & EMAGGED) || SSskills.are_skill_books_unrestricted())
 		return 0
 	var/datum/skill/comp = GetSkillRef(competency_type)
 	switch(comp?.tier)

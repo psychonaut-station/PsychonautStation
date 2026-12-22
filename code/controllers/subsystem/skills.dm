@@ -53,6 +53,17 @@ SUBSYSTEM_DEF(skills)
 	skeleton_crew_cached = get_active_player_count(alive_check = TRUE, afk_check = TRUE, human_check = TRUE) <= threshold
 	return skeleton_crew_cached
 
+/// Returns TRUE if nuclear operatives have declared war on the station.
+/datum/controller/subsystem/skills/proc/is_war_declared()
+	for(var/obj/item/circuitboard/computer/syndicate_shuttle/board as anything in GLOB.syndicate_shuttle_boards)
+		if(board.challenge_start_time)
+			return TRUE
+	return FALSE
+
+/// Returns TRUE if anyone may print skill books, free of charge.
+/datum/controller/subsystem/skills/proc/are_skill_books_unrestricted()
+	return is_war_declared() || is_skeleton_crew()
+
 /// Teaches `spawned` Basic Construction and Machine Construction because they arrived at a depowered station. Returns TRUE if they learned anything.
 /// Called from latejoin next to the emergency crowbar handout.
 /datum/controller/subsystem/skills/proc/grant_power_crisis_training(mob/living/spawned)

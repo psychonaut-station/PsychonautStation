@@ -13,7 +13,12 @@ import type { LibraryConsoleData } from '../types';
 
 export function SkillBooks(props) {
   const { act, data } = useBackend<LibraryConsoleData>();
-  const { can_print_skill_books, skeleton_crew, skill_books = [] } = data;
+  const {
+    can_print_skill_books,
+    skeleton_crew,
+    skill_books = [],
+    war_declared,
+  } = data;
 
   const [selectedId, setSelectedId] = useState('');
   const selectedBook =
@@ -28,7 +33,14 @@ export function SkillBooks(props) {
           </NoticeBox>
         </Stack.Item>
       )}
-      {!!skeleton_crew && (
+      {!!war_declared && (
+        <Stack.Item>
+          <NoticeBox danger>
+            Wartime protocol: library authorization and license fees are waived.
+          </NoticeBox>
+        </Stack.Item>
+      )}
+      {!war_declared && !!skeleton_crew && (
         <Stack.Item>
           <NoticeBox info>
             Skeleton crew protocol: library authorization and license fees are

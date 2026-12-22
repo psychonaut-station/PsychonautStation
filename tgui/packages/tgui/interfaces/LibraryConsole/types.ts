@@ -46,6 +46,7 @@ export type LibraryConsoleData = {
   can_db_request: BooleanLike;
   can_print_skill_books?: BooleanLike;
   skeleton_crew?: BooleanLike;
+  war_declared?: BooleanLike;
   category: string;
   checkout_page_count: number;
   checkout_page: number;

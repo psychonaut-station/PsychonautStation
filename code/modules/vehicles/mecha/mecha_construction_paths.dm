@@ -335,6 +335,15 @@
 		)
 	)
 
+/// Only people with Robotics can tell what an unfinished exosuit needs next
+/datum/component/construction/mecha/proc/can_read_steps(mob/user)
+	return isobserver(user) || user.has_competency(/datum/skill/science/robotics)
+
+/datum/component/construction/mecha/examine(datum/source, mob/user, list/examine_list)
+	if(can_read_steps(user))
+		return ..()
+	examine_list += span_warning("You can't make out what this exosuit needs next.")
+
 /// Generic mech construction messages
 /datum/component/construction/mecha/custom_action(obj/item/I, mob/living/user, diff)
 	if(!..())
@@ -345,13 +354,13 @@
 	if(diff == FORWARD && steps[index]["forward_message"])
 		user.balloon_alert_to_viewers(steps[index]["forward_message"])
 		var/list/next_step = index == steps.len ? null : steps[index + 1]
-		if(next_step?["desc"])
+		if(next_step?["desc"] && can_read_steps(user))
 			to_chat(user, span_smallnoticeital(next_step["desc"]))
 
 	else if(steps[index]["backward_message"])
 		user.balloon_alert_to_viewers(steps[index]["backward_message"])
 		var/list/last_step = index <= 1 ? null : steps[index - 1]
-		if(last_step?["desc"])
+		if(last_step?["desc"] && can_read_steps(user))
 			to_chat(user, span_smallnoticeital(last_step["desc"]))
 
 	return TRUE

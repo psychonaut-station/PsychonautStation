@@ -33,6 +33,18 @@
 	unskilled_spread = 35
 	unskilled_recoil_mult = 3
 
+/datum/skill/security
+	abstract_type = /datum/skill/security
+	affected_by_exp_multiplier = FALSE
+	department_color = COMPETENCY_COLOR_COMBAT
+
+/datum/skill/security/forensics
+	name = "Forensics"
+	desc = "Scanning crime scenes quickly and matching fingerprints and blood DNA to people."
+	tier = COMPETENCY_TIER_INTERMEDIATE
+	prerequisites = list()
+	can_practice = TRUE
+
 // Which competency each gun needs. Subtypes follow their parent, so only the exceptions are listed.
 
 /obj/item/gun/energy

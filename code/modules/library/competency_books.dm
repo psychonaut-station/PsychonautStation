@@ -225,6 +225,16 @@
 		"A list of people who skipped chapter one.",
 	)
 
+/obj/item/book/competency/forensics
+	name = "Crime Scene Handbook"
+	icon_state = "book_forensics"
+	competency_type = /datum/skill/security/forensics
+	study_remarks = list(
+		"Wear gloves, or you will be your own prime suspect.",
+		"Fingerprints are all different. So are the excuses.",
+		"The janitor is not destroying evidence on purpose. Probably.",
+	)
+
 /obj/item/book/competency/basic_medicine
 	name = "First Aid & Field Triage"
 	icon_state = "book_basic_medicine"

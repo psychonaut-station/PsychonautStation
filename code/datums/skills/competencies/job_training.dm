@@ -35,6 +35,7 @@ GLOBAL_LIST_INIT(job_competencies, list(
 	// Security
 	/datum/job/head_of_security = list(
 		/datum/skill/combat/heavy,
+		/datum/skill/security/forensics,
 		/datum/skill/medical/basic,
 	),
 	/datum/job/warden = list(
@@ -47,6 +48,7 @@ GLOBAL_LIST_INIT(job_competencies, list(
 	),
 	/datum/job/detective = list(
 		/datum/skill/combat/firearms,
+		/datum/skill/security/forensics,
 		/datum/skill/medical/basic,
 	),
 	/datum/job/brig_physician = list(

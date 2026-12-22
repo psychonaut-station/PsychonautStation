@@ -18,8 +18,24 @@
 /datum/detective_scanner_data_entry/ui_data(mob/user)
 	var/list/ui_data = list()
 	ui_data["category"] = category
-	ui_data["data"] = data
+	ui_data["data"] = get_readable_data(user)
 	return ui_data
+
+/// Returns this entry's data as `reader` understands it. Without Forensics, prints and DNA can be counted but not matched to anyone.
+/datum/detective_scanner_data_entry/proc/get_readable_data(mob/reader)
+	if(isobserver(reader) || reader?.has_competency(/datum/skill/security/forensics))
+		return data
+	var/list/readable_data = list()
+	switch(category)
+		if(DETSCAN_CATEGORY_FINGERS)
+			for(var/print in 1 to length(data))
+				readable_data += "Unreadable print #[print]"
+		if(DETSCAN_CATEGORY_BLOOD)
+			for(var/sample in 1 to length(data))
+				readable_data["Unreadable DNA #[sample]"] = data[data[sample]]
+		else
+			return data
+	return readable_data
 
 /datum/detective_scanner_data_entry/proc/add_data(data)
 	src.data += data

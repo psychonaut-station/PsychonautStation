@@ -94,6 +94,9 @@
 /obj/item/skillchip/competency/heavy
 	competency_type = /datum/skill/combat/heavy
 
+/obj/item/skillchip/competency/forensics
+	competency_type = /datum/skill/security/forensics
+
 /obj/item/skillchip/competency/basic_medicine
 	competency_type = /datum/skill/medical/basic
 
@@ -193,6 +196,7 @@
 		/obj/item/skillchip/competency/laser,
 		/obj/item/skillchip/competency/firearms,
 		/obj/item/skillchip/competency/heavy,
+		/obj/item/skillchip/competency/forensics,
 	)
 
 /obj/item/storage/box/competency_chips/service

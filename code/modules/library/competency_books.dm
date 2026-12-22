@@ -31,7 +31,7 @@
 	var/competency_type
 	/// Three lines shown in order, one per chapter, while someone studies this manual.
 	var/list/study_remarks
-	/// How many times this manual can teach its competency before it crumbles to dust.
+	/// How many times this manual can teach its competency before it crumbles to ash.
 	var/max_reads = 3
 	/// How many times this manual has taught its competency so far.
 	var/times_read = 0
@@ -75,7 +75,7 @@
 	. += span_notice("Use in-hand to study ([DisplayTimeText(comp.study_time)]), or bonk someone over the head while not in combat mode to teach them (requires Curator training or knowing the skill).")
 	var/reads_left = max_reads - times_read
 	if(reads_left <= 1)
-		. += span_warning("It is falling apart at the seams. One more read will turn it to dust.")
+		. += span_warning("It is falling apart at the seams. One more read will turn it to ash.")
 	else if(times_read)
 		. += span_notice("It is dog-eared and worn. It will survive [reads_left] more reads.")
 	else
@@ -84,7 +84,7 @@
 /obj/item/book/competency/gen_random_icon_state()
 	return
 
-/// Wears the manual down after it taught someone, crumbling it to dust once it reaches max_reads.
+/// Wears the manual down after it taught someone, crumbling it to ash once it reaches max_reads.
 /obj/item/book/competency/proc/wear_down(mob/living/reader)
 	times_read++
 	if(times_read < max_reads)
@@ -92,11 +92,11 @@
 		if(max_reads - times_read == 1 && reader)
 			to_chat(reader, span_warning("[src]'s pages are coming loose. It won't survive another read."))
 		return
-	var/turf/dust_turf = get_turf(src)
-	if(dust_turf)
-		visible_message(span_warning("[src] falls apart, crumbling into a pile of dust!"))
-		playsound(dust_turf, 'sound/items/handling/paper_pickup.ogg', 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
-		new /obj/effect/decal/cleanable/dirt/dust(dust_turf)
+	var/turf/ash_turf = get_turf(src)
+	if(ash_turf)
+		visible_message(span_warning("[src] falls apart, crumbling into a pile of ashes!"))
+		playsound(ash_turf, 'sound/items/handling/paper_pickup.ogg', 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
+		new /obj/effect/decal/cleanable/ash(ash_turf)
 	qdel(src)
 
 /// Cuts `count` randomly placed and rotated cracks out of the manual's sprite, the same way cracked tanks show damage.

@@ -249,6 +249,7 @@
 
 	if(fish_source_path)
 		AddComponent(/datum/component/fishing_spot, fish_source_path)
+	AddComponent(/datum/component/leanable)
 
 /obj/machinery/vending/atom_break(damage_flag)
 	. = ..()

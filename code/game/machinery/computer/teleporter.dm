@@ -29,7 +29,8 @@
 
 /obj/machinery/computer/teleporter/Destroy()
 	if (power_station)
-		power_station.teleporter_console = null
+		if(power_station.teleporter_console == src)
+			power_station.teleporter_console = null
 		power_station = null
 	return ..()
 
@@ -42,13 +43,15 @@
 	set_teleport_target(null)
 
 /obj/machinery/computer/teleporter/proc/link_power_station()
-	if(power_station)
+	if(power_station || (src in SSmapping.machines_delete_after))
 		return
 	for(var/direction in GLOB.cardinals)
-		power_station = locate(/obj/machinery/teleport/station, get_step(src, direction))
-		if(power_station)
+		for(var/obj/machinery/teleport/station/candidate in get_step(src, direction))
+			if(QDELETED(candidate) || (candidate in SSmapping.machines_delete_after))
+				continue
+			power_station = candidate
 			power_station.link_console_and_hub()
-			break
+			return power_station
 	return power_station
 
 /obj/machinery/computer/teleporter/ui_interact(mob/user, datum/tgui/ui)

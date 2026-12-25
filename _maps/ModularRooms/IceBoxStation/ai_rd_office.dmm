@@ -1,0 +1,263 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/closed/wall,
+/area/station/command/heads_quarters/rd)
+"ab" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 10
+	},
+/obj/machinery/airalarm/directional/west,
+/obj/machinery/computer/ai_server_console{
+	dir = 1
+	},
+/turf/open/floor/circuit/off,
+/area/station/command/heads_quarters/rd)
+"ac" = (
+/obj/effect/turf_decal/stripes/end{
+	dir = 1
+	},
+/obj/machinery/computer/ai_overclocking{
+	dir = 1
+	},
+/turf/open/floor/iron/smooth_edge,
+/area/station/command/heads_quarters/rd)
+"ad" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 6
+	},
+/obj/structure/secure_safe/directional/south,
+/obj/machinery/computer/ai_server_console/network_interface{
+	dir = 1
+	},
+/turf/open/floor/circuit/off,
+/area/station/command/heads_quarters/rd)
+"ae" = (
+/obj/machinery/computer/mecha{
+	dir = 1
+	},
+/obj/machinery/camera/autoname/directional/south{
+	c_tag = "Research Director's Office";
+	network = list("ss13","rd")
+	},
+/obj/machinery/light/directional/south,
+/obj/machinery/keycard_auth/wall_mounted/directional/south,
+/obj/structure/window/reinforced/spawner/directional/west,
+/turf/open/floor/iron,
+/area/station/command/heads_quarters/rd)
+"af" = (
+/obj/item/radio/intercom/directional/south,
+/obj/machinery/computer/robotics{
+	dir = 1
+	},
+/turf/open/floor/iron/white/side{
+	dir = 6
+	},
+/area/station/command/heads_quarters/rd)
+"ag" = (
+/obj/machinery/computer/rdconsole/unlocked{
+	dir = 1
+	},
+/turf/open/floor/iron/white/corner{
+	dir = 8
+	},
+/area/station/command/heads_quarters/rd)
+"ah" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/machinery/light/directional/west,
+/obj/item/kirbyplants/random/dead/research_director,
+/obj/machinery/computer/security/telescreen/rd/directional/west,
+/turf/open/floor/circuit/off,
+/area/station/command/heads_quarters/rd)
+"ai" = (
+/obj/structure/chair/office{
+	dir = 4
+	},
+/turf/open/floor/iron/smooth_edge,
+/area/station/command/heads_quarters/rd)
+"aj" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/machinery/rack_creator,
+/turf/open/floor/circuit/off,
+/area/station/command/heads_quarters/rd)
+"ak" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 1
+	},
+/obj/structure/window/reinforced/spawner/directional/west,
+/turf/open/floor/iron/white/side{
+	dir = 9
+	},
+/area/station/command/heads_quarters/rd)
+"al" = (
+/obj/structure/chair/office{
+	dir = 1
+	},
+/obj/effect/landmark/start/research_director,
+/turf/open/floor/iron,
+/area/station/command/heads_quarters/rd)
+"am" = (
+/turf/open/floor/iron,
+/area/station/command/heads_quarters/rd)
+"an" = (
+/obj/machinery/modular_computer/preset/research{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 9
+	},
+/turf/open/floor/circuit/off,
+/area/station/command/heads_quarters/rd)
+"ao" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/turf/open/floor/iron/smooth_edge,
+/area/station/command/heads_quarters/rd)
+"ap" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 5
+	},
+/obj/machinery/modular_computer/preset/id{
+	dir = 8
+	},
+/turf/open/floor/circuit/off,
+/area/station/command/heads_quarters/rd)
+"aq" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/window/reinforced/spawner/directional/west,
+/turf/open/floor/iron/white/corner,
+/area/station/command/heads_quarters/rd)
+"ar" = (
+/obj/structure/table,
+/obj/item/folder/white,
+/obj/item/pen,
+/obj/item/stamp/head/rd{
+	pixel_x = 3;
+	pixel_y = -2
+	},
+/turf/open/floor/iron,
+/area/station/command/heads_quarters/rd)
+"as" = (
+/obj/structure/table,
+/obj/machinery/button/door{
+	id = "misclab";
+	name = "Specimen Chamber Control";
+	pixel_x = -6;
+	pixel_y = -1;
+	req_access = list("rd")
+	},
+/obj/machinery/button/door{
+	id = "xenobiomain";
+	name = "Xenobiology Control";
+	pixel_x = -6;
+	pixel_y = 9;
+	req_access = list("rd")
+	},
+/obj/machinery/button/door{
+	id = "rd_office_shutters";
+	name = "Privacy Control";
+	pixel_x = 6;
+	pixel_y = -1;
+	req_access = list("rd")
+	},
+/obj/machinery/button/door{
+	id = "rnd2";
+	name = "Ordnance Control";
+	pixel_x = 6;
+	pixel_y = 9;
+	req_access = list("rd")
+	},
+/turf/open/floor/iron/white/corner{
+	dir = 1
+	},
+/area/station/command/heads_quarters/rd)
+"at" = (
+/obj/structure/window/reinforced/spawner/directional/west,
+/obj/machinery/ai/networking{
+	label = "AI-SAT-A";
+	roundstart_connection = "REMOTE-A"
+	},
+/turf/open/floor/iron/white/side{
+	dir = 10
+	},
+/area/station/command/heads_quarters/rd)
+"au" = (
+/obj/effect/spawner/xmastree/rdrod,
+/turf/open/floor/iron/white/corner{
+	dir = 8
+	},
+/area/station/command/heads_quarters/rd)
+"av" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 1
+	},
+/turf/open/floor/iron/cafeteria{
+	dir = 8
+	},
+/area/station/command/heads_quarters/rd)
+"aw" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/holopad,
+/turf/open/floor/iron/white/corner{
+	dir = 1
+	},
+/area/station/command/heads_quarters/rd)
+"ax" = (
+/obj/structure/chair/office,
+/turf/open/floor/iron/white/side{
+	dir = 4
+	},
+/area/station/command/heads_quarters/rd)
+"ay" = (
+/obj/structure/displaycase/labcage,
+/turf/open/floor/iron/white/side{
+	dir = 4
+	},
+/area/station/command/heads_quarters/rd)
+
+(1,1,1) = {"
+at
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+au
+an
+ah
+ab
+"}
+(3,1,1) = {"
+av
+ao
+ai
+ac
+"}
+(4,1,1) = {"
+am
+ap
+aj
+ad
+"}
+(5,1,1) = {"
+aw
+aq
+ak
+ae
+"}
+(6,1,1) = {"
+ax
+ar
+al
+af
+"}
+(7,1,1) = {"
+ay
+as
+am
+ag
+"}

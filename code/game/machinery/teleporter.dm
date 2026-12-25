@@ -19,7 +19,8 @@
 
 /obj/machinery/teleport/hub/Destroy()
 	if (power_station)
-		power_station.teleporter_hub = null
+		if(power_station.teleporter_hub == src)
+			power_station.teleporter_hub = null
 		power_station = null
 	return ..()
 
@@ -36,13 +37,15 @@
 		. += span_notice("The status display reads: Success chance is <b>[70 + (accuracy * 10)]%</b>.")
 
 /obj/machinery/teleport/hub/proc/link_power_station()
-	if(power_station)
+	if(power_station || (src in SSmapping.machines_delete_after))
 		return
 	for(var/direction in GLOB.cardinals)
-		power_station = locate(/obj/machinery/teleport/station, get_step(src, direction))
-		if(power_station)
+		for(var/obj/machinery/teleport/station/candidate in get_step(src, direction))
+			if(QDELETED(candidate) || (candidate in SSmapping.machines_delete_after))
+				continue
+			power_station = candidate
 			power_station.link_console_and_hub()
-			break
+			return power_station
 	return power_station
 
 /obj/machinery/teleport/hub/Bumped(atom/movable/AM)
@@ -139,26 +142,40 @@
 		. += span_notice("The status display reads: This station can be linked to <b>[efficiency]</b> other station(s).")
 
 /obj/machinery/teleport/station/proc/link_console_and_hub()
-	for(var/direction in GLOB.cardinals)
-		teleporter_hub = locate(/obj/machinery/teleport/hub, get_step(src, direction))
-		if(teleporter_hub)
-			teleporter_hub.link_power_station()
-			break
-	for(var/direction in GLOB.cardinals)
-		teleporter_console = locate(/obj/machinery/computer/teleporter, get_step(src, direction))
-		if(teleporter_console)
-			teleporter_console.link_power_station()
-			break
+	if(src in SSmapping.machines_delete_after)
+		return FALSE
+	if(!teleporter_hub)
+		for(var/direction in GLOB.cardinals)
+			for(var/obj/machinery/teleport/hub/candidate in get_step(src, direction))
+				if(QDELETED(candidate) || (candidate in SSmapping.machines_delete_after))
+					continue
+				teleporter_hub = candidate
+				teleporter_hub.link_power_station()
+				break
+			if(teleporter_hub)
+				break
+	if(!teleporter_console)
+		for(var/direction in GLOB.cardinals)
+			for(var/obj/machinery/computer/teleporter/candidate in get_step(src, direction))
+				if(QDELETED(candidate) || (candidate in SSmapping.machines_delete_after))
+					continue
+				teleporter_console = candidate
+				teleporter_console.link_power_station()
+				break
+			if(teleporter_console)
+				break
 	return teleporter_hub && teleporter_console
 
 
 /obj/machinery/teleport/station/Destroy()
 	if(teleporter_hub)
-		teleporter_hub.power_station = null
-		teleporter_hub.update_appearance()
+		if(teleporter_hub.power_station == src)
+			teleporter_hub.power_station = null
+			teleporter_hub.update_appearance()
 		teleporter_hub = null
 	if (teleporter_console)
-		teleporter_console.power_station = null
+		if(teleporter_console.power_station == src)
+			teleporter_console.power_station = null
 		teleporter_console = null
 	return ..()
 

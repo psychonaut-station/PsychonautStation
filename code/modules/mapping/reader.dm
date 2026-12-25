@@ -962,7 +962,7 @@ GLOBAL_LIST_EMPTY(map_model_default)
 			for(var/atom/thing in T)
 				if(istype(thing, /obj/effect/landmark))
 					continue
-				if(ismachinery(thing))
+				if(ismachinery(thing) || ismob(thing))
 					var/skip = FALSE
 					for(var/object in members)
 						if(ispath(object, /obj/effect/landmark/keep))

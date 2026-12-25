@@ -446,6 +446,8 @@
 
 /datum/config_entry/string/tts_computer_voice_override
 
+/datum/config_entry/string/tts_announcer_voice_override
+
 /datum/config_entry/number/tts_max_concurrent_requests
 	default = 4
 	min_val = 1

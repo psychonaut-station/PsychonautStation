@@ -191,7 +191,7 @@
 		balloon_alert(user, "try again in [time_left]!")
 		return FALSE
 	if(!inserted_scan_id.trim)
-		say("Requesting ID card has no job assignment registered!")
+		say("Talep eden kimlik kartında kayıtlı bir iş ataması yok!")
 		return FALSE
 
 	var/list/datum/bounty/crumbs = inserted_scan_id.trim.generate_bounty_list()

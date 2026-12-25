@@ -37,10 +37,10 @@
 	if(!block_usage)
 		return NONE
 	vending_machine.speak(pick(
-		"Once in a life time offer, and you [pick("blew it", "missed it", "screwed it up")]!",
-		"The deals are off!",
-		"We don't accept card, only accept flesh and blood!",
-		"You had your chance!",
+		"Ömürde bir kez gelen fırsattı ve sen [pick("harcadın", "kaçırdın", "berbat ettin")]!",
+		"Fırsatlar bitti!",
+		"Kart kabul etmiyoruz, sadece et ve kan kabul ediyoruz!",
+		"Şansını kullandın!",
 	))
 	return VENDING_DENIED
 

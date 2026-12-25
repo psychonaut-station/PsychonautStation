@@ -44,16 +44,40 @@ GLOBAL_DATUM_INIT(communications_controller, /datum/communciations_controller, n
 		return FALSE
 	if(is_silicon)
 		minor_announce(html_decode(input),"[user.name] duyuruyor:", players = players)
+		announce_tts(user, html_decode(input), 'sound/announcer/notice/notice2.ogg', players)
 		COOLDOWN_START(src, silicon_message_cooldown, COMMUNICATION_COOLDOWN_AI)
 	else
 		var/list/message_data = user.treat_message(input)
 		if(syndicate)
 			priority_announce(html_decode(message_data["message"]), null, 'sound/announcer/announcement/announce_syndi.ogg', ANNOUNCEMENT_TYPE_SYNDICATE, has_important_message = TRUE, players = players, color_override = "red")
+			announce_tts(user, html_decode(message_data["message"]), 'sound/announcer/announcement/announce_syndi.ogg', players)
 		else
 			priority_announce(html_decode(message_data["message"]), null, 'sound/announcer/announcement/announce.ogg', ANNOUNCEMENT_TYPE_CAPTAIN, has_important_message = TRUE, players = players)
+			announce_tts(user, html_decode(message_data["message"]), 'sound/announcer/announcement/announce.ogg', players)
 		COOLDOWN_START(src, nonsilicon_message_cooldown, COMMUNICATION_COOLDOWN)
 	user.log_talk(input, LOG_SAY, tag="priority announcement")
 	message_admins("[ADMIN_LOOKUPFLW(user)] has made a priority announcement.")
+
+/datum/communciations_controller/proc/announce_tts(mob/living/user, message, announcement_sound, list/players)
+	if(!SStts.tts_enabled || !user.voice)
+		return
+
+	var/list/listeners = list()
+	for(var/mob/player as anything in players)
+		if(isnewplayer(player) || HAS_TRAIT(player, TRAIT_DEAF))
+			continue
+
+		listeners += player
+
+	var/list/filter = list()
+	if(length(user.voice_filter) > 0)
+		filter += user.voice_filter
+
+	filter += TTS_FILTER_ANNOUNCEMENT
+	var/list/special_filter = list()
+	var/voice = user.get_tts_voice(filter, special_filter)
+	var/identifier = "[sha1(voice + filter.Join(",") + message)].[world.time]"
+	INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), src, message, user.get_selected_language(), voice, filter.Join(","), listeners, pitch = user.pitch, special_filters = special_filter.Join("|"), blip_base = user.blip_base, blip_number = user.blip_number, identifier = identifier, play_after = rustg_sound_length(announcement_sound))
 
 /datum/communciations_controller/proc/send_message(datum/comm_message/sending,print = TRUE,unique = FALSE, contains_advanced_html = FALSE)
 	for(var/obj/machinery/computer/communications/C in GLOB.shuttle_caller_list)
@@ -135,10 +159,10 @@ GLOBAL_DATUM_INIT(communications_controller, /datum/communciations_controller, n
 	print_command_report(., "[command_name()] Status Summary", announce = FALSE, contains_advanced_html = TRUE)
 	if(greenshift)
 		priority_announce(
-			"Thanks to the tireless efforts of our security and intelligence divisions, \
-				there are currently no credible threats to [station_name()]. \
-				All station construction projects have been authorized. Have a secure shift!",
-			"Security Report",
+			"Güvenlik ve istihbarat birimlerimizin yorulmak bilmez çabaları sayesinde, \
+				şu anda [station_name()] istasyonuna yönelik güvenilir bir tehdit bulunmamaktadır. \
+				Tüm istasyon inşaat projelerine izin verilmiştir. Güvenli bir vardiya geçirin!",
+			"Güvenlik Raporu",
 			SSstation.announcer.get_rand_report_sound(),
 			color_override = "green",
 		)
@@ -147,15 +171,15 @@ GLOBAL_DATUM_INIT(communications_controller, /datum/communciations_controller, n
 			SSsecurity_level.set_level(SEC_LEVEL_BLUE, announce = FALSE)
 		priority_announce(
 			"[SSsecurity_level.current_security_level.elevating_to_announcement]\n\n\
-				A summary has been copied and printed to all communications consoles.",
-			"Security level elevated.",
+				Bir özet kopyalanmış ve tüm iletişim konsollarından yazdırılmıştır.",
+			"Güvenlik seviyesi yükseltildi.",
 			ANNOUNCER_INTERCEPT,
 			color_override = SSsecurity_level.current_security_level.announcement_color,
 		)
 	else
 		priority_announce(
-			"A summary of the station's situation has been copied and printed to all communications consoles.",
-			"Security Report",
+			"İstasyonun durumuna dair bir özet kopyalanmış ve tüm iletişim konsollarından yazdırılmıştır.",
+			"Güvenlik Raporu",
 			SSstation.announcer.get_rand_report_sound(),
 		)
 

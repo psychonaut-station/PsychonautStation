@@ -134,13 +134,13 @@
 
 /obj/machinery/computer/prisoner/gulag_teleporter_computer/proc/teleport(mob/user)
 	if(!contained_id) //incase the ID was removed after the transfer timer was set.
-		say("Warning: Unable to transfer prisoner without a valid Prisoner ID inserted!")
+		say("Uyarı: Geçerli bir mahkum kimlik kartı takılmadan mahkum transfer edilemez!")
 		return
 	var/id_goal_not_set
 	if(!contained_id.goal)
 		id_goal_not_set = TRUE
 		contained_id.goal = default_goal
-		say("[contained_id]'s ID card goal defaulting to [contained_id.goal] points.")
+		say("[contained_id] adlı kartın hedefi varsayılan değer olan [contained_id.goal] puana ayarlandı.")
 	user.log_message("teleported [key_name(prisoner)] to the Labor Camp [COORD(beacon)] for [id_goal_not_set ? "default goal of ":""][contained_id.goal] points.", LOG_GAME)
 	prisoner.log_message("teleported to Labor Camp [COORD(beacon)] by [key_name(user)] for [id_goal_not_set ? "default goal of ":""][contained_id.goal] points.", LOG_GAME, log_globally = FALSE)
 	teleporter.handle_prisoner(contained_id, temporary_record)

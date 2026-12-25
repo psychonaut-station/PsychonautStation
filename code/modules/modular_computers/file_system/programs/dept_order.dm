@@ -190,7 +190,7 @@ GLOBAL_VAR(department_cd_override)
 	var/datum/job_department/linked_department_real = SSjob.get_department_type(linked_department)
 	var/datum/supply_pack/pack = SSshuttle.supply_packs[id]
 	if(isnull(pack))
-		computer.physical.say("Something went wrong!")
+		computer.physical.say("Bir şeyler ters gitti!")
 		CRASH("requested supply pack id \"[id]\" not found!")
 	if(!can_see_pack(pack) || !(pack.group in linked_department_real.associated_cargo_groups))
 		return
@@ -213,7 +213,7 @@ GLOBAL_VAR(department_cd_override)
 
 	if(SSshuttle.supply.get_order_count(pack) == OVER_ORDER_LIMIT)
 		playsound(computer, 'sound/machines/buzz/buzz-sigh.ogg', 50, FALSE)
-		computer.physical.say("ERROR: No more then [CARGO_MAX_ORDER] of any pack may be ordered at once!")
+		computer.physical.say("HATA: Bir paketten aynı anda en fazla [CARGO_MAX_ORDER] adet sipariş edilebilir!")
 		return
 
 	department_order = new(
@@ -233,7 +233,7 @@ GLOBAL_VAR(department_cd_override)
 	if(!alert_silenced && alert_able)
 		aas_config_announce(/datum/aas_config_entry/department_orders, list("ORDER" = pack.name, "PERSON" = name), computer.physical, list(radio_channel), "Order Placed")
 		aas_config_announce(/datum/aas_config_entry/department_orders_cargo, list("DEPARTMENT" = linked_department.department_name), computer.physical, list(RADIO_CHANNEL_SUPPLY))
-	computer.physical.say("Order processed. Cargo will deliver the crate when it comes in on their shuttle. NOTICE: Heads of staff may override the order.")
+	computer.physical.say("Sipariş işlendi. Kargo, sandığı mekikleri geldiğinde teslim edecek. DİKKAT: Departman şefleri siparişi geçersiz kılabilir.")
 	calculate_cooldown(pack.cost)
 
 /// Signal when the supply shuttle begins to spawn orders. We forget the current order preventing it from being overridden (since it's already past the point of no return on undoing the order)

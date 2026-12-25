@@ -48,12 +48,12 @@
 		return
 	var/obj/machinery/vending/vendor_pawn = controller.pawn
 	if(vendor_pawn.tilt(target_turf, 0) & SUCCESSFULLY_CRUSHED_MOB)
-		vendor_pawn.say(pick("Supersize this!", "Eat my shiny metal ass!", "Want to consume some of my products?", "SMASH!", "Don't you love these smashing prices!"))
+		vendor_pawn.say(pick("Bunu büyük boy yap!", "Parlak metal kıçımı ye!", "Ürünlerimden biraz tüketmek ister misin?", "EZ!", "Bu ezici fiyatlara bayılmadın mı!"))
 		controller.set_blackboard_key(BB_VENDING_LAST_HIT_SUCCESSFUL, TRUE)
 	else
 		if(vendor_pawn.icon_deny)
 			flick(vendor_pawn.icon_deny, vendor_pawn)
-		vendor_pawn.say(pick("Get back here!", "Don't you want my well priced love?"))
+		vendor_pawn.say(pick("Buraya geri gel!", "Uygun fiyatlı sevgimi istemiyor musun?"))
 		controller.set_blackboard_key(BB_VENDING_LAST_HIT_SUCCESSFUL, FALSE)
 	controller.set_blackboard_key(BB_VENDING_UNTILT_COOLDOWN, world.time + untilt_cooldown)
 	controller.set_blackboard_key(BB_VENDING_BUSY_TILTING, FALSE)

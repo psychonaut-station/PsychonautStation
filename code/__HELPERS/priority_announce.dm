@@ -41,6 +41,8 @@
 	if(!text)
 		return
 
+	var/spoken_text = text
+	var/spoken_title = title
 	if(encode_title && title && length(title) > 0)
 		title = html_encode(title)
 	if(encode_text)
@@ -74,6 +76,7 @@
 	///If the announcer overrides alert messages, use that message.
 	if(SSstation.announcer.custom_alert_message && !has_important_message)
 		announcement_strings += MAJOR_ANNOUNCEMENT_TEXT(SSstation.announcer.custom_alert_message)
+		spoken_text = SSstation.announcer.custom_alert_message
 	else
 		announcement_strings += MAJOR_ANNOUNCEMENT_TEXT(text)
 
@@ -85,11 +88,34 @@
 
 	dispatch_announcement_to_players(finalized_announcement, players, sound)
 
+	// Captain and syndicate announcements are read in their author's voice by the communications controller.
+	if(type != ANNOUNCEMENT_TYPE_CAPTAIN && type != ANNOUNCEMENT_TYPE_SYNDICATE)
+		announcer_tts(length(spoken_title) > 0 ? "[spoken_title]. [spoken_text]" : spoken_text, sound, players)
+
 	if(isnull(sender_override) && players == GLOB.player_list)
 		if(length(title) > 0)
 			GLOB.news_network.submit_article(title + "<br><br>" + text, "[command_name()]", NEWSCASTER_STATION_ANNOUNCEMENTS, null)
 		else
 			GLOB.news_network.submit_article(text, "[command_name()] Bildirisi", NEWSCASTER_STATION_ANNOUNCEMENTS, null)
+
+/// Reads `message` to `players` in the announcer's voice, through the same echo as captain announcements, after `sound` has played.
+/proc/announcer_tts(message, sound, list/mob/players)
+	if(!SStts.tts_enabled || !SStts.announcer_voice)
+		return
+
+	var/list/listeners = list()
+	for(var/mob/player as anything in players)
+		if(isnewplayer(player) || HAS_TRAIT(player, TRAIT_DEAF))
+			continue
+
+		listeners += player
+
+	if(!length(listeners))
+		return
+
+	message = html_decode(strip_html_full(message))
+	var/identifier = "[sha1(SStts.announcer_voice + TTS_FILTER_ANNOUNCEMENT + message)].[world.time]"
+	INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), GLOB.communications_controller, message, /datum/language/common, SStts.announcer_voice, TTS_FILTER_ANNOUNCEMENT, listeners, identifier = identifier, play_after = (isfile(sound) || istext(sound)) ? rustg_sound_length(sound) : 0)
 
 /**
  * Print a report to all the communications consoles, and optionally send an announcement to players about it. This is used for the roundstart report, but can also be used for other reports in the future.

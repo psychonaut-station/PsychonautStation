@@ -12,6 +12,8 @@
 	var/use_large_steam_sprite = FALSE
 	/// REF() to the mind which placed us on the griddle
 	var/who_placed_us
+	/// How fast this grills, slower when whoever put it on the grill cannot cook
+	var/grill_speed = 1
 	/// Reagents that should be added to the result
 	var/list/added_reagents
 	/// Open turf we were last placed on, to check temperature
@@ -113,6 +115,7 @@
 
 	if(griller && griller.mind)
 		who_placed_us = REF(griller.mind)
+		grill_speed = get_cooking_speed(who_placed_us)
 
 /// Signal proc for [COMSIG_ITEM_GRILL_TURNED_ON], starts the grilling process.
 /datum/component/grillable/proc/on_grill_turned_on(datum/source)
@@ -136,7 +139,7 @@
 
 	. = COMPONENT_HANDLED_GRILLING
 
-	current_cook_time += seconds_per_tick * 10 //turn it into ds
+	current_cook_time += seconds_per_tick * 10 * grill_speed //turn it into ds
 	if(current_cook_time >= required_cook_time)
 		finish_grilling(used_grill)
 
@@ -169,6 +172,8 @@
 	SEND_SIGNAL(grilled_result, COMSIG_ITEM_GRILLED_RESULT, parent)
 	if(who_placed_us)
 		ADD_TRAIT(grilled_result, TRAIT_HANDMADE, who_placed_us)
+		if(istype(grilled_result, /obj/item/food) && !istype(grilled_result, /obj/item/food/badrecipe))
+			practice_cooking_by_ref(who_placed_us)
 
 	grill_source.visible_message("<span class='[HAS_TRAIT(parent, TRAIT_GRILLABLE) ? "notice" : "warning"]'>[parent] turns into \a [grilled_result]!</span>")
 	grilled_result.pixel_x = original_object.pixel_x

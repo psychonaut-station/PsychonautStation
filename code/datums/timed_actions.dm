@@ -2,6 +2,9 @@
 #define ACTION_FAILED 1
 #define ACTION_SUCCEEDED 2
 
+/// Roughly how often someone who is reading turns a page
+#define PAGE_TURN_INTERVAL (2.5 SECONDS)
+
 /datum/timed_action
 	/// Atom performing the action
 	var/atom/movable/user
@@ -20,6 +23,10 @@
 	var/timed_action_flags = NONE
 	/// Status of the action to pass into the main wait loop
 	var/status = ACTION_WORKING
+	/// Time between page turns while reading, fitted so the turns are evenly spread over the action
+	var/page_turn_interval
+	/// world.time of the next page turn while reading
+	var/next_page_turn
 
 /datum/timed_action/New(atom/movable/user, list/targets, delay, show_progress = TRUE, timed_action_flags = NONE, datum/callback/extra_checks, cog_icon, cog_iconstate, mob/bar_override)
 	. = ..()
@@ -46,12 +53,21 @@
 	if (show_progress)
 		if(astype(user, /mob)?.client || bar_override?.client)
 			progressbar = new(bar_override || user, delay, targets[1] || user)
+			if(!QDELETED(progressbar))
+				if(timed_action_flags & UNSKILLED_ACTION)
+					progressbar.add_status_icon("unskilled")
+				else if(timed_action_flags & READING_ACTION)
+					progressbar.add_book()
 
 		if(!(timed_action_flags & HIDE_INTERACTION) && base_delay >= 1 SECONDS)
 			cogbar = new(user, cog_icon, cog_iconstate)
 
 	start_time = world.time
 	end_time = world.time + delay
+
+	if(timed_action_flags & READING_ACTION)
+		page_turn_interval = delay / max(1, round(delay / PAGE_TURN_INTERVAL, 1))
+		next_page_turn = start_time + page_turn_interval / 2
 
 	register_signals()
 
@@ -129,9 +145,20 @@
 	if(!QDELETED(progressbar))
 		progressbar.update(world.time - start_time)
 
+	if (page_turn_interval && world.time >= next_page_turn)
+		next_page_turn += page_turn_interval
+		turn_page()
+
 	if (world.time >= end_time)
 		status = ACTION_SUCCEEDED
 		return PROCESS_KILL
+
+/// Turns a page of the book being read. The sound and the animation both start here, so they always match.
+/datum/timed_action/proc/turn_page()
+	var/obj/item/book/book = locate() in targets
+	book?.play_page_turn_sound(user)
+	if (!QDELETED(progressbar))
+		progressbar.turn_book_page()
 
 /datum/timed_action/proc/on_user_deleted(datum/source)
 	SIGNAL_HANDLER
@@ -261,3 +288,4 @@
 #undef ACTION_WORKING
 #undef ACTION_FAILED
 #undef ACTION_SUCCEEDED
+#undef PAGE_TURN_INTERVAL

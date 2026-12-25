@@ -22,9 +22,14 @@
 
 /datum/skill_panel/ui_data(mob/user) //Sends info about the skills to UI
 	. = list()
+	if(!targetmind)
+		return
+	.["playername"] = targetmind.name || "[targetmind.current]"
 	if(user?.mind)
 		for (var/type in GLOB.skill_types)
 			var/datum/skill/S = GetSkillRef(type)
+			if(S.is_competency()) // Listed under competencies below
+				continue
 			var/lvl_num = targetmind.get_skill_level(type)
 			var/lvl_name = uppertext(targetmind.get_skill_level_name(type))
 			var/exp = targetmind.get_skill_exp(type)
@@ -34,6 +39,8 @@
 				xp_req_to_level = SKILL_EXP_LIST[lvl_num+1] - SKILL_EXP_LIST[lvl_num]
 			var/exp_percent = exp / SKILL_EXP_LIST[SKILL_LEVEL_LEGENDARY]
 			.["skills"] += list(list("playername" = targetmind.current, "path" = type, "name" = S.name, "desc" = S.desc, "lvlnum" = lvl_num, "lvl" = lvl_name, "exp" = exp, "exp_prog" = xp_req_to_level - xp_prog_to_level, "exp_req" = xp_req_to_level, "exp_percent" = exp_percent, "max_exp" = SKILL_EXP_LIST[length(SKILL_EXP_LIST)]))
+
+	.["competencies"] = build_competency_list(targetmind)
 
 /datum/skill_panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
@@ -56,3 +63,37 @@
 			var/number = input("Please insert a whole number between 1 (NONE) and [max_skill] (LEGENDARY) corresponding to the level you'd like to set the player to.") as num|null
 			if (number > 0 && number <= max_skill )
 				targetmind.set_level(skill, number)
+		if ("toggle_competency")
+			var/comp_type = text2path(params["competency"])
+			if(!targetmind || !(comp_type in SSskills.competency_skills) || !GetSkillRef(comp_type))
+				return TRUE
+			if(targetmind.has_competency(comp_type))
+				targetmind.remove_competency(comp_type)
+				deactivate_competency_chip(comp_type)
+			else
+				targetmind.add_competency(comp_type, bypass_prereqs = TRUE)
+			return TRUE
+		if ("grant_all_competencies")
+			targetmind?.grant_all_competencies()
+			return TRUE
+		if ("reset_practice")
+			targetmind?.clear_competency_practice()
+			return TRUE
+		if ("clear_competencies")
+			if(targetmind)
+				for(var/comp_type in SSskills.competency_skills)
+					if(targetmind.has_competency(comp_type))
+						targetmind.remove_competency(comp_type, silent = TRUE)
+						deactivate_competency_chip(comp_type)
+			return TRUE
+
+/datum/skill_panel/proc/deactivate_competency_chip(comp_type)
+	if(!iscarbon(targetmind?.current))
+		return
+	var/mob/living/carbon/carbon = targetmind.current
+	var/obj/item/organ/brain/brain = carbon.get_organ_slot(ORGAN_SLOT_BRAIN)
+	if(!brain)
+		return
+	for(var/obj/item/skillchip/competency/chip in brain.skillchips)
+		if(chip.active && chip.competency_type == comp_type)
+			chip.try_deactivate_skillchip(silent = TRUE, force = TRUE)

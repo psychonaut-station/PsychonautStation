@@ -82,7 +82,14 @@
 	avatar.mind.set_assigned_role(SSjob.get_job_type(/datum/job/bit_avatar))
 
 	for(var/skill_type in old_mind.known_skills)
+		var/datum/skill/skill = GetSkillRef(skill_type)
+		if(skill?.is_competency())
+			continue
 		avatar.mind.set_experience(skill_type, old_mind.get_skill_exp(skill_type), silent = TRUE)
+
+	for(var/comp_type in SSskills.competency_skills)
+		if(old_mind.has_competency(comp_type))
+			avatar.mind.add_competency(comp_type, bypass_prereqs = TRUE, silent = TRUE)
 
 	avatar.playsound_local(avatar, 'sound/effects/magic/blink.ogg', 25, TRUE)
 	avatar.set_static_vision(2 SECONDS)
@@ -320,6 +327,9 @@
 		return
 
 	for(var/skill_type in avatar.mind.known_skills)
+		var/datum/skill/skill = GetSkillRef(skill_type)
+		if(skill?.is_competency())
+			continue
 		old_mind.set_experience(skill_type, avatar.mind.get_skill_exp(skill_type), silent = TRUE)
 		avatar.mind.set_experience(skill_type, 0, silent = TRUE)
 

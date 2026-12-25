@@ -104,6 +104,7 @@ GLOBAL_VAR_INIT(experimental_cloner_fuckup_chance, 50)
 
 	var/mob/living/result = create_result_mob()
 	result.mind_initialize()
+	loaded_record.apply_mind_profile(result)
 	mistake?.apply_to_mob(result)
 	playsound(src, 'sound/machines/microwave/microwave-end.ogg', vol = 100)
 

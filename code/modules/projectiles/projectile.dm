@@ -329,6 +329,23 @@
 	SEND_SIGNAL(src, COMSIG_PROJECTILE_RANGE_OUT)
 	qdel(src)
 
+/// Counts hitting a living mob or a shooting target as practice for the competency the firing gun trains.
+/obj/projectile/proc/credit_firer_practice(atom/target)
+	var/obj/item/gun/gun = fired_from
+	if(!istype(gun) || !isliving(firer) || target == firer)
+		return
+	var/competency_type = gun.get_trained_competency()
+	if(!competency_type)
+		return
+	if(isliving(target))
+		var/mob/living/victim = target
+		if(victim.stat == DEAD)
+			return
+	else if(!istype(target, /obj/item/target))
+		return
+	var/mob/living/shooter = firer
+	shooter.practice_competency(competency_type)
+
 /**
  * Called when the projectile hits something
  *
@@ -361,6 +378,8 @@
 
 	if(QDELETED(src) || deletion_queued) // in case one of the above signals deleted the projectile for whatever reason
 		return BULLET_ACT_BLOCK
+
+	credit_firer_practice(target)
 
 	var/turf/target_turf = get_turf(target)
 	if(target == original)

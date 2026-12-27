@@ -28,7 +28,7 @@
 	resist = max(0.3, 0.7 - level_current * 0.1)
 	MODIFY_PHYSIOLOGY(user, BRUTE, resist)
 	MODIFY_PHYSIOLOGY(user, STAMINA, resist)
-	user.balloon_alert(user, "flesh turns to stone")
+	user.balloon_alert(user, "your flesh hardens")
 	return ..()
 
 /datum/action/cooldown/bloodsucker/fortitude/upkeep(mob/living/user, seconds_per_tick)
@@ -43,5 +43,5 @@
 	MODIFY_PHYSIOLOGY(user, BRUTE, 1 / resist)
 	MODIFY_PHYSIOLOGY(user, STAMINA, 1 / resist)
 	user.remove_traits(list(TRAIT_PIERCEIMMUNE, TRAIT_ANALGESIA, TRAIT_NODISMEMBER, TRAIT_PUSHIMMUNE, TRAIT_STUNIMMUNE), REF(src))
-	user.balloon_alert(user, "flesh yields again")
+	user.balloon_alert(user, "your flesh softens")
 	return ..()

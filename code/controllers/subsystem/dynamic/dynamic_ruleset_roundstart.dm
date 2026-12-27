@@ -156,6 +156,27 @@
 /datum/dynamic_ruleset/roundstart/heretic/assign_role(datum/mind/candidate)
 	candidate.add_antag_datum(/datum/antagonist/heretic)
 
+/datum/dynamic_ruleset/roundstart/bloodsucker
+	name = "Bloodsuckers"
+	config_tag = "Roundstart Bloodsucker"
+	preview_antag_datum = /datum/antagonist/bloodsucker
+	pref_flag = ROLE_BLOODSUCKER
+	weight = 3
+	min_pop = 20
+	max_antag_cap = list("denominator" = 24)
+	track = EVENT_TRACK_MODERATE
+	tags = list(TAG_COMBAT, TAG_CREW_ANTAG)
+
+/datum/dynamic_ruleset/roundstart/bloodsucker/is_valid_candidate(mob/candidate, client/candidate_client)
+	if(!..())
+		return FALSE
+	var/species_type = candidate_client.prefs.read_preference(/datum/preference/choiced/species)
+	var/datum/species/species = GLOB.species_prototypes[species_type]
+	return !(TRAIT_NOBLOOD in species.inherent_traits)
+
+/datum/dynamic_ruleset/roundstart/bloodsucker/assign_role(datum/mind/candidate)
+	candidate.add_antag_datum(/datum/antagonist/bloodsucker)
+
 /datum/dynamic_ruleset/roundstart/wizard
 	name = "Wizard"
 	config_tag = "Roundstart Wizard"

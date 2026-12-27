@@ -9,6 +9,7 @@
 
 // Roundstart roles
 #define ROLE_BLOOD_WORM "Blood Worm"
+#define ROLE_BLOODSUCKER "Bloodsucker"
 #define ROLE_BROTHER "Blood Brother"
 #define ROLE_CHANGELING "Changeling"
 #define ROLE_CULTIST "Cultist"
@@ -44,6 +45,7 @@
 #define ROLE_SUNWALKER "Sunwalker"
 
 #define ROLE_PROVOCATEUR "Provocateur"
+#define ROLE_STOWAWAY_BLOODSUCKER "Stowaway Bloodsucker"
 #define ROLE_STOWAWAY_CHANGELING "Stowaway Changeling"
 #define ROLE_SYNDICATE_INFILTRATOR "Syndicate Infiltrator"
 

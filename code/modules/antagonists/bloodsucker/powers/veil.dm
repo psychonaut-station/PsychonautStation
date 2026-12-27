@@ -25,13 +25,13 @@
 /datum/action/cooldown/bloodsucker/veil/Activate(atom/target)
 	var/mob/living/carbon/human/user = owner
 	old_dna = new
-	user.dna.copy_dna(old_dna)
+	user.dna.copy_dna(old_dna, COPY_DNA_SE)
 	old_gender = user.gender
 	old_physique = user.physique
 	old_voice = user.voice
 	randomize_human_normie(user)
 	puff()
-	user.balloon_alert(user, "veil turned on")
+	user.balloon_alert(user, "you wear a new face")
 	return ..()
 
 /datum/action/cooldown/bloodsucker/veil/deactivate_power()
@@ -41,20 +41,14 @@
 	user.gender = old_gender
 	user.physique = old_physique
 	user.voice = old_voice
-	old_dna.copy_dna(user.dna)
+	old_dna.copy_dna(user.dna, COPY_DNA_SE)
 	user.real_name = old_dna.real_name
 	user.updateappearance(mutcolor_update = TRUE)
 	user.domutcheck()
 	user.name = user.get_visible_name()
 	QDEL_NULL(old_dna)
 	puff()
-	user.balloon_alert(user, "veil turned off")
-	return ..()
-
-/datum/action/cooldown/bloodsucker/veil/Destroy()
-	// Core Destroy() calls Remove(), which would try to restore from an already deleted copy.
-	deactivate_power()
-	QDEL_NULL(old_dna)
+	user.balloon_alert(user, "your true face returns")
 	return ..()
 
 /datum/action/cooldown/bloodsucker/veil/proc/puff()

@@ -28,7 +28,7 @@
 	if(isliving(target))
 		punch(target)
 	else if(istype(target, /obj/structure/closet) && level_current >= 3)
-		user.balloon_alert(user, "bashing [target] open...")
+		user.balloon_alert(user, "bashing open...")
 		if(!do_after(user, 2.5 SECONDS, target, interaction_key = REF(src)))
 			return FALSE
 		var/obj/structure/closet/closet = target
@@ -36,7 +36,7 @@
 		closet.bust_open()
 		playsound(user, 'sound/effects/grillehit.ogg', 80, TRUE, -1)
 	else if(istype(target, /obj/machinery/door) && level_current >= 4)
-		user.balloon_alert(user, "tearing [target] open...")
+		user.balloon_alert(user, "tearing open...")
 		playsound(user, 'sound/machines/airlock/airlock_alien_prying.ogg', 40, TRUE, -1)
 		if(!do_after(user, 2.5 SECONDS, target, interaction_key = REF(src)))
 			return FALSE
@@ -64,30 +64,34 @@
 	playsound(target, 'sound/items/weapons/punch4.ogg', 60, TRUE, -1)
 	target.apply_damage((arm?.unarmed_damage_high || 10) * 1.25 + 2, BRUTE, ran_zone(user.zone_selected))
 	target.throw_at(get_ranged_target_turf(target, get_dir(user, target), power), power, TRUE, user)
-	user.newtonian_move(get_dir(user, target))
+	user.newtonian_move(get_angle(target, user))
 	if(issilicon(target))
 		target.emp_act(EMP_HEAVY)
 	log_combat(user, target, "punched with Brawn")
 
 /// Bursts a closet we are in, or our cuffs, or our straitjacket. One per use.
 /datum/action/cooldown/bloodsucker/brawn/proc/break_free()
-	var/mob/living/carbon/user = owner
+	var/mob/living/user = owner
+	var/mob/living/carbon/carbon_user = owner
+	var/mob/living/carbon/human/human_user = owner
+
 	if(istype(user.loc, /obj/structure/closet))
 		var/obj/structure/closet/closet = user.loc
 		closet.visible_message(span_warning("[closet] tears apart as [user] bashes it open from within!"))
 		closet.bust_open()
-	else if(iscarbon(user) && (user.handcuffed || user.legcuffed))
+	else if(iscarbon(user) && (carbon_user.handcuffed || carbon_user.legcuffed))
 		user.visible_message(span_warning("[user] discards [user.p_their()] restraints like it's nothing!"), span_warning("We break through our restraints!"))
-		if(user.handcuffed)
-			user.clear_cuffs(user.handcuffed, TRUE)
-		if(user.legcuffed)
-			user.clear_cuffs(user.legcuffed, TRUE)
-	else if(ishuman(user) && astype(user, /mob/living/carbon/human).wear_suit?.breakouttime)
-		var/obj/item/jacket = astype(user, /mob/living/carbon/human).wear_suit
+		if(carbon_user.handcuffed)
+			carbon_user.clear_cuffs(carbon_user.handcuffed, TRUE)
+		if(carbon_user.legcuffed)
+			carbon_user.clear_cuffs(carbon_user.legcuffed, TRUE)
+	else if(ishuman(user) && human_user.wear_suit?.breakouttime)
+		var/obj/item/jacket = human_user.wear_suit
 		user.visible_message(span_warning("[user] rips straight through [user.p_their()] [jacket]!"), span_warning("We tear through our [jacket]!"))
 		qdel(jacket)
 	else
 		return FALSE
+
 	playsound(user, 'sound/effects/grillehit.ogg', 80, TRUE, -1)
 	return TRUE
 

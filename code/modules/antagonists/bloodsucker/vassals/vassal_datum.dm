@@ -8,6 +8,8 @@
 	hud_icon = 'icons/bloodsuckers/bloodsucker_icons.dmi'
 	var/datum/antagonist/bloodsucker/master
 	var/list/datum/action/cooldown/bloodsucker/powers = list()
+	/// Factions we only have because of our master, taken back when we are freed.
+	var/list/gained_factions
 
 /datum/antagonist/vassal/can_be_owned(datum/mind/new_owner)
 	return ..() && !is_vassal_banned(new_owner || owner)
@@ -29,19 +31,21 @@
 	master.vassals += src
 	master.court.add_member(owner)
 	master.select_title()
+	var/list/old_factions = owner.current.get_faction()
 	owner.enslave_mind_to_creator(master.owner.current)
-	owner.current.log_message("has been vassalized by [master.owner.current]!", LOG_ATTACK, color = "#960000")
+	gained_factions = owner.current.get_faction()?.Copy()
+	gained_factions?.Remove(old_factions)
 	for(var/obj/item/implant/mindshield/shield in owner.current.implants)
 		shield.removed(owner.current, silent = TRUE)
 		qdel(shield)
-	buy_power(/datum/action/cooldown/bloodsucker/recuperate)
+	grant_power(/datum/action/cooldown/bloodsucker/recuperate)
 	var/datum/objective/protect/nonhuman/protect = new
 	protect.owner = owner
 	protect.target = master.owner
 	protect.update_explanation_text()
 	objectives += protect
 	var/mob/living/master_mob = master.owner.current
-	var/datum/component/mind_linker/blood_bond = master_mob.GetComponent(/datum/component/mind_linker) || master_mob.AddComponent(/datum/component/mind_linker, "Blood Bond", "#B5002E")
+	var/datum/component/mind_linker/blood_bond/blood_bond = master_mob.LoadComponent(/datum/component/mind_linker/blood_bond, "Blood Bond", "#B5002E")
 	blood_bond.link_mob(owner.current)
 	return ..()
 
@@ -49,11 +53,14 @@
 	if(master)
 		master.vassals -= src
 		master.court?.remove_member(owner)
-		var/datum/component/mind_linker/blood_bond = master.owner.current?.GetComponent(/datum/component/mind_linker)
+		var/datum/component/mind_linker/blood_bond/blood_bond = master.owner.current?.GetComponent(/datum/component/mind_linker/blood_bond)
 		blood_bond?.unlink_mob(owner.current)
 		// No one left to talk to.
 		if(!length(master.vassals))
 			qdel(blood_bond)
+	// Undoes enslave_mind_to_creator(). Allies are stored as refs, so this works even if our master's body is gone.
+	owner.current?.remove_faction(gained_factions)
+	owner.current?.remove_ally(owner.enslaved_to?.reference)
 	owner.enslaved_to = null
 	QDEL_LIST(powers)
 	return ..()
@@ -64,7 +71,7 @@
 	RegisterSignal(user, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
 	user.grant_all_languages(UNDERSTOOD_LANGUAGE, grant_omnitongue = FALSE, source = LANGUAGE_BLOODSUCKER)
 	user.grant_language(/datum/language/vampiric, source = LANGUAGE_BLOODSUCKER)
-	user.apply_status_effect(/datum/status_effect/agent_pinpointer/vassal_edition)
+	user.apply_status_effect(/datum/status_effect/agent_pinpointer/vassal)
 	add_team_hud(user)
 
 /datum/antagonist/vassal/remove_innate_effects(mob/living/mob_override)
@@ -72,9 +79,9 @@
 	var/mob/living/user = mob_override || owner.current
 	UnregisterSignal(user, COMSIG_ATOM_EXAMINE)
 	user.remove_all_languages(LANGUAGE_BLOODSUCKER)
-	user.remove_status_effect(/datum/status_effect/agent_pinpointer/vassal_edition)
+	user.remove_status_effect(/datum/status_effect/agent_pinpointer/vassal)
 
-/datum/antagonist/vassal/proc/buy_power(power_type)
+/datum/antagonist/vassal/proc/grant_power(power_type)
 	var/datum/action/cooldown/bloodsucker/power = new power_type(owner)
 	powers += power
 	power.Grant(owner.current)
@@ -95,24 +102,26 @@
 /datum/antagonist/vassal/proc/on_examine(mob/living/source, mob/examiner, list/examine_text)
 	SIGNAL_HANDLER
 	var/datum/antagonist/vassal/examiner_vassal = IS_VASSAL(examiner)
+	var/is_master = examiner.mind == master.owner
+	var/shares_master = examiner_vassal?.master == master
 	var/mark
-	if(examiner.mind == master.owner)
+	if(is_master)
 		mark = "[source.p_They()] bear[source.p_s()] YOUR mark!"
-	else if(examiner_vassal?.master == master)
+	else if(shares_master)
 		mark = "[source.p_They()] bear[source.p_s()] the mark of your Master."
 	else if(IS_BLOODSUCKER(examiner))
-		mark = "[source.p_They()] bear[source.p_s()] the mark of <b>[master.return_full_name()]</b>[master.broke_masquerade ? ", who has broken the Masquerade" : ""]."
+		mark = "[source.p_They()] bear[source.p_s()] the mark of <b>[master.get_full_name()]</b>[master.broke_masquerade ? ", who has broken the Masquerade" : ""]."
 	else if(examiner_vassal)
 		mark = "[source.p_They()] bear[source.p_s()] the mark of another Bloodsucker."
 	if(mark)
-		examine_text += "[icon2html('icons/bloodsuckers/vampiric.dmi', examiner, examiner_vassal?.master == master || examiner.mind == master.owner ? "vassal" : "vassal_grey")] [span_warning(mark)]"
+		examine_text += "[icon2html('icons/bloodsuckers/vampiric.dmi', examiner, is_master || shares_master ? "vassal" : "vassal_grey")] [span_warning(mark)]"
 
 /datum/antagonist/vassal/greet()
 	. = ..()
 	var/mob/living/master_mob = master.owner.current
 	to_chat(owner, span_userdanger("You are now the mortal servant of [master_mob], a Bloodsucker!"))
 	to_chat(owner, span_boldannounce("The power of [master_mob.p_their()] immortal blood compels you to obey [master_mob.p_them()] in all things, even offering your own life to prolong theirs.\n\
-		You are not required to obey any other Bloodsucker, for only [master_mob] is your master. The laws of Nanotrasen do not apply to you now; only your vampiric master's word must be obeyed."))
+		You are not required to obey any other Bloodsucker, for only [master_mob] is your master."))
 	owner.current.playsound_local(null, 'sound/effects/magic/mutate.ogg', 100, FALSE, pressure_affected = FALSE)
 	antag_memory += "You, becoming the mortal servant of <b>[master_mob]</b>, a bloodsucking vampire!<br>"
 	to_chat(master.owner, span_userdanger("[owner.current] has become addicted to your immortal blood. [owner.current.p_They()] [owner.current.p_are()] now your undying servant!"))
@@ -131,7 +140,7 @@
 		if(vamp.owner?.current && !vamp.final_dead)
 			vampires += vamp.owner
 	var/datum/mind/choice = tgui_input_list(admin, "Which bloodsucker should this vassal belong to?", "Bloodsucker", vampires)
-	if(!choice)
+	if(!choice || QDELETED(new_owner) || QDELETED(admin))
 		return
 	master = choice.has_antag_datum(/datum/antagonist/bloodsucker)
 	new_owner.add_antag_datum(src)
@@ -147,7 +156,7 @@
 /datum/antagonist/vassal/favorite/on_gain()
 	. = ..()
 	master.favorite_vassal = src
-	buy_power(/datum/action/cooldown/bloodsucker/brawn)
+	grant_power(/datum/action/cooldown/bloodsucker/brawn)
 	sync_levels()
 
 /datum/antagonist/vassal/favorite/on_removal()
@@ -162,20 +171,23 @@
 	for(var/datum/action/cooldown/bloodsucker/power as anything in powers)
 		power.set_level(master.bloodsucker_level)
 
+/// Kept apart from other mind links, so it never takes over one our master already has, like a slimeperson's.
+/datum/component/mind_linker/blood_bond
+
 /// Always points to the master.
-/datum/status_effect/agent_pinpointer/vassal_edition
+/datum/status_effect/agent_pinpointer/vassal
 	id = "vassal_pinpointer"
-	alert_type = /atom/movable/screen/alert/status_effect/agent_pinpointer/vassal_edition
+	alert_type = /atom/movable/screen/alert/status_effect/agent_pinpointer/vassal
 	minimum_range = 5
 	tick_interval = 2 SECONDS
 	duration = STATUS_EFFECT_PERMANENT
 	range_fuzz_factor = 0
 
-/datum/status_effect/agent_pinpointer/vassal_edition/scan_for_target()
+/datum/status_effect/agent_pinpointer/vassal/scan_for_target()
 	var/datum/antagonist/vassal/vassal = IS_VASSAL(owner)
 	scan_target = vassal?.master?.owner.current
 
-/atom/movable/screen/alert/status_effect/agent_pinpointer/vassal_edition
+/atom/movable/screen/alert/status_effect/agent_pinpointer/vassal
 	name = "Blood Bond"
 	desc = "You always know where your master is."
 
@@ -225,7 +237,6 @@
 		replaced.silent = TRUE
 		replaced.owner.remove_antag_datum(replaced.type)
 	message_admins("[ADMIN_LOOKUPFLW(target)] has become a vassal of [ADMIN_LOOKUPFLW(owner.current)].")
-	log_admin("[key_name(target)] has become a vassal of [key_name(owner.current)].")
 	return TRUE
 
 /// Elevates one of our vassals to Favorite for blood.
@@ -239,7 +250,7 @@
 		return
 	if(tgui_alert(user, "Elevate [vassal.owner.current] to Favorite Vassal? (Costs 150 blood)", "Elevate Vassal", list("Yes", "No")) != "Yes")
 		return
-	if(QDELETED(vassal) || favorite_vassal || user.get_blood_volume() < 150)
+	if(QDELETED(user) || QDELETED(vassal) || favorite_vassal || user.get_blood_volume() < 150)
 		return
 	user.adjust_blood_volume(-150)
 	var/datum/mind/vassal_mind = vassal.owner

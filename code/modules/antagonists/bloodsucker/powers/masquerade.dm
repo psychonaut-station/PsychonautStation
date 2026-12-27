@@ -31,7 +31,7 @@
 	var/obj/item/organ/heart/heart = user.get_organ_slot(ORGAN_SLOT_HEART)
 	heart?.Restart()
 	update_fake_blood(user)
-	user.balloon_alert(user, "masquerade turned on")
+	user.balloon_alert(user, "your heart beats again")
 	to_chat(user, span_notice("Your heart beats falsely within your lifeless chest. You may yet pass for a mortal, but your vampiric healing is halted."))
 	return ..()
 
@@ -65,7 +65,7 @@
 			REMOVE_TRAIT(user, TRAIT_SLEEPIMMUNE, BLOODSUCKER_TRAIT)
 	var/obj/item/organ/heart/heart = user.get_organ_slot(ORGAN_SLOT_HEART)
 	heart?.Stop()
-	user.balloon_alert(user, "masquerade turned off")
+	user.balloon_alert(user, "your heart falls silent")
 	to_chat(user, span_notice("Your heart beats one final time, while your skin dries out and your icy pallor returns."))
 	return ..()
 

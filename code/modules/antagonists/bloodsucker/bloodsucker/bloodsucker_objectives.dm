@@ -19,7 +19,7 @@
 
 /datum/objective/bloodsucker/lair/check_completion()
 	var/datum/antagonist/bloodsucker/vamp = owner.has_antag_datum(/datum/antagonist/bloodsucker)
-	return !!vamp?.coffin
+	return !isnull(vamp?.coffin)
 
 /datum/objective/survive/bloodsucker
 	name = "bloodsucker survive"
@@ -45,17 +45,17 @@
 	var/datum/job_department/target_department
 
 /datum/objective/bloodsucker/conversion/department/New()
-	target_department = SSjob.get_department_type(pick(/datum/job_department/security, /datum/job_department/engineering, /datum/job_department/medical, /datum/job_department/science, /datum/job_department/cargo, /datum/job_department/service))
+	target_department = pick(/datum/job_department/security, /datum/job_department/engineering, /datum/job_department/medical, /datum/job_department/science, /datum/job_department/cargo, /datum/job_department/service)
 	target_amount = rand(2, 3)
 	return ..()
 
 /datum/objective/bloodsucker/conversion/department/update_explanation_text()
-	explanation_text = "Have [target_amount] Vassals in the [target_department.department_name] department."
+	explanation_text = "Have [target_amount] Vassals in the [target_department::department_name] department."
 
 /datum/objective/bloodsucker/conversion/department/check_completion()
 	var/count = 0
 	for(var/datum/job/job as anything in get_vassal_jobs())
-		if(job.departments_bitflags & target_department.department_bitflags)
+		if(job.departments_bitflags & target_department::department_bitflags)
 			count++
 	return count >= target_amount
 

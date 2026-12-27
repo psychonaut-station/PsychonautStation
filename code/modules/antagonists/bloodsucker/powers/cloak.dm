@@ -20,7 +20,7 @@
 		owner.balloon_alert(owner, "you can only vanish unseen!")
 		return FALSE
 	owner.AddElement(/datum/element/digitalcamo)
-	owner.balloon_alert(owner, "cloak turned on")
+	owner.balloon_alert(owner, "shadows embrace you")
 	RegisterSignals(owner, list(COMSIG_MOB_ITEM_ATTACK, COMSIG_MOB_FIRED_GUN, COMSIG_MOB_THROW), PROC_REF(on_attack))
 	RegisterSignal(owner, COMSIG_LIVING_UNARMED_ATTACK, PROC_REF(on_unarmed_attack))
 	return ..()
@@ -36,7 +36,7 @@
 	UnregisterSignal(owner, list(COMSIG_MOB_ITEM_ATTACK, COMSIG_MOB_FIRED_GUN, COMSIG_MOB_THROW, COMSIG_LIVING_UNARMED_ATTACK))
 	animate(owner, alpha = 255, time = 1 SECONDS)
 	owner.RemoveElement(/datum/element/digitalcamo)
-	owner.balloon_alert(owner, "cloak turned off")
+	owner.balloon_alert(owner, "shadows recede")
 	return ..()
 
 /datum/action/cooldown/bloodsucker/cloak/proc/on_attack(mob/living/source)

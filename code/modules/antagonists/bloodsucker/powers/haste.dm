@@ -25,7 +25,7 @@
 	RegisterSignal(user, COMSIG_ATOM_PRE_BULLET_ACT, PROC_REF(dodge_bullets))
 	user.add_or_update_variable_actionspeed_modifier(/datum/actionspeed_modifier/bloodsucker_haste, multiplicative_slowdown = -min(0.6, max(1, level_current) * 0.15))
 	playsound(user, 'sound/items/weapons/punchmiss.ogg', 40, TRUE)
-	user.balloon_alert(user, "haste turned on")
+	user.balloon_alert(user, "blood quickens")
 	return ..()
 
 /datum/action/cooldown/bloodsucker/haste/deactivate_power()
@@ -34,7 +34,7 @@
 	UnregisterSignal(owner, COMSIG_ATOM_PRE_BULLET_ACT)
 	QDEL_NULL(trail)
 	owner.remove_actionspeed_modifier(/datum/actionspeed_modifier/bloodsucker_haste)
-	owner.balloon_alert(owner, "haste turned off")
+	owner.balloon_alert(owner, "blood slows")
 	return ..()
 
 /datum/action/cooldown/bloodsucker/haste/proc/dodge_bullets(mob/living/source, obj/projectile/hitting_projectile, def_zone)

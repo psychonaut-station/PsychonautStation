@@ -17,9 +17,9 @@
 	var/mob/living/victim = target
 	if(issilicon(victim))
 		victim.emp_act(EMP_HEAVY)
-		owner.balloon_alert(owner, "temporarily shut [victim] down")
+		owner.balloon_alert(owner, "temporarily shut [victim.p_them()] down")
 		return ..()
-	owner.balloon_alert(owner, "gazing into [victim]'s eyes...")
+	owner.balloon_alert(owner, "gazing into [victim.p_their()] eyes...")
 	// Aiming stays on during the gaze, the key stops a second click from starting another one.
 	if(!do_after(owner, 4 SECONDS, victim, extra_checks = CALLBACK(src, PROC_REF(can_mesmerize), victim), interaction_key = REF(src)))
 		return FALSE
@@ -27,7 +27,7 @@
 	var/duration = 6 SECONDS + level_current * 1 SECONDS
 	victim.Stun(duration, ignore_canstun = TRUE)
 	victim.adjust_silence(duration)
-	owner.balloon_alert(owner, "mesmerized [victim]")
+	owner.balloon_alert(owner, "mesmerized [victim.p_them()]!")
 	log_combat(owner, victim, "mesmerized")
 	return ..()
 
@@ -42,17 +42,17 @@
 	else if(!isliving(victim) || !(victim in view(8, user)))
 		problem = "out of sight!"
 	else if(IS_BLOODSUCKER(victim))
-		problem = "[victim]'s mind can't be swayed!"
+		problem = "[victim.p_their()] mind can't be swayed!"
 	else if(victim.stat != STABLE)
-		problem = "[victim] is not conscious!"
+		problem = "[victim.p_theyre()] not conscious!"
 	else if(!issilicon(victim) && (!victim.get_organ_slot(ORGAN_SLOT_EYES) || victim.is_blind()))
-		problem = "[victim] can't see you!"
+		problem = "[victim.p_they()] can't see you!"
 	else if(iscarbon(victim) && level_current <= 2 && victim.is_eyes_covered())
-		problem = "[victim]'s eyes are covered!"
+		problem = "[victim.p_their()] eyes are covered!"
 	else if(!is_source_facing_target(user, victim))
-		problem = "you must face [victim]!"
+		problem = "you must face [victim.p_them()]!"
 	else if(level_current <= 3 && victim.body_position == STANDING_UP && !is_source_facing_target(victim, user))
-		problem = "[victim] must face you!"
+		problem = "[victim.p_they()] must face you!"
 	if(problem)
 		user.balloon_alert(user, problem)
 	return !problem

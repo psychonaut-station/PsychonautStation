@@ -6,24 +6,27 @@
 	SIGNAL_HANDLER
 	var/datum/hud/hud = source.hud_used
 	if(!hud.screen_objects[HUD_MOB_BLOOD_LEVEL])
-		hud.add_screen_object(/atom/movable/screen/blood_level, HUD_MOB_BLOOD_LEVEL, HUD_GROUP_INFO, update_screen = TRUE)
-	hud.add_screen_object(/atom/movable/screen/bloodsucker/rank_counter, HUD_BLOODSUCKER_RANK, HUD_GROUP_INFO, update_screen = TRUE)
+		hud.add_screen_object(/atom/movable/screen/blood_level, HUD_MOB_BLOOD_LEVEL, HUD_GROUP_INFO)
+	hud.add_screen_object(/atom/movable/screen/bloodsucker/rank_counter, HUD_BLOODSUCKER_RANK, HUD_GROUP_INFO)
 	hud.add_screen_object(/atom/movable/screen/bloodsucker/sunlight_counter, HUD_BLOODSUCKER_SUNLIGHT, HUD_GROUP_INFO, update_screen = TRUE)
-	UnregisterSignal(source, COMSIG_MOB_HUD_CREATED)
 	update_hud()
 
 /datum/antagonist/bloodsucker/proc/update_hud()
 	var/datum/hud/hud = owner.current?.hud_used
 	if(!hud)
 		return
+
 	var/atom/movable/screen/bloodsucker/rank_display = hud.screen_objects[HUD_BLOODSUCKER_RANK]
 	rank_display?.set_display(bloodsucker_level_unspent > 0 ? "rank_up" : "rank", FORMAT_BLOODSUCKER_HUD_TEXT("#FFDDDD", bloodsucker_level))
+
 	var/atom/movable/screen/bloodsucker/sunlight_display = hud.screen_objects[HUD_BLOODSUCKER_SUNLIGHT]
 	if(!sunlight_display)
 		return
+
 	var/seconds_left = SSsun.get_sol_time_remaining()
 	var/valuecolor = "#FFFFFF"
 	var/state = "sunlight_night"
+
 	if(SSsun.sol_active)
 		valuecolor = "#FF5555"
 		state = "sunlight_day"
@@ -36,6 +39,7 @@
 	else if(seconds_left <= 90)
 		valuecolor = "#FFFFCC"
 		state = "sunlight_90"
+
 	sunlight_display.set_display(state, FORMAT_BLOODSUCKER_SUNLIGHT_TEXT(valuecolor, seconds_left >= 60 ? "[round(seconds_left / 60, 1)] m" : "[seconds_left] s"))
 
 /atom/movable/screen/bloodsucker

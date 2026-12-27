@@ -166,7 +166,7 @@
 	if(examiner.mind?.has_antag_datum(/datum/antagonist/vassal) in vassals)
 		examine_text += "[icon] [span_warning("<EM>This is your Master!</EM>")]"
 	else if(broke_masquerade || IS_BLOODSUCKER(examiner))
-		examine_text += "[icon] [span_warning("<EM>[return_full_name()]</EM>")]"
+		examine_text += "[icon] [span_warning("<EM>[get_full_name()]</EM>")]"
 
 /// Adds punch damage to both arms. Pass a negative amount to take it back.
 /// Arms only carry the bonus while attached to us, see on_limb_attached() and on_limb_removed().
@@ -217,12 +217,12 @@
 
 /datum/antagonist/bloodsucker/greet()
 	. = ..()
-	to_chat(owner, span_userdanger("You are [return_full_name()], a strain of vampire known as a Bloodsucker!"))
+	to_chat(owner, span_userdanger("You are [get_full_name()], a strain of vampire known as a Bloodsucker!"))
 	owner.announce_objectives()
 	if(bloodsucker_level_unspent >= 2)
 		to_chat(owner, span_announce("As a latejoiner, you have [bloodsucker_level_unspent] bonus Ranks. Rest in your claimed coffin, then climb out of it or click the Rank counter to spend them."))
 	owner.current.playsound_local(null, 'sound/bloodsuckers/BloodsuckerAlert.ogg', 100, FALSE, pressure_affected = FALSE)
-	antag_memory += "Although you were born a mortal, in undeath you earned the name <b>[return_full_name()]</b>.<br>"
+	antag_memory += "Although you were born a mortal, in undeath you earned the name <b>[get_full_name()]</b>.<br>"
 
 /datum/antagonist/bloodsucker/farewell()
 	to_chat(owner.current, span_userdanger("<FONT size = 3>With a snap, your curse has ended. You are no longer a Bloodsucker. You live once more!</FONT>"))
@@ -251,7 +251,7 @@
 	return "Rank: [bloodsucker_level] (Unspent: [bloodsucker_level_unspent]) | Blood: [round(owner.current?.get_blood_volume())]/[max_blood_volume]"
 
 /datum/antagonist/bloodsucker/antag_listing_name()
-	return ..() + "([return_full_name()])"
+	return ..() + "([get_full_name()])"
 
 /datum/antagonist/bloodsucker/antag_listing_status()
 	if(final_dead)
@@ -274,7 +274,7 @@
 	.["powers"] = power_data
 
 /datum/antagonist/bloodsucker/roundend_report()
-	var/list/report = list("<span class='header'><b>\[[return_full_name()]\]</b></span>", ..())
+	var/list/report = list("<span class='header'><b>\[[get_full_name()]\]</b></span>", ..())
 	if(length(vassals))
 		report += span_header("Their Vassals were...")
 		for(var/datum/antagonist/vassal/vassal as anything in vassals)

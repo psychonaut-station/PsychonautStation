@@ -46,7 +46,7 @@
 
 /datum/action/cooldown/bloodsucker/trespass/proc/drift(mob/living/user, turf/destination)
 	if(in_mist)
-		do_teleport(user, destination, no_effects = TRUE, channel = TELEPORT_CHANNEL_QUANTUM)
+		do_teleport(user, destination, no_effects = TRUE, channel = TELEPORT_CHANNEL_MAGIC)
 
 /datum/action/cooldown/bloodsucker/trespass/proc/reform(mob/living/user, direction)
 	if(!in_mist)

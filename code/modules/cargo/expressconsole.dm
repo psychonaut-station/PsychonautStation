@@ -9,7 +9,7 @@
 	icon_state = MAP_SWITCH("computer", "/obj/machinery/computer/cargo/express")
 	icon_screen = "supply_express"
 	circuit = /obj/item/circuitboard/computer/cargo/express
-	blockade_warning = "Bluespace instability detected. Delivery impossible."
+	blockade_warning = "Mavi uzay kararsızlığı tespit edildi. Teslimat imkansız."
 	req_access = list(ACCESS_CARGO)
 	is_express = TRUE
 	interface_type = "CargoExpress"
@@ -145,7 +145,7 @@
 
 		if("add")//Generate Supply Order first
 			if(TIMER_COOLDOWN_RUNNING(src, COOLDOWN_EXPRESSPOD_CONSOLE))
-				say("Railgun recalibrating. Stand by.")
+				say("Raylı top yeniden kalibre ediliyor. Lütfen bekleyin.")
 				return
 			var/id = params["id"]
 			id = text2path(id) || id
@@ -156,7 +156,7 @@
 
 			if((pack.order_flags & ORDER_GOODY) && !self_paid && !(obj_flags & EMAGGED))
 				playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 50, FALSE)
-				say("ERROR: Small crates may only be purchased by private accounts.")
+				say("HATA: Küçük kasalar yalnızca kişisel hesaplarla satın alınabilir.")
 				return
 
 			var/name = "*None Provided*"

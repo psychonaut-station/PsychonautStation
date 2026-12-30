@@ -33,7 +33,7 @@ GLOBAL_LIST_EMPTY(jam_on_wardec)
 		to_chat(user, span_notice("On second thought, the element of surprise isn't so bad after all."))
 		return
 
-	var/war_declaration = "A syndicate fringe group has declared their intent to utterly destroy [station_name()] with a nuclear device, and dares the crew to try and stop them."
+	var/war_declaration = "Bir Sendika marjinal grubu, [station_name()] istasyonunu bir nükleer cihazla tamamen yok etme niyetini ilan etti ve mürettebatı onları durdurmaya çalışmaya davet ediyor."
 
 	declaring_war = TRUE
 	var/custom_threat = tgui_alert(user, "Do you want to customize your declaration?", "Customize?", list("Yes", "No"))
@@ -59,7 +59,7 @@ GLOBAL_LIST_EMPTY(jam_on_wardec)
 	if(are_you_sure != "Yes")
 		return
 
-	var/war_declaration = "A syndicate fringe group has declared their intent to utterly destroy [station_name()] with a nuclear device, and dares the crew to try and stop them."
+	var/war_declaration = "Bir Sendika marjinal grubu, [station_name()] istasyonunu bir nükleer cihazla tamamen yok etme niyetini ilan etti ve mürettebatı onları durdurmaya çalışmaya davet ediyor."
 
 	var/custom_threat = tgui_alert(usr, "Do you want to customize the declaration?", "Customize?", list("Yes", "No"))
 

@@ -66,7 +66,7 @@
 
 /obj/machinery/computer/aifixer/proc/Fix()
 	if(!use_energy(active_power_usage, force = TRUE))
-		say("Not enough energy. Restoration cancelled.")
+		say("Yetersiz enerji. Onarım iptal edildi.")
 		return FALSE
 	var/need_mob_update = FALSE
 	need_mob_update += occupier.adjust_oxy_loss(-5, updating_health = FALSE)

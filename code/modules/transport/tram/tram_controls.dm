@@ -279,11 +279,11 @@
 
 			switch(response_info)
 				if(NOT_IN_SERVICE)
-					tram.nav_beacon.say("The tram is not in service. Please contact the nearest engineer.")
+					tram.nav_beacon.say("Tramvay hizmet dışıdır. Lütfen en yakın mühendise başvurun.")
 				if(INVALID_PLATFORM)
-					tram.nav_beacon.say("Configuration error. Please contact the nearest engineer.")
+					tram.nav_beacon.say("Yapılandırma hatası. Lütfen en yakın mühendise başvurun.")
 				if(INTERNAL_ERROR)
-					tram.nav_beacon.say("Tram controller error. Please contact the nearest engineer or crew member with telecommunications access to reset the controller.")
+					tram.nav_beacon.say("Tramvay kontrol ünitesi hatası. Kontrol ünitesini sıfırlamak için lütfen en yakın mühendise veya telekomünikasyon erişimi olan bir mürettebat üyesine başvurun.")
 				else
 					return
 

@@ -108,8 +108,8 @@ GLOBAL_DATUM(revolution_handler, /datum/revolution_handler)
 				/datum/personality/nt/disillusioned = /datum/mood_event/disillusioned_revs_lost
 			), range = 5)
 
-	priority_announce("It appears the mutiny has been quelled. Please return yourself and your incapacitated colleagues to work. \
-		We have remotely blacklisted the head revolutionaries in your medical records to prevent accidental revival.", null, null, null, "[command_name()] Loyalty Monitoring Division")
+	priority_announce("İsyanın bastırıldığı görülüyor. Lütfen siz ve etkisiz hale gelen meslektaşlarınız işinize geri dönün. \
+		Kazara diriltilmelerini önlemek için baş devrimcileri tıbbi kayıtlarınızda uzaktan kara listeye aldık.", null, null, null, "[command_name()] Sadakat İzleme Departmanı")
 
 	result = STATION_VICTORY
 

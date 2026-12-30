@@ -113,20 +113,20 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			return TRUE
 		if("search")
 			if(!prevent_db_spam())
-				say("Database cables refreshing. Please wait a moment.")
+				say("Veritabanı kabloları yenileniyor. Lütfen biraz bekleyin.")
 				return
 			INVOKE_ASYNC(src, PROC_REF(update_db_info))
 			return TRUE
 		if("switch_page")
 			if(!prevent_db_spam())
-				say("Database cables refreshing. Please wait a moment.")
+				say("Veritabanı kabloları yenileniyor. Lütfen biraz bekleyin.")
 				return
 			search_page = sanitize_page_input(params["page"], search_page, page_count)
 			INVOKE_ASYNC(src, PROC_REF(update_db_info))
 			return TRUE
 		if("clear_data") //The cap just walked in on your browsing, quick! delete it!
 			if(!prevent_db_spam())
-				say("Database cables refreshing. Please wait a moment.")
+				say("Veritabanı kabloları yenileniyor. Lütfen biraz bekleyin.")
 				return
 			title = initial(title)
 			author = initial(author)
@@ -498,7 +498,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			return TRUE
 		if("upload")
 			if(!prevent_db_spam())
-				say("Database cables refreshing. Please wait a moment.")
+				say("Veritabanı kabloları yenileniyor. Lütfen biraz bekleyin.")
 				return
 			var/upload_category = params["category"]
 			if(!(upload_category in SSlibrary.upload_categories)) //Nice try
@@ -509,20 +509,20 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 		if("news_post")
 			// We grey out the button UI-side, but let's just be safe to guard against spammy spammers.
 			if(!COOLDOWN_FINISHED(src, newscaster_cooldown))
-				say("Not enough time has passed since the last news post. Please wait.")
+				say("Son haber paylaşımından bu yana yeterli süre geçmedi. Lütfen bekleyin.")
 				return
 			if(!GLOB.news_network)
-				say("No news network found on station. Aborting.")
+				say("İstasyonda haber ağı bulunamadı. İptal ediliyor.")
 			var/datum/feed_channel/library_channel = GLOB.news_network.network_channels_by_name[LIBRARY_NEWSFEED]
 			if(isnull(library_channel))
 				GLOB.news_network.create_feed_channel(LIBRARY_NEWSFEED, "Library", "The official station book club!", null)
 
 			var/obj/machinery/libraryscanner/scan = get_scanner()
 			if(!scan)
-				say("No nearby scanner detected. Aborting.")
+				say("Yakınlarda tarayıcı tespit edilmedi. İptal ediliyor.")
 				return
 			GLOB.news_network.submit_article(scan.cache.content, "[scan.cache.author]: [scan.cache.title]", LIBRARY_NEWSFEED, null)
-			say("Upload complete. Your uploaded title is now available on station newscasters.")
+			say("Yükleme tamamlandı. Yüklediğiniz eser artık istasyondaki haber ekranlarında yayında.")
 			COOLDOWN_START(src, newscaster_cooldown, NEWSCASTER_COOLDOWN)
 			return TRUE
 		if("print_book")
@@ -595,23 +595,23 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 /obj/machinery/computer/libraryconsole/bookmanagement/proc/upload_from_scanner(upload_category)
 	var/obj/machinery/libraryscanner/scan = get_scanner()
 	if(!scan)
-		say("No nearby scanner detected.")
+		say("Yakınlarda tarayıcı tespit edilmedi.")
 		return
 	if(!scan.cache)
-		say("No cached book found. Aborting upload.")
+		say("Önbellekte kitap bulunamadı. Yükleme iptal ediliyor.")
 		return
 	if (!SSdbcore.Connect())
-		say("Connection to Archive has been severed. Aborting.")
+		say("Arşiv bağlantısı koptu. İptal ediliyor.")
 		return
 	var/datum/book_info/book = scan.cache
 	if(!book.title)
-		say("No title detected. Aborting")
+		say("Başlık tespit edilmedi. İptal ediliyor")
 		return
 	if(!book.author)
-		say("No author detected. Aborting")
+		say("Yazar tespit edilmedi. İptal ediliyor")
 		return
 	if(!book.content)
-		say("No content detected. Aborting")
+		say("İçerik tespit edilmedi. İptal ediliyor")
 		return
 	var/msg = "has uploaded the book titled [book.title], [length(book.content)] signs"
 	var/datum/db_query/query_library_upload = SSdbcore.NewQuery({"
@@ -620,19 +620,19 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 	"}, list("title" = book.title, "author" = book.author, "content" = book.content, "category" = upload_category, "ckey" = usr.ckey, "round_id" = GLOB.round_id))
 	if(!query_library_upload.Execute())
 		qdel(query_library_upload)
-		say("Database error encountered uploading to Archive")
+		say("Arşive yükleme sırasında veritabanı hatası oluştu")
 		return
 	usr.log_message(msg, LOG_GAME)
 	qdel(query_library_upload)
 	library_updated()
-	say("Upload Complete. Uploaded title will be available for printing in a moment")
+	say("Yükleme tamamlandı. Yüklenen eser birazdan basıma hazır olacak")
 	update_db_info()
 
 /// Call this proc to attempt a print. It will return false if the print failed, true otherwise, longside some ux
 /// Accepts a callback to call when the print "finishes"
 /obj/machinery/computer/libraryconsole/bookmanagement/proc/attempt_print(datum/callback/call_after)
 	if(!COOLDOWN_FINISHED(src, printer_cooldown))
-		say("Printer currently unavailable, please wait a moment.")
+		say("Yazıcı şu anda kullanılamıyor, lütfen biraz bekleyin.")
 		return FALSE
 	COOLDOWN_START(src, printer_cooldown, PRINTER_COOLDOWN)
 	playsound(src, 'sound/machines/printer.ogg', 50)
@@ -656,7 +656,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 
 /obj/machinery/computer/libraryconsole/bookmanagement/proc/print_book(id)
 	if (!SSdbcore.Connect())
-		say("Connection to Archive has been severed. Aborting.")
+		say("Arşiv bağlantısı koptu. İptal ediliyor.")
 		can_connect = FALSE
 		return
 
@@ -666,7 +666,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 	)
 	if(!query_library_print.Execute())
 		qdel(query_library_print)
-		say("PRINTER ERROR! Failed to print document (0x0000000F)")
+		say("YAZICI HATASI! Belge basılamadı. Hata kodu 0x0000000F")
 		return
 
 	while(query_library_print.NextRow())

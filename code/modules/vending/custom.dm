@@ -87,15 +87,15 @@
 /obj/machinery/vending/custom/canLoadItem(obj/item/loaded_item, mob/user, send_message = TRUE)
 	if(loaded_item.flags_1 & HOLOGRAM_1)
 		if(send_message)
-			speak("This vendor cannot accept nonexistent items.")
+			speak("Bu otomat var olmayan eşyaları kabul edemez.")
 		return FALSE
 	if(isstack(loaded_item))
 		if(send_message)
-			speak("Loose items may cause problems, try to use it inside wrapping paper.")
+			speak("Açıktaki eşyalar sorun çıkarabilir, ambalaj kağıdına sarmayı deneyin.")
 		return FALSE
 	if(!loaded_item.custom_price)
 		if(send_message)
-			speak("Item needs to have a custom price set.")
+			speak("Eşyaya özel bir fiyat belirlenmesi gerekiyor.")
 		return FALSE
 	return TRUE
 
@@ -104,7 +104,7 @@
 		return FALSE
 
 	if(loaded_items() == max_loaded_items)
-		speak("There are too many items in stock.")
+		speak("Stokta çok fazla eşya var.")
 		return FALSE
 
 	if(!user.transferItemToLoc(inserted_item, src))
@@ -199,11 +199,11 @@
 		if(card_used?.registered_account)
 			if(!linked_account)
 				linked_account = card_used.registered_account
-				speak("\The [src] has been linked to [card_used].")
+				speak("Otomat [card_used] kartına bağlandı.")
 				return ITEM_INTERACT_SUCCESS
 			else if(linked_account == card_used.registered_account)
 				linked_account = null
-				speak("account unlinked.")
+				speak("Hesap bağlantısı kaldırıldı.")
 				return ITEM_INTERACT_SUCCESS
 			else
 				to_chat(user, "verification failed. unlinking process has been cancelled.")
@@ -304,7 +304,7 @@
 		/// Make an alert
 		var/ref = REF(user)
 		if(last_shopper != ref || purchase_message_cooldown < world.time)
-			speak("Thank you for your patronage [user]!")
+			speak("Alışverişin için teşekkürler, [user]!")
 			purchase_message_cooldown = world.time + 5 SECONDS
 			last_shopper = ref
 
@@ -346,7 +346,7 @@
 	//and references the deity
 	name = "[GLOB.deity]'s Consecrated Vendor"
 	desc = "A vending machine created by [GLOB.deity]."
-	slogan_list = list("[GLOB.deity] says: It's your divine right to buy!")
+	slogan_list = list("[GLOB.deity] diyor ki: Satın almak senin kutsal hakkın!")
 	add_filter("vending_outline", 9, list("type" = "outline", "color" = COLOR_VERY_SOFT_YELLOW))
 	add_filter("vending_rays", 10, list("type" = "rays", "size" = 35, "color" = COLOR_VIVID_YELLOW))
 

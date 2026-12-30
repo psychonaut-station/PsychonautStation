@@ -42,7 +42,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A vending machine for security and security-related clothing!"
 	icon_state = "secdrobe"
 	product_ads = "Beat perps in style!;It's red so you can't see the blood!;You have the right to be fashionable!;Now you can be the fashion police you always wanted to be!"
-	vend_reply = "Thank you for using the SecDrobe!"
+	vend_reply = "SecDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/head/beret/sec = 3,
 		/obj/item/clothing/head/soft/sec = 3,
@@ -82,7 +82,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A vending machine rumoured to be capable of dispensing clothing for medical personnel."
 	icon_state = "medidrobe"
 	product_ads = "Make those blood stains look fashionable!!"
-	vend_reply = "Thank you for using the MediDrobe!"
+	vend_reply = "MediDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/accessory/pocketprotector = 4,
 		/obj/item/clothing/head/costume/nursehat = 4,
@@ -128,7 +128,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A vending machine renowned for vending industrial grade clothing."
 	icon_state = "engidrobe"
 	product_ads = "Guaranteed to protect your feet from industrial accidents!;Afraid of radiation? Then wear yellow!"
-	vend_reply = "Thank you for using the EngiDrobe!"
+	vend_reply = "EngiDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/accessory/pocketprotector = 3,
 		/obj/item/clothing/head/utility/hardhat = 3,
@@ -157,8 +157,8 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	name = "AtmosDrobe"
 	desc = "This relatively unknown vending machine delivers clothing for Atmospherics Technicians, an equally unknown job."
 	icon_state = "atmosdrobe"
-	product_slogans = "Get your inflammable clothing right here!!!"
-	vend_reply = "Thank you for using the AtmosDrobe!"
+	product_slogans = "Yanıcı kıyafetlerin tam burada!!!"
+	vend_reply = "AtmosDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/accessory/pocketprotector = 3,
 		/obj/item/clothing/under/rank/engineering/atmospheric_technician = 3,
@@ -183,7 +183,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A highly advanced vending machine for buying cargo related clothing for free."
 	icon_state = "cargodrobe"
 	product_ads = "Upgraded Assistant Style! Pick yours today!;These shorts are comfy and easy to wear, get yours now!"
-	vend_reply = "Thank you for using the CargoDrobe!"
+	vend_reply = "CargoDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/head/beret/cargo = 3,
 		/obj/item/clothing/mask/bandana/striped/cargo = 3,
@@ -226,7 +226,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A vending machine designed to dispense clothing known only to roboticists."
 	icon_state = "robodrobe"
 	product_ads = "You turn me TRUE, use defines!;0110001101101100011011110111010001101000011001010111001101101000011001010111001001100101"
-	vend_reply = "Thank you for using the RoboDrobe!"
+	vend_reply = "RoboDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/glasses/hud/diagnostic = 2,
 		/obj/item/clothing/head/soft/black = 2,
@@ -260,7 +260,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A simple vending machine suitable to dispense well tailored science clothing. Endorsed by Space Cubans."
 	icon_state = "scidrobe"
 	product_ads = "Longing for the smell of plasma burnt flesh? Buy your science clothing now!;Made with 10% Auxetics, so you don't have to worry about losing your arm!"
-	vend_reply = "Thank you for using the SciDrobe!"
+	vend_reply = "SciDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/accessory/pocketprotector = 3,
 		/obj/item/clothing/head/beret/science = 3,
@@ -289,7 +289,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A machine with a catchy name. It dispenses botany related clothing and gear."
 	icon_state = "hydrobe"
 	product_ads = "Do you love soil? Then buy our clothes!;Get outfits to match your green thumb here!"
-	vend_reply = "Thank you for using the Hydrobe!"
+	vend_reply = "Hydrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/accessory/armband/hydro = 3,
 		/obj/item/clothing/mask/bandana/striped/botany = 3,
@@ -316,8 +316,8 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	name = "CuraDrobe"
 	desc = "A low-stock vendor only capable of vending clothing for curators and librarians."
 	icon_state = "curadrobe"
-	product_slogans = "Glasses for your eyes and literature for your soul, Curadrobe has it all!; Impress & enthrall your library guests with Curadrobe's extended line of pens!"
-	vend_reply = "Thank you for using the CuraDrobe!"
+	product_slogans = "Gözlerine gözlük, ruhuna edebiyat, Curadrobe'da hepsi var!;Curadrobe'un geniş kalem yelpazesiyle kütüphane misafirlerini etkile ve büyüle!"
+	vend_reply = "CuraDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/accessory/pocketprotector = 2,
 		/obj/item/pen = 4,
@@ -350,7 +350,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A favorite among nihilists."
 	icon_state = "coroner_drobe"
 	product_ads = "Any day above ground is a good one!;My day starts when yours ends!;And they call this a dying business!;See you when you're dead!"
-	vend_reply = "Don't forget your \"Buy one get one free\" burial deal!"
+	vend_reply = "\"Bir alana bir bedava\" defin kampanyamızı unutmayın!"
 	products = list(
 		/obj/item/clothing/head/utility/surgerycap/black = 1,
 		/obj/item/clothing/mask/surgical = 1,
@@ -399,7 +399,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A stylish vendor to dispense the most stylish bar clothing!"
 	icon_state = "bardrobe"
 	product_ads = "Guaranteed to prevent stains from spilled drinks!"
-	vend_reply = "Thank you for using the BarDrobe!"
+	vend_reply = "BarDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/glasses/sunglasses/reagent = 1,
 		/obj/item/clothing/accessory/waistcoat = 2,
@@ -437,7 +437,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "This vending machine might not dispense meat, but it certainly dispenses chef related clothing."
 	icon_state = "chefdrobe"
 	product_ads = "Our clothes are guaranteed to protect you from food splatters!"
-	vend_reply = "Thank you for using the ChefDrobe!"
+	vend_reply = "ChefDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/accessory/waistcoat = 2,
 		/obj/item/clothing/head/soft/mime = 2,
@@ -467,7 +467,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A self cleaning vending machine capable of dispensing clothing for janitors."
 	icon_state = "janidrobe"
 	product_ads = "Come and get your janitorial clothing, now endorsed by lizard janitors everywhere!"
-	vend_reply = "Thank you for using the JaniDrobe!"
+	vend_reply = "JaniDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/head/soft/purple = 2,
 		/obj/item/clothing/mask/bandana/purple = 2,
@@ -506,7 +506,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "Objection! This wardrobe dispenses the rule of law... and lawyer clothing."
 	icon_state = "lawdrobe"
 	product_ads = "OBJECTION! Get the rule of law for yourself!"
-	vend_reply = "Thank you for using the LawDrobe!"
+	vend_reply = "LawDrobe'u kullandığınız için teşekkürler!"
 	extra_price = PAYCHECK_COMMAND * 3
 	products = list(
 		/obj/item/clothing/accessory/lawyers_badge = 2,
@@ -553,7 +553,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "God wills your purchase."
 	icon_state = "chapdrobe"
 	product_ads = "Are you being bothered by cultists or pesky revenants? Then come and dress like the holy man!;Clothes for men of the cloth!"
-	vend_reply = "Thank you for using the DeusVend!"
+	vend_reply = "DeusVend'i kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/choice_beacon/holy = 1,
 		/obj/item/clothing/accessory/pocketprotector/cosmetology = 1,
@@ -604,7 +604,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A vending machine for dispensing chemistry related clothing."
 	icon_state = "chemdrobe"
 	product_ads = "Our clothes are 0.5% more resistant to acid spills! Get yours now!"
-	vend_reply = "Thank you for using the ChemDrobe!"
+	vend_reply = "ChemDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/head/beret/medical = 2,
 		/obj/item/clothing/under/rank/medical/chemist = 2,
@@ -635,7 +635,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A machine for dispensing clothing related to genetics."
 	icon_state = "genedrobe"
 	product_ads = "Perfect for the mad scientist in you!"
-	vend_reply = "Thank you for using the GeneDrobe!"
+	vend_reply = "GeneDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/under/rank/rnd/geneticist = 2,
 		/obj/item/clothing/under/rank/rnd/geneticist/skirt = 2,
@@ -659,8 +659,8 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	name = "ViroDrobe"
 	desc = "An unsterilized machine for dispensing virology related clothing."
 	icon_state = "virodrobe"
-	product_slogans = " Viruses getting you down? Then upgrade to sterilized clothing today!"
-	vend_reply = "Thank you for using the ViroDrobe"
+	product_slogans = "Virüsler mi canını sıkıyor? O zaman bugün steril kıyafetlere geç!"
+	vend_reply = "ViroDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/mask/surgical = 2,
 		/obj/item/clothing/under/rank/medical/virologist = 2,
@@ -687,7 +687,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A machine for all your detective needs, as long as you need clothes."
 	icon_state = "detdrobe"
 	product_ads = "Apply your brilliant deductive methods in style!"
-	vend_reply = "Thank you for using the DetDrobe!"
+	vend_reply = "DetDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/head/fedora/det_hat = 2,
 		/obj/item/clothing/under/rank/security/detective = 2,
@@ -733,7 +733,7 @@ GLOBAL_VAR_INIT(roaches_deployed, FALSE)
 	desc = "A one-of-a-kind vending machine for all your centcom aesthetic needs!"
 	icon_state = "centdrobe"
 	product_ads = "Show those ERTs who's the most stylish in the briefing room!"
-	vend_reply = "Thank you for using the CentDrobe!"
+	vend_reply = "CentDrobe'u kullandığınız için teşekkürler!"
 	products = list(
 		/obj/item/clothing/glasses/sunglasses = 3,
 		/obj/item/clothing/head/hats/centcom_cap = 3,

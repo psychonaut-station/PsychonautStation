@@ -55,7 +55,7 @@
 		cost_type = credit_type,
 		can_be_cancelled = FALSE,
 	)
-	say("Thank you for your purchase! It will arrive on the next cargo shuttle!")
+	say("Satın aldığınız için teşekkür ederiz! Siparişiniz bir sonraki kargo mekiğiyle gelecek!")
 	aas_config_announce(/datum/aas_config_entry/order_console, list(), src, list(radio_channel), capitalize(blackbox_key))
 	SSshuttle.shopping_list += new_order
 

@@ -1,7 +1,7 @@
 /obj/machinery/vending/sustenance
 	name = "\improper Sustenance Vendor"
 	desc = "A vending machine which vends food, as required by section 47-C of the NT's Prisoner Ethical Treatment Agreement."
-	product_slogans = "Enjoy your meal.;Enough calories to support strenuous labor."
+	product_slogans = "Afiyet olsun.;Ağır işe yetecek kadar kalori."
 	product_ads = "Sufficiently healthy.;Efficiently produced tofu!;Mmm! So good!;Have a meal.;You need food to live!;Even prisoners deserve their daily bread!;Have some more candy corn!;Try our new ice cups!"
 	light_mask = "snack-light-mask"
 	icon_state = "sustenance"
@@ -31,10 +31,10 @@
 		return
 	if(!istype(living_user.get_idcard(TRUE), /obj/item/card/id/advanced/prisoner))
 		if(!req_access)
-			speak("No valid prisoner account found. Vending is not permitted.")
+			speak("Geçerli bir mahkum hesabı bulunamadı. Satış yapılamaz.")
 			return
 		if(!allowed(living_user))
-			speak("No valid permissions. Vending is not permitted.")
+			speak("Geçerli bir yetkiniz yok. Satış yapılamaz.")
 			return
 	return ..()
 
@@ -55,12 +55,12 @@
 
 /obj/machinery/vending/sustenance/labor_camp/proceed_payment(obj/item/card/id/advanced/prisoner/paying_scum_id, mob/living/mob_paying, datum/data/vending_product/product_to_vend, price_to_use)
 	if(!istype(paying_scum_id))
-		speak("I don't take bribes! Pay with labor points!")
+		speak("Rüşvet almam! Çalışma puanıyla öde!")
 		return FALSE
 	if(LAZYLEN(product_to_vend.returned_products))
 		price_to_use = 0 //returned items are free
 	if(price_to_use && !(paying_scum_id.points >= price_to_use)) //not enough good prisoner points
-		speak("You do not possess enough points to purchase [product_to_vend.name].")
+		speak("[product_to_vend.name] ürününü satın almak için yeterli puanınız yok.")
 		flick(icon_deny, src)
 		return FALSE
 

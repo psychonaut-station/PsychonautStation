@@ -34,7 +34,7 @@ GLOBAL_LIST_INIT(heavy_pirate_gangs, init_pirate_gangs(is_heavy = TRUE))
 	///%PAYOFF in the content will be replaced with the requested credits.
 	var/threat_content = "This is the %SHIPNAME. Give us %PAYOFF credits or we bug out the universe trying to spawn!"
 	///station receives this message upon the ship's spawn
-	var/arrival_announcement = "We have come for your Bungopoints!"
+	var/arrival_announcement = "Bungopuanlarınız için geldik!"
 	///what the station can say in response, first item pays the pirates, second item rejects it.
 	var/list/possible_answers = list("Please, go away! We'll pay!", "I accept oblivion.")
 
@@ -79,7 +79,7 @@ GLOBAL_LIST_INIT(heavy_pirate_gangs, init_pirate_gangs(is_heavy = TRUE))
 		and crazy shuttle there with NO INSURANCE! Crazy. What if something happened to it, huh?! We've \
 		done a quick evaluation of your rates in this sector, and we're offering %PAYOFF to cover your \
 		shuttle in case of any disaster."
-	arrival_announcement = "Do you want to reconsider our offer? Unfortunately, the time for negotiations has passed. Open up; we're coming aboard soon."
+	arrival_announcement = "Teklifimizi yeniden düşünmek ister misiniz? Ne yazık ki pazarlık zamanı geçti. Kapıları açın; yakında gemiye çıkıyoruz."
 	possible_answers = list("Purchase Insurance.","Reject Offer.")
 
 	response_received = "Güzel, beleş para. Hadi gidelim buradan, çocuklar."
@@ -97,7 +97,7 @@ GLOBAL_LIST_INIT(heavy_pirate_gangs, init_pirate_gangs(is_heavy = TRUE))
 	threat_title = "Tribute request"
 	threat_content = "This is the %SHIPNAME. The Silver Scales wish for some tribute \
 		from your plebeian lizards. %PAYOFF credits should do the trick."
-	arrival_announcement = "Certainly, you don't deserve all of that aboard your vessel. It's going to fit us so much better."
+	arrival_announcement = "Elbette geminizde bunların hiçbirini hak etmiyorsunuz. Bizde çok daha iyi duracak."
 	possible_answers = list("We'll pay.","Tribute? Really? Go away.")
 
 	response_received = "Çok cömert bir bağış. Umarım Tizira'nın pençeleri kozmosun en uzak noktalarına kadar uzanır."
@@ -115,7 +115,7 @@ GLOBAL_LIST_INIT(heavy_pirate_gangs, init_pirate_gangs(is_heavy = TRUE))
 
 	threat_title = "Transfer of goods"
 	threat_content = "Ahoy! This be the %SHIPNAME. Cough up %PAYOFF credits or you'll walk the plank."
-	arrival_announcement = "The Jolly Roger won't wait forever, maties; we're lying alongside, ready to send you some gifts."
+	arrival_announcement = "Jolly Roger sonsuza dek beklemez, tayfalar; yanınıza yanaştık, size birkaç hediye göndermeye hazırız."
 	possible_answers = list("We'll pay.","We will not be extorted.")
 
 	response_received = "Krediler için teşekkürler, acemiler."
@@ -134,7 +134,7 @@ GLOBAL_LIST_INIT(heavy_pirate_gangs, init_pirate_gangs(is_heavy = TRUE))
 	threat_title = "Funding for Research"
 	threat_content = "Greetings, this is the %SHIPNAME. We require some funding for our pharmaceutical operations. \
 		%PAYOFF credits should suffice."
-	arrival_announcement = "We humbly ask for a substantial amount of income for the future research of our cause. It sure would be a shame if you got sick, but we can fix that."
+	arrival_announcement = "Davamızın gelecekteki araştırmaları için tevazuyla hatırı sayılır bir gelir talep ediyoruz. Hastalanmanız gerçekten yazık olurdu, ama bunu düzeltebiliriz."
 	possible_answers = list("Very well.","Get a job!")
 
 	response_received = "Cömertliğiniz için teşekkür ederiz. Paranız boşa gitmeyecek."
@@ -153,7 +153,7 @@ GLOBAL_LIST_INIT(heavy_pirate_gangs, init_pirate_gangs(is_heavy = TRUE))
 	threat_title = "This is a Robbery"
 	threat_content = "Hey it's %SHIPNAME. Give us money. \
 		%PAYOFF might be enough."
-	arrival_announcement = "Nice stuff you got there, it's ours now."
+	arrival_announcement = "Güzel eşyalarınız varmış, artık bizim."
 	possible_answers = list("Please don't hurt me.","YOU WILL ANSWER TO THE LAW!!")
 
 	response_received = "Bekle, bize gerçekten para mı verdiniz? Teşekkürler, ama her halükarda geri kalanı için geliyoruz!"
@@ -175,8 +175,8 @@ GLOBAL_LIST_INIT(heavy_pirate_gangs, init_pirate_gangs(is_heavy = TRUE))
 		Let's rectify that, Your missing tax dues amounts to %PAYOFF \
 		We highly recommend paying your taxes stat, \
 		we don't need to send a team to your station to resolve the situation do we?"
-	arrival_announcement = "This is the tax conflict resolution team, prepare for your assets to be liquidated and be charged with tax fraud, \
-		if you fail to pay your taxes in time."
+	arrival_announcement = "Burası vergi uyuşmazlığı çözüm ekibi; vergilerinizi zamanında ödemezseniz varlıklarınızın tasfiye edilmesine ve \
+		vergi dolandırıcılığıyla suçlanmaya hazır olun."
 	possible_answers = list("You know, I was just about to pay that. Thanks for the reminder!","I don't care WHO the IRS sends, I'm not paying for my taxes!")
 
 	response_received = "Ödeme alındı, Yasalara saygılı vergi ödeyen vatandaşlar olduğunuz için sizi selamlıyoruz."
@@ -196,7 +196,7 @@ GLOBAL_LIST_INIT(heavy_pirate_gangs, init_pirate_gangs(is_heavy = TRUE))
 	threat_title = "Unusual transmission"
 	threat_content = "The crystal of mother-void cracks, and forth comes the %SHIPNAME. We are the Lustrous, the hands of the crystal king.\
 		Our coffers of bluespace dust are low, ergo, our synthesis ceases. %PAYOFF credits shall remedy this!"
-	arrival_announcement = "We have arrived, we have always been here, and we have already left."
+	arrival_announcement = "Geldik, her zaman buradaydık ve çoktan ayrıldık."
 	possible_answers = list("Uh, ok? Sure."," We don't have time for crazy-talk, go away.")
 
 
@@ -220,13 +220,13 @@ GLOBAL_LIST_INIT(heavy_pirate_gangs, init_pirate_gangs(is_heavy = TRUE))
 		WE SLAUGHTER WEAKLINGS LIKE YOU FOR TRESPASING ON OUR LAND, BUT WE ARE WILLING \
 		TO WELCOME YOU INTO OUR SPACE IF YOU PAY %PAYOFF AS HOMAGE TO OUR LAW. BE WISE ON YOUR CHOICE!! \
 		(send message. send message. why message not sent?)."
-	arrival_announcement = "I FIGURED OUT HOW TO FLY MY SHIP, WE WILL BE DOCKING NEXT TO YOU IN A MINUTE!!"
+	arrival_announcement = "GEMİMİ NASIL UÇURACAĞIMI ÇÖZDÜM, BİR DAKİKA İÇİNDE YANINIZA YANAŞACAĞIZ!!"
 	possible_answers = list("Alright, i like my skull intact.","You are dumb, go larp somewhere else.")
 
-	response_received = "THIS WILL SUFFICE, REMEMBER WHO OWNS YOU!!"
-	response_rejected = "FOOLISH DECISION, I'LL MAKE AN EXAMPLE OUT OF YOUR CARCASS!! (does anyone remember how to pilot our ship?)"
-	response_too_late = "YOU ARE ALREADY UNDER SIEGE YOU BUFFON, ARE YOU BRAINSICK OR IGNORANT?!!"
-	response_not_enough = "DO THINK OF ME AS A JESTER? YOU ARE DEAD MEAT!! (i forgot how to fly the ship, tarnation.)"
+	response_received = "BU YETERLİ OLUR, SİZE KİMİN SAHİP OLDUĞUNU UNUTMAYIN!!"
+	response_rejected = "AHMAKÇA BİR KARAR, LEŞİNİZİ ÖRNEK OLSUN DİYE ORTAYA KOYACAĞIM!! (gemiyi nasıl kullanacağımızı hatırlayan var mı?)"
+	response_too_late = "ZATEN KUŞATMA ALTINDASINIZ SALAK, AKLINIZI MI YİTİRDİNİZ YOKSA CAHİL MİSİNİZ?!!"
+	response_not_enough = "BENİ SOYTARI MI SANIYORSUNUZ? ÖLÜ ETSİNİZ!! (gemiyi nasıl uçuracağımı unuttum, lanet olsun.)"
 
 //wicked assh*le ceruleans that pretend to be a different pirate team
 /datum/pirate_gang/siren
@@ -251,13 +251,13 @@ GLOBAL_LIST_INIT(heavy_pirate_gangs, init_pirate_gangs(is_heavy = TRUE))
 /datum/pirate_gang/siren/proc/reveal_yourself()
 	ship_name = pick(strings(PIRATE_NAMES_FILE, ship_name_pool))
 	var/static/list/note_symbols = list("\u266A", "\u2669", "\u266B")
-	response_received = "[pick(note_symbols)] Fufu~ You fell for it. We're not [ship_name] at all! [pick(note_symbols)] \n\
-		[pick(note_symbols)] Our next show is funded. Sayōnara! [pick(note_symbols)]"
-	response_rejected = "[pick(note_symbols)] You must think you're so clever. [pick(note_symbols)] \n\
-		[pick(note_symbols)] [station_name()] seems like the perfect venue for us anyway!~ [pick(note_symbols)]"
-	response_too_late = "[pick(note_symbols)] Surprise!~ [pick(note_symbols)] \n\
-		[pick(note_symbols)] ...Awh- don't worry, the autographs are free! [pick(note_symbols)]"
-	response_not_enough = "[pick(note_symbols)]Got you good!~ B-but this is hardly enough, baka! [pick(note_symbols)] \n\
-		[pick(note_symbols)] We'll discuss payment after the show. [pick(note_symbols)]"
-	arrival_announcement = "[pick(note_symbols)] Ready to play in the greatest performance of your life? [pick(note_symbols)]\n\
+	response_received = "[pick(note_symbols)] Fufu~ Tuzağa düştünüz. Biz hiç de [ship_name] değiliz! [pick(note_symbols)] \n\
+		[pick(note_symbols)] Bir sonraki şovumuz finanse edildi. Sayōnara! [pick(note_symbols)]"
+	response_rejected = "[pick(note_symbols)] Kendinizi çok zeki sanıyorsunuz herhalde. [pick(note_symbols)] \n\
+		[pick(note_symbols)] [station_name()] zaten bizim için mükemmel bir mekan gibi görünüyor!~ [pick(note_symbols)]"
+	response_too_late = "[pick(note_symbols)] Sürpriz!~ [pick(note_symbols)] \n\
+		[pick(note_symbols)] ...Ah- merak etmeyin, imzalar bedava! [pick(note_symbols)]"
+	response_not_enough = "[pick(note_symbols)]Sizi yakaladık!~ A-ama bu pek yeterli değil, baka! [pick(note_symbols)] \n\
+		[pick(note_symbols)] Ödemeyi şovdan sonra konuşuruz. [pick(note_symbols)]"
+	arrival_announcement = "[pick(note_symbols)] Hayatınızın en büyük performansında yer almaya hazır mısınız? [pick(note_symbols)]\n\
 		[pick(note_symbols)] Ankōru suru hima wa nai! [pick(note_symbols)]"

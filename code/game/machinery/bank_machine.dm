@@ -62,7 +62,7 @@
 		return NONE
 	if(synced_bank_account)
 		synced_bank_account.adjust_money(value)
-		say("[MONEY_NAME_CAPITALIZED] deposited! The [synced_bank_account.account_holder] is now [synced_bank_account.account_balance] [MONEY_SYMBOL].")
+		say("Kredi yatırıldı! [synced_bank_account.account_holder] bakiyesi artık [synced_bank_account.account_balance] kredi.")
 	qdel(tool)
 	return ITEM_INTERACT_SUCCESS
 
@@ -72,12 +72,12 @@
 	if(!siphoning || !synced_bank_account)
 		return
 	if (machine_stat & (BROKEN | NOPOWER))
-		say("Insufficient power. Halting siphon.")
+		say("Yetersiz güç. Çekim durduruluyor.")
 		end_siphon()
 		return
 	var/siphon_am = 100 * seconds_per_tick
 	if(!synced_bank_account.has_money(siphon_am))
-		say("[synced_bank_account.account_holder] depleted. Halting siphon.")
+		say("[synced_bank_account.account_holder] hesabı tükendi. Çekim durduruluyor.")
 		end_siphon()
 		return
 
@@ -114,20 +114,20 @@
 	switch(action)
 		if("siphon")
 			if(is_station_level(src.z) || is_centcom_level(src.z))
-				say("Siphon of station [MONEY_NAME] has begun!")
+				say("İstasyon kredisi çekimi başladı!")
 				start_siphon(ui.user)
 			else
-				say("Error: Console not in reach of station, withdrawal cannot begin.")
+				say("Hata: Konsol istasyonun erişim alanında değil, çekim başlatılamıyor.")
 			. = TRUE
 		if("halt")
-			say("Station [MONEY_NAME_SINGULAR] withdrawal halted.")
+			say("İstasyon kredisi çekimi durduruldu.")
 			end_siphon()
 			. = TRUE
 
 /obj/machinery/computer/bank_machine/on_changed_z_level()
 	. = ..()
 	if(siphoning && !(is_station_level(src.z) || is_centcom_level(src.z)))
-		say("Error: Console not in reach of station. Siphon halted.")
+		say("Hata: Konsol istasyonun erişim alanında değil. Çekim durduruldu.")
 		end_siphon()
 
 /obj/machinery/computer/bank_machine/proc/end_siphon()

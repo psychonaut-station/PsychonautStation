@@ -55,7 +55,7 @@
 	addtimer(CALLBACK(src, PROC_REF(announce_spiders)), rand(375, 600) SECONDS)
 
 /datum/dynamic_ruleset/midround/spiders/proc/announce_spiders()
-	priority_announce("Unidentified lifesigns detected coming aboard [station_name()]. Secure any exterior access, including ducting and ventilation.", "Lifesign Alert", ANNOUNCER_ALIENS)
+	priority_announce("[locale_suffix_dative(station_name())] doğru yaklaşan tanımlanamayan yaşam sinyalleri tespit edildi. Kanal ve havalandırma sistemleri dahil tüm dış erişim noktalarını güvenceye alın.", "Yaşam Sinyali Uyarısı", ANNOUNCER_ALIENS)
 
 /datum/dynamic_ruleset/midround/spiders/false_alarm()
 	announce_spiders()
@@ -139,7 +139,7 @@
 		payoff = max(PAYOFF_MIN, FLOOR(account.account_balance * 0.80, 1000))
 	var/datum/comm_message/threat = chosen_gang.generate_message(payoff)
 	//send message
-	priority_announce("Incoming subspace communication. Secure channel opened at all communication consoles.", "Incoming Message", SSstation.announcer.get_rand_report_sound())
+	priority_announce("Gelen alt-uzay haberleşme bağlantısı. Tüm iletişim konsollarında güvenli kanal açıldı.", "Gelen Mesaj", SSstation.announcer.get_rand_report_sound())
 	threat.answer_callback = CALLBACK(src, PROC_REF(pirates_answered), threat, chosen_gang, payoff, world.time)
 	addtimer(CALLBACK(src, PROC_REF(spawn_pirates), threat, chosen_gang), RESPONSE_MAX_TIME)
 	GLOB.communications_controller.send_message(threat, unique = TRUE)
@@ -437,7 +437,7 @@
 	return pick(GLOB.blobstart)
 
 /datum/dynamic_ruleset/midround/from_ghosts/blob/false_alarm()
-	priority_announce("Confirmed outbreak of level 5 biohazard aboard [station_name()]. All personnel must contain the outbreak.", "Biohazard Alert", ANNOUNCER_OUTBREAK5)
+	priority_announce("[locale_suffix_locative(station_name())] 5. seviye biyolojik tehdit olduğu doğrulandı. Tüm personeller salgını kontrol altına almalıdır.", "Biyolojik Tehlike Uyarısı", ANNOUNCER_OUTBREAK5)
 
 	// Set status displays to biohazard alert even for false alarm
 	send_status_display_biohazard_alert()
@@ -476,7 +476,7 @@
 	addtimer(CALLBACK(src, PROC_REF(announce_xenos)), rand(375, 600) SECONDS)
 
 /datum/dynamic_ruleset/midround/from_ghosts/xenomorph/proc/announce_xenos()
-	priority_announce("Unidentified lifesigns detected coming aboard [station_name()]. Secure any exterior access, including ducting and ventilation.", "Lifesign Alert", ANNOUNCER_ALIENS)
+	priority_announce("[locale_suffix_dative(station_name())] doğru yaklaşan tanımlanamayan yaşam sinyalleri tespit edildi. Kanal ve havalandırma sistemleri dahil tüm dış erişim noktalarını güvenceye alın.", "Yaşam Sinyali Uyarısı", ANNOUNCER_ALIENS)
 
 /datum/dynamic_ruleset/midround/from_ghosts/xenomorph/false_alarm()
 	announce_xenos()
@@ -531,7 +531,7 @@
 	candidate.current.move_into_vent(vent)
 
 /datum/dynamic_ruleset/midround/from_ghosts/blood_worms/proc/announce_worms()
-	priority_announce("Unidentified lifesigns detected coming aboard [station_name()]. Secure any exterior access, including ducting and ventilation.", "Lifesign Alert", ANNOUNCER_ALIENS)
+	priority_announce("[locale_suffix_dative(station_name())] doğru yaklaşan tanımlanamayan yaşam sinyalleri tespit edildi. Kanal ve havalandırma sistemleri dahil tüm dış erişim noktalarını güvenceye alın.", "Yaşam Sinyali Uyarısı", ANNOUNCER_ALIENS)
 
 /datum/dynamic_ruleset/midround/from_ghosts/blood_worms/false_alarm()
 	announce_worms()
@@ -599,7 +599,7 @@
 	addtimer(CALLBACK(src, PROC_REF(announce_space_dragon)), rand(5, 10) SECONDS)
 
 /datum/dynamic_ruleset/midround/from_ghosts/space_dragon/proc/announce_space_dragon()
-	priority_announce("A large organic energy flux has been recorded near of [station_name()], please stand-by.", "Lifesign Alert")
+	priority_announce("[station_name()] yakınlarında büyük bir organik enerji akışı tespit edildi, lütfen beklemede kalın.", "Yaşam Sinyali Uyarısı")
 
 /datum/dynamic_ruleset/midround/from_ghosts/space_dragon/false_alarm()
 	announce_space_dragon()
@@ -1061,33 +1061,33 @@
 	var/announcement_title = ""
 	switch(hunter_backstory)
 		if(HUNTER_PACK_COPS)
-			announcement_text_list += "Attention Crew of [station_name()], this is the Police. A wanted criminal has been reported taking refuge on your station."
-			announcement_text_list += "We have a warrant from the SSC authorities to take them into custody. Officers have been dispatched to your location."
-			announcement_text_list += "We demand your cooperation in bringing this criminal to justice."
-			announcement_title += "Spacepol Command"
+			announcement_text_list += "[station_name()] mürettebatının dikkatine, burası Polis. Aranan bir suçlunun istasyonunuza sığındığı bildirildi."
+			announcement_text_list += "SSC yetkililerinden onları gözaltına almak için arama emri aldık. Görevliler bulunduğunuz konuma sevk edildi."
+			announcement_text_list += "Bu suçlunun adalete teslim edilmesi için işbirliğinizi talep ediyoruz."
+			announcement_title += "Spacepol Komutanlığı"
 		if(HUNTER_PACK_RUSSIAN)
-			announcement_text_list += "Zdraviya zhelaju, [station_name()] crew. We are coming to your station."
-			announcement_text_list += "There is a criminal aboard. We will arrest them and return them to the gulag. That's good, yes?"
-			announcement_title += "Russian Freighter"
+			announcement_text_list += "Zdraviya zhelaju, [station_name()] mürettebatı. İstasyonunuza geliyoruz."
+			announcement_text_list += "Gemide bir suçlu var. Onu tutuklayıp gulaga geri götüreceğiz. Bu iyi, evet?"
+			announcement_title += "Rus Yük Gemisi"
 		if(HUNTER_PACK_BOUNTY)
-			announcement_text_list += "[station_name()]. One of our bounty marks has ended up on your station. We will be arriving to collect shortly."
-			announcement_text_list += "Let's make this quick. If you don't want trouble, stay the hell out of our way."
-			announcement_title += "Unregistered Signal"
+			announcement_text_list += "[station_name()]. Ödül avı hedeflerimizden biri istasyonunuza gelmiş. Yakında almaya geleceğiz."
+			announcement_text_list += "Çabuk halledelim. Başınıza iş açılsın istemiyorsanız yolumuzdan çekilin."
+			announcement_title += "Kayıtsız Sinyal"
 		if(HUNTER_PACK_PSYKER)
-			announcement_text_list += "HEY, CAN YOU HEAR US? We're coming to your station. There's a bad guy down there, really bad guy. We need to arrest them."
-			announcement_text_list += "We're also offering fortune telling services out of the front door if you have paying customers."
-			announcement_title += "Fortune-Telling Entertainment Shuttle"
+			announcement_text_list += "HEY, BİZİ DUYUYOR MUSUNUZ? İstasyonunuza geliyoruz. Orada kötü bir adam var, gerçekten kötü bir adam. Onu tutuklamamız gerekiyor."
+			announcement_text_list += "Ayrıca ödeme yapacak müşterileriniz varsa ön kapıdan fal bakma hizmeti de sunuyoruz."
+			announcement_title += "Fal Eğlence Mekiği"
 		if(HUNTER_PACK_MI13)
-			announcement_text_list += "Illegal intrusion detected in the crew monitoring network. Central Command has been informed."
-			announcement_text_list += "Please report any suspicious individuals or behaviour to your local security team."
-			announcement_title += "Nanotrasen Intrusion Countermeasures Electronics"
+			announcement_text_list += "Mürettebat izleme ağında yasa dışı izinsiz giriş tespit edildi. Central Command bilgilendirildi."
+			announcement_text_list += "Lütfen şüpheli kişileri veya davranışları yerel güvenlik ekibinize bildirin."
+			announcement_title += "Nanotrasen Saldırı Karşı Önlem Elektroniği"
 
 	if(!length(announcement_text_list))
-		announcement_text_list += "Unidentified ship detected near the station."
+		announcement_text_list += "İstasyon yakınlarında tanımlanamayan bir gemi tespit edildi."
 		stack_trace("Fugitive hunter announcement was unable to generate an announcement text based on backstory: [hunter_backstory]")
 
 	if(!length(announcement_title))
-		announcement_title += "Unknown Signal"
+		announcement_title += "Bilinmeyen Sinyal"
 		stack_trace("Fugitive hunter announcement was unable to generate an announcement title based on backstory: [hunter_backstory]")
 
 	priority_announce(jointext(announcement_text_list, " "), announcement_title)
@@ -1199,8 +1199,8 @@
 
 /datum/dynamic_ruleset/midround/from_living/traitor/false_alarm()
 	priority_announce(
-		"Attention crew, it appears that someone on your station has hijacked your telecommunications and broadcasted an unknown signal.",
-		"[command_name()] High-Priority Update",
+		"Mürettebatın dikkatine: görünüşe göre istasyonunuzdaki biri telekomünikasyon sistemlerinizi ele geçirdi ve bilinmeyen bir sinyal yayınladı.",
+		"[command_name()] Yüksek Öncelikli Bildiri",
 	)
 
 /datum/dynamic_ruleset/midround/from_living/traitor/mass
@@ -1252,7 +1252,7 @@
 	candidate.add_antag_datum(/datum/antagonist/malf_ai)
 	if(!prob(33) || !isAI(candidate.current))
 		return
-	priority_announce("Ion storm detected near the station. Please check all AI-controlled equipment for errors.", "Anomaly Alert", ANNOUNCER_IONSTORM)
+	priority_announce("İstasyon yakınlarında iyon fırtınası tespit edildi. Lütfen AI kontrollü tüm ekipmanlarda hata olup olmadığını kontrol edin.", "Anomali Uyarısı", ANNOUNCER_IONSTORM)
 	var/mob/living/silicon/new_malf_ai = candidate.current
 	var/obj/machinery/ai_law_rack/base/rack = new_malf_ai.get_law_rack()
 	rack?.scramble_ai_rack(

@@ -4,8 +4,8 @@
 	icon_state = "clothes"
 	icon_deny = "clothes-deny"
 	panel_type = "panel15"
-	product_slogans = "Dress for success!;Prepare to look swagalicious!;Look at all this swag!;Why leave style up to fate? Use the ClothesMate!"
-	vend_reply = "Thank you for using the ClothesMate!"
+	product_slogans = "Başarı için giyin!;Havalı görünmeye hazır ol!;Şu tarza bir bak!;Tarzını neden şansa bırakasın? ClothesMate kullan!"
+	vend_reply = "ClothesMate'i kullandığınız için teşekkürler!"
 	product_categories = list(
 		list(
 			"name" = "Head",

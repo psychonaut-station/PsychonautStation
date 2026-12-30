@@ -28,6 +28,6 @@
 			aux_controller = potential_aux_console
 			break
 	if(!aux_controller)
-		say("ERROR: Unable to locate auxiliary base controller!")
+		say("HATA: Yardımcı üs kontrol ünitesi bulunamadı!")
 		return null
 	return aux_controller

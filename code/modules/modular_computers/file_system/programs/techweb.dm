@@ -62,7 +62,7 @@
 	. = ..()
 	// Check if the console is locked to block any actions occuring
 	if (locked && action != "toggleLock")
-		computer.say("Console is locked, cannot perform further actions.")
+		computer.say("Konsol kilitli, başka işlem yapılamaz.")
 		return TRUE
 
 	switch (action)
@@ -122,48 +122,48 @@
 
 /datum/computer_file/program/science/proc/enqueue_node(node_path, mob/user)
 	if(!stored_research || !stored_research.available_nodes[node_path] || stored_research.researched_nodes[node_path])
-		computer.say("Node enqueue failed: Either no techweb is found, node is already researched or is not available!")
+		computer.say("Düğüm sıraya eklenemedi: Teknoloji ağı bulunamadı, düğüm zaten araştırılmış ya da kullanılamıyor!")
 		return FALSE
 	stored_research.enqueue_node(node_path, user)
 	return TRUE
 
 /datum/computer_file/program/science/proc/dequeue_node(node_path, mob/user)
 	if(!stored_research || !stored_research.available_nodes[node_path] || stored_research.researched_nodes[node_path])
-		computer.say("Node dequeue failed: Either no techweb is found, node is already researched or is not available!")
+		computer.say("Düğüm sıradan çıkarılamadı: Teknoloji ağı bulunamadı, düğüm zaten araştırılmış ya da kullanılamıyor!")
 		return FALSE
 	stored_research.dequeue_node(node_path, user)
 	return TRUE
 
 /datum/computer_file/program/science/proc/research_node(node_path, mob/user)
 	if(!stored_research)
-		computer.say("Node unlock failed: No techweb found!")
+		computer.say("Düğümün kilidi açılamadı: Teknoloji ağı bulunamadı!")
 		return FALSE
 	if(!stored_research.available_nodes[node_path])
-		computer.say("Node unlock failed: Node is not available!")
+		computer.say("Düğümün kilidi açılamadı: Düğüm kullanılamıyor!")
 		return FALSE
 	if(stored_research.researched_nodes[node_path])
-		computer.say("Node unlock failed: Node is already researched!")
+		computer.say("Düğümün kilidi açılamadı: Düğüm zaten araştırılmış!")
 		return FALSE
 
 	var/datum/techweb_node/unlocked_node = SSresearch.techweb_nodes[node_path]
 	if(!istype(unlocked_node))
-		computer.say("Node unlock failed: Unknown error.")
+		computer.say("Düğümün kilidi açılamadı: Bilinmeyen hata.")
 		return FALSE
 
 	var/list/price = unlocked_node.get_price(stored_research)
 	if(!stored_research.can_afford(price))
-		computer.say("Not enough research points...")
+		computer.say("Yeterli araştırma puanı yok...")
 		return FALSE
 
 	if(!stored_research.research_node(unlocked_node, research_source = computer))
-		computer.say("Failed to research node: Internal database error!")
+		computer.say("Düğüm araştırılamadı: Dahili veritabanı hatası!")
 		return FALSE
 
 	user.investigate_log("researched [unlocked_node.display_name]([json_encode(price)]) on techweb id [stored_research.id].", INVESTIGATE_RESEARCH)
 	if(istype(stored_research, /datum/techweb/science))
 		SSblackbox.record_feedback("associative", "science_techweb_unlock", 1, list("path" = "[node_path]", "name" = unlocked_node.display_name, "price" = "[json_encode(price)]", "time" = ISOtime()))
 
-	computer.say("Successfully researched [unlocked_node.display_name].")
+	computer.say("[unlocked_node.display_name] başarıyla araştırıldı.")
 
 	var/logname = "Unknown"
 	if(HAS_AI_ACCESS(user))

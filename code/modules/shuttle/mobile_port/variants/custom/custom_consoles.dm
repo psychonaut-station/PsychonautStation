@@ -14,7 +14,7 @@
 /obj/machinery/computer/shuttle/custom_shuttle/proc/on_loc_added_to_shuttle(turf/source, obj/docking_port/mobile/custom/port)
 	SIGNAL_HANDLER
 	if(!istype(port))
-		say("Cannot link to this kind of shuttle!")
+		say("Bu tür bir mekiğe bağlanılamıyor!")
 	else
 		if(connect_to_shuttle(TRUE, port))
 			RemoveElement(/datum/element/connect_loc, connections)
@@ -23,7 +23,7 @@
 	var/obj/docking_port/mobile/custom/custom_port = port
 	if(istype(custom_port))
 		if(custom_port.control_console?.resolve())
-			say("Control console already present!")
+			say("Kontrol konsolu zaten mevcut!")
 			return FALSE
 	. = ..()
 	if(!.)
@@ -56,7 +56,7 @@
 /obj/machinery/computer/camera_advanced/shuttle_docker/custom/proc/on_loc_added_to_shuttle(turf/source, obj/docking_port/mobile/custom/port)
 	SIGNAL_HANDLER
 	if(!istype(port))
-		say("Cannot link to this kind of shuttle!")
+		say("Bu tür bir mekiğe bağlanılamıyor!")
 	else
 		if(connect_to_shuttle(TRUE, port))
 			RemoveElement(/datum/element/connect_loc, connections)
@@ -77,7 +77,7 @@
 	var/obj/docking_port/mobile/custom/custom_port = port
 	if(istype(custom_port))
 		if(custom_port.navigation_console?.resolve())
-			say("Navigation console already present!")
+			say("Navigasyon konsolu zaten mevcut!")
 			return FALSE
 	. = ..()
 	if(!.)

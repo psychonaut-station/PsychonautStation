@@ -221,7 +221,7 @@
 			if(partner && node)
 				var/possible_boost = partner.purchase_boost(linked_techweb, node)
 				if(possible_boost)
-					computer.say("Purchase successful[possible_boost == SCIPAPER_ALREADY_BOUGHT ? ", refunding [partner.boostable_nodes[params["purchased_boost"]]] points" : ""].")
+					computer.say("Satın alma başarılı[possible_boost == SCIPAPER_ALREADY_BOUGHT ? ", [partner.boostable_nodes[params["purchased_boost"]]] puan iade ediliyor" : ""].")
 					playsound(computer, 'sound/machines/ping.ogg', 25)
 					return TRUE
 			playsound(computer, 'sound/machines/terminal/terminal_error.ogg', 25)
@@ -230,7 +230,7 @@
 /// Publication and adding points.
 /datum/computer_file/program/scipaper_program/proc/publish()
 	if(linked_techweb.add_scientific_paper(paper_to_be))
-		computer.say("\"[paper_to_be.title]\" has been published!")
+		computer.say("\"[paper_to_be.title]\" adlı makale yayımlandı!")
 		paper_to_be = new
 		UnregisterSignal(selected_file, COMSIG_COMPUTER_FILE_DELETE)
 		selected_file = null

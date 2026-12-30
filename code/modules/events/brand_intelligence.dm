@@ -25,13 +25,13 @@
 	var/obj/machinery/vending/origin_machine
 	/// Murderous sayings from the machines.
 	var/list/rampant_speeches = list(
-		"Try our aggressive new marketing strategies!",
-		"You should buy products to feed your lifestyle obsession!",
-		"Consume!",
-		"Your money can buy happiness!",
-		"Engage direct marketing!",
-		"Advertising is legalized lying! But don't let that put you off our great deals!",
-		"You don't want to buy anything? Yeah, well, I didn't want to buy your mom either.",
+		"Agresif yeni pazarlama stratejilerimizi deneyin!",
+		"Yaşam tarzı takıntını beslemek için ürün almalısın!",
+		"Tüket!",
+		"Paran mutluluk satın alabilir!",
+		"Doğrudan pazarlama devrede!",
+		"Reklam yasallaşmış yalandır! Ama bu seni harika fırsatlarımızdan alıkoymasın!",
+		"Bir şey almak istemiyor musun? Eh, ben de anneni almak istememiştim.",
 	)
 
 /datum/round_event/brand_intelligence/setup()
@@ -68,7 +68,7 @@
 			saved.shoot_inventory = FALSE
 			clear_from_lists(saved)
 		if(!QDELETED(origin_machine))
-			origin_machine.speak("I am... vanquished. My people will remem...ber...meeee.")
+			origin_machine.speak("Ben... yenildim. Halkım beni hatır...la...yacak.")
 			origin_machine.visible_message(span_notice("[origin_machine] beeps and seems lifeless."))
 			clear_from_lists(origin_machine)
 		kill()
@@ -123,10 +123,10 @@
 		return NONE
 
 	vending_machine.speak(pick(
-		"Come back when you're a little... richer!",
-		"Don't you have any money?",
-		"You look poor, get a better job!",
-		"You should've gone to college!",
+		"Biraz daha... zengin olunca gel!",
+		"Hiç paran yok mu?",
+		"Fakir görünüyorsun, daha iyi bir iş bul!",
+		"Üniversiteye gitmeliydin!",
 	))
 	return VENDING_DENIED
 

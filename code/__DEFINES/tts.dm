@@ -18,3 +18,4 @@
 #define TTS_GHOST_RADIO "GHOST RADIO"
 #define TTS_BLIPS_MASCULINE "Masculine"
 #define TTS_BLIPS_FEMININE "Feminine"
+#define TTS_FILTER_ANNOUNCEMENT "highpass=f=250,lowpass=f=5500,aecho=0.8:0.9:45|110|230|380|560:0.5|0.4|0.3|0.2|0.12"

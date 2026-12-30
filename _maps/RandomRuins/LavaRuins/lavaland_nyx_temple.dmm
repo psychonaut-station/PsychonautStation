@@ -227,7 +227,7 @@
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/nyx_temple)
 "kG" = (
-/obj/effect/rune/apocalypse,
+/obj/effect/rune/narsie,
 /obj/structure/stone_tile/block{
 	dir = 1
 	},

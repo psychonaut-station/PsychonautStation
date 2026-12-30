@@ -32,6 +32,8 @@
 	damage_examines = list(BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT, BURN = ROBOTIC_BURN_EXAMINE_TEXT)
 	biological_state = (BIO_ROBOTIC|BIO_JOINTED)
 	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 3.5, /datum/material/plasma = SHEET_MATERIAL_AMOUNT * 3.5, /datum/material/glass = SHEET_MATERIAL_AMOUNT * 3.5)
+	hp_percent_to_dismemberable = 0.25
+	use_alternate_dismemberment_calc_even_if_mangleable = TRUE
 	var/datum/action/innate/change_monitor/change_monitor
 
 /obj/item/bodypart/head/ipc/apply_ownership(mob/living/carbon/new_owner)
@@ -45,16 +47,14 @@
 	UnregisterSignal(old_owner, COMSIG_ATOM_EMAG_ACT)
 	QDEL_NULL(change_monitor)
 
-/obj/item/bodypart/head/ipc/receive_damage(brute = 0, burn = 0, blocked = 0, updating_health = TRUE, forced = FALSE, required_bodytype = null, wound_bonus = 0, exposed_wound_bonus = 0, sharpness = NONE, attack_direction = null, damage_source, wound_clothing = TRUE)
+/obj/item/bodypart/head/ipc/try_dismember(wounding_type, wounding_dmg, wound_bonus, exposed_wound_bonus)
+	wounding_dmg *= 2
+	var/mob/living/carbon/oldowner = owner
 	. = ..()
-	if(owner)
-		var/mob/living/carbon/oldowner = owner
-		if(get_damage() >= 75)
-			if(prob(50))
-				drop_limb()
-				oldowner.apply_damages(brute = brute_dam * 4/5, burn = burn_dam * 4/5, def_zone = BODY_ZONE_CHEST)
-				heal_damage(brute = brute_dam * 9/10, burn = burn_dam * 9/10)
-				return
+	if(!.)
+		return .
+	heal_damage(brute = brute_dam * 9/10, burn = burn_dam * 9/10)
+	oldowner.apply_damages(brute = brute_dam * 4/5, burn = burn_dam * 4/5, def_zone = BODY_ZONE_CHEST)
 
 /obj/item/bodypart/head/ipc/proc/on_emag_act(mob/living/carbon/human/source, mob/user)
 	SIGNAL_HANDLER
@@ -102,7 +102,7 @@
 	examine_bodypart_id = SPECIES_IPC
 	damage_examines = list(BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT, BURN = ROBOTIC_BURN_EXAMINE_TEXT)
 	wing_types = list(/obj/item/organ/wings/robotic)
-	biological_state = (BIO_ROBOTIC|BIO_JOINTED)
+	biological_state = BIO_ROBOTIC
 	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 20, /datum/material/plasma = SHEET_MATERIAL_AMOUNT * 20)
 
 /obj/item/bodypart/chest/ipc/emp_act(severity)

@@ -191,11 +191,13 @@
 		reaction.delta_t = delta_t/10 //slow without oxygen
 
 /datum/chemical_reaction/medicine/convermol/overheated(datum/reagents/holder, datum/equilibrium/equilibrium, step_volume_added, impure = FALSE)
-	var/range = impure ? 4 : 3
+	var/range = 2
 	if(holder.has_reagent(/datum/reagent/oxygen))
 		explode_shockwave(holder, equilibrium, range) //damage 5
 	else
 		explode_shockwave(holder, equilibrium, range, damage = 2)
+	var/vol = max(75, holder.total_volume / 2)
+	clear_reagents(holder, vol)
 
 /datum/chemical_reaction/medicine/convermol/overly_impure(datum/reagents/holder, datum/equilibrium/equilibrium, step_volume_added)
 	. = ..()

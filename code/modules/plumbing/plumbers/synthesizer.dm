@@ -11,6 +11,8 @@
 	var/static/list/possible_amounts = list(0, 1, 2, 3, 4, 5)
 	///The reagent we are producing. We are a typepath, but are also typecast because there's several occations where we need to use initial.
 	var/datum/reagent/reagent_id = null
+	/// Competency needed to read reagent names on this synthesizer. Null means anyone can.
+	var/required_competency = /datum/skill/chemistry/pharmacology
 	///straight up copied from chem dispenser. Being a subtype would be extremely tedious and making it global would restrict potential subtypes using different dispensable_reagents
 	var/static/list/default_reagents = list(
 		/datum/reagent/aluminium,
@@ -72,8 +74,10 @@
 	. = list()
 	.["amount"] = amount
 
+	var/labels_readable = isnull(required_competency) || isobserver(user) || user.has_competency(required_competency)
+	var/list/knowledge = get_reagent_knowledge(user, knows_all = isnull(required_competency))
 	var/is_hallucinating = FALSE
-	if(isliving(user))
+	if(labels_readable && isliving(user))
 		var/mob/living/living_user = user
 		is_hallucinating = !!living_user.has_status_effect(/datum/status_effect/hallucination)
 	var/list/chemicals = list()
@@ -81,13 +85,16 @@
 	for(var/reagentID in dispensable_reagents)
 		var/datum/reagent/reagent = GLOB.chemical_reagents_list[reagentID]
 		if(reagent)
-			var/chemname = reagent.name
+			var/chemname = reagent.get_label_for(user, knowledge)
 			if(is_hallucinating && prob(5))
 				chemname = "[pick_list_replacements("hallucination.json", "chemicals")]"
-			chemicals += list(list("title" = chemname, "id" = reagent.name))
+			var/chem_id = labels_readable ? reagent.name : get_reagent_opaque_id(reagent.type)
+			chemicals += list(list("title" = chemname, "id" = chem_id))
+	if(!labels_readable)
+		chemicals = sortTim(chemicals, GLOBAL_PROC_REF(cmp_dispenser_chemical_title))
 	.["chemicals"] = chemicals
 
-	.["current_reagent"] = initial(reagent_id.name)
+	.["current_reagent"] = reagent_id ? (labels_readable ? initial(reagent_id.name) : get_reagent_opaque_id(reagent_id)) : null
 
 /obj/machinery/plumbing/synthesizer/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
@@ -102,7 +109,7 @@
 				. = TRUE
 
 		if("select")
-			var/new_reagent = GLOB.name2reagent[params["reagent"]]
+			var/new_reagent = resolve_reagent_ui_id(params["reagent"])
 			if(new_reagent in dispensable_reagents)
 				reagent_id = new_reagent
 				. = TRUE
@@ -120,6 +127,7 @@
 	name = "soda synthesizer"
 	desc = "Produces a single chemical at a given volume. Must be plumbed."
 	icon_state = "synthesizer_soda"
+	required_competency = /datum/skill/service/mixology
 
 	//Copied from soda dispenser
 	var/static/list/soda_reagents = list(
@@ -158,6 +166,7 @@
 	desc = "Produces a single chemical at a given volume. Must be plumbed."
 
 	icon_state = "synthesizer_booze"
+	required_competency = /datum/skill/service/mixology
 
 	//Copied from beer dispenser
 	var/static/list/beer_reagents = list(

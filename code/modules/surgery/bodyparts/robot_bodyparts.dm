@@ -362,6 +362,13 @@
 
 /obj/item/bodypart/chest/robot/examine(mob/user)
 	. = ..()
+	if(!isobserver(user) && !user.has_competency(/datum/skill/science/robotics))
+		if(cell)
+			. += "It has \a [cell] inserted."
+		if(wired)
+			. += "It has wires running through it."
+		. += span_warning("You can't make out what goes where in there.")
+		return
 	if(cell)
 		. += {"It has a [cell] inserted.\n
 		[span_info("You can use a <b>screwdriver</b> to remove [cell].")]"}
@@ -448,6 +455,11 @@
 
 /obj/item/bodypart/head/robot/examine(mob/user)
 	. = ..()
+	if(!isobserver(user) && !user.has_competency(/datum/skill/science/robotics))
+		if(flash1 || flash2)
+			. += flash1 && flash2 ? "Both of its eye sockets hold a flash." : "One of its eye sockets holds a flash."
+		. += span_warning("You can't make out what goes where in there.")
+		return
 	if(!flash1 && !flash2)
 		. += span_info("It has two empty eye sockets for <b>flashes</b>.")
 	else

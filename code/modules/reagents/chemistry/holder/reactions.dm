@@ -96,6 +96,7 @@
 					//Adding is done in new(), deletion is in qdel
 					is_reacting = TRUE//Prevent any on_reaction() procs from infinite looping
 					reaction.on_reaction(src, equilibrium, equilibrium.multiplier)
+					reaction.credit_mixer_practice(src)
 					equilibrium.react_timestep(1)//Get an initial
 
 	if(LAZYLEN(reaction_list))
@@ -259,3 +260,4 @@
 
 	//finish the reaction
 	selected_reaction.on_reaction(src, null, multiplier)
+	selected_reaction.credit_mixer_practice(src)

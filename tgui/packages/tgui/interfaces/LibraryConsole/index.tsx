@@ -9,6 +9,7 @@ import { Checkout } from './screens/Checkout';
 import { Forbidden } from './screens/Forbidden';
 import { Inventory } from './screens/Inventory';
 import { Print } from './screens/Print';
+import { SkillBooks } from './screens/SkillBooks';
 import { Upload } from './screens/Upload';
 import type { LibraryConsoleData } from './types';
 import { LibraryContext } from './useLibraryContext';
@@ -40,6 +41,7 @@ export function LibraryConsole(props) {
               {screen_state === 4 && <Upload />}
               {screen_state === 5 && <Print />}
               {screen_state === 6 && <Forbidden />}
+              {screen_state === 7 && <SkillBooks />}
             </Stack.Item>
           </Stack>
         </Window.Content>

@@ -746,6 +746,9 @@
 
 	to_chat(user, span_boldnotice("[name] completed!"))
 	to_chat(user, span_hypnophrase(span_big("[pick_list(HERETIC_INFLUENCE_FILE, "drain_message")]")))
+	if(user.mind && !CONFIG_GET(flag/disable_skill_competencies))
+		user.mind.grant_all_competencies(silent = TRUE)
+		to_chat(user, span_hypnophrase("The Mansus floods your mind with every craft and trade known to mortals. You now know every skill."))
 	desc += " (Completed!)"
 	log_heretic_knowledge("[key_name(user)] completed a [name] at [round_timestamp()].")
 	user.add_mob_memory(/datum/memory/heretic_knowledge_ritual)

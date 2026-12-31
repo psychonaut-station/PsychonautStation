@@ -181,6 +181,12 @@
 		return underbarrel.try_fire_gun(target, user, params)
 	return ..()
 
+/obj/item/gun/ballistic/automatic/m90/attack_self(mob/living/user)
+	// The underbarrel can never be held on its own, so its jams have to be cleared through the carbine
+	if(try_clear_competency_jam(user) || underbarrel.try_clear_competency_jam(user))
+		return
+	return ..()
+
 /obj/item/gun/ballistic/automatic/m90/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	if(isammocasing(tool))
 		if(istype(tool, underbarrel.magazine.ammo_type))

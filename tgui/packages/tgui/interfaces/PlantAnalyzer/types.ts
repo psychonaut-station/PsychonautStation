@@ -10,6 +10,8 @@ export type PlantAnalyzerData = {
   seed_data: SeedData | null;
   plant_data: PlantData | null;
   tray_data: TrayData | null;
+  // Set when the user lacks Botany and seed or graft genetics were hidden from them
+  genetics_unreadable?: BooleanLike;
   // Static
   cycle_seconds: number;
   trait_db: TraitData[];

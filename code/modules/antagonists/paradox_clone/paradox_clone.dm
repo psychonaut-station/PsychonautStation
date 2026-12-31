@@ -56,6 +56,7 @@
 	// Perform a quick copy of existing memories.
 	// This may result in some minutely imperfect memories, but it'll do
 	original_mind.quick_copy_all_memories(owner)
+	original_mind.copy_competencies_to(owner)
 
 /datum/antagonist/paradox_clone/roundend_report_header()
 	return span_header("A paradox clone appeared on the station!<br>")

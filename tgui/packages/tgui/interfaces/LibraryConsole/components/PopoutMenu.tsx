@@ -5,7 +5,8 @@ import type { LibraryConsoleData } from '../types';
 
 export function PopoutMenu(props) {
   const { act, data } = useBackend<LibraryConsoleData>();
-  const { display_lore, screen_state, show_dropdown } = data;
+  const { display_lore, screen_state, show_dropdown, skill_books_disabled } =
+    data;
 
   return (
     <Section fill maxWidth={show_dropdown ? '150px' : '36px'}>
@@ -26,6 +27,9 @@ export function PopoutMenu(props) {
         <PopoutEntry id={3} icon="server" text="Archive" />
         <PopoutEntry id={4} icon="upload" text="Upload" />
         <PopoutEntry id={5} icon="print" text="Print" />
+        {!skill_books_disabled && (
+          <PopoutEntry id={7} icon="graduation-cap" text="Skill Books" />
+        )}
         {!!display_lore && (
           <PopoutEntry
             id={6}

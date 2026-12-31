@@ -163,11 +163,16 @@
 		var/mob/living/living_user = user
 		is_hallucinating = !!living_user.has_status_effect(/datum/status_effect/hallucination)
 
+	// Like a chem dispenser, people without Pharmacology see labels instead of names and no pH
+	var/list/knowledge = get_reagent_knowledge(user)
+	var/labels_readable = knowledge[/datum/skill/chemistry/pharmacology]
+	.["canReadLabels"] = labels_readable
+
 	.["chemicals"] = list()
 	for(var/datum/reagent/reagent_type as anything in dispensable_reagents)
 		var/datum/reagent/temp = GLOB.chemical_reagents_list[reagent_type]
 		if(temp)
-			var/chemname = temp.name
+			var/chemname = temp.get_label_for(user, knowledge)
 			var/total_volume = 0
 			var/total_ph = 0
 			for (var/datum/reagents/rs as anything in dispensable_reagents[reagent_type]["reagents"])
@@ -175,19 +180,20 @@
 				total_ph = rs.ph
 			if(is_hallucinating && prob(5))
 				chemname = "[pick_list_replacements("hallucination.json", "chemicals")]"
-			.["chemicals"] += list(list("title" = chemname, "id" = temp.name, "volume" = total_volume, "pH" = total_ph))
+			var/chem_id = labels_readable ? temp.name : get_reagent_opaque_id(temp.type)
+			.["chemicals"] += list(list("title" = chemname, "id" = chem_id, "volume" = total_volume, "pH" = labels_readable ? total_ph : null))
 
 	var/list/beaker_data = null
 	if(!QDELETED(beaker))
 		beaker_data = list()
 		beaker_data["maxVolume"] = beaker.volume
 		beaker_data["transferAmounts"] = beaker.possible_transfer_amounts
-		beaker_data["pH"] = round(beaker.reagents.ph, 0.01)
+		beaker_data["pH"] = labels_readable ? round(beaker.reagents.ph, 0.01) : null
 		beaker_data["currentVolume"] = beaker.reagents.total_volume
 		var/list/beakerContents = list()
 		if(length(beaker.reagents.reagent_list))
 			for(var/datum/reagent/reagent in beaker.reagents.reagent_list)
-				beakerContents += list(list("name" = reagent.name, "volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING))) // list in a list because Byond merges the first list...
+				beakerContents += list(list("name" = reagent.get_label_for(user, knowledge), "volume" = round(reagent.volume, CHEMICAL_VOLUME_ROUNDING))) // list in a list because Byond merges the first list...
 		beaker_data["contents"] = beakerContents
 	.["beaker"] = beaker_data
 
@@ -210,8 +216,8 @@
 			return TRUE
 
 		if("dispense")
-			var/datum/reagent/reagent = GLOB.name2reagent[params["reagent"]]
-			if(isnull(reagent))
+			var/datum/reagent/reagent = resolve_reagent_ui_id(params["reagent"])
+			if(isnull(reagent) || !dispensable_reagents[reagent])
 				return
 
 			if(!QDELETED(beaker))

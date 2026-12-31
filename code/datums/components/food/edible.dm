@@ -26,6 +26,8 @@ Behavior that's still missing from this component that original food items had t
 	var/foodtypes = NONE
 	///The main food complexity (read: quality) when handmade. It dictates the strength of the effect that this edible gives when eaten.
 	var/handmade_complexity = FOOD_COMPLEXITY_0
+	/// Set while copying the cooks of the food this was cut from, so they are not judged again.
+	var/inheriting_cooks = FALSE
 	///Amount of seconds it takes to eat this food
 	var/eat_time = 3 SECONDS
 	///Defines how much it lowers someones satiety (Need to eat, essentialy)
@@ -84,6 +86,7 @@ Behavior that's still missing from this component that original food items had t
 	RegisterSignal(parent, COMSIG_OOZE_EAT_ATOM, PROC_REF(on_ooze_eat))
 	RegisterSignal(parent, COMSIG_FOOD_INGREDIENT_ADDED, PROC_REF(edible_ingredient_added))
 	RegisterSignal(parent, COMSIG_ATOM_CREATEDBY_PROCESSING, PROC_REF(created_by_processing))
+	RegisterSignal(parent, SIGNAL_ADDTRAIT(TRAIT_HANDMADE), PROC_REF(on_handmade_added))
 	RegisterSignal(parent, COMSIG_ATOM_FINALIZE_MATERIAL_EFFECTS, PROC_REF(on_material_effects))
 	RegisterSignal(parent, COMSIG_ATOM_FINALIZE_REMOVE_MATERIAL_EFFECTS, PROC_REF(on_remove_material_effects))
 
@@ -103,6 +106,7 @@ Behavior that's still missing from this component that original food items had t
 		COMSIG_ATOM_ATTACK_HAND,
 		COMSIG_ATOM_ON_CRAFT,
 		COMSIG_ATOM_CREATEDBY_PROCESSING,
+		SIGNAL_ADDTRAIT(TRAIT_HANDMADE),
 		COMSIG_ATOM_ENTERED,
 		COMSIG_FOOD_INGREDIENT_ADDED,
 		COMSIG_ITEM_ATTACK,
@@ -270,6 +274,8 @@ Behavior that's still missing from this component that original food items had t
 	var/datum/mind/mind = user.mind
 	if(mind && HAS_TRAIT_FROM(owner, TRAIT_HANDMADE, REF(mind)))
 		examine_list += span_green("[owner] was made by you!")
+	if(made_by_unskilled_cook())
+		examine_list += span_notice("It looks like an amateur made it.")
 
 	if(!(food_flags & FOOD_IN_CONTAINER))
 		switch(bitecount)
@@ -312,6 +318,8 @@ Behavior that's still missing from this component that original food items had t
 ///Called when food is created through processing (Usually this means it was sliced). We use this to pass the OG items reagents.
 /datum/component/edible/proc/created_by_processing(datum/source, atom/original_atom, list/chosen_processing_option)
 	SIGNAL_HANDLER
+
+	inherit_cooks(original_atom)
 
 	if(!original_atom.reagents)
 		return
@@ -644,7 +652,35 @@ Behavior that's still missing from this component that original food items had t
 		complexity += handmade_complexity
 	var/list/complexity_holder = list(complexity)
 	SEND_SIGNAL(parent, COMSIG_FOOD_GET_EXTRA_COMPLEXITY, complexity_holder)
+	if(made_by_unskilled_cook())
+		return max(complexity_holder[1] - UNSKILLED_COOKING_QUALITY_PENALTY, 0)
 	return complexity_holder[1]
+
+/// Returns TRUE if anyone who had a hand in making this food did not know how to cook at the time.
+/datum/component/edible/proc/made_by_unskilled_cook()
+	return HAS_TRAIT(parent, TRAIT_AMATEUR_COOKED)
+
+/// Judges the cooks as the food is made, so learning or forgetting Cooking later does not change food that already exists.
+/datum/component/edible/proc/on_handmade_added(datum/source)
+	SIGNAL_HANDLER
+	if(inheriting_cooks)
+		return
+	for(var/cook_ref in GET_TRAIT_SOURCES(parent, TRAIT_HANDMADE))
+		var/datum/mind/cook = locate(cook_ref)
+		if(istype(cook) && !knows_cooking(cook))
+			ADD_TRAIT(parent, TRAIT_AMATEUR_COOKED, cook_ref)
+
+/// Pieces cut from handmade food keep its cooks and how well they cooked, so cutting up someone else's dish does not make you its cook.
+/datum/component/edible/proc/inherit_cooks(atom/original_atom)
+	var/list/cooks = GET_TRAIT_SOURCES(original_atom, TRAIT_HANDMADE)
+	if(!length(cooks))
+		return
+	for(var/cook_ref in GET_TRAIT_SOURCES(original_atom, TRAIT_AMATEUR_COOKED))
+		ADD_TRAIT(parent, TRAIT_AMATEUR_COOKED, cook_ref)
+	inheriting_cooks = TRUE
+	for(var/cook_ref in cooks)
+		ADD_TRAIT(parent, TRAIT_HANDMADE, cook_ref)
+	inheriting_cooks = FALSE
 
 /// Get food quality adjusted according to eater's preferences
 /datum/component/edible/proc/get_perceived_food_quality(mob/living/eater)

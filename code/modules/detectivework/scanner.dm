@@ -19,6 +19,8 @@
 	var/range = 8
 	var/view_check = TRUE
 	var/forensicPrintCount = 0
+	/// REF()s of everything that already counted as Forensics practice, so scanning the same thing over and over teaches nothing
+	var/list/practiced_refs = list()
 
 /obj/item/detective_scanner/interact(mob/user)
 	. = ..()
@@ -32,11 +34,12 @@
  *
  * Calls print_report(), and should a runtime occur within we can still reset the 'busy' state
  */
-/obj/item/detective_scanner/proc/safe_print_report()
-	print_report()
+/obj/item/detective_scanner/proc/safe_print_report(mob/reader)
+	print_report(reader)
 	scanner_busy = FALSE
 
-/obj/item/detective_scanner/proc/print_report()
+/// Prints and clears the logs. The report only holds what `reader`, who asked for it, can make out.
+/obj/item/detective_scanner/proc/print_report(mob/reader)
 	// Create our paper
 	var/obj/item/paper/report_paper = new(get_turf(src))
 
@@ -47,7 +50,7 @@
 	var/list/report_text = list("<h1>Forensic Record - (FR-[frNum])</h1><hr>")
 
 	for(var/datum/detective_scanner_log/log_entry as anything in log_data)
-		report_text += log_entry.generate_report_text()
+		report_text += log_entry.generate_report_text(reader)
 
 	report_text += "<h1>Notes:</h1><br>"
 
@@ -175,8 +178,10 @@
 	// Perform sorting now, because probably this will be never modified
 	log_entry.sort_data_entries()
 
-	stoplag(3 SECONDS)
+	stoplag(3 SECONDS * user.get_competency_time_multiplier(/datum/skill/security/forensics))
 	log_data += log_entry
+	if(!QDELETED(user) && log_entry.has_traces() && !(REF(scanned_atom) in practiced_refs) && user.practice_competency(/datum/skill/security/forensics))
+		practiced_refs += REF(scanned_atom)
 	return TRUE
 
 /obj/item/detective_scanner/click_alt(mob/living/user)
@@ -247,7 +252,7 @@
 			scanner_busy = TRUE
 			playsound(src, 'sound/machines/printer.ogg', 50)
 			balloon_alert(ui.user, "printing report...")
-			addtimer(CALLBACK(src, PROC_REF(safe_print_report)), 3 SECONDS)
+			addtimer(CALLBACK(src, PROC_REF(safe_print_report), ui.user), 3 SECONDS)
 
 /obj/item/detective_scanner/proc/clear_logs(mob/living/user)
 	if(!length(log_data))

@@ -50,7 +50,19 @@
 		new_gasmix_data += list(gas_mixture_parser(air, mix_name))
 	last_gasmix_data = new_gasmix_data
 
+/// Returns TRUE if `user` can read the detailed readout, the same rule as the handheld analyzer's detailed view.
+/datum/computer_file/program/atmosscan/proc/can_read_readout(mob/user)
+	return isobserver(user) || user.has_competency(/datum/skill/engineering/atmospherics)
+
+/datum/computer_file/program/atmosscan/on_start(mob/living/user)
+	if(user && !can_read_readout(user))
+		to_chat(user, span_warning("The detailed readout is a mess of numbers you can't make sense of."))
+		return FALSE
+	return ..()
+
 /datum/computer_file/program/atmosscan/ui_static_data(mob/user)
+	if(!can_read_readout(user))
+		return list()
 	return return_atmos_handbooks()
 
 /datum/computer_file/program/atmosscan/ui_data(mob/user)
@@ -58,6 +70,9 @@
 	var/turf/turf = get_turf(computer)
 	data["atmozphereMode"] = atmozphere_mode
 	data["clickAtmozphereCompatible"] = (computer.hardware_flag & PROGRAM_PDA)
+	if(!can_read_readout(user)) // Someone else may look at a device where the program is already open
+		data["gasmixes"] = list()
+		return data
 	switch (atmozphere_mode) //Null air wont cause errors, don't worry.
 		if(ATMOZPHERE_SCAN_ENV)
 			var/datum/gas_mixture/air = turf?.return_air()

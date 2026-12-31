@@ -47,9 +47,13 @@
 		sortTim(data_entries, GLOBAL_PROC_REF(cmp_detective_scanner_data_entry), TRUE)
 		sorted = TRUE
 
-/// Return text that will be used in printed paper report
+/// Returns TRUE if the scan found anything a person left behind
+/datum/detective_scanner_log/proc/has_traces()
+	return data_entries[DETSCAN_CATEGORY_FINGERS] || data_entries[DETSCAN_CATEGORY_BLOOD] || data_entries[DETSCAN_CATEGORY_FIBER]
+
+/// Return text that will be used in printed paper report, as far as `reader` can make it out
 /// Called in `/obj/item/detective_scanner/proc/print_report()`
-/datum/detective_scanner_log/proc/generate_report_text()
+/datum/detective_scanner_log/proc/generate_report_text(mob/reader)
 	var/list/report_text = list()
 	report_text += "<h2>[capitalize(scan_target)] scan at [scan_time]</h2><dr>"
 	if(!length(data_entries))
@@ -58,7 +62,7 @@
 		sort_data_entries()
 		for(var/log_category,data_entry in data_entries)
 			var/datum/detective_scanner_data_entry/data_entry_datum = data_entry
-			report_text += GLOB.detective_scan_categories[log_category].generate_report_data(data_entry_datum.data)
+			report_text += GLOB.detective_scan_categories[log_category].generate_report_data(data_entry_datum.get_readable_data(reader))
 
 	report_text += "</dl><hr>"
 

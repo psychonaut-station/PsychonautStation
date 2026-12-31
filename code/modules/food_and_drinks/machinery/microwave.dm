@@ -647,7 +647,13 @@
  */
 /obj/machinery/microwave/proc/start(mob/cooker)
 	wzhzhzh()
-	cook_loop(type = MICROWAVE_NORMAL, cycles = 10, cooker = cooker)
+	cook_loop(type = MICROWAVE_NORMAL, cycles = get_cook_cycles(cooker), cooker = cooker)
+
+/// Number of cook loop cycles for a normal cook. People without Cooking take longer.
+/obj/machinery/microwave/proc/get_cook_cycles(mob/cooker)
+	if(!cooker)
+		return 10
+	return 10 * cooker.get_competency_time_multiplier(/datum/skill/service/cooking, UNSKILLED_COOKING_TIME_MULTIPLIER)
 
 /**
  * The start of the cook loop, but can fail (result in a splat / dirty microwave)
@@ -736,9 +742,11 @@
 
 	var/cursed_chef = cooker && HAS_TRAIT(cooker, TRAIT_CURSED)
 	var/metal_amount = 0
+	var/cooked_anything = FALSE
 	for(var/obj/item/cooked_item in ingredients)
 		var/sigreturn = cooked_item.microwave_act(src, cooker, randomize_pixel_offset = ingredients.len)
 		if(sigreturn & COMPONENT_MICROWAVE_SUCCESS)
+			cooked_anything = TRUE
 			if(isstack(cooked_item))
 				var/obj/item/stack/cooked_stack = cooked_item
 				dirty += cooked_stack.amount
@@ -746,6 +754,9 @@
 				dirty++
 
 		metal_amount += (cooked_item.custom_materials?[SSmaterials.get_material(/datum/material/iron)] || 0)
+
+	if(cooked_anything && !metal_amount)
+		cooker?.practice_competency(/datum/skill/service/cooking)
 
 	if(cursed_chef && (metal_amount || prob(5)))  // If we're unlucky and have metal, we're guaranteed to explode
 		spark()
@@ -767,7 +778,7 @@
 	after_finish_loop()
 
 /obj/machinery/microwave/proc/pre_success(mob/cooker)
-	cook_loop(type = MICROWAVE_NORMAL, cycles = 10, cooker = cooker)
+	cook_loop(type = MICROWAVE_NORMAL, cycles = get_cook_cycles(cooker), cooker = cooker)
 
 /obj/machinery/microwave/proc/muck_finish()
 	visible_message(span_warning("\The [src] gets covered in muck!"))

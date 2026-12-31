@@ -163,6 +163,8 @@
 	return ..()
 
 /obj/item/gun/ballistic/shotgun/automatic/dual_tube/attack_self(mob/living/user)
+	if(try_clear_competency_jam(user))
+		return
 	if(!chambered && get_ammo())
 		rack()
 	else

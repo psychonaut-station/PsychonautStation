@@ -309,7 +309,7 @@
 	desc = "Contains one copy of every skillchip"
 
 /obj/item/storage/box/skillchips/PopulateContents()
-	var/list/skillchips = subtypesof(/obj/item/skillchip)
+	var/list/skillchips = valid_subtypesof(/obj/item/skillchip)
 
 	for(var/skillchip in skillchips)
 		new skillchip(src)

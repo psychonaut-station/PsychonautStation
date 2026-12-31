@@ -37,12 +37,12 @@ type Category = {
 
 type AnalyzableReagent = BeakerReagent & {
   ref: string;
-  pH: number;
+  pH: number | null;
   color: string;
   description: string;
-  purity: number;
-  metaRate: number;
-  overdose: number;
+  purity: number | null;
+  metaRate: number | null;
+  overdose: number | null;
   addictionTypes: string[];
 };
 
@@ -67,6 +67,7 @@ type Data = {
   selectedContainerVolume: number;
   selectedContainerCategory?: string;
   hasBeakerInHand: BooleanLike;
+  canReadLabels: BooleanLike;
 };
 
 export const ChemMaster = (props) => {
@@ -492,9 +493,17 @@ const AnalysisResults = (props: {
     overdose,
     addictionTypes,
   } = props.analysisData;
+  const { data } = useBackend<Data>();
+  const { canReadLabels } = data;
 
   const purityLevel =
-    purity <= 0.5 ? 'bad' : purity <= 0.75 ? 'average' : 'good'; // Color names
+    purity === null
+      ? 'unknown'
+      : purity <= 0.5
+        ? 'bad'
+        : purity <= 0.75
+          ? 'average'
+          : 'good'; // Color names
 
   return (
     <Section
@@ -512,25 +521,35 @@ const AnalysisResults = (props: {
             style={{
               textTransform: 'capitalize',
             }}
-            color={purityLevel}
+            color={canReadLabels ? purityLevel : 'label'}
           >
-            {purityLevel}
+            {canReadLabels ? purityLevel : '???'}
           </Box>
         </LabeledList.Item>
-        <LabeledList.Item label="pH">{pH}</LabeledList.Item>
+        <LabeledList.Item label="pH">
+          {canReadLabels ? pH : '???'}
+        </LabeledList.Item>
         <LabeledList.Item label="Color">
           <ColorBox color={color} mr={1} />
           {color}
         </LabeledList.Item>
         <LabeledList.Item label="Description">{description}</LabeledList.Item>
         <LabeledList.Item label="Metabolization Rate">
-          {metaRate} units/second
+          {canReadLabels ? `${metaRate} units/second` : '???'}
         </LabeledList.Item>
         <LabeledList.Item label="Overdose Threshold">
-          {overdose > 0 ? `${overdose} units` : 'N/A'}
+          {!canReadLabels
+            ? '???'
+            : overdose && overdose > 0
+              ? `${overdose} units`
+              : 'N/A'}
         </LabeledList.Item>
         <LabeledList.Item label="Addiction Types">
-          {addictionTypes.length ? addictionTypes.toString() : 'N/A'}
+          {!canReadLabels
+            ? '???'
+            : addictionTypes.length
+              ? addictionTypes.toString()
+              : 'N/A'}
         </LabeledList.Item>
       </LabeledList>
     </Section>

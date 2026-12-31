@@ -26,6 +26,8 @@
 			product_to_category[product_key] = category
 
 	for(var/typepath in productlist)
+		if(ispath(typepath, /obj/item/book/competency) && CONFIG_GET(flag/disable_skill_competencies))
+			continue
 		var/amount = productlist[typepath]
 
 		var/obj/item/temp = typepath

@@ -302,6 +302,7 @@ GAME_VERB_SRC(/obj/item/pipe, flip, view(1), "Invert Pipe", null)
 	build_pipe(built_machine)
 	built_machine.on_construction(user, pipe_color, piping_layer)
 	transfer_fingerprints_to(built_machine)
+	user.practice_competency_once(/datum/skill/engineering/atmospherics, get_practice_spot("pipe layer [piping_layer]", src))
 
 	wrench.play_tool_sound(src)
 	user.visible_message( \

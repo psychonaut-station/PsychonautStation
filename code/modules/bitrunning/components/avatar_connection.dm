@@ -87,10 +87,6 @@
 			continue
 		avatar.mind.set_experience(skill_type, old_mind.get_skill_exp(skill_type), silent = TRUE)
 
-	for(var/comp_type in SSskills.competency_skills)
-		if(old_mind.has_competency(comp_type))
-			avatar.mind.add_competency(comp_type, bypass_prereqs = TRUE, silent = TRUE)
-
 	avatar.playsound_local(avatar, 'sound/effects/magic/blink.ogg', 25, TRUE)
 	avatar.set_static_vision(2 SECONDS)
 	avatar.set_temp_blindness(1 SECONDS) // I'm in

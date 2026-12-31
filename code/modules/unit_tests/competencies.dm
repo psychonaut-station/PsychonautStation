@@ -88,6 +88,12 @@
 	unskilled.mind.add_competency_practice(practicable.type)
 	TEST_ASSERT(unskilled.has_competency(practicable.type), "Reaching the practice threshold should teach the competency.")
 
+	var/mob/living/carbon/human/consistent/repeater = allocate_learner()
+	TEST_ASSERT(repeater.practice_competency_once(practicable.type, get_practice_spot("cable", repeater)), "Work on something new should count as practice.")
+	TEST_ASSERT(!repeater.practice_competency_once(practicable.type, get_practice_spot("cable", repeater)), "Redoing the same work must not count as practice.")
+	TEST_ASSERT(repeater.practice_competency_once(practicable.type, get_practice_spot("wall", repeater)), "Different work on the same spot should count as practice.")
+	TEST_ASSERT_EQUAL(repeater.mind.get_competency_practice(practicable.type), 2, "Only new work should give practice points.")
+
 /// Books, teaching, skillchips and the library printer.
 /datum/unit_test/competencies/learning
 
@@ -215,7 +221,7 @@
 	ADD_TRAIT(unskilled, TRAIT_REAGENT_SCANNER, TRAIT_SOURCE_UNIT_TESTS)
 	TEST_ASSERT(!findtext(jointext(beaker.examine(unskilled), " "), "units of [water]"), "Unskilled users must not see reagent names on examine.")
 
-/// Job grants, power crisis training and skill sheet privacy.
+/// Job grants, power crisis training and the job greeting.
 /datum/unit_test/competencies/jobs
 
 /datum/unit_test/competencies/jobs/Run()
@@ -240,13 +246,19 @@
 	glitch.mind.set_assigned_role(SSjob.get_job_type(/datum/job/bitrunning_glitch))
 	TEST_ASSERT(glitch.has_competency(/datum/skill/combat/firearms), "Virtual antagonists should know how to use the guns they spawn with.")
 
+	var/mob/living/carbon/human/consistent/avatar = allocate_learner()
+	avatar.mind.set_assigned_role(SSjob.get_job_type(/datum/job/bit_avatar))
+	for(var/comp_type in SSskills.competency_skills)
+		TEST_ASSERT(avatar.has_competency(comp_type), "Bitrunning avatars should know [comp_type].")
+
 	var/mob/living/carbon/human/consistent/latejoiner = allocate_learner()
 	TEST_ASSERT(SSskills.grant_power_crisis_training(latejoiner), "Latejoiners should get power crisis training.")
 	for(var/comp_type in SSskills.power_crisis_competencies)
 		TEST_ASSERT(latejoiner.has_competency(comp_type), "Power crisis training should teach [comp_type].")
 
-	var/mob/living/carbon/human/consistent/stranger = allocate_learner()
-	TEST_ASSERT(!findtext(jointext(engineer.examine(stranger), " "), "my_skills"), "Examining someone must not link to their skills.")
-	var/datum/competency_sheet/sheet = new(engineer)
-	TEST_ASSERT_EQUAL(sheet.ui_status(stranger, sheet.ui_state(stranger)), UI_CLOSE, "Others must not open someone's skill sheet.")
-	qdel(sheet)
+	var/greeting = engineer_job.get_skill_information()
+	for(var/comp_type in engineer_job.get_starting_competencies())
+		var/datum/skill/comp = GetSkillRef(comp_type)
+		TEST_ASSERT(findtext(greeting, comp.name), "The job greeting should name [comp_type].")
+		for(var/datum/skill/prereq as anything in comp.prerequisites)
+			TEST_ASSERT(findtext(greeting, initial(prereq.name)), "The job greeting should also name [comp_type]'s prerequisite [prereq].")

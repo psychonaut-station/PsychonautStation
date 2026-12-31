@@ -1,5 +1,9 @@
 // Learning by doing: people without a competency slowly pick it up by successfully doing the work it covers.
 
+/datum/mind
+	/// What this mind already practiced on, as weakrefs, typepaths or practice spots. Redoing the same work teaches nothing new.
+	var/list/practiced_on
+
 /// Returns how many practice points `competency_type` needs to be learned by doing, or 0 if it can only be learned from books and chips.
 /proc/get_competency_practice_threshold(competency_type)
 	var/datum/skill/comp = GetSkillRef(competency_type)
@@ -42,6 +46,7 @@
 
 /// Clears all practice progress, for example after a lobotomy or by admins.
 /datum/mind/proc/clear_competency_practice()
+	practiced_on = null
 	for(var/competency_type in chip_granted_competencies)
 		chip_granted_competencies[competency_type] = 0
 	for(var/competency_type in SSskills.competency_skills)
@@ -55,6 +60,25 @@
 	if(has_competency(competency_type)) // Also covers admins, omnicompetent mobs and disabled competencies
 		return FALSE
 	return mind.add_competency_practice(competency_type, points)
+
+/**
+ * Like practice_competency(), but work on the same thing only ever counts once per person, so taking something apart and putting it back teaches nothing.
+ *
+ * `practiced_thing` identifies the work: a weakref for objects that survive being taken apart, a typepath for things made by hand,
+ * or get_practice_spot() for things built in place.
+ */
+/mob/proc/practice_competency_once(competency_type, practiced_thing)
+	if(!mind || (practiced_thing in mind.practiced_on))
+		return FALSE
+	if(!practice_competency(competency_type))
+		return FALSE
+	LAZYADD(mind.practiced_on, practiced_thing)
+	return TRUE
+
+/// Identifies `kind` of work done on the turf of `location` for practice_competency_once(). Used where the built object is replaced whenever it is taken apart.
+/proc/get_practice_spot(kind, atom/location)
+	var/turf/spot = get_turf(location)
+	return "[kind] [spot?.x],[spot?.y],[spot?.z]"
 
 /// Credits the cook behind `mind_ref`, a REF() as stored by TRAIT_HANDMADE, with practicing Cooking.
 /proc/practice_cooking_by_ref(mind_ref)

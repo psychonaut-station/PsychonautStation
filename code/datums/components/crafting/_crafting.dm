@@ -344,7 +344,10 @@
 		SSblackbox.record_feedback("tally", "object_crafted", 1, result.type)
 	if(ismob(crafter))
 		var/mob/crafting_mob = crafter
-		crafting_mob.practice_competency(istype(recipe, /datum/crafting_recipe/food) ? /datum/skill/service/cooking : /datum/skill/engineering/basic)
+		if(istype(recipe, /datum/crafting_recipe/food))
+			crafting_mob.practice_competency(/datum/skill/service/cooking)
+		else
+			crafting_mob.practice_competency_once(/datum/skill/engineering/basic, isitem(result) ? result.type : get_practice_spot("structure", crafting_mob))
 	return result //Send the item back to whatever called this proc so it can handle whatever it wants to do with the new item
 
 ///This proc performs all the necessary conditional control statement to ensure that the object is allowed to be crafted by the crafter.

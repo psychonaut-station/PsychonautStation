@@ -139,6 +139,7 @@
 
 /// Wipes every learned competency and its practice from this mind, for example after a lobotomy. Active skillchips keep granting theirs. Returns the names of the forgotten competencies.
 /datum/mind/proc/forget_all_competencies(obj/item/organ/brain/brain)
+	practiced_on = null
 	if(!brain && iscarbon(current))
 		var/mob/living/carbon/carbon_body = current
 		brain = carbon_body.get_organ_slot(ORGAN_SLOT_BRAIN)

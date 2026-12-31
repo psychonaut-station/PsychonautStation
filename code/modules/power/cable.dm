@@ -738,7 +738,7 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(
 	new_cable.mergeConnectedNetworksOnTurf() //merge the powernet with on turf powernets
 
 	use(1)
-	user?.practice_competency(/datum/skill/engineering/basic)
+	user?.practice_competency_once(/datum/skill/engineering/basic, get_practice_spot("cable", target_turf))
 
 	if(new_cable.powernet.avail && new_cable.shock(user, 50) && prob(50))
 		new_cable.deconstruct()

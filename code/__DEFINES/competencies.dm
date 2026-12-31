@@ -8,6 +8,9 @@
 #define SKILL_BOOK_FEE_INTERMEDIATE 500
 #define SKILL_BOOK_FEE_ADVANCED 1000
 
+/// Time multiplier for being taught by someone with a skill manual, compared to studying it alone.
+#define SKILL_TEACHING_TIME_MULTIPLIER 0.5
+
 /// Default time multiplier applied when a mob lacks the required competency.
 #define UNSKILLED_TIME_MULTIPLIER 3
 

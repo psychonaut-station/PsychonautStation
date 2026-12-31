@@ -14,12 +14,13 @@
 
 	var/list/skills = list()
 	data["skills"] = skills
+	data["competency_data"] = build_competency_ui_data(user)
 
 	var/datum/mind/targetmind = user.mind
 	if(targetmind)
 		for (var/type in GLOB.skill_types)
 			var/datum/skill/skill = GetSkillRef(type)
-			if(skill.is_competency()) // Competencies are shown on the skill sheet instead
+			if(skill.is_competency()) // Competencies have their own tab
 				continue
 			var/lvl_num = targetmind.get_skill_level(type)
 			var/lvl_name = uppertext(targetmind.get_skill_level_name(type))

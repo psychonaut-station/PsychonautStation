@@ -416,7 +416,7 @@
 		brightness = light_object.brightness
 		on = has_power()
 		update()
-		user.practice_competency(/datum/skill/engineering/basic)
+		user.practice_competency_once(/datum/skill/engineering/basic, get_practice_spot("light", src))
 
 		qdel(light_object)
 

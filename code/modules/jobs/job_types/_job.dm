@@ -337,6 +337,9 @@
 		info += "As the [title] you answer directly to [supervisors]. Special circumstances may change this."
 	if(radio_info)
 		info += radio_info
+	var/skill_info = get_skill_information()
+	if(skill_info)
+		info += skill_info
 	if(req_admin_notify)
 		info += "<b>You are playing a job that is important for Game Progression. \
 			If you have to disconnect, please notify the admins via adminhelp.</b>"

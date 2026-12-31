@@ -350,7 +350,7 @@
 		return FALSE
 
 	if(diff == FORWARD)
-		user.practice_competency(/datum/skill/science/robotics)
+		user.practice_competency_once(/datum/skill/science/robotics, "[REF(parent)] step [index]")
 	if(diff == FORWARD && steps[index]["forward_message"])
 		user.balloon_alert_to_viewers(steps[index]["forward_message"])
 		var/list/next_step = index == steps.len ? null : steps[index + 1]

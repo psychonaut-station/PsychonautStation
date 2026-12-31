@@ -67,17 +67,23 @@
 			var/comp_type = text2path(params["competency"])
 			if(!targetmind || !(comp_type in SSskills.competency_skills) || !GetSkillRef(comp_type))
 				return TRUE
+			var/datum/skill/comp = GetSkillRef(comp_type)
 			if(targetmind.has_competency(comp_type))
 				targetmind.remove_competency(comp_type)
 				deactivate_competency_chip(comp_type)
-			else
-				targetmind.add_competency(comp_type, bypass_prereqs = TRUE)
+				log_competency_change(ui.user, "removed the [comp.name] competency from")
+			else if(targetmind.add_competency(comp_type, bypass_prereqs = TRUE))
+				log_competency_change(ui.user, "granted the [comp.name] competency to")
 			return TRUE
 		if ("grant_all_competencies")
-			targetmind?.grant_all_competencies()
+			if(targetmind)
+				targetmind.grant_all_competencies()
+				log_competency_change(ui.user, "granted every competency to")
 			return TRUE
 		if ("reset_practice")
-			targetmind?.clear_competency_practice()
+			if(targetmind)
+				targetmind.clear_competency_practice()
+				log_competency_change(ui.user, "reset the competency practice of")
 			return TRUE
 		if ("clear_competencies")
 			if(targetmind)
@@ -85,7 +91,13 @@
 					if(targetmind.has_competency(comp_type))
 						targetmind.remove_competency(comp_type, silent = TRUE)
 						deactivate_competency_chip(comp_type)
+				log_competency_change(ui.user, "removed every competency from")
 			return TRUE
+
+/// Logs that `admin` changed the competencies of the player in this panel. `change` is worded so that the player's name can follow it.
+/datum/skill_panel/proc/log_competency_change(mob/admin, change)
+	log_admin("[key_name(admin)] [change] [key_name(targetmind)].")
+	message_admins("[key_name_admin(admin)] [change] [key_name_admin(targetmind)].")
 
 /datum/skill_panel/proc/deactivate_competency_chip(comp_type)
 	if(!iscarbon(targetmind?.current))

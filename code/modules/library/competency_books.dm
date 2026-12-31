@@ -72,7 +72,7 @@
 	var/list/prereq_names = comp.get_prerequisite_names()
 	if(length(prereq_names))
 		. += span_notice("Requires: [english_list(prereq_names)].")
-	. += span_notice("Use in-hand to study ([DisplayTimeText(comp.study_time)]), or bonk someone over the head while not in combat mode to teach them (requires Curator training or knowing the skill).")
+	. += span_notice("Use in-hand to study ([DisplayTimeText(comp.study_time)]), or bonk someone over the head while not in combat mode to teach them in only [DisplayTimeText(comp.study_time * SKILL_TEACHING_TIME_MULTIPLIER)] (requires Curator training or knowing the skill).")
 	var/reads_left = max_reads - times_read
 	if(reads_left <= 1)
 		. += span_warning("It is falling apart at the seams. One more read will turn it to ash.")
@@ -167,7 +167,7 @@
 	)
 	balloon_alert(user, "teaching [comp.name]...")
 
-	if(!skip_do_after && !do_after(user, comp.study_time, target = target_mob))
+	if(!skip_do_after && !do_after(user, comp.study_time * SKILL_TEACHING_TIME_MULTIPLIER, target = target_mob))
 		return FALSE
 	if(!can_teach(user))
 		balloon_alert(user, "you don't know this skill!")

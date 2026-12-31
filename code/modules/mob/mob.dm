@@ -46,7 +46,6 @@
 			observe.reset_perspective(null)
 
 	qdel(hud_used)
-	QDEL_NULL(competency_sheet)
 	QDEL_LIST(client_colours)
 	ghostize(can_reenter_corpse = FALSE) //False, since we're deleting it currently
 	if(mind?.current == src) //Let's just be safe yeah? This will occasionally be cleared, but not always. Can't do it with ghostize without changing behavior
@@ -1752,9 +1751,3 @@ GAME_VERB_NATIVE(/mob, DisDblClick, ".dblclick", null, argu = null as anything, 
 /// Returns TRUE if this mob can tell which components a machine frame or circuit board needs.
 /mob/proc/can_see_machine_requirements()
 	return isobserver(src) || has_competency(/datum/skill/engineering/machinery)
-
-/// Opens this mob's private skill competency sheet UI.
-/mob/proc/open_competency_sheet()
-	if(!competency_sheet)
-		competency_sheet = new(src)
-	competency_sheet.ui_interact(src)

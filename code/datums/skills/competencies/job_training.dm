@@ -5,6 +5,7 @@ GLOBAL_LIST_INIT(omnicompetent_jobs, list(
 	/datum/job/abductor_agent,
 	/datum/job/abductor_scientist,
 	/datum/job/abductor_solo,
+	/datum/job/bit_avatar,
 	/datum/job/bitrunning_glitch,
 	/datum/job/captain,
 	/datum/job/ert,
@@ -135,6 +136,25 @@ GLOBAL_LIST_INIT(job_competencies, list(
 /// Returns the competency typepaths listed for this job in GLOB.job_competencies.
 /datum/job/proc/get_starting_competencies()
 	return is_type_in_list(src, GLOB.job_competencies, zebra = TRUE) || list()
+
+/// Returns the line of the job greeting that lists the competencies this job starts with, or null if there is nothing to tell.
+/datum/job/proc/get_skill_information()
+	if(CONFIG_GET(flag/disable_skill_competencies))
+		return null
+	if(is_type_in_list(src, GLOB.omnicompetent_jobs))
+		return "<b>You know every skill.</b>"
+	var/list/skill_names = list()
+	var/list/to_name = get_starting_competencies().Copy()
+	while(length(to_name))
+		var/datum/skill/comp = GetSkillRef(to_name[1])
+		to_name.Cut(1, 2)
+		if(!comp)
+			continue
+		skill_names |= comp.name
+		to_name |= comp.prerequisites
+	if(!length(skill_names))
+		return null
+	return "<b>You know these skills:</b> [english_list(skill_names)]."
 
 /// Grants this job's starting skill competencies to `target_mind`.
 /datum/job/proc/grant_starting_competencies(datum/mind/target_mind)

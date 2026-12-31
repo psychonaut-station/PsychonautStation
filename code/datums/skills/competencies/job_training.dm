@@ -144,7 +144,8 @@ GLOBAL_LIST_INIT(job_competencies, list(
 	if(is_type_in_list(src, GLOB.omnicompetent_jobs))
 		return "<b>You know every skill.</b>"
 	var/list/skill_names = list()
-	var/list/to_name = get_starting_competencies().Copy()
+	var/list/starting_competencies = get_starting_competencies()
+	var/list/to_name = starting_competencies.Copy() // The original is shared by everyone with this job
 	while(length(to_name))
 		var/datum/skill/comp = GetSkillRef(to_name[1])
 		to_name.Cut(1, 2)

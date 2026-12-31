@@ -103,6 +103,8 @@
 	var/tac_reloads = TRUE //Snowflake mechanic no more.
 	/// If TRUE, an unskilled user jammed this gun and it must be cleared with attack_self before it fires again.
 	var/competency_jammed = FALSE
+	/// Set by firing a round and used up by the next reload or rack that counts as practice, so handling a gun without shooting it teaches nothing.
+	var/fired_since_practice = FALSE
 	/// Stops full-auto from repeating the jam alert on every shot attempt.
 	COOLDOWN_DECLARE(jam_alert_cooldown)
 	///Whether we need to hold the gun in our off-hand to load it. FALSE means we can load it literally anywhere. Important for weapons like bows.
@@ -544,17 +546,17 @@
 
 	if (!internal_magazine && istype(tool, /obj/item/ammo_box/magazine))
 		if (!magazine || tac_reloads)
-			if (!unskilled_handling_check(user, "fumbling with [magazine_wording]...", practice = FALSE) || !user.is_holding(tool))
+			if (!unskilled_handling_check(user, "fumbling with [magazine_wording]...") || !user.is_holding(tool))
 				return ITEM_INTERACT_BLOCKING
 		if (!magazine)
 			if (insert_magazine(user, tool))
-				user.practice_competency(required_competency)
+				practice_handling(user)
 			return ITEM_INTERACT_SUCCESS
 
 		if (tac_reloads)
 			eject_magazine(user, FALSE, tool)
 			if (magazine == tool)
-				user.practice_competency(required_competency)
+				practice_handling(user)
 			return ITEM_INTERACT_SUCCESS
 
 		balloon_alert(user, "already loaded!")
@@ -565,10 +567,10 @@
 			return NONE
 
 		if (bolt_type == BOLT_TYPE_NO_BOLT || internal_magazine)
-			if (!unskilled_handling_check(user, "fumbling with [cartridge_wording]s...", practice = FALSE) || !user.is_holding(tool))
+			if (!unskilled_handling_check(user, "fumbling with [cartridge_wording]s...") || !user.is_holding(tool))
 				return ITEM_INTERACT_BLOCKING
 			if (load_gun(tool, user))
-				user.practice_competency(required_competency)
+				practice_handling(user)
 				return ITEM_INTERACT_SUCCESS
 			return ITEM_INTERACT_FAILURE
 
@@ -651,6 +653,7 @@
 	. = ..()
 
 /obj/item/gun/ballistic/shoot_live_shot(mob/living/user, pointblank = 0, atom/pbtarget = null, message = 1)
+	fired_since_practice = TRUE
 	if(isnull(chambered))
 		return ..()
 	if(chambered.casing_pressure > pressure_threshold)
@@ -742,6 +745,7 @@
 	if(!unskilled_handling_check(user, "fumbling with [bolt_wording]..."))
 		return
 	rack(user)
+	practice_handling(user)
 	return
 
 /obj/item/gun/ballistic/proc/unload_ammo(mob/living/user, forced = FALSE)
@@ -936,20 +940,20 @@ GLOBAL_LIST_INIT(gun_saw_types, typecacheof(list(
 
 /**
  * Makes users without this gun's required_competency spend UNSKILLED_GUN_HANDLING_DELAY on a handling action.
- * If `practice` is TRUE the action counts as practice right away; callers whose action can still fail afterwards pass FALSE and credit it themselves on success.
- * Returns TRUE if the action may go ahead.
+ * Returns TRUE if the action may go ahead. Callers credit practice themselves once the action has succeeded.
  */
-/obj/item/gun/ballistic/proc/unskilled_handling_check(mob/living/user, alert_text, practice = TRUE)
+/obj/item/gun/ballistic/proc/unskilled_handling_check(mob/living/user, alert_text)
 	if(!is_unskilled_user(user))
 		return TRUE
 	if(alert_text)
 		balloon_alert(user, alert_text)
 	// The bar shows on the first target. A held gun is drawn in the HUD, so the user comes first to keep the bar over their head
-	if(!do_after(user, UNSKILLED_GUN_HANDLING_DELAY, target = list(user, src), timed_action_flags = UNSKILLED_ACTION))
-		return FALSE
-	if(practice)
-		user.practice_competency(required_competency)
-	return TRUE
+	return do_after(user, UNSKILLED_GUN_HANDLING_DELAY, target = list(user, src), timed_action_flags = UNSKILLED_ACTION)
+
+/// Credits `user` with practice for reloading or racking this gun, at most once per shot fired.
+/obj/item/gun/ballistic/proc/practice_handling(mob/living/user)
+	if(fired_since_practice && user.practice_competency(required_competency))
+		fired_since_practice = FALSE
 
 /**
  * Clears a jam left by an unskilled user. Returns TRUE if the gun was jammed, so the in-hand action is used up either way.
@@ -960,6 +964,7 @@ GLOBAL_LIST_INIT(gun_saw_types, typecacheof(list(
 		return FALSE
 	if(unskilled_handling_check(user, "clearing jam..."))
 		competency_jammed = FALSE
+		user.practice_competency(required_competency) // Jams only come from trying to fire a live round, so this needs no shot of its own
 		balloon_alert(user, "jam cleared")
 		playsound(src, rack_sound, rack_sound_volume, rack_sound_vary)
 	return TRUE

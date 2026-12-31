@@ -122,7 +122,15 @@
 	required_competency = null
 
 // Anyone can use these, and hitting things with them is how you practice
+/obj/item/gun/energy/e_gun/mini/practice_phaser
+	required_competency = null
+	trains_competency = /datum/skill/combat/laser
+
 /obj/item/gun/energy/laser/bluetag
+	required_competency = null
+	trains_competency = /datum/skill/combat/laser
+
+/obj/item/gun/energy/laser/carbine/practice
 	required_competency = null
 	trains_competency = /datum/skill/combat/laser
 

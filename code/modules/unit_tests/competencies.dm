@@ -125,6 +125,23 @@
 	chip_user.remove_skillchip(basic_chip, silent = TRUE)
 	TEST_ASSERT(chip_user.has_competency(basic.type), "Removing a skillchip must not take away a competency learned some other way.")
 
+	// Swapping between two bodies that both have the same chip
+	var/mob/living/carbon/human/consistent/first_body = allocate_learner()
+	var/mob/living/carbon/human/consistent/second_body = allocate_learner()
+	for(var/mob/living/carbon/human/consistent/body as anything in list(first_body, second_body))
+		var/obj/item/skillchip/competency/body_chip = allocate(find_competency_skillchip(basic.type))
+		body.implant_skillchip(body_chip, force = TRUE)
+		body_chip.try_activate_skillchip(silent = TRUE)
+	var/datum/mind/first_mind = first_body.mind
+	var/datum/mind/second_mind = second_body.mind
+	first_mind.transfer_to(second_body)
+	second_mind.transfer_to(first_body)
+	TEST_ASSERT(first_mind.has_competency(basic.type), "The first mind to swap should get the competency of the identical chip in its new body.")
+	TEST_ASSERT(second_mind.has_competency(basic.type), "The second mind to swap should get the competency of the identical chip in its new body.")
+	var/mob/living/carbon/human/consistent/chipless_body = allocate(/mob/living/carbon/human/consistent)
+	first_mind.transfer_to(chipless_body)
+	TEST_ASSERT(!first_mind.has_competency(basic.type), "A chip's competency must stay behind with the body it is in.")
+
 	var/obj/machinery/computer/libraryconsole/bookmanagement/console = allocate(/obj/machinery/computer/libraryconsole/bookmanagement)
 	SSskills.skeleton_crew_override = FALSE
 	TEST_ASSERT(!console.can_print_skill_books(student), "Crew without library access must not print skill books.")
@@ -150,6 +167,15 @@
 	TEST_ASSERT(pistol.roll_unskilled_jam(unskilled, chance = 100), "Unskilled shooters should be able to jam.")
 	var/mob/living/carbon/human/consistent/npc = allocate(/mob/living/carbon/human/consistent)
 	TEST_ASSERT(!pistol.is_unskilled_user(npc), "Mindless mobs must not get weapon penalties.")
+	var/obj/item/gun/ballistic/automatic/m90/unrestricted/carbine = allocate(/obj/item/gun/ballistic/automatic/m90/unrestricted)
+	carbine.underbarrel.roll_unskilled_jam(unskilled, chance = 100)
+	TEST_ASSERT(carbine.underbarrel.competency_jammed, "Unskilled shooters should be able to jam an underbarrel grenade launcher.")
+	carbine.attack_self(trained)
+	TEST_ASSERT(!carbine.underbarrel.competency_jammed, "Using the carbine in hand should clear its underbarrel's jam.")
+	for(var/practice_type in list(/obj/item/gun/energy/e_gun/mini/practice_phaser, /obj/item/gun/energy/laser/carbine/practice, /obj/item/gun/energy/laser/practice))
+		var/obj/item/gun/practice_gun = allocate(practice_type)
+		TEST_ASSERT(!practice_gun.is_unskilled_user(unskilled), "[practice_type] is for practice, so anyone should be able to use it.")
+		TEST_ASSERT_EQUAL(practice_gun.get_trained_competency(), /datum/skill/combat/laser, "[practice_type] should train Laser Weapons.")
 
 	// Medicine
 	var/obj/item/stack/medical/suture/suture = allocate(/obj/item/stack/medical/suture)
@@ -201,6 +227,10 @@
 		var/datum/skill/comp = GetSkillRef(comp_type)
 		for(var/prereq in comp.prerequisites)
 			TEST_ASSERT(engineer.has_competency(prereq), "Spawning into a job should also grant [comp_type]'s prerequisite [prereq].")
+
+	var/mob/living/carbon/human/consistent/glitch = allocate_learner()
+	glitch.mind.set_assigned_role(SSjob.get_job_type(/datum/job/bitrunning_glitch))
+	TEST_ASSERT(glitch.has_competency(/datum/skill/combat/firearms), "Virtual antagonists should know how to use the guns they spawn with.")
 
 	var/mob/living/carbon/human/consistent/latejoiner = allocate_learner()
 	TEST_ASSERT(SSskills.grant_power_crisis_training(latejoiner), "Latejoiners should get power crisis training.")

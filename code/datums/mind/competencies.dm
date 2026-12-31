@@ -152,7 +152,7 @@
 		if(active_chips[competency_type])
 			LAZYSET(chip_granted_competencies, competency_type, 0)
 			var/obj/item/skillchip/competency/chip = active_chips[competency_type]
-			chip.granted_mind_ref = WEAKREF(src)
+			chip.set_granted_mind(src)
 			if(get_skill_level(competency_type) < SKILL_LEVEL_NOVICE)
 				set_level(competency_type, SKILL_LEVEL_NOVICE, silent = TRUE)
 			continue

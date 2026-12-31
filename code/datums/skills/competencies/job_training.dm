@@ -5,6 +5,7 @@ GLOBAL_LIST_INIT(omnicompetent_jobs, list(
 	/datum/job/abductor_agent,
 	/datum/job/abductor_scientist,
 	/datum/job/abductor_solo,
+	/datum/job/bitrunning_glitch,
 	/datum/job/captain,
 	/datum/job/ert,
 	/datum/job/fugitive,

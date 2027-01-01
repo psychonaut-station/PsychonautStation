@@ -106,6 +106,7 @@ export const feature_lizard_tail: FeatureChoiced = {
   },
 };
 
+<<<<<<< HEAD
 export const feature_arachnid_appendages: FeatureChoiced = {
   name: 'Arachnid Appendages',
   component: (
@@ -113,6 +114,14 @@ export const feature_arachnid_appendages: FeatureChoiced = {
   ) => {
     return <FeatureDropdownInput buttons {...props} />;
   },
+=======
+export const feature_lizard_dialect: FeatureChoiced = {
+  name: 'Draconic dialect',
+  description: `Choose which dialect of Draconic you speak.
+    You'll still largely understand other forms of Draconic regardless
+    of your selection.`,
+  component: FeatureDropdownInput,
+>>>>>>> 74a5e6bd27c4d7293f6cd92ae1d80023e8abf0e2
 };
 
 export const feature_mcolor: Feature<string> = {

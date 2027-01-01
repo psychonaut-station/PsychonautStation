@@ -25,11 +25,15 @@
 	AddElement(/datum/element/ridable, /datum/component/riding/creature/cyborg)
 	RegisterSignal(src, COMSIG_PROCESS_BORGCHARGER_OCCUPANT, PROC_REF(charge))
 	RegisterSignal(src, COMSIG_LIGHT_EATER_ACT, PROC_REF(on_light_eater))
+<<<<<<< HEAD
 	//change_icon zaten ikonu kontrol ettiğinden maploadda tanımlanmasında bir sorun yok. Testlerde sorun olursa icon_state kontrol edilip öyle registerlanabilir
 	RegisterSignal(src, COMSIG_BORG_TOGGLE_HARM_INTENT, PROC_REF(change_icon))
 	RegisterSignal(src, SIGNAL_ADDTRAIT(TRAIT_GOT_DAMPENED), PROC_REF(on_dampen))
 
 	previous_health = health
+=======
+	RegisterSignal(src, SIGNAL_ADDTRAIT(TRAIT_CYBORG_CANNOT_BE_MOUNTED), PROC_REF(on_block_mount))
+>>>>>>> 74a5e6bd27c4d7293f6cd92ae1d80023e8abf0e2
 
 	if(ispath(cell))
 		cell = new cell(src)
@@ -66,6 +70,7 @@
 			builtInCamera.camera_enabled = FALSE
 	. = ..()
 	update_icons()
+	refresh_module_stats()
 
 	LoadComponent(/datum/component/bloodysoles/bot)
 
@@ -662,32 +667,7 @@
 /mob/living/silicon/robot/updatehealth()
 	..()
 	update_damage_particles()
-	if(!model.breakable_modules)
-		return
-
-	/// the current percent health of the robot (-1 to 1)
-	var/percent_hp = health/maxHealth
-	if(health <= previous_health) //if change in health is negative (we're losing hp)
-		if(percent_hp <= 0.5)
-			break_cyborg_slot(3)
-
-		if(percent_hp <= 0)
-			break_cyborg_slot(2)
-
-		if(percent_hp <= -0.5)
-			break_cyborg_slot(1)
-
-	else //if change in health is positive (we're gaining hp)
-		if(percent_hp >= 0.5)
-			repair_cyborg_slot(3)
-
-		if(percent_hp >= 0)
-			repair_cyborg_slot(2)
-
-		if(percent_hp >= -0.5)
-			repair_cyborg_slot(1)
-
-	previous_health = health
+	update_module_health()
 
 /mob/living/silicon/robot/update_stat()
 	if(HAS_TRAIT(src, TRAIT_GODMODE))
@@ -977,7 +957,7 @@
 	if(!HAS_TRAIT(target, TRAIT_CAN_MOUNT_CYBORGS))
 		target.visible_message(span_warning("[target] really can't seem to mount [src]..."))
 		return FALSE
-	if(model && !model.allow_riding)
+	if(HAS_TRAIT(src, TRAIT_CYBORG_CANNOT_BE_MOUNTED))
 		target.visible_message(span_boldwarning("Unfortunately, [target] just can't seem to hold onto [src]!"))
 		return FALSE
 
@@ -986,10 +966,6 @@
 /mob/living/silicon/robot/buckle_mob(mob/living/M, force, check_loc, buckle_mob_flags)
 	buckle_mob_flags = RIDER_NEEDS_ARM // just in case
 	return ..()
-
-/mob/living/silicon/robot/post_buckle_mob(mob/living/victim_to_boot)
-	if(HAS_TRAIT(src, TRAIT_GOT_DAMPENED))
-		eject_riders()
 
 /mob/living/silicon/robot/can_resist()
 	if(lockcharge)
@@ -1068,18 +1044,9 @@
 /mob/living/silicon/robot/proc/draw_power(power_to_draw)
 	cell?.use(power_to_draw)
 
-/mob/living/silicon/robot/proc/on_dampen()
+/mob/living/silicon/robot/proc/on_block_mount(...)
 	SIGNAL_HANDLER
-	eject_riders()
-
-/mob/living/silicon/robot/proc/eject_riders()
-	if(!length(buckled_mobs))
-		return
-	for(var/mob/living/buckled_mob as anything in buckled_mobs)
-		buckled_mob.visible_message(span_warning("[buckled_mob] is knocked off of [src] by the charge in [src]'s chassis induced by the hyperkinetic dampener field!"))
-		buckled_mob.Paralyze(1 SECONDS)
-		unbuckle_mob(buckled_mob)
-	do_sparks(5, 0, src)
+	unbuckle_all_mobs(TRUE)
 
 /mob/living/silicon/robot/get_unconscious_appearance()
 	var/image/static_overlay = image('icons/effects/effects.dmi', null, "static_base")
